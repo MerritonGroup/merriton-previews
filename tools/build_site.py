@@ -87,7 +87,7 @@ def build(L, live=False, client_email=""):
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="{robots}">
-<title>{n} | {e(TRADE[L['trade']]['label']).title()} in {city}, {reg}</title>
+<title>{n} | {e(TRADE[L['trade']]['label'].title())} in {city}, {reg}</title>
 <meta name="description" content="{e(L['tagline'])}">
 {og}
 <style>
