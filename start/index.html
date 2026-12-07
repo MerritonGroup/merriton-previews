@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Get your website live | Merriton Digital Group</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f5f5f4;color:#1f2937;line-height:1.55}
+.top{background:#0f172a;color:#fff;padding:36px 20px 28px;text-align:center}
+.top h1{font-size:clamp(26px,5vw,36px);letter-spacing:-.02em}
+.top p{opacity:.8;margin-top:6px}
+.steps{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px;font-size:13px}
+.steps span{background:rgba(255,255,255,.1);padding:5px 12px;border-radius:999px}
+.steps .on{background:#38bdf8;color:#0f172a;font-weight:700}
+form{max-width:680px;margin:-12px auto 40px;background:#fff;border-radius:18px;padding:28px;box-shadow:0 20px 50px -25px rgba(0,0,0,.3);display:grid;gap:18px}
+fieldset{border:0;display:grid;gap:14px}
+legend{font-weight:800;font-size:18px;margin-bottom:6px}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.hint{font-weight:400;color:#6b7280;font-size:13px}
+input,textarea,select{width:100%;padding:12px 14px;border:1px solid #d6d3d1;border-radius:10px;font:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid #0ea5e9;border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:auto;margin-top:4px}
+button{background:#0ea5e9;color:#fff;border:0;padding:16px;border-radius:12px;font-weight:800;font-size:17px;cursor:pointer}
+hr{border:0;border-top:1px solid #e7e5e4}
+@media(max-width:600px){.two{grid-template-columns:1fr}form{padding:20px;border-radius:0;margin-top:0}}
+</style></head><body>
+<div class="top"><h1>Let's get your website live</h1><p>About 5 minutes. Skip anything you're unsure of and we'll ask.</p>
+<div class="steps"><span>1. Preview</span><span>2. Payment</span><span class="on">3. Your details</span><span>4. Live in 3 days</span></div></div>
+
+<form name="client-intake" method="POST" data-netlify="true" netlify-honeypot="company_website" enctype="multipart/form-data" action="/start/thanks/">
+<input type="hidden" name="form-name" value="client-intake">
+<input type="hidden" name="checkout_session" id="cs">
+<p hidden><input name="company_website"></p>
+
+<fieldset><legend>Your business</legend>
+<label>Business name<input required name="business_name"></label>
+<div class="two"><label>Your name<input required name="contact_name" autocomplete="name"></label>
+<label>Your email<input required type="email" name="contact_email" autocomplete="email"></label></div>
+<div class="two"><label>Phone number to show on the site<input required type="tel" name="site_phone"></label>
+<label>Email that gets customer requests<input type="email" name="leads_email"><span class="hint">Leave blank to use your email above</span></label></div>
+<label>Address to show<span class="hint">Leave blank if you work from home or don't want it shown</span><input name="site_address"></label>
+</fieldset><hr>
+
+<fieldset><legend>Your preview</legend>
+<label>Preview link<span class="hint">Pasted for you if you came from your preview</span><input name="preview_url" id="pv" placeholder="merriton-previews.netlify.app/..."></label>
+<label>Hours<textarea rows="2" name="hours" placeholder="Mon–Fri 8–5, Sat by appointment"></textarea></label>
+<label>Services: anything to add, remove or reword?<textarea rows="3" name="services_changes" placeholder="e.g. We don't do eavestroughs. Add furnace installs."></textarea></label>
+<label>Areas you serve<textarea rows="2" name="areas"></textarea></label>
+<label>Anything else to change?<textarea rows="3" name="other_changes"></textarea></label>
+</fieldset><hr>
+
+<fieldset><legend>Photos and logo (optional)</legend>
+<label>Logo<input type="file" name="logo" accept="image/*"></label>
+<label>A photo of your work, truck or team<input type="file" name="photo1" accept="image/*"></label>
+<label>Another photo<input type="file" name="photo2" accept="image/*"></label>
+<span class="hint">Max 8 MB total. You can also text photos to 587-366-0999.</span>
+</fieldset><hr>
+
+<fieldset><legend>Domain (your web address)</legend>
+<label>Do you already own a domain?<select name="domain_status"><option value="">Choose one</option><option>No, please find one for me</option><option>Yes, I own one</option><option>Not sure</option></select></label>
+<label>Domain you own or would like<input name="domain" placeholder="bergersplumbing.ca"></label>
+<label>Google Business Profile link (if you have it)<input name="gbp_url"></label>
+</fieldset><hr>
+
+<label class="check"><input required type="checkbox" name="approval" value="yes"><span>The details above are accurate, and I own (or have permission to use) any photos and logo I've uploaded.</span></label>
+<button type="submit">Send my details</button>
+</form>
+<script>
+const q=new URLSearchParams(location.search);
+if(q.get('session_id'))document.getElementById('cs').value=q.get('session_id');
+if(q.get('preview'))document.getElementById('pv').value=q.get('preview');
+</script>
+</body></html>
