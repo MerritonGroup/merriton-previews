@@ -1,0 +1,357 @@
+[
+ {
+  "slug": "bergers-plumbing",
+  "name": "Berger's Plumbing & Company",
+  "trade": "plumbing",
+  "phone": "403-528-2082",
+  "city": "Medicine Hat",
+  "region": "AB",
+  "address": "119 Southwest Dr SW, Medicine Hat, AB T1A 8E8",
+  "tagline": "Locally owned and serving Medicine Hat since 2000. Residential, new construction and commercial plumbing and heating.",
+  "services": [
+   [
+    "Plumbing repairs",
+    "Leaks, drains, fixtures and same-day fixes for homes and businesses.",
+    "wrench"
+   ],
+   [
+    "Hot water heating",
+    "Boilers, in-floor and hot-water heating systems, installed and serviced.",
+    "flame"
+   ],
+   [
+    "Unit heaters",
+    "Shop and commercial unit heaters.",
+    "flame"
+   ],
+   [
+    "Kitchens & bathrooms",
+    "Plumbing for renovations and new fixtures.",
+    "drop"
+   ],
+   [
+    "Water treatment",
+    "Softeners and water treatment systems.",
+    "drop"
+   ],
+   [
+    "Air conditioning",
+    "A/C repair and residential air conditioning.",
+    "snow"
+   ]
+  ],
+  "areas": [
+   "Medicine Hat",
+   "Redcliff",
+   "Desert Blume",
+   "Dunmore",
+   "Seven Persons",
+   "Irvine"
+  ],
+  "accent": "#0891b2",
+  "dark": "#0c1a24",
+  "rating": null,
+  "reviews": null,
+  "highlights": [
+   "Locally owned and operating since 2000",
+   "Residential, new construction and commercial",
+   "Plumbing and heating under one roof"
+  ]
+ },
+ {
+  "slug": "badlands-exteriors",
+  "name": "Badlands Exteriors",
+  "trade": "roofing",
+  "phone": "403-977-3909",
+  "city": "Medicine Hat",
+  "region": "AB",
+  "address": "2085 7 Ave NE, Medicine Hat, AB",
+  "tagline": "Roofing and exteriors for Medicine Hat homes. Repairs, replacements and storm damage.",
+  "services": [
+   [
+    "Roof replacement",
+    "Complete tear-off and re-roof with quality materials.",
+    "home"
+   ],
+   [
+    "Roof repairs",
+    "Leaks, missing shingles and wind or hail damage.",
+    "wrench"
+   ],
+   [
+    "Storm damage",
+    "Help documenting damage for your insurance claim.",
+    "shield"
+   ],
+   [
+    "Inspections",
+    "Know where your roof stands before you buy, sell or file.",
+    "check"
+   ],
+   [
+    "Eavestroughs",
+    "Gutters and downspouts that move water away from your home.",
+    "drop"
+   ],
+   [
+    "Soffit & fascia",
+    "Finish the job so the roofline looks right.",
+    "home"
+   ]
+  ],
+  "areas": [
+   "Medicine Hat",
+   "Redcliff",
+   "Desert Blume",
+   "Dunmore",
+   "Seven Persons"
+  ],
+  "accent": "#ea580c",
+  "dark": "#1c1410",
+  "rating": 5.0,
+  "reviews": 24,
+  "highlights": [
+   "Rated 5.0 by 24 Google reviewers",
+   "Based in Medicine Hat",
+   "Repairs, replacements and storm damage"
+  ]
+ },
+ {
+  "slug": "max-auto-service",
+  "name": "Max Auto Service",
+  "trade": "auto",
+  "phone": "403-526-8655",
+  "city": "Medicine Hat",
+  "region": "AB",
+  "address": "530 4 Ave NE, Medicine Hat, AB T1A 6B3",
+  "tagline": "Honest, friendly auto repair in northeast Medicine Hat. Fair prices, done right.",
+  "services": [
+   [
+    "Diagnostics",
+    "Check-engine lights and hard-to-find problems tracked down properly.",
+    "gauge"
+   ],
+   [
+    "Brakes",
+    "Pads, rotors, calipers and brake fluid.",
+    "car"
+   ],
+   [
+    "Maintenance",
+    "Oil changes, fluids, filters and scheduled service.",
+    "wrench"
+   ],
+   [
+    "Engine & drivetrain",
+    "Repairs on domestic and import vehicles.",
+    "car"
+   ],
+   [
+    "Winter readiness",
+    "Batteries, block heaters and cooling system checks.",
+    "snow"
+   ],
+   [
+    "Suspension & steering",
+    "Shocks, struts, ball joints and tie rods.",
+    "car"
+   ]
+  ],
+  "areas": [
+   "Medicine Hat",
+   "Redcliff",
+   "Desert Blume",
+   "Dunmore"
+  ],
+  "accent": "#2563eb",
+  "dark": "#0f172a",
+  "rating": 4.8,
+  "reviews": 64,
+  "highlights": [
+   "Rated 4.8 by 64 Google reviewers",
+   "Based in northeast Medicine Hat",
+   "Domestic and import vehicles"
+  ]
+ },
+ {
+  "slug": "golden-air",
+  "name": "Golden Air Heating & Cooling",
+  "legal": "Golden Air heating and cooling llc",
+  "trade": "hvac",
+  "phone": "918-404-5667",
+  "city": "Sapulpa",
+  "address": null,
+  "tagline": "Heating, cooling & refrigeration for homes and businesses across west Tulsa County and Creek County.",
+  "services": [
+   [
+    "AC repair",
+    "Diagnosis and repair on all major brands, residential and commercial.",
+    "snow"
+   ],
+   [
+    "Heating & furnace service",
+    "Furnace, heat pump and heating system repair before the cold snap hits.",
+    "flame"
+   ],
+   [
+    "New system installs",
+    "Right-sized replacement systems with clear, upfront options.",
+    "home"
+   ],
+   [
+    "Commercial HVAC/R",
+    "Rooftop units, refrigeration and service for local businesses.",
+    "shield"
+   ],
+   [
+    "Water heaters",
+    "Emergency water heater replacement when a leak can't wait.",
+    "drop"
+   ],
+   [
+    "Maintenance",
+    "Seasonal tune-ups that catch small problems before they get expensive.",
+    "check"
+   ]
+  ],
+  "areas": [
+   "Sapulpa",
+   "Glenpool",
+   "Sand Springs",
+   "Kellyville",
+   "Oakhurst",
+   "Berryhill",
+   "Prattville",
+   "Broken Arrow",
+   "Owasso"
+  ],
+  "accent": "#d97706",
+  "dark": "#1c1917",
+  "rating": 5.0,
+  "reviews": 58,
+  "highlights": [
+   "Rated 5.0 by 58 Google reviewers",
+   "Residential and commercial",
+   "Serving west Tulsa County and Creek County"
+  ],
+  "region": "OK"
+ },
+ {
+  "slug": "sapulpa-auto-repair",
+  "name": "Sapulpa Auto Repair",
+  "trade": "auto",
+  "phone": "918-248-8467",
+  "city": "Sapulpa",
+  "address": "1121 E Taft Ave, Sapulpa, OK 74066",
+  "tagline": "Honest, local auto repair on Taft Avenue. Fair prices and straight answers.",
+  "services": [
+   [
+    "Diagnostics",
+    "Check-engine lights and hard-to-find problems tracked down properly.",
+    "gauge"
+   ],
+   [
+    "Brakes",
+    "Pads, rotors, calipers and brake fluid service.",
+    "car"
+   ],
+   [
+    "Maintenance",
+    "Oil changes, fluids, filters and scheduled maintenance.",
+    "wrench"
+   ],
+   [
+    "Engine & drivetrain",
+    "Repairs on domestic and import vehicles.",
+    "car"
+   ],
+   [
+    "Heating & A/C",
+    "Vehicle A/C recharge and heater repair.",
+    "snow"
+   ],
+   [
+    "Suspension & steering",
+    "Shocks, struts, ball joints and tie rods.",
+    "car"
+   ]
+  ],
+  "areas": [
+   "Sapulpa",
+   "Kellyville",
+   "Kiefer",
+   "Glenpool",
+   "Mounds",
+   "Bristow"
+  ],
+  "accent": "#2563eb",
+  "dark": "#0f172a",
+  "rating": 4.8,
+  "reviews": 92,
+  "highlights": [
+   "Rated 4.8 by 92 Google reviewers",
+   "Right on Taft Avenue in Sapulpa",
+   "Domestic and import vehicles"
+  ],
+  "region": "OK"
+ },
+ {
+  "slug": "boomer-auto-repair",
+  "name": "Boomer Auto Repair",
+  "trade": "auto",
+  "phone": "918-342-1030",
+  "city": "Claremore",
+  "address": "16251 S Hwy 66, Claremore, OK 74017",
+  "tagline": "Full-service preventive maintenance and auto repair on Route 66. Domestic and foreign vehicles.",
+  "services": [
+   [
+    "Scheduled maintenance",
+    "Factory-recommended service intervals to keep your warranty and your car healthy.",
+    "check"
+   ],
+   [
+    "Brakes",
+    "Inspection, pads, rotors and complete brake jobs.",
+    "car"
+   ],
+   [
+    "Diagnostics",
+    "Check-engine lights and electrical problems.",
+    "gauge"
+   ],
+   [
+    "Engine repair",
+    "From belts and hoses to major engine work.",
+    "wrench"
+   ],
+   [
+    "A/C & heating",
+    "Vehicle climate control repair.",
+    "snow"
+   ],
+   [
+    "Domestic & foreign",
+    "We work on most makes and models.",
+    "car"
+   ]
+  ],
+  "areas": [
+   "Claremore",
+   "Verdigris",
+   "Catoosa",
+   "Chelsea",
+   "Oologah",
+   "Inola"
+  ],
+  "accent": "#dc2626",
+  "dark": "#18181b",
+  "rating": 4.5,
+  "reviews": 107,
+  "highlights": [
+   "Rated 4.5 by 107 Google reviewers",
+   "On Route 66 in Claremore",
+   "Domestic and foreign vehicles"
+  ],
+  "region": "OK"
+ }
+]
