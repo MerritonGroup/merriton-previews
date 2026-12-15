@@ -1,116 +1,158 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en-CA"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Appelhof Electric Ltd | Electrical in Okotoks, AB</title>
 <meta name="description" content="Local electrical in Okotoks. Call for a straight answer.">
+<meta name="theme-color" content="#1a1012">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23dc2626%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%3EA%3C/text%3E%3C/svg%3E">
 <meta property="og:title" content="Appelhof Electric Ltd | website preview"><meta property="og:description" content="A free website preview built for Appelhof Electric Ltd by Merriton Digital Group."><meta property="og:image" content="https://merriton-previews.netlify.app/appelhof-electric/og.png"><meta property="og:url" content="https://merriton-previews.netlify.app/appelhof-electric/"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="../assets/hero/blue-sky-barn-800.webp" imagesrcset="../assets/hero/blue-sky-barn-800.webp 800w, ../assets/hero/blue-sky-barn-1600.webp 1600w" imagesizes="(max-width:860px) 100vw, 480px" fetchpriority="high">
+
 <style>
-:root{--a:#dc2626;--d:#1a1012;--ink:#1f2937;--mut:#6b7280;--line:#e7e5e4}
+:root{--a:#dc2626;--btn:#dc2626;--on:#ffffff;--ink-a:#dc2626;--glow:#e14747;--d:#1a1012;--ink:#1f2937;--mut:#57606a;--line:#e7e5e4}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);line-height:1.6;background:#fafaf9;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.i{width:28px;height:28px;stroke:var(--a);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+a{color:inherit} img{display:block;max-width:100%}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;border-radius:8px;z-index:99} .skip:focus{left:8px}
+.i{width:28px;height:28px;stroke:var(--ink-a);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .demo{background:#111827;color:#e5e7eb;font-size:13px;padding:8px 16px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;text-align:center}
 .demo a{color:#fcd34d;font-weight:700;text-decoration:none}
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;gap:16px}
-.brand{font-weight:800;font-size:18px;letter-spacing:-.02em;color:var(--d);text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em;color:var(--d);text-decoration:none}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--btn);color:var(--on);display:grid;place-items:center;font-size:17px;flex:none}
 .links{display:flex;gap:22px;font-size:15px;color:var(--mut)} .links a{text-decoration:none} .links a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid transparent;transition:transform .15s}
 .btn:hover{transform:translateY(-1px)}
-.btn.p{background:var(--a);color:#fff} .btn.g{border-color:rgba(255,255,255,.35);color:#fff}
+.btn.p{background:var(--btn);color:var(--on)} .btn.g{border-color:rgba(255,255,255,.5);color:#fff;background:rgba(0,0,0,.15)}
 .btn .i{width:20px;height:20px;stroke:currentColor}
 .hero{position:relative;overflow:hidden;background:var(--d);color:#fff}
-.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(900px 400px at 85% 0%,color-mix(in srgb,var(--a) 45%,transparent),transparent 70%),radial-gradient(600px 300px at 0% 100%,rgba(255,255,255,.06),transparent)}
-.hwrap{position:relative;max-width:1120px;margin:0 auto;padding:72px 20px 80px;display:grid;grid-template-columns:1.3fr .9fr;gap:48px;align-items:center}
-.rate{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px;font-size:14px;margin-bottom:18px}
+.hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--d) 94%,transparent) 0%,color-mix(in srgb,var(--d) 82%,transparent) 45%,color-mix(in srgb,var(--d) 40%,transparent) 100%)}
+.hwrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:84px 20px 92px;display:grid;grid-template-columns:1.3fr .9fr;gap:48px;align-items:center}
+.rate{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;font-size:14px;margin-bottom:18px;text-decoration:none}
 .st{width:16px;height:16px;fill:#fbbf24;stroke:none}
-h1{font-size:clamp(34px,5.4vw,58px);line-height:1.05;letter-spacing:-.03em}
-h1 em{font-style:normal;color:var(--a)}
-.lede{font-size:19px;opacity:.85;max-width:560px;margin:18px 0 30px}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+h1 em{font-style:normal;color:var(--glow)}
+.lede{font-size:19px;opacity:.92;max-width:560px;margin:18px 0 30px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .panel{background:#fff;color:var(--ink);border-radius:18px;padding:26px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
 .panel h2{font-size:20px;margin-bottom:4px} .panel .sub{color:var(--mut);font-size:14px;margin-bottom:16px}
 .row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
 .row .i{width:22px;height:22px;flex:none;margin-top:2px}
 .row a{font-weight:700;text-decoration:none;color:var(--d)}
+/* layout 1: centred over the photo */
+.L1 .hero:after{background:color-mix(in srgb,var(--d) 72%,transparent)}
+.L1 .hwrap{grid-template-columns:1fr;text-align:center;justify-items:center;padding:110px 20px 120px}
+.L1 .lede{margin-left:auto;margin-right:auto} .L1 .cta{justify-content:center}
+.strip{position:relative;z-index:2;max-width:1000px;margin:-44px auto 0;background:#fff;border-radius:16px;box-shadow:0 20px 50px -20px rgba(0,0,0,.35);display:grid;grid-template-columns:repeat(3,1fr)}
+.strip div{padding:20px 22px;display:flex;gap:12px;align-items:center;font-size:15px} .strip div+div{border-left:1px solid var(--line)}
+.strip b{display:block;font-size:16px} .strip a{text-decoration:none}
+/* layout 2: text left, framed photo right */
+.L2 .hero:after{display:none}
+.L2 .hero{background:radial-gradient(900px 420px at 90% 0%,color-mix(in srgb,var(--a) 40%,transparent),transparent 70%),var(--d)}
+.L2 .hbg{display:none}
+.frame{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);aspect-ratio:4/3}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame .tag{position:absolute;left:14px;bottom:14px;background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px;display:flex;gap:8px;align-items:center;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
 section{padding:80px 20px} .wrap{max-width:1120px;margin:0 auto}
-.eyebrow{color:var(--a);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-h2.t{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.02em;line-height:1.15;margin:6px 0 10px}
+.eyebrow{color:var(--ink-a);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h2.t{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.02em;line-height:1.15;margin:6px 0 10px;text-wrap:balance}
 .sub2{color:var(--mut);max-width:620px;margin-bottom:36px;font-size:17px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;transition:box-shadow .2s,transform .2s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;transition:box-shadow .2s,transform .2s;text-decoration:none;display:block}
 .card:hover{box-shadow:0 12px 30px -12px rgba(0,0,0,.15);transform:translateY(-2px)}
 .card h3{font-size:18px;margin:14px 0 6px} .card p{color:#4b5563;font-size:15px}
+.card .more{display:inline-flex;gap:6px;align-items:center;color:var(--ink-a);font-weight:700;font-size:14px;margin-top:10px}
+.card .more .i{width:16px;height:16px;stroke:currentColor}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 .why{list-style:none;display:grid;gap:14px} .why li{display:flex;gap:12px;align-items:center;font-size:17px;font-weight:600}
-.ck{width:26px;height:26px;flex:none;background:color-mix(in srgb,var(--a) 14%,#fff);border-radius:50%;padding:4px;stroke:var(--a);fill:none;stroke-width:2.5}
+.ck{width:26px;height:26px;flex:none;background:color-mix(in srgb,var(--a) 14%,#fff);border-radius:50%;padding:4px;stroke:var(--ink-a);fill:none;stroke-width:2.5}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px} .badges span{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px}
+.badges .i{width:18px;height:18px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;counter-increment:s}
+.steps li:before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--btn);color:var(--on);font-weight:800;margin-bottom:12px}
+.steps b{display:block;font-size:17px;margin-bottom:4px} .steps p{color:#4b5563;font-size:15px}
+.reviews{background:var(--d);color:#fff}
+.reviews .eyebrow{color:var(--glow)} .reviews .sub2{color:rgba(255,255,255,.8)}
+.big{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0 26px} .big .n{font-size:56px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.stars{display:flex;gap:2px} .stars .st{width:22px;height:22px}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:26px}
+blockquote{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:22px;font-size:16px}
+blockquote cite{display:block;margin-top:10px;font-style:normal;font-weight:700;opacity:.85;font-size:14px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px} .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
 .areas{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .chips{list-style:none;display:flex;flex-wrap:wrap;gap:10px} .chips li{background:#f5f5f4;border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px}
 form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;display:grid;gap:12px}
 label{font-size:14px;font-weight:600;display:grid;gap:6px}
-input,textarea,select{width:100%;padding:12px 14px;border:1px solid #d6d3d1;border-radius:10px;font:inherit;background:#fff}
-input:focus,textarea:focus,select:focus{outline:2px solid var(--a);border-color:transparent}
-button{background:var(--a);color:#fff;border:0;padding:15px;border-radius:10px;font-weight:700;font-size:16px;cursor:pointer}
+input,textarea,select{width:100%;padding:12px 14px;border:1px solid #a8a29e;border-radius:10px;font:inherit;background:#fff}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--btn);border-color:transparent}
+button{background:var(--btn);color:var(--on);border:0;padding:15px;border-radius:10px;font-weight:700;font-size:16px;cursor:pointer}
 .ok{padding:20px 0;font-size:17px}
-iframe{width:100%;height:320px;border:0;border-radius:16px}
+.hours{display:flex;gap:10px;align-items:center;margin:-18px 0 20px;color:var(--mut)} .hours .i{width:20px;height:20px}
+iframe{width:100%;height:320px;border:0;border-radius:16px;background:#e7e5e4}
 details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
 summary{font-weight:700;cursor:pointer} details p{margin-top:8px;color:#4b5563}
+.band{background:var(--btn);color:var(--on);text-align:center} .band h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em;margin-bottom:16px}
+.band .btn{background:var(--on);color:var(--btn)} .band .btn .i{stroke:currentColor}
 footer{background:var(--d);color:#d6d3d1;padding:40px 20px 90px;font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap} footer small{opacity:.7}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap} footer small{opacity:.8}
+.crumb{font-size:14px;color:var(--mut);margin-bottom:12px} .crumb a{color:var(--ink-a);font-weight:700;text-decoration:none}
+.prose p{font-size:17px;margin-bottom:14px;max-width:680px}
 .callbar{display:none}
 @media(max-width:860px){
- .hwrap,.split{grid-template-columns:1fr} .nav .btn{display:none} .demo{font-size:12px;padding:6px 10px} .hwrap{padding:48px 20px 56px;gap:32px} .links{display:none}
+ .hwrap,.split{grid-template-columns:1fr} .nav .btn{display:none} .demo{font-size:12px;padding:6px 10px} .hwrap{padding:52px 20px 60px;gap:32px} .links{display:none}
+ .hero:after{background:color-mix(in srgb,var(--d) 80%,transparent)}
+ .L1 .hwrap{padding:72px 20px 84px}
+ .strip{grid-template-columns:1fr;margin:-36px 16px 0} .strip div+div{border-left:0;border-top:1px solid var(--line)}
+ .steps{grid-template-columns:1fr}
  section{padding:56px 20px}
- .callbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:var(--a);color:#fff;justify-content:center;align-items:center;gap:10px;padding:16px;border-radius:14px;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
- .callbar .i{stroke:#fff;width:22px;height:22px}
+ .callbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:var(--btn);color:var(--on);justify-content:center;align-items:center;gap:10px;padding:16px;border-radius:14px;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
+ .callbar .i{stroke:currentColor;width:22px;height:22px}
 }
-</style></head><body>
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card{transition:none}}
+</style></head>
+<body class="L2"><a class="skip" href="#main">Skip to content</a>
 <div class="demo"><span><b>Preview</b> built for Appelhof Electric Ltd by Merriton Digital Group. Not the official website.</span><a href="tel:+15873660999">Want it live? 587-366-0999</a></div>
-<header><div class="nav"><a class="brand" href="#">Appelhof Electric Ltd</a>
-<nav class="links"><a href="#services">Services</a><a href="#areas">Areas</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+<header><div class="nav"><a class="brand" href="#"><span class="mark" aria-hidden="true">A</span>Appelhof Electric Ltd</a>
+<nav class="links" aria-label="Main"><a href="#services">Services</a><a href="#areas">Areas</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
 <a class="btn p" href="tel:+15875776570"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>587-577-6570</span></a></div></header>
-
-<div class="hero"><div class="hwrap">
-<div><div class="rate"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><b>5.0</b> on Google · 12 reviews</div>
-<h1>Okotoks's <em>trusted</em><br>electrical team.</h1>
-<p class="lede">Local electrical in Okotoks. Call for a straight answer.</p>
-<div class="cta"><a class="btn p" href="tel:+15875776570"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call 587-577-6570</a><a class="btn g" href="#contact">Request service</a></div>
-</div>
-<aside class="panel"><h2>Talk to us today</h2><p class="sub">Call for the fastest answer.</p>
-<div class="row"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><a href="tel:+15875776570">587-577-6570</a><br><span style="color:var(--mut);font-size:13px">Tap to call</span></div></div>
-<div class="row"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12zM12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/></svg><div>Thorson Crescent, Okotoks, AB</div></div>
-<div class="row"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><div><b>5.0 stars</b> from 12 Google reviews</div></div>
-</aside></div></div>
+<main id="main">
+<div class="hero"><div class="hwrap"><div><a class="rate" href="https://www.google.com/maps/search/?api=1&amp;query=Appelhof%20Electric%20Ltd%20Okotoks%20AB" target="_blank" rel="noopener"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><b>5.0</b> on Google · 12 reviews</a><h1>Safe, tidy electrical work in <em>Okotoks</em>.</h1><p class="lede">Local electrical in Okotoks. Call for a straight answer.</p><div class="cta"><a class="btn p" href="tel:+15875776570"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call 587-577-6570</a><a class="btn g" href="#contact">Request service</a></div></div><div class="frame"><img src="../assets/hero/blue-sky-barn-800.webp" srcset="../assets/hero/blue-sky-barn-800.webp 800w, ../assets/hero/blue-sky-barn-1600.webp 1600w" sizes="(max-width:860px) 100vw, 480px" alt="Farmyard under a wide blue sky" fetchpriority="high"><div class="tag"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><b>5.0</b>&nbsp;from 12 Google reviews</div></div></div></div>
 
 <section id="services"><div class="wrap"><span class="eyebrow">Services</span><h2 class="t">What we do</h2>
-<p class="sub2">Straightforward work from a local team your neighbours already trust.</p>
+<p class="sub2">Electrical work for homes and businesses, done safely and cleaned up after.</p>
 <div class="grid"><article class="card"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><h3>Electrical repairs</h3><p>Troubleshooting and repairs.</p></article><article class="card"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9v12h14V9"/></svg><h3>Renovations</h3><p>Wiring for renos and additions.</p></article><article class="card"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><h3>Panels &amp; upgrades</h3><p>Panel and service upgrades.</p></article><article class="card"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><h3>Lighting</h3><p>Indoor and outdoor lighting.</p></article></div></div></section>
 
 <section style="padding-top:0"><div class="wrap split">
 <div><span class="eyebrow">Why Appelhof Electric Ltd</span><h2 class="t">Local, reliable and easy to reach.</h2>
 <p class="sub2">When something needs fixing, you want a straight answer from people who live here too.</p></div>
-<ul class="why"><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Rated 5.0 by 12 Google reviewers</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Based in Okotoks</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Easy to reach: call or send a request</span></li></ul></div></section>
+<div><ul class="why"><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Rated 5.0 by 12 Google reviewers</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Based in Okotoks</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Easy to reach: call or send a request</span></li></ul></div></div></section>
+
+<section class="reviews" aria-label="Reviews"><div class="wrap"><span class="eyebrow">Reviews</span><h2 class="t">What Okotoks says about us</h2><div class="big"><span class="n">5.0</span><div><div class="stars" role="img" aria-label="5.0 out of 5 stars"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></div><span>from 12 Google reviews</span></div></div><a class="btn g" href="https://www.google.com/maps/search/?api=1&amp;query=Appelhof%20Electric%20Ltd%20Okotoks%20AB" target="_blank" rel="noopener">Read our Google reviews <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section>
 
 <section id="areas" class="areas"><div class="wrap"><span class="eyebrow">Service area</span><h2 class="t">Areas we serve</h2>
 <p class="sub2">Based in Okotoks, working across the surrounding communities.</p><ul class="chips"><li>Okotoks</li><li>De Winton</li><li>Aldersyde</li><li>Black Diamond</li><li>South Calgary</li></ul></div></section>
+
+<section id="how"><div class="wrap"><span class="eyebrow">How it works</span><h2 class="t">Getting help is easy</h2><ol class="steps"><li><b>Call or send a request</b><p>Call 587-577-6570 or use the form below. Tell us what's going on.</p></li><li><b>We talk it through</b><p>You get a straight answer on what the job needs and when we can get there.</p></li><li><b>We get it done</b><p>Good work, cleaned up after, from a local electrical team.</p></li></ol></div></section>
 
 <section id="contact"><div class="wrap split" style="align-items:start">
 <div><span class="eyebrow">Contact</span><h2 class="t">Request service</h2>
 <p class="sub2">Call 587-577-6570, or send a few details and we'll get back to you.</p>
 <iframe loading="lazy" src="https://maps.google.com/maps?q=Thorson%20Crescent%2C%20Okotoks%2C%20AB&output=embed" title="Map to Appelhof Electric Ltd"></iframe></div>
-<form onsubmit="event.preventDefault();this.innerHTML='<p class=ok><b>Thanks!</b> On your live site, requests like this go straight to your email.</p>'">
+<form onsubmit="event.preventDefault();this.innerHTML='<p class=ok><b>Thanks!</b> On your live site, requests like this go straight to your email.</p>'" aria-label="Request service">
 <label>Name<input required name="name" autocomplete="name"></label>
 <label>Phone<input required type="tel" name="phone" autocomplete="tel"></label>
 <label>What do you need?<select name="type"><option>Repair or troubleshooting</option><option>New install quote</option><option>Something else</option></select></label>
 <label>Details<textarea rows="4" name="message" placeholder="Tell us a bit about the job"></textarea></label>
 <button type="submit">Send request</button></form></div></section>
 
-<section id="faq" style="padding-top:0"><div class="wrap" style="max-width:760px"><span class="eyebrow">FAQ</span><h2 class="t">Common questions</h2><details><summary>What areas do you serve?</summary><p>We&#x27;re based in Okotoks and work across De Winton, Aldersyde, Black Diamond and nearby.</p></details><details><summary>How do I get started?</summary><p>Call us at 587-577-6570, or send a request with the form above and we&#x27;ll get back to you.</p></details><details><summary>Do you work with businesses too?</summary><p>Give us a call and tell us what you need. We&#x27;ll let you know right away if it&#x27;s something we handle.</p></details></div></section>
-
+<section id="faq" style="padding-top:0"><div class="wrap" style="max-width:760px"><span class="eyebrow">FAQ</span><h2 class="t">Common questions</h2><details><summary>What areas do you serve?</summary><p>We&#x27;re based in Okotoks and work across De Winton, Aldersyde, Black Diamond and nearby.</p></details><details><summary>How do I get started?</summary><p>Call us at 587-577-6570, or send a request with the form on this page and we&#x27;ll get back to you.</p></details><details><summary>Why does my breaker keep tripping?</summary><p>Usually an overloaded circuit, a short or a ground fault. Unplug a few things and reset it once. If it trips again, call an electrician instead of resetting it over and over.</p></details><details><summary>Do I need a permit for electrical work?</summary><p>Most electrical work in Alberta needs a permit and an inspection. A licensed electrician can take care of the permit for you.</p></details><details><summary>Is my panel big enough for an EV charger or hot tub?</summary><p>Many older homes have 60 or 100 amp service. An electrician can do a load calculation and tell you whether you need a panel or service upgrade.</p></details></div></section>
+</main>
 <footer><div class="wrap"><div><b>Appelhof Electric Ltd</b><br>Thorson Crescent, Okotoks, AB<br><a href="tel:+15875776570">587-577-6570</a></div>
-<div style="text-align:right">© 2026 Appelhof Electric Ltd<br><small>Preview by Merriton Digital Group · 587-366-0999. Not affiliated with or endorsed by Appelhof Electric Ltd.</small></div></div></footer>
+<div style="text-align:right">© 2026 Appelhof Electric Ltd<br><small>Preview by Merriton Digital Group · 587-366-0999. Not affiliated with or endorsed by Appelhof Electric Ltd. Photo: Unsplash.</small></div></div></footer>
 <a class="callbar" href="tel:+15875776570"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call 587-577-6570</a>
 </body></html>
