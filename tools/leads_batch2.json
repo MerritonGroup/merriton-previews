@@ -1,0 +1,466 @@
+[
+ {
+  "slug": "mton-roofing",
+  "name": "MTON Roofing Ltd",
+  "trade": "roofing",
+  "phone": "403-928-5368",
+  "city": "Medicine Hat",
+  "region": "AB",
+  "address": "111 Robinson Dr SE, Medicine Hat, AB",
+  "rating": 5.0,
+  "reviews": 26,
+  "tagline": "Local roofing in Medicine Hat. Call for a straight answer.",
+  "highlights": [
+   "Rated 5.0 by 26 Google reviewers",
+   "Based in Medicine Hat",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Roof replacement",
+    "Complete tear-off and re-roof.",
+    "home"
+   ],
+   [
+    "Roof repairs",
+    "Leaks, missing shingles, wind and hail damage.",
+    "wrench"
+   ],
+   [
+    "Storm damage",
+    "Fast repairs after a storm.",
+    "shield"
+   ],
+   [
+    "Inspections",
+    "Know where your roof stands.",
+    "check"
+   ],
+   [
+    "Eavestroughs",
+    "Gutters and downspouts.",
+    "drop"
+   ],
+   [
+    "Soffit & fascia",
+    "A clean, finished roofline.",
+    "home"
+   ]
+  ],
+  "areas": [
+   "Medicine Hat",
+   "Redcliff",
+   "Desert Blume",
+   "Dunmore",
+   "Seven Persons"
+  ],
+  "accent": "#ea580c",
+  "dark": "#1c1410"
+ },
+ {
+  "slug": "warren-appell-plumbing",
+  "name": "Warren Appell Plumbing",
+  "trade": "plumbing",
+  "phone": "403-977-1997",
+  "city": "Medicine Hat",
+  "region": "AB",
+  "address": "24 Rossland Rd SE, Medicine Hat, AB",
+  "rating": 5.0,
+  "reviews": 27,
+  "tagline": "Local plumbing in Medicine Hat. Call for a straight answer.",
+  "highlights": [
+   "Rated 5.0 by 27 Google reviewers",
+   "Based in Medicine Hat",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Plumbing repairs",
+    "Leaks, drains, fixtures and urgent fixes.",
+    "wrench"
+   ],
+   [
+    "Water heaters",
+    "Repair and replacement, tank and tankless.",
+    "flame"
+   ],
+   [
+    "Drains",
+    "Clogged drains and sewer lines cleared.",
+    "drop"
+   ],
+   [
+    "Renovations",
+    "Plumbing for kitchens and bathrooms.",
+    "home"
+   ],
+   [
+    "Gas fitting",
+    "Gas lines for appliances, BBQs and heaters.",
+    "flame"
+   ],
+   [
+    "Heating",
+    "Furnace and boiler service.",
+    "snow"
+   ]
+  ],
+  "areas": [
+   "Medicine Hat",
+   "Redcliff",
+   "Desert Blume",
+   "Dunmore",
+   "Seven Persons"
+  ],
+  "accent": "#0891b2",
+  "dark": "#0c1a24"
+ },
+ {
+  "slug": "north-hill-services",
+  "name": "North Hill Services",
+  "trade": "auto",
+  "phone": "403-528-8405",
+  "city": "Medicine Hat",
+  "region": "AB",
+  "address": "512 Rutherford St NW, Medicine Hat, AB",
+  "rating": 4.8,
+  "reviews": 39,
+  "tagline": "Local auto repair in Medicine Hat. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.8 by 39 Google reviewers",
+   "Based in Medicine Hat",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Diagnostics",
+    "Check-engine lights and hard-to-find problems tracked down properly.",
+    "gauge"
+   ],
+   [
+    "Brakes",
+    "Pads, rotors, calipers and brake fluid.",
+    "car"
+   ],
+   [
+    "Maintenance",
+    "Oil changes, fluids, filters and scheduled service.",
+    "wrench"
+   ],
+   [
+    "Engine & drivetrain",
+    "Repairs on domestic and import vehicles.",
+    "car"
+   ],
+   [
+    "Winter readiness",
+    "Batteries, block heaters and cooling system checks.",
+    "snow"
+   ],
+   [
+    "Suspension & steering",
+    "Shocks, struts, ball joints and tie rods.",
+    "car"
+   ]
+  ],
+  "areas": [
+   "Medicine Hat",
+   "Redcliff",
+   "Desert Blume",
+   "Dunmore",
+   "Seven Persons"
+  ],
+  "accent": "#2563eb",
+  "dark": "#0f172a"
+ },
+ {
+  "slug": "sperling-plumbing",
+  "name": "Sperling Plumbing and Gas Fitting",
+  "trade": "plumbing",
+  "phone": "403-952-8489",
+  "city": "Medicine Hat",
+  "region": "AB",
+  "address": "420 Kipling St SE, Medicine Hat, AB",
+  "rating": 5.0,
+  "reviews": 17,
+  "tagline": "Local plumbing in Medicine Hat. Call for a straight answer.",
+  "highlights": [
+   "Rated 5.0 by 17 Google reviewers",
+   "Based in Medicine Hat",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Plumbing repairs",
+    "Leaks, drains, fixtures and urgent fixes.",
+    "wrench"
+   ],
+   [
+    "Water heaters",
+    "Repair and replacement, tank and tankless.",
+    "flame"
+   ],
+   [
+    "Drains",
+    "Clogged drains and sewer lines cleared.",
+    "drop"
+   ],
+   [
+    "Renovations",
+    "Plumbing for kitchens and bathrooms.",
+    "home"
+   ],
+   [
+    "Gas fitting",
+    "Gas lines for appliances, BBQs and heaters.",
+    "flame"
+   ],
+   [
+    "Heating",
+    "Furnace and boiler service.",
+    "snow"
+   ]
+  ],
+  "areas": [
+   "Medicine Hat",
+   "Redcliff",
+   "Desert Blume",
+   "Dunmore",
+   "Seven Persons"
+  ],
+  "accent": "#0891b2",
+  "dark": "#0c1a24"
+ },
+ {
+  "slug": "cloud-9-plumbing",
+  "name": "Cloud 9 Plumbing",
+  "trade": "plumbing",
+  "phone": "403-458-2396",
+  "city": "Medicine Hat",
+  "region": "AB",
+  "address": "592 Vista Dr SE, Medicine Hat, AB",
+  "rating": 5.0,
+  "reviews": 9,
+  "tagline": "Local plumbing in Medicine Hat. Call for a straight answer.",
+  "highlights": [
+   "Rated 5.0 by 9 Google reviewers",
+   "Based in Medicine Hat",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Plumbing repairs",
+    "Leaks, drains, fixtures and urgent fixes.",
+    "wrench"
+   ],
+   [
+    "Water heaters",
+    "Repair and replacement, tank and tankless.",
+    "flame"
+   ],
+   [
+    "Drains",
+    "Clogged drains and sewer lines cleared.",
+    "drop"
+   ],
+   [
+    "Renovations",
+    "Plumbing for kitchens and bathrooms.",
+    "home"
+   ],
+   [
+    "Gas fitting",
+    "Gas lines for appliances, BBQs and heaters.",
+    "flame"
+   ],
+   [
+    "Heating",
+    "Furnace and boiler service.",
+    "snow"
+   ]
+  ],
+  "areas": [
+   "Medicine Hat",
+   "Redcliff",
+   "Desert Blume",
+   "Dunmore",
+   "Seven Persons"
+  ],
+  "accent": "#0891b2",
+  "dark": "#0c1a24"
+ },
+ {
+  "slug": "jmr-mechanical",
+  "name": "JMR - Jay's Mechanical Repairs",
+  "trade": "auto",
+  "phone": "403-324-8241",
+  "city": "Strathmore",
+  "region": "AB",
+  "address": "113 Orchard Way, Strathmore, AB",
+  "rating": 4.9,
+  "reviews": 70,
+  "tagline": "Local auto repair in Strathmore. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.9 by 70 Google reviewers",
+   "Based in Strathmore",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Diagnostics",
+    "Check-engine lights and hard-to-find problems tracked down properly.",
+    "gauge"
+   ],
+   [
+    "Brakes",
+    "Pads, rotors, calipers and brake fluid.",
+    "car"
+   ],
+   [
+    "Maintenance",
+    "Oil changes, fluids, filters and scheduled service.",
+    "wrench"
+   ],
+   [
+    "Engine & drivetrain",
+    "Repairs on domestic and import vehicles.",
+    "car"
+   ],
+   [
+    "Winter readiness",
+    "Batteries, block heaters and cooling system checks.",
+    "snow"
+   ],
+   [
+    "Suspension & steering",
+    "Shocks, struts, ball joints and tie rods.",
+    "car"
+   ]
+  ],
+  "areas": [
+   "Strathmore",
+   "Chestermere",
+   "Langdon",
+   "Carseland",
+   "Cheadle"
+  ],
+  "accent": "#2563eb",
+  "dark": "#0f172a"
+ },
+ {
+  "slug": "impact-performance-auto",
+  "name": "Impact Performance & Auto Services",
+  "trade": "auto",
+  "phone": "403-902-2239",
+  "city": "Strathmore",
+  "region": "AB",
+  "address": "48C Slater Rd, Strathmore, AB",
+  "rating": 4.8,
+  "reviews": 40,
+  "tagline": "Local auto repair in Strathmore. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.8 by 40 Google reviewers",
+   "Based in Strathmore",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Diagnostics",
+    "Check-engine lights and hard-to-find problems tracked down properly.",
+    "gauge"
+   ],
+   [
+    "Brakes",
+    "Pads, rotors, calipers and brake fluid.",
+    "car"
+   ],
+   [
+    "Maintenance",
+    "Oil changes, fluids, filters and scheduled service.",
+    "wrench"
+   ],
+   [
+    "Engine & drivetrain",
+    "Repairs on domestic and import vehicles.",
+    "car"
+   ],
+   [
+    "Winter readiness",
+    "Batteries, block heaters and cooling system checks.",
+    "snow"
+   ],
+   [
+    "Suspension & steering",
+    "Shocks, struts, ball joints and tie rods.",
+    "car"
+   ]
+  ],
+  "areas": [
+   "Strathmore",
+   "Chestermere",
+   "Langdon",
+   "Carseland",
+   "Cheadle"
+  ],
+  "accent": "#2563eb",
+  "dark": "#0f172a"
+ },
+ {
+  "slug": "weir-auto-solutions",
+  "name": "Weir Auto Solutions",
+  "trade": "auto",
+  "phone": "403-934-4110",
+  "city": "Strathmore",
+  "region": "AB",
+  "address": "31 Spruce Ln, Strathmore, AB",
+  "rating": 4.9,
+  "reviews": 16,
+  "tagline": "Local auto repair in Strathmore. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.9 by 16 Google reviewers",
+   "Based in Strathmore",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Diagnostics",
+    "Check-engine lights and hard-to-find problems tracked down properly.",
+    "gauge"
+   ],
+   [
+    "Brakes",
+    "Pads, rotors, calipers and brake fluid.",
+    "car"
+   ],
+   [
+    "Maintenance",
+    "Oil changes, fluids, filters and scheduled service.",
+    "wrench"
+   ],
+   [
+    "Engine & drivetrain",
+    "Repairs on domestic and import vehicles.",
+    "car"
+   ],
+   [
+    "Winter readiness",
+    "Batteries, block heaters and cooling system checks.",
+    "snow"
+   ],
+   [
+    "Suspension & steering",
+    "Shocks, struts, ball joints and tie rods.",
+    "car"
+   ]
+  ],
+  "areas": [
+   "Strathmore",
+   "Chestermere",
+   "Langdon",
+   "Carseland",
+   "Cheadle"
+  ],
+  "accent": "#2563eb",
+  "dark": "#0f172a"
+ }
+]
