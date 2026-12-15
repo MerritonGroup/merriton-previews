@@ -70,6 +70,20 @@ export default async (req) => {
       if (Object.values(out).some((n) => n > 0)) await st.setJSON("requests", []);
       return json({ assigned: out });
     }
+    // Turn a signed-up rep (Blobs "hub-reps") on or off. Off = can't log in and gets no leads.
+    if (route === "rep-active") {
+      const name = C.clean(body.name, 80), rs = getStore({ name: "hub-reps", consistency: "strong" });
+      const rec = name && (await rs.get(name, { type: "json" }));
+      if (!rec) return json({ error: "No signed-up rep by that name." }, 404);
+      rec.active = body.active === true; rec.updated_at = new Date().toISOString();
+      await rs.setJSON(name, rec);
+      let freed = 0;
+      if (!rec.active && body.releaseLeads !== false) {
+        // hand their untouched leads back to the pool
+        await C.mutate(st, (leads) => { for (const l of leads) if (l.rep === name && l.stage === "New") { l.rep = ""; l.assignedAt = ""; l.assignedWeek = ""; freed++; } });
+      }
+      return json({ name, active: rec.active, freed });
+    }
     if (route === "import") {
       const list = Array.isArray(body.leads) ? body.leads.slice(0, 2000) : [];
       const { out } = await C.mutate(st, (leads) => {

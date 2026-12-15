@@ -27,3 +27,4 @@ Env var changes need a new deploy before functions see them.
 - Assignment (netlify/lib/crm.mjs `assign`): each rep is topped up to 100 new leads per Alberta week, best value first, snake draft so count and value stay even. Runs on page load, on import, and Mondays 6 a.m. (crm-weekly.mjs). "Send me more" gives 25 more when a rep has fewer than 10 uncalled. US leads are paused and never handed out.
 - Importing new leads (lead-gen runs): POST /hub/api/crm/import with header `x-admin-key: $CRM_ADMIN_KEY`, body `{"leads":[{name, phone, city, trade, rating, reviews, web, verified, demo (slug), address, info}]}`. Duplicates (same id or phone) are skipped.
 - Export everything: GET /hub/api/crm/export with the same header.
+- Switch a signed-up rep off/on: POST /hub/api/crm/rep-active `{"name","active":false}` (head office). Their uncalled leads go back to the pool.
