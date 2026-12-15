@@ -57,7 +57,7 @@ button{{border:0;border-radius:14px;padding:15px;font:inherit;font-weight:800;fo
 .err{{display:none;background:#fef2f2;color:#991b1b;font-size:14px;font-weight:600;padding:10px 12px;border-radius:10px}}</style></head><body>
 <div class="box"><div class="logo">M</div><h1>Merriton rep home base</h1><p>Log in with your name and the PIN head office gave you.</p>
 <form method="POST" action="/hub/login/"><div class="err" id="err">That name and PIN don't match. Try again, or text 587-366-0999.</div>
-<label>Your name<input name="rep" required autocomplete="username" autocapitalize="words" placeholder="e.g. Dreydon"></label>
+<label>Your name<input name="rep" required autocomplete="username" autocapitalize="words"></label>
 <label>PIN<input name="pin" type="password" inputmode="numeric" autocomplete="current-password" required></label>
 <button type="submit">Log in</button></form></div>
 <script>if(location.search.includes("e=1"))document.getElementById("err").style.display="block"</script></body></html>"""
