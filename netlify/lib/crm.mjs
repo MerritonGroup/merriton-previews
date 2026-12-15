@@ -43,10 +43,10 @@ export function currentUser(req) {
   const admin = isAdmin(name, r);
   return { name, email: r.email || "", admin, rep: !admin || r.rep === true };
 }
-/** Head office: "admin": true in REP_PINS, or listed in HUB_ADMINS (comma separated names). */
+/** Head office: "admin": true in REP_PINS, or listed in HUB_ADMINS (comma separated names and/or emails). */
 export function isAdmin(name, r = reps()[name] || {}) {
   const list = String(process.env.HUB_ADMINS || "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
-  return !!r.admin || list.includes(name.toLowerCase());
+  return !!r.admin || list.includes(name.toLowerCase()) || (!!r.email && list.includes(String(r.email).toLowerCase()));
 }
 export function hasAdminKey(req) {
   const k = process.env.CRM_ADMIN_KEY, got = req.headers.get("x-admin-key") || "";
