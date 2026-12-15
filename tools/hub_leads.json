@@ -1,0 +1,12 @@
+[
+ {"name":"Max Auto Service","city":"Medicine Hat","phone":"403-526-8655","slug":"max-auto-service","stage":"Demo ready","rep":""},
+ {"name":"Badlands Exteriors","city":"Medicine Hat","phone":"403-977-3909","slug":"badlands-exteriors","stage":"Demo ready","rep":""},
+ {"name":"MTON Roofing Ltd","city":"Medicine Hat","phone":"403-928-5368","slug":"mton-roofing","stage":"Demo ready","rep":""},
+ {"name":"Warren Appell Plumbing","city":"Medicine Hat","phone":"403-977-1997","slug":"warren-appell-plumbing","stage":"Demo ready","rep":""},
+ {"name":"North Hill Services","city":"Medicine Hat","phone":"403-528-8405","slug":"north-hill-services","stage":"Demo ready","rep":""},
+ {"name":"Sperling Plumbing and Gas Fitting","city":"Medicine Hat","phone":"403-952-8489","slug":"sperling-plumbing","stage":"Demo ready","rep":""},
+ {"name":"Cloud 9 Plumbing","city":"Medicine Hat","phone":"403-458-2396","slug":"cloud-9-plumbing","stage":"Demo ready","rep":""},
+ {"name":"JMR - Jay's Mechanical Repairs","city":"Strathmore","phone":"403-324-8241","slug":"jmr-mechanical","stage":"Demo ready","rep":""},
+ {"name":"Impact Performance & Auto Services","city":"Strathmore","phone":"403-902-2239","slug":"impact-performance-auto","stage":"Demo ready","rep":""},
+ {"name":"Weir Auto Solutions","city":"Strathmore","phone":"403-934-4110","slug":"weir-auto-solutions","stage":"Demo ready","rep":""}
+]
