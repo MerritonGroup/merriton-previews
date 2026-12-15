@@ -1,7 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b1220"><title>Home base | Merriton reps</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
+<style>*{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 :root{--ink:#0b1220;--ink2:#334155;--mut:#64748b;--line:#e5e9f0;--bg:#f4f6fa;--card:#fff;--acc:#0f766e;--acc2:#14b8a6;--gold:#f59e0b;--red:#dc2626;--blue:#2563eb;--r:18px}
 html{-webkit-text-size-adjust:100%}
@@ -98,35 +97,67 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc2)}
  .acts .btn{flex:1}
  main{padding-top:14px}
 }
+.tier{font-size:11px;font-weight:900;width:22px;height:22px;border-radius:7px;display:inline-grid;place-items:center;flex:none}
+.tier.A{background:#dcfce7;color:#166534}.tier.B{background:#e0f2fe;color:#075985}.tier.C{background:#f1f5f9;color:#475569}
+.stg{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:#f1f5f9;color:#334155;white-space:nowrap}
+.stg.New{background:#eef2ff;color:#3730a3}.stg.Contacted{background:#f1f5f9;color:#334155}.stg.Call.back,.stg[data-s="Call back"]{background:#fef3c7;color:#92400e}
+.stg[data-s="Appointment"]{background:#dbeafe;color:#1e40af}.stg[data-s="Demo sent"]{background:#f3e8ff;color:#6b21a8}.stg[data-s="Won"]{background:#dcfce7;color:#166534}
+.stg[data-s="Lost"],.stg[data-s="Do not contact"]{background:#fee2e2;color:#991b1b}
+.row{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line);cursor:pointer}
+.row:first-child{border-top:0}.row .grow{flex:1;min-width:0}.row h3{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .meta{margin-top:1px}.due{color:#b45309;font-weight:800}.over{color:var(--red);font-weight:800}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
+.chips button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.chips button b{margin-left:4px;color:var(--mut)}.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.chips button.on b{color:#cbd5e1}
+.sec{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin:18px 0 4px}
+.sheet{position:fixed;inset:0;z-index:40;display:none}.sheet.on{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(11,18,32,.5)}
+.sheet .pnl{position:absolute;right:0;top:0;bottom:0;width:min(560px,100%);background:var(--bg);overflow-y:auto;animation:slide .2s ease}
+@keyframes slide{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+.sheet .hd{position:sticky;top:0;z-index:2;background:#0b1220;color:#fff;padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+.sheet .hd h2{font-size:19px}.sheet .hd p{opacity:.7;font-size:13px}.sheet .x{margin-left:auto;background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer}
+.sheet .body{padding:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;font-size:14px}.grid span{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.grid .full{grid-column:1/-1}
+.bar3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.hist{display:grid}.hi2{padding:10px 0;border-top:1px solid var(--line);font-size:14px}.hi2:first-child{border-top:0}.hi2 small{display:block;color:var(--mut);font-size:12px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl th{text-align:left;color:var(--mut);font-size:12px;padding:8px 6px;border-bottom:1px solid var(--line)}.tbl td{padding:10px 6px;border-bottom:1px solid var(--line)}
+.wrap{overflow-x:auto}
+.load{padding:30px 0;text-align:center;color:var(--mut)}
+.tabs div.five{grid-template-columns:repeat(5,1fr)}.tabs div.six{grid-template-columns:repeat(6,1fr)}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
 </style></head><body>
 <header class="hero"><div class="bar"><div class="brand"><div class="logo">M</div><div>Merriton<small>Rep home base</small></div></div><a class="out" href="/hub/logout">Log out</a></div>
 <div class="hi"><h1 id="hello">Let's book some calls.</h1><p id="today"></p></div></header>
-<section class="stats" aria-label="Your numbers today on this device">
+<section class="stats" aria-label="Your numbers">
 <div class="stat"><b id="sCalls">0</b><span>Calls today</span></div>
-<div class="stat bl"><b id="sAppts">0</b><span>Appointments</span></div>
+<div class="stat bl"><b id="sAppts">0</b><span>Appointments booked</span></div>
 <div class="stat g"><b id="sClosed">0</b><span>Closed</span></div>
 <div class="stat y"><b id="sOpen">0</b><span>Leads to call</span></div></section>
-<nav class="tabs"><div role="tablist">
-<button class="on" data-tab="list">Call list</button><button data-tab="log">Log a call</button><button data-tab="demo">New demo</button><button data-tab="me">My stuff</button></div></nav>
+<nav class="tabs"><div role="tablist" class="five" id="tabbar">
+<button class="on" data-tab="today">Today</button><button data-tab="leads">My leads</button><button data-tab="log">Log call</button><button data-tab="demo">New demo</button><button data-tab="me">Me</button></div></nav>
 <main>
-<section class="panel on" id="list"><div class="card"><h2>Who to call</h2><p class="sub">Call open leads or yours. Skip ones claimed by another rep. Send the demo link only after the owner says yes.</p>
-<div class="tools"><input id="q" type="search" placeholder="Search business or town"><div class="chipset" id="filt"><button class="on" data-f="all">All</button><button data-f="open">Open</button><button data-f="mine">Mine</button></div></div>
-<div id="leads"></div></div></section>
+<section class="panel on" id="today-p"><div class="card"><h2>Your call list</h2><p class="sub">Follow-ups that are due come first, then your best new leads. Tap a lead for details.</p><div id="todayList"><p class="load">Loading your leads…</p></div></div></section>
 
-<section class="panel" id="log"><div class="card"><h2>Log a call</h2><p class="sub">Takes 20 seconds. Every entry goes straight to head office.</p>
+<section class="panel" id="leads-p"><div class="card"><h2 id="leadsTitle">My leads</h2><p class="sub">Your whole pipeline. Tap a lead to log a call, add notes or set a follow-up.</p>
+<div class="tools"><input id="q" type="search" placeholder="Search name, town or phone"><select id="sort" style="width:auto"><option value="value">Best first</option><option value="next">Follow-up date</option><option value="name">A to Z</option><option value="recent">Recently updated</option></select><select id="repF" style="width:auto;display:none"></select></div>
+<div class="chips" id="stageChips"></div><div id="leadList"></div></div></section>
+
+<section class="panel" id="log-p"><div class="card"><h2>Log a call</h2><p class="sub">Takes 20 seconds. It updates your leads straight away and head office sees it.</p>
 <form name="rep-call-log" id="callForm" data-netlify="true" netlify-honeypot="hp"><input type="hidden" name="form-name" value="rep-call-log"><p hidden><input name="hp"></p>
 <input type="hidden" name="rep" class="repf">
-<label>Lead name <small>pick from the list or type a new one</small><input name="business" list="leadNames" required autocomplete="off" placeholder="e.g. Max Auto Service"><datalist id="leadNames"><option value="Max Auto Service"><option value="Badlands Exteriors"><option value="MTON Roofing Ltd"><option value="Warren Appell Plumbing"><option value="North Hill Services"><option value="Sperling Plumbing and Gas Fitting"><option value="Cloud 9 Plumbing"><option value="JMR - Jay&#x27;s Mechanical Repairs"><option value="Impact Performance &amp; Auto Services"><option value="Weir Auto Solutions"><option value="Newell Flow Plumbing &amp; Heating"><option value="A To Z Plumbing &amp; Heating"><option value="Reids Plumbing &amp; Heating Ltd"><option value="Star Tech Automotive Ltd"><option value="Advance Automotive Ltd"><option value="Badlands Roofing Ltd"><option value="TLC Auto Service &amp; Repair Ltd"><option value="Carlson Automotive"><option value="CongoGenix Roofing"><option value="Cruisin&#x27; Auto Repair"><option value="Robson Automotive Ltd"><option value="Boss Roofing and Contracting"></datalist></label>
+<label>Lead name <small>pick from your leads or type a new one</small><input name="business" list="leadNames" required autocomplete="off" placeholder="e.g. Max Auto Service"><datalist id="leadNames"></datalist></label>
+<div class="more two" id="mNew"><label>Their phone <small>new lead</small><input name="new_phone" type="tel" placeholder="403-555-0123"></label><label>Town<input name="new_town" placeholder="e.g. Brooks"></label></div>
 <div><label style="margin-bottom:8px">What happened?</label><div class="outs"><label><input type="radio" name="outcome" value="Sold" required><span><i>🎉</i>Closed</span></label><label><input type="radio" name="outcome" value="Appointment set" required><span><i>📅</i>Appointment</span></label><label><input type="radio" name="outcome" value="Interested, sent demo" required><span><i>📨</i>Sent demo</span></label><label><input type="radio" name="outcome" value="Call back later" required><span><i>🔁</i>Call back</span></label><label><input type="radio" name="outcome" value="No answer" required><span><i>📵</i>No answer</span></label><label><input type="radio" name="outcome" value="Not interested" required><span><i>✋</i>Not interested</span></label><label><input type="radio" name="outcome" value="Other" required><span><i>📝</i>Other</span></label><label><input type="radio" name="outcome" value="Already has a website" required><span><i>🌐</i>Has a site</span></label><label><input type="radio" name="outcome" value="Do not contact" required><span><i>⛔</i>Do not call</span></label></div></div>
 <div class="more" id="mSold"><div class="two"><label>Package<select name="package"><option>Standard $900</option><option>Premium $1,200</option></select></label><label>Paid yet?<select name="paid"><option>Yes, they paid with my link</option><option>Not yet, link sent</option></select></label></div>
-<p class="note">Send your payment link from <b>My stuff</b>. Never take card numbers over the phone.</p></div>
+<p class="note">Send your payment link from <b>Me</b>. Never take card numbers over the phone.</p></div>
 <div class="more" id="mAppt"><div class="two"><label>Appointment date<input type="date" name="appt_date"></label><label>Time<input type="time" name="appt_time"></label></div></div>
 <div class="more" id="mBack"><label>Call back on<input type="date" name="callback_date"></label></div>
 <div class="two"><label>Owner's name<input name="owner_name" autocomplete="off"></label><label>Owner's email <small>only if they said yes</small><input type="email" name="owner_email" autocomplete="off"></label></div>
 <label>What happened on the call<textarea name="notes" rows="3" placeholder="Objections, what they liked, anything head office should know"></textarea></label>
 <button class="btn big" type="submit">Log call</button><p class="err" id="callErr"></p></form></div></section>
 
-<section class="panel" id="demo"><div class="card"><h2>Build a demo before you call</h2><p class="sub">Enter the business and a demo site is built for you in about 2 minutes. The link shows up here and lands in your email.</p>
+<section class="panel" id="demo-p"><div class="card"><h2>Build a demo before you call</h2><p class="sub">Enter the business and a demo site is built for you in about a minute. It's added to your leads, and the link shows up here.</p>
 <form name="rep-demo-request" id="demoForm" data-netlify="true" netlify-honeypot="hp"><input type="hidden" name="form-name" value="rep-demo-request"><p hidden><input name="hp"></p>
 <input type="hidden" name="rep" class="repf">
 <label>Business name<input name="business" required autocomplete="off" placeholder="As it shows on Google"></label>
@@ -140,99 +171,170 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc2)}
 <div class="step" id="st1"><span class="dot"></span>Request received</div><div class="step" id="st2"><span class="dot"></span>Building the site</div><div class="step" id="st3"><span class="dot"></span>Going live</div></div>
 <div class="linkbox" id="bLink"></div><div class="ready" id="bReady"><a class="btn call" id="bOpen" target="_blank"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Open</a><button class="btn ghost" id="bCopy" type="button">Copy</button><a class="btn ghost" id="bText">Text it</a></div></div></div></section>
 
-<section class="panel" id="me"><div class="card"><h2>Your payment links</h2><p class="sub">Every sale through your links is credited to you automatically. 25% commission once the payment clears.</p><div class="pay" id="pay"></div></div>
-<div class="card"><h2>Your recent activity</h2><p class="sub">On this device.</p><div class="feed" id="feed"></div></div>
+<section class="panel" id="me-p"><div class="card"><h2>Need more leads?</h2><p class="sub" id="quotaTxt">You get 100 fresh leads every Monday. Call through them and you can ask for more any time.</p><button class="btn big" id="moreBtn" type="button">Send me more leads</button><p class="err" id="moreMsg"></p></div>
+<div class="card"><h2>Your payment links</h2><p class="sub">Every sale through your links is credited to you automatically. 25% commission once the payment clears.</p><div class="pay" id="pay"></div></div>
 <div class="card"><h2>Help</h2><p class="sub" style="margin:0">Scripts and objections: <a href="https://claude.ai/artifact/X6A1FBaxaFTzhqX5kw3oRZ" target="_blank"><b>Sales playbook</b></a>. Questions: call or text <a href="tel:+15873660999"><b>587-366-0999</b></a>.</p></div></section>
+
+<section class="panel" id="team-p"><div class="card"><h2>Team</h2><p class="sub">Leads are shared out best-value first, evenly by count and value. Each rep is topped up to their weekly quota every Monday at 6 a.m. and whenever new leads are imported.</p>
+<div class="wrap"><table class="tbl" id="teamTbl"></table></div><div class="btnrow" style="margin-top:14px"><button class="btn ghost" id="assignBtn" type="button">Share out unassigned leads now</button></div><p class="sub" id="poolTxt" style="margin-top:10px"></p></div></section>
 </main>
+
+<div class="sheet" id="sheet"><div class="bg" data-close></div><div class="pnl"><div class="hd"><div><h2 id="dName"></h2><p id="dSub"></p></div><button class="x" data-close>Close</button></div><div class="body">
+<div class="bar3" id="dBtns"></div>
+<div class="card"><div class="grid" id="dGrid"></div></div>
+<div class="card"><h2>Log this call</h2><form id="dLog" style="margin-top:12px"><div class="outs"><label><input type="radio" name="outcome" value="Sold" required><span><i>🎉</i>Closed</span></label><label><input type="radio" name="outcome" value="Appointment set" required><span><i>📅</i>Appointment</span></label><label><input type="radio" name="outcome" value="Interested, sent demo" required><span><i>📨</i>Sent demo</span></label><label><input type="radio" name="outcome" value="Call back later" required><span><i>🔁</i>Call back</span></label><label><input type="radio" name="outcome" value="No answer" required><span><i>📵</i>No answer</span></label><label><input type="radio" name="outcome" value="Not interested" required><span><i>✋</i>Not interested</span></label><label><input type="radio" name="outcome" value="Other" required><span><i>📝</i>Other</span></label><label><input type="radio" name="outcome" value="Already has a website" required><span><i>🌐</i>Has a site</span></label><label><input type="radio" name="outcome" value="Do not contact" required><span><i>⛔</i>Do not call</span></label></div>
+<div class="more" id="dmAppt"><div class="two"><label>Appointment date<input type="date" name="apptDate"></label><label>Time<input type="time" name="apptTime"></label></div></div>
+<div class="more" id="dmBack"><label>Call back on<input type="date" name="callbackDate"></label></div>
+<div class="more" id="dmSold"><div class="two"><label>Package<select name="package"><option>Standard $900</option><option>Premium $1,200</option></select></label><label>Paid yet?<select name="paid"><option>Yes, they paid with my link</option><option>Not yet, link sent</option></select></label></div></div>
+<label>Notes<textarea name="notes" rows="2" placeholder="What happened"></textarea></label><button class="btn big" type="submit">Log call</button><p class="err" id="dLogErr"></p></form></div>
+<div class="card"><h2>Lead details</h2><form id="dEdit" style="margin-top:12px">
+<div class="two"><label>Stage<select name="stage"><option>New</option><option>Contacted</option><option>Call back</option><option>Appointment</option><option>Demo sent</option><option>Won</option><option>Lost</option><option>Do not contact</option></select></label><label>Next follow-up<input type="date" name="nextDate"></label></div>
+<label>Next step<input name="nextAction" placeholder="e.g. Call back after lunch"></label>
+<div class="two"><label>Owner's name<input name="ownerName"></label><label>Owner's email <small>only if they said yes</small><input type="email" name="ownerEmail"></label></div>
+<label id="dRepL" style="display:none">Rep<select name="rep" id="dRep"></select></label>
+<label>Add a note<textarea name="note" rows="2"></textarea></label><button class="btn ghost" type="submit" style="width:100%">Save</button><p class="err" id="dEditErr"></p></form></div>
+<div class="card"><h2>History</h2><div class="hist" id="dHist"></div></div>
+</div></div></div>
 <form name="rep-sale" data-netlify="true" netlify-honeypot="hp" hidden><input name="form-name" value="rep-sale"><input name="hp"><input name="rep"><input name="business"><input name="package"><input name="paid"><input name="owner_name"><input name="owner_email"><textarea name="notes"></textarea></form>
 <div class="toast" id="toast"></div>
 <script>
-const LEADS=[{"name": "Max Auto Service", "city": "Medicine Hat", "phone": "403-526-8655", "slug": "max-auto-service", "stage": "Demo ready", "rep": ""}, {"name": "Badlands Exteriors", "city": "Medicine Hat", "phone": "403-977-3909", "slug": "badlands-exteriors", "stage": "Demo ready", "rep": ""}, {"name": "MTON Roofing Ltd", "city": "Medicine Hat", "phone": "403-928-5368", "slug": "mton-roofing", "stage": "Demo ready", "rep": ""}, {"name": "Warren Appell Plumbing", "city": "Medicine Hat", "phone": "403-977-1997", "slug": "warren-appell-plumbing", "stage": "Demo ready", "rep": ""}, {"name": "North Hill Services", "city": "Medicine Hat", "phone": "403-528-8405", "slug": "north-hill-services", "stage": "Demo ready", "rep": ""}, {"name": "Sperling Plumbing and Gas Fitting", "city": "Medicine Hat", "phone": "403-952-8489", "slug": "sperling-plumbing", "stage": "Demo ready", "rep": ""}, {"name": "Cloud 9 Plumbing", "city": "Medicine Hat", "phone": "403-458-2396", "slug": "cloud-9-plumbing", "stage": "Demo ready", "rep": ""}, {"name": "JMR - Jay's Mechanical Repairs", "city": "Strathmore", "phone": "403-324-8241", "slug": "jmr-mechanical", "stage": "Demo ready", "rep": ""}, {"name": "Impact Performance & Auto Services", "city": "Strathmore", "phone": "403-902-2239", "slug": "impact-performance-auto", "stage": "Demo ready", "rep": ""}, {"name": "Weir Auto Solutions", "city": "Strathmore", "phone": "403-934-4110", "slug": "weir-auto-solutions", "stage": "Demo ready", "rep": ""}, {"name": "Newell Flow Plumbing & Heating", "city": "Brooks", "phone": "403-427-7374", "slug": "newell-flow-plumbing", "stage": "Demo ready", "rep": ""}, {"name": "A To Z Plumbing & Heating", "city": "Brooks", "phone": "403-362-2734", "slug": "a-to-z-plumbing", "stage": "Demo ready", "rep": ""}, {"name": "Reids Plumbing & Heating Ltd", "city": "Brooks", "phone": "403-501-1519", "slug": "reids-plumbing", "stage": "Demo ready", "rep": ""}, {"name": "Star Tech Automotive Ltd", "city": "Brooks", "phone": "403-501-3837", "slug": "star-tech-automotive", "stage": "Demo ready", "rep": ""}, {"name": "Advance Automotive Ltd", "city": "Brooks", "phone": "403-362-6811", "slug": "advance-automotive", "stage": "Demo ready", "rep": ""}, {"name": "Badlands Roofing Ltd", "city": "Brooks", "phone": "403-793-0385", "slug": "badlands-roofing", "stage": "Demo ready", "rep": ""}, {"name": "TLC Auto Service & Repair Ltd", "city": "Lethbridge", "phone": "403-327-5993", "slug": "tlc-auto-service", "stage": "Demo ready", "rep": ""}, {"name": "Carlson Automotive", "city": "Lethbridge", "phone": "403-320-2232", "slug": "carlson-automotive", "stage": "Demo ready", "rep": ""}, {"name": "CongoGenix Roofing", "city": "Lethbridge", "phone": "403-942-2951", "slug": "congogenix-roofing", "stage": "Demo ready", "rep": ""}, {"name": "Cruisin' Auto Repair", "city": "Red Deer", "phone": "403-346-5059", "slug": "cruisin-auto-repair", "stage": "Demo ready", "rep": ""}, {"name": "Robson Automotive Ltd", "city": "Red Deer", "phone": "403-340-8458", "slug": "robson-automotive", "stage": "Demo ready", "rep": ""}, {"name": "Boss Roofing and Contracting", "city": "Red Deer", "phone": "587-877-2877", "slug": "boss-roofing", "stage": "Demo ready", "rep": ""}], LINKS={"Dreydon": {"standard": "https://buy.stripe.com/fZudR8ctGaBV3h44zk9MY04", "premium": "https://buy.stripe.com/14A8wO9hu8tN6tg9TE9MY05"}}, SITE="https://merriton-previews.netlify.app";
+const LINKS={"Dreydon": {"standard": "https://buy.stripe.com/fZudR8ctGaBV3h44zk9MY04", "premium": "https://buy.stripe.com/14A8wO9hu8tN6tg9TE9MY05"}}, SITE="https://merriton-previews.netlify.app";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tel=p=>"+1"+String(p).replace(/\D/g,"").slice(-10);
-let ME="", filter="all";
-const store={get(){try{return JSON.parse(localStorage.getItem("mhub_feed")||"[]")}catch{return[]}},add(x){const a=[x,...store.get()].slice(0,60);localStorage.setItem("mhub_feed",JSON.stringify(a))}};
+const STAGES=["New","Contacted","Call back","Appointment","Demo sent","Won","Lost","Do not contact"], OPEN=new Set(STAGES.slice(0,5));
+const ICON={phone:'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',eye:'<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'};
+let ME={name:""}, LEADS=[], TEAM=null, REPS=[], REQS=[], stageF="Open", cur=null;
+const todayISO=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/Edmonton"});
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2600)}
-function show(tab){$$(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));$$(".panel").forEach(p=>p.classList.toggle("on",p.id===tab));scrollTo({top:0,behavior:"smooth"})}
-$$(".tabs button").forEach(b=>b.onclick=()=>show(b.dataset.tab));
-function renderLeads(){
-  const q=$("#q").value.trim().toLowerCase();
-  const rows=LEADS.filter(l=>(!q||(l.name+" "+l.city).toLowerCase().includes(q))&&(filter==="all"||(filter==="open"&&!l.rep)||(filter==="mine"&&l.rep===ME)));
-  $("#leads").innerHTML=rows.length?rows.map(l=>{
-    const tag=!l.rep?'<span class="tag open">Open</span>':l.rep===ME?'<span class="tag mine">Yours</span>':`<span class="tag taken">${esc(l.rep)}</span>`;
-    return `<div class="lead"><div><h3>${esc(l.name)}</h3><div class="meta">${esc(l.city)} · ${esc(l.phone)} ${tag}</div></div>
-    <div class="acts"><a class="btn call" href="tel:${tel(l.phone)}"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a><a class="btn ghost" href="${SITE}/${encodeURIComponent(l.slug)}/" target="_blank"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Demo</a><button class="btn ghost" data-log="${esc(l.name)}"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Log</button></div></div>`}).join(""):'<p class="empty">No leads match. Build a demo for a new one in New demo.</p>';
-  $$("[data-log]").forEach(b=>b.onclick=()=>{$("#callForm [name=business]").value=b.dataset.log;show("log")});
-  $("#sOpen").textContent=LEADS.filter(l=>!l.rep||l.rep===ME).length;
+function show(tab){$$(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));$$(".panel").forEach(p=>p.classList.toggle("on",p.id===tab+"-p"));scrollTo({top:0,behavior:"smooth"})}
+$("#tabbar").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.tab)});
+async function api(path,body){const r=await fetch("/hub/api/crm"+path,body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{cache:"no-store"});
+  if(r.status===401){location.href="/hub/login/";throw new Error("Please log in again.")}const d=await r.json().catch(()=>({}));if(!r.ok||d.error)throw new Error(d.error||"Something went wrong. Try again.");return d}
+async function post(form,extra){const fd=new FormData(form);if(extra)for(const[k,v]of Object.entries(extra))fd.set(k,v);
+  await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fd).toString()}).catch(()=>{})}
+function due(l){if(!l.nextDate||!OPEN.has(l.stage))return"";const t=todayISO();if(l.nextDate<t)return`<span class="over">Overdue ${fmtD(l.nextDate)}</span>`;if(l.nextDate===t)return`<span class="due">Due today</span>`;return`Next ${fmtD(l.nextDate)}`}
+function fmtD(d){if(!d)return"";const x=new Date(d+"T12:00:00");return x.toLocaleDateString([], {month:"short",day:"numeric"})}
+function fmtT(iso){return new Date(iso).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}
+function row(l){return `<div class="row" data-id="${esc(l.id)}"><span class="tier ${l.tier}" title="Lead value ${l.value}/100">${l.tier}</span><div class="grow"><h3>${esc(l.name)}</h3><div class="meta">${esc(l.city)}${l.trade?" · "+esc(l.trade):""}${ME.admin&&l.rep?" · "+esc(l.rep):""} ${due(l)}</div></div><span class="stg" data-s="${esc(l.stage)}">${esc(l.stage)}</span><a class="btn call" href="tel:${tel(l.phone)}" onclick="event.stopPropagation()">${ICON.phone}</a></div>`}
+function bindRows(root){root.querySelectorAll(".row").forEach(r=>r.onclick=()=>openLead(r.dataset.id))}
+function mine(){return ME.admin?LEADS:LEADS.filter(l=>l.rep===ME.name)}
+function renderToday(){
+  const t=todayISO(), L=mine();
+  const dueL=L.filter(l=>OPEN.has(l.stage)&&l.nextDate&&l.nextDate<=t).sort((a,b)=>a.nextDate.localeCompare(b.nextDate));
+  const wk=new Date(Date.now()+7*864e5).toLocaleDateString("en-CA",{timeZone:"America/Edmonton"});
+  const appts=L.filter(l=>OPEN.has(l.stage)&&l.stage!=="New"&&l.nextDate>t&&l.nextDate<=wk).sort((a,b)=>a.nextDate.localeCompare(b.nextDate));
+  const fresh=L.filter(l=>l.stage==="New").sort((a,b)=>b.value-a.value).slice(0,15);
+  let h="";
+  if(dueL.length)h+=`<div class="sec">Follow-ups due (${dueL.length})</div>`+dueL.map(row).join("");
+  if(appts.length)h+=`<div class="sec">Coming up this week</div>`+appts.map(row).join("");
+  h+=`<div class="sec">Best new leads</div>`+(fresh.length?fresh.map(row).join(""):`<p class="empty">No new leads right now. Ask for more under Me, or build a demo for a business you found.</p>`);
+  $("#todayList").innerHTML=h;bindRows($("#todayList"));
 }
-$("#q").oninput=renderLeads;
-$$("#filt button").forEach(b=>b.onclick=()=>{$$("#filt button").forEach(x=>x.classList.toggle("on",x===b));filter=b.dataset.f;renderLeads()});
+function renderLeads(){
+  const L=mine(), q=$("#q").value.trim().toLowerCase(), rf=$("#repF").value;
+  const base=L.filter(l=>(!rf||(rf==="-"?!l.rep:l.rep===rf)));
+  const cnt=s=>s==="Open"?base.filter(l=>OPEN.has(l.stage)).length:s==="All"?base.length:base.filter(l=>l.stage===s).length;
+  $("#stageChips").innerHTML=["Open","All",...STAGES].map(s=>`<button class="${s===stageF?"on":""}" data-s="${s}">${s}<b>${cnt(s)}</b></button>`).join("");
+  $$("#stageChips button").forEach(b=>b.onclick=()=>{stageF=b.dataset.s;renderLeads()});
+  let rows=base.filter(l=>stageF==="All"||(stageF==="Open"?OPEN.has(l.stage):l.stage===stageF)).filter(l=>!q||(l.name+" "+l.city+" "+l.phone+" "+(l.trade||"")).toLowerCase().includes(q));
+  const s=$("#sort").value;
+  rows.sort(s==="name"?(a,b)=>a.name.localeCompare(b.name):s==="next"?(a,b)=>(a.nextDate||"9").localeCompare(b.nextDate||"9"):s==="recent"?(a,b)=>(b.updated||"").localeCompare(a.updated||""):(a,b)=>b.value-a.value);
+  $("#leadList").innerHTML=rows.length?rows.map(row).join(""):'<p class="empty">No leads here.</p>';bindRows($("#leadList"));
+  $("#leadNames").innerHTML=L.map(l=>`<option value="${esc(l.name)}">`).join("");
+}
+function renderStats(){
+  const t=todayISO(), L=mine(), me=ME.name;
+  const calls=L.flatMap(l=>(l.history||[]).filter(h=>h.type==="call"&&h.by===me&&new Date(h.at).toLocaleDateString("en-CA",{timeZone:"America/Edmonton"})===t));
+  $("#sCalls").textContent=calls.length;$("#sAppts").textContent=calls.filter(h=>h.outcome==="Appointment set").length;
+  $("#sClosed").textContent=L.filter(l=>l.stage==="Won").length;$("#sOpen").textContent=L.filter(l=>l.stage==="New").length;
+}
 function renderMe(){
-  const L=LINKS[ME];
+  const L=LINKS[ME.name];
   $("#pay").innerHTML=L?[["Standard","$900",L.standard],["Premium","$1,200",L.premium]].map(([n,p,u])=>`<div class="payrow"><div><b>${n} ${p}</b><span>Your personal checkout link</span></div><button class="btn ghost" data-copy="${esc(u)}">Copy</button></div>`).join(""):'<p class="empty">Your links are being set up. Ask head office.</p>';
   $$("[data-copy]").forEach(b=>b.onclick=()=>copy(b.dataset.copy));
-  const today=new Date().toDateString(), f=store.get(), t=f.filter(x=>new Date(x.at).toDateString()===today&&x.kind==="call");
-  $("#sCalls").textContent=t.length;$("#sAppts").textContent=t.filter(x=>x.outcome==="Appointment set").length;$("#sClosed").textContent=t.filter(x=>x.outcome==="Sold").length;
-  const icon={Sold:"🎉","Appointment set":"📅","Interested, sent demo":"📨","Call back later":"🔁","No answer":"📵","Not interested":"✋"};
-  $("#feed").innerHTML=f.length?f.slice(0,15).map(x=>`<div class="fi"><i>${x.kind==="demo"?"🛠️":(icon[x.outcome]||"📝")}</i><div><b>${esc(x.business)}</b> · ${esc(x.kind==="demo"?"Demo built":x.outcome)}<small>${new Date(x.at).toLocaleString([], {weekday:"short",hour:"numeric",minute:"2-digit"})}</small></div></div>`).join(""):'<p class="empty">Nothing yet today. Your first call is the hardest one.</p>';
 }
+function renderTeam(){
+  if(!TEAM)return;
+  $("#teamTbl").innerHTML="<tr><th>Rep</th><th>This week</th><th>Not called</th><th>Open</th><th>Appts</th><th>Won</th><th>Calls</th><th>Avg value</th></tr>"+TEAM.map(r=>`<tr><td><b>${esc(r.rep)}</b></td><td>${r.thisWeek} / ${r.quota}</td><td>${r.uncalled}</td><td>${r.open}</td><td>${r.appointments}</td><td>${r.won}</td><td>${r.calls}</td><td>${r.value}</td></tr>`).join("");
+  const pool=LEADS.filter(l=>!l.rep&&l.stage==="New"&&!l.paused), paused=LEADS.filter(l=>l.paused).length;
+  const asks=(REQS||[]).map(r=>`${r.rep} (${fmtT(r.at)})`).join(", ");
+  $("#poolTxt").innerHTML=`${pool.length} unassigned new leads waiting${paused?`, ${paused} paused (US leads, not handed out)`:""}. ${LEADS.length} leads in total.`+(asks?`<br><b>Asked for more leads:</b> ${esc(asks)}`:"");
+}
+function renderAll(){renderStats();renderToday();renderLeads();renderMe();renderTeam()}
 function copy(u){navigator.clipboard?.writeText(u).then(()=>toast("Link copied"),()=>prompt("Copy this link",u))}
-async function post(form,extra){
-  const fd=new FormData(form);if(extra)for(const[k,v]of Object.entries(extra))fd.set(k,v);
-  const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fd).toString()});
-  if(!r.ok)throw new Error("Couldn't save. Check your signal and try again.");
-}
-// Call log
+async function refresh(){const d=await api("/me");ME=d.me;LEADS=d.leads;TEAM=d.team||null;REPS=d.reps||[];REQS=d.requests||[];
+  $$(".repf").forEach(i=>i.value=ME.name);
+  if(ME.admin&&!$("[data-tab=team]")){$("#tabbar").insertAdjacentHTML("beforeend",'<button data-tab="team">Team</button>');$("#tabbar").className="six";
+    $("#leadsTitle").textContent="All leads";$("#repF").style.display="";$("#repF").innerHTML='<option value="">All reps</option><option value="-">Unassigned</option>'+REPS.map(r=>`<option>${esc(r)}</option>`).join("");
+    $("#dRep").innerHTML='<option value="">Unassigned</option>'+REPS.map(r=>`<option>${esc(r)}</option>`).join("");$("#dRepL").style.display=""}
+  const assigned=Object.entries(d.assignedNow||{}).find(([n,c])=>n===ME.name&&c>0);
+  if(assigned)toast(`${assigned[1]} new leads added to your list`);
+  renderAll();if(cur)openLead(cur,true)}
+$("#q").oninput=renderLeads;$("#sort").onchange=renderLeads;$("#repF").onchange=renderLeads;
+// lead detail
+function openLead(id,keep){const l=LEADS.find(x=>x.id===id);if(!l)return;cur=id;
+  $("#dName").textContent=l.name;$("#dSub").textContent=`${l.city}${l.trade?" · "+l.trade:""} · ${l.stage} · value ${l.value}/100 (${l.tier})`;
+  $("#dBtns").innerHTML=`<a class="btn call" href="tel:${tel(l.phone)}">${ICON.phone}Call</a>`+(l.demo?`<a class="btn ghost" href="${SITE}/${encodeURIComponent(l.demo)}/" target="_blank">${ICON.eye}Demo</a><button class="btn ghost" type="button" id="dCopy">Copy demo</button>`:`<button class="btn ghost" type="button" id="dBuild">Build demo</button><span></span>`);
+  if(l.demo)$("#dCopy").onclick=()=>copy(`${SITE}/${l.demo}/`);else $("#dBuild").onclick=()=>{const f=$("#demoForm");f.business.value=l.name;f.business_phone.value=l.phone;f.town.value=l.city;close_();show("demo")};
+  const g=(k,v,full)=>v||v===0?`<div class="${full?"full":""}"><span>${k}</span>${v}</div>`:"";
+  $("#dGrid").innerHTML=g("Phone",`<a href="tel:${tel(l.phone)}"><b>${esc(l.phone)}</b></a>`)+g("Next follow-up",l.nextDate?`${fmtD(l.nextDate)}${l.nextAction?" · "+esc(l.nextAction):""}`:"")+g("Google rating",l.rating?`${l.rating} ★ (${l.reviews||0} reviews)`:"")+g("Calls",`${l.calls||0}${l.lastCall?" · last "+fmtT(l.lastCall):""}`)+g("Owner",esc(l.ownerName))+g("Owner email",esc(l.ownerEmail))+g("Website now",esc(l.web))+g("Address",esc(l.address))+(ME.admin?g("Rep",esc(l.rep||"Unassigned")):"")+g("Notes",esc(l.info),1);
+  const e=$("#dEdit");e.stage.value=l.stage;e.nextDate.value=l.nextDate||"";e.nextAction.value=l.nextAction||"";e.ownerName.value=l.ownerName||"";e.ownerEmail.value=l.ownerEmail||"";e.note.value="";if(ME.admin)e.rep.value=l.rep||"";
+  if(!keep){$("#dLog").reset();$$("#dLog .more").forEach(m=>m.classList.remove("on"))}
+  $("#dHist").innerHTML=(l.history||[]).length?l.history.map(h=>`<div class="hi2"><b>${esc(h.type==="call"?h.outcome||"Call":h.type==="assigned"?"Assigned":h.type==="note"?"Note":"Updated")}</b>${h.note?" · "+esc(h.note):""}<small>${esc(h.by)} · ${fmtT(h.at)}</small></div>`).join(""):'<p class="empty">No history yet.</p>';
+  $("#sheet").classList.add("on");document.body.style.overflow="hidden"}
+function close_(){$("#sheet").classList.remove("on");document.body.style.overflow="";cur=null}
+$$("[data-close]").forEach(b=>b.onclick=close_);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close_()});
+function upd(lead){const i=LEADS.findIndex(x=>x.id===lead.id);if(i>=0)LEADS[i]=lead;else LEADS.push(lead);renderAll();if(cur===lead.id)openLead(lead.id,true)}
+const dLog=$("#dLog");
+dLog.addEventListener("change",()=>{const o=(dLog.outcome||{}).value;$("#dmSold").classList.toggle("on",o==="Sold");$("#dmAppt").classList.toggle("on",o==="Appointment set");$("#dmBack").classList.toggle("on",o==="Call back later")});
+dLog.onsubmit=async ev=>{ev.preventDefault();$("#dLogErr").textContent="";const b=dLog.querySelector("[type=submit]");b.disabled=true;
+  try{const fd=Object.fromEntries(new FormData(dLog));const l=LEADS.find(x=>x.id===cur);
+    const d=await api(`/lead/${cur}/log`,fd);upd(d.lead);mirror(l.name,fd);dLog.reset();$$("#dLog .more").forEach(m=>m.classList.remove("on"));toast(cheer(fd.outcome))}
+  catch(e){$("#dLogErr").textContent=e.message}finally{b.disabled=false}};
+$("#dEdit").onsubmit=async ev=>{ev.preventDefault();$("#dEditErr").textContent="";const f=ev.target,b=f.querySelector("[type=submit]");b.disabled=true;
+  try{const fd=Object.fromEntries(new FormData(f));if(!ME.admin)delete fd.rep;const d=await api(`/lead/${cur}/edit`,fd);upd(d.lead);f.note.value="";toast("Saved")}
+  catch(e){$("#dEditErr").textContent=e.message}finally{b.disabled=false}};
+function cheer(o){return o==="Sold"?"Closed! Nice work. 🎉":o==="Appointment set"?"Appointment booked 📅":"Call logged"}
+// Mirror every logged call to the Netlify form, so head office gets the email alert.
+function mirror(name,fd){const f=$("#callForm");post(f,{business:name,outcome:fd.outcome,notes:fd.notes||"",appt_date:fd.apptDate||"",appt_time:fd.apptTime||"",callback_date:fd.callbackDate||"",owner_name:fd.ownerName||"",owner_email:fd.ownerEmail||"",package:fd.package||"",paid:fd.paid||"",new_phone:"",new_town:""});
+  if(fd.outcome==="Sold"){const s=document.forms["rep-sale"];s.rep.value=ME.name;s.business.value=name;s.package.value=fd.package||"";s.paid.value=fd.paid||"";s.owner_name.value=fd.ownerName||"";s.owner_email.value=fd.ownerEmail||"";s.notes.value=fd.notes||"";post(s)}}
+// Log call tab
 const callForm=$("#callForm");
+const findLead=n=>mine().find(l=>l.name.toLowerCase()===n.trim().toLowerCase());
+callForm.addEventListener("input",()=>{const n=callForm.business.value.trim();$("#mNew").classList.toggle("on",n.length>1&&!findLead(n))});
 callForm.addEventListener("change",()=>{const o=(callForm.outcome||{}).value;$("#mSold").classList.toggle("on",o==="Sold");$("#mAppt").classList.toggle("on",o==="Appointment set");$("#mBack").classList.toggle("on",o==="Call back later")});
-callForm.onsubmit=async ev=>{
-  ev.preventDefault();$("#callErr").textContent="";const btn=callForm.querySelector("button[type=submit]");btn.disabled=true;
-  try{
-    const o=callForm.outcome.value;
-    await post(callForm);
-    if(o==="Sold"){const s=document.forms["rep-sale"];["rep","business","package","paid","owner_name","owner_email","notes"].forEach(k=>s[k].value=callForm[k].value);await post(s)}
-    store.add({kind:"call",business:callForm.business.value,outcome:o,at:Date.now()});
-    toast(o==="Sold"?"Closed! Nice work. 🎉":o==="Appointment set"?"Appointment logged 📅":"Call logged");
-    callForm.reset();$$(".more").forEach(m=>m.classList.remove("on"));renderMe();
-  }catch(err){$("#callErr").textContent=err.message}finally{btn.disabled=false}
-};
+callForm.onsubmit=async ev=>{ev.preventDefault();$("#callErr").textContent="";const btn=callForm.querySelector("button[type=submit]");btn.disabled=true;
+  try{const v=k=>(callForm[k]?.value||"").trim();let l=findLead(v("business"));
+    if(!l){if(v("new_phone").replace(/\D/g,"").length<10||!v("new_town"))throw new Error("New lead: add their phone number and town.");
+      const d=await api("/lead/new",{name:v("business"),phone:v("new_phone"),city:v("new_town")});if(!d.lead)throw new Error("Couldn't add that lead.");l=d.lead;upd(l)}
+    const fd={outcome:callForm.outcome.value,notes:v("notes"),apptDate:v("appt_date"),apptTime:v("appt_time"),callbackDate:v("callback_date"),ownerName:v("owner_name"),ownerEmail:v("owner_email"),package:v("package"),paid:v("paid")};
+    const d=await api(`/lead/${l.id}/log`,fd);upd(d.lead);
+    await post(callForm);if(fd.outcome==="Sold"){const s=document.forms["rep-sale"];["rep","business","package","paid","owner_name","owner_email","notes"].forEach(k=>s[k].value=callForm[k].value);await post(s)}
+    toast(cheer(fd.outcome));callForm.reset();$$("#log-p .more").forEach(m=>m.classList.remove("on"))}
+  catch(err){$("#callErr").textContent=err.message}finally{btn.disabled=false}};
+// More leads, team
+$("#moreBtn").onclick=async()=>{$("#moreMsg").textContent="";try{const d=await api("/more",{});if(d.given){toast(`${d.given} new leads added`);await refresh();show("today")}else $("#moreMsg").textContent=d.message||"No spare leads right now."}catch(e){$("#moreMsg").textContent=e.message}};
+$("#assignBtn").onclick=async()=>{try{const d=await api("/assign",{});const n=Object.values(d.assigned||{}).reduce((a,b)=>a+b,0);toast(n?`${n} leads shared out`:"Everyone is at their quota, or no leads are waiting");await refresh()}catch(e){toast(e.message)}};
 // Instant demo
 const demoForm=$("#demoForm");
 function step(n,state){const el=$("#st"+n);el.className="step "+state;el.querySelector(".dot").textContent=state==="done"?"✓":""}
-demoForm.onsubmit=async ev=>{
-  ev.preventDefault();$("#demoErr").textContent="";const btn=$("#demoBtn");btn.disabled=true;btn.textContent="Starting…";
+demoForm.onsubmit=async ev=>{ev.preventDefault();$("#demoErr").textContent="";const btn=$("#demoBtn");btn.disabled=true;btn.textContent="Starting…";
   const v=k=>demoForm[k].value.trim(), name=v("business");
-  try{
-    post(demoForm).catch(()=>{}); // record for head office either way
+  try{post(demoForm);
     const r=await fetch("/hub/api/demo",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({business:name,phone:v("business_phone"),town:v("town"),trade:v("trade"),services:v("services")})});
-    const d=await r.json().catch(()=>({}));
-    if(r.status===401){location.href="/hub/login/";return}
-    if(!r.ok)throw new Error(d.error||"Couldn't start the build.");
+    const d=await r.json().catch(()=>({}));if(r.status===401){location.href="/hub/login/";return}if(!r.ok)throw new Error(d.error||"Couldn't start the build.");
     $("#build").classList.add("on");$("#bName").textContent=name;$("#bLink").textContent=d.url;$("#bReady").classList.remove("on");
-    step(1,"done");step(2,d.ready?"done":"doing");step(3,d.ready?"done":"");
+    step(1,"done");step(2,d.ready?"done":"doing");step(3,d.ready?"done":"");refresh().catch(()=>{});
     const done=()=>{step(2,"done");step(3,"done");$("#bReady").classList.add("on");$("#bOpen").href=d.url;$("#bCopy").onclick=()=>copy(d.url);
-      $("#bText").href="sms:?&body="+encodeURIComponent("Here's the website preview we built for "+name+": "+d.url);
-      store.add({kind:"demo",business:name,at:Date.now()});renderMe();toast(d.existed?"This demo already exists. Link ready.":"Your demo is live 🚀")};
-    if(d.ready)return done();
-    const t0=Date.now();
-    (async function poll(){
-      if(Date.now()-t0>25e3)step(3,"doing");
-      const h=await fetch("/"+d.slug+"/",{method:"HEAD",cache:"no-store"}).catch(()=>null);
-      if(h&&h.ok)return done();
-      if(Date.now()-t0>8*60e3){$("#demoErr").textContent="Still building. We'll email you the link when it's live.";return}
-      setTimeout(poll,5000);
-    })();
-    demoForm.reset();
-  }catch(err){$("#demoErr").textContent=err.message}finally{btn.disabled=false;btn.textContent="Build my demo"}
-};
-// Who am I
-(async()=>{
-  const h=new Date().getHours();
-  $("#today").textContent=new Date().toLocaleDateString([], {weekday:"long",month:"long",day:"numeric"});
-  try{const r=await fetch("/hub/me",{cache:"no-store"});if(r.ok){ME=(await r.json()).rep||""}}catch{}
-  $$(".repf").forEach(i=>i.value=ME);
-  if(ME)$("#hello").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+", "+ME.split(" ")[0]+".";
-  renderLeads();renderMe();
-})();
+      $("#bText").href="sms:?&body="+encodeURIComponent("Here's the website preview we built for "+name+": "+d.url);toast(d.existed?"This demo already exists. Link ready.":"Your demo is live 🚀")};
+    if(d.ready)return done();const t0=Date.now();
+    (async function poll(){if(Date.now()-t0>25e3)step(3,"doing");const h=await fetch("/"+d.slug+"/",{method:"HEAD",cache:"no-store"}).catch(()=>null);
+      if(h&&h.ok)return done();if(Date.now()-t0>8*60e3){$("#demoErr").textContent="Still building. It will be built tonight at the latest.";return}setTimeout(poll,5000)})();
+    demoForm.reset()}catch(err){$("#demoErr").textContent=err.message}finally{btn.disabled=false;btn.textContent="Build my demo"}};
+// start
+(async()=>{const h=new Date().getHours();$("#today").textContent=new Date().toLocaleDateString([], {weekday:"long",month:"long",day:"numeric"});
+  try{await refresh();$("#hello").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+", "+ME.name.split(" ")[0]+".";}
+  catch(e){$("#todayList").innerHTML=`<p class="err">${esc(e.message)}</p>`}})();
 </script></body></html>

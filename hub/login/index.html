@@ -5,12 +5,12 @@ background:radial-gradient(120% 120% at 0% 0%,#134e4a 0%,#0b1220 60%);color:#0b1
 .box{width:100%;max-width:380px;background:#fff;border-radius:22px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#14b8a6,#0ea5e9);display:grid;place-items:center;font-weight:900;font-size:20px;color:#06201d;margin-bottom:16px}
 h1{font-size:22px}p{color:#64748b;font-size:14px;margin:4px 0 20px}form{display:grid;gap:14px}label{display:grid;gap:6px;font-weight:700;font-size:14px}
-select,input{width:100%;padding:13px 14px;border:1.5px solid #e5e9f0;border-radius:12px;font:inherit;font-size:16px;background:#fff}input{letter-spacing:4px}
+select,input{width:100%;padding:13px 14px;border:1.5px solid #e5e9f0;border-radius:12px;font:inherit;font-size:16px;background:#fff}input[name=pin]{letter-spacing:4px}
 button{border:0;border-radius:14px;padding:15px;font:inherit;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,#0f766e,#0d9488);cursor:pointer}
 .err{display:none;background:#fef2f2;color:#991b1b;font-size:14px;font-weight:600;padding:10px 12px;border-radius:10px}</style></head><body>
 <div class="box"><div class="logo">M</div><h1>Merriton rep home base</h1><p>Log in with your name and the PIN head office gave you.</p>
 <form method="POST" action="/hub/login/"><div class="err" id="err">That name and PIN don't match. Try again, or text 587-366-0999.</div>
-<label>Your name<select name="rep" required><option value="">Choose…</option><option>Dreydon</option></select></label>
+<label>Your name<input name="rep" required autocomplete="username" autocapitalize="words" placeholder="e.g. Dreydon"></label>
 <label>PIN<input name="pin" type="password" inputmode="numeric" autocomplete="current-password" required></label>
 <button type="submit">Log in</button></form></div>
 <script>if(location.search.includes("e=1"))document.getElementById("err").style.display="block"</script></body></html>

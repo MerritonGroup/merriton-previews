@@ -1,24 +1,17 @@
 // Starts an instant demo build for a logged-in rep.
 // Env vars (Netlify): HUB_SECRET, REP_PINS (see hub-gate.js), GH_DISPATCH_TOKEN
 // (a fine-grained GitHub token for MerritonGroup/merriton-previews with only "Actions: read and write").
-import crypto from "node:crypto";
+import { getStore } from "@netlify/blobs";
+import * as C from "../lib/crm.mjs";
 
 const SITE = "https://merriton-previews.netlify.app";
 const REPO = "MerritonGroup/merriton-previews";
 const RESERVED = new Set(["hub", "rep", "start", "tools", "clients", "netlify", "live-test"]);
 
-function currentRep(req) {
-  const m = (req.headers.get("cookie") || "").match(/(?:^|;\s*)mhub=([^;]+)/);
-  const secret = process.env.HUB_SECRET;
-  if (!m || !secret) return null;
-  const [name64, exp, sig] = m[1].split(".");
-  if (!name64 || !exp || !sig || Number(exp) < Date.now() / 1000) return null;
-  const good = crypto.createHmac("sha256", secret).update(`${name64}.${exp}`).digest("base64url");
-  if (good.length !== sig.length || !crypto.timingSafeEqual(Buffer.from(good), Buffer.from(sig))) return null;
-  const name = Buffer.from(name64, "base64url").toString("utf8");
-  let reps = {};
-  try { reps = JSON.parse(process.env.REP_PINS || "{}"); } catch {}
-  return reps[name] ? { name, email: reps[name].email || "" } : null;
+async function currentRep(req) {
+  await C.loadReps(getStore({ name: "hub-reps", consistency: "strong" }));
+  const u = C.currentUser(req);
+  return u ? { name: u.name, email: u.email } : null;
 }
 const slugify = (s) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/&/g, " and ")
   .replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 50).replace(/-+$/, "");
@@ -26,7 +19,7 @@ const clean = (v, n) => String(v ?? "").replace(/[\u0000-\u001f]+/g, " ").trim()
 
 export default async (req) => {
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
-  const rep = currentRep(req);
+  const rep = await currentRep(req);
   if (!rep) return Response.json({ error: "Please log in again." }, { status: 401 });
 
   let body;
@@ -38,6 +31,15 @@ export default async (req) => {
   }
   let slug = slugify(business);
   if (slug.length < 2 || RESERVED.has(slug)) slug = `${slug || "demo"}-${slugify(town)}`;
+
+  // Put the lead in this rep's CRM straight away (or attach the demo to the lead if it's already there).
+  try {
+    await C.mutate(getStore({ name: "crm", consistency: "strong" }), (leads) => {
+      const hit = leads.find((l) => C.digits(l.phone) === C.digits(phone));
+      if (hit) { if (!hit.demo) hit.demo = slug; if (!hit.rep) { hit.rep = rep.name; hit.assignedAt = new Date().toISOString(); hit.assignedWeek = C.weekKey(); } return; }
+      C.upsert(leads, [{ name: business, city: town, phone, trade, slug, rep: rep.name, source: "own demo", info: services ? `Services: ${services}` : "" }]);
+    });
+  } catch (e) { console.error("crm add failed", e); }
 
   // Already built? Hand back the existing link instead of building twice.
   const existing = await fetch(`${SITE}/${slug}/`, { method: "HEAD" }).catch(() => null);

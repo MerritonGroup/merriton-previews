@@ -1,0 +1,8 @@
+{
+  "name": "merriton-previews",
+  "private": true,
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13",
+    "nodemailer": "^6.9.16"
+  }
+}

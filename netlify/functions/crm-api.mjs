@@ -1,0 +1,94 @@
+// Rep CRM API for the private home base. Every route needs a rep login cookie,
+// except import/export, which also accept the x-admin-key header (CRM_ADMIN_KEY) for head office tools.
+import { getStore } from "@netlify/blobs";
+import * as C from "../lib/crm.mjs";
+
+const json = (d, s = 200) => Response.json(d, { status: s, headers: { "cache-control": "no-store" } });
+const store = () => getStore({ name: "crm", consistency: "strong" });
+
+export default async (req) => {
+  const url = new URL(req.url);
+  const route = url.pathname.replace(/^\/hub\/api\/crm\/?/, "").replace(/\/$/, "");
+  await C.loadReps(getStore({ name: "hub-reps", consistency: "strong" }));
+  const keyOK = C.hasAdminKey(req);
+  const who = C.currentUser(req) || (keyOK ? { name: "Head office", admin: true, rep: false } : null);
+  if (!who) return json({ error: "Please log in again." }, 401);
+  const body = req.method === "POST" ? await req.json().catch(() => ({})) : {};
+  const st = store();
+
+  try {
+    // Load my leads. Tops up everyone's weekly allocation first, so new reps and new leads flow straight away.
+    if (route === "" || route === "me") {
+      const { leads, out } = await C.mutate(st, (leads) => {
+        const g = C.assign(leads, C.activeReps());
+        return Object.values(g).some((n) => n > 0) ? g : { ...g, __skip: true };
+      });
+      const requests = who.admin ? (await st.get("requests", { type: "json", consistency: "strong" })) || [] : undefined;
+      return json({ me: who, leads: C.view(leads, who), team: who.admin ? C.teamStats(leads, C.activeReps()) : undefined, requests,
+        reps: who.admin ? C.activeReps().map((r) => r.name) : undefined, assignedNow: out, week: C.weekKey() });
+    }
+    // Log a call or edit a lead.
+    let m;
+    if ((m = route.match(/^lead\/([a-z0-9-]+)\/(log|edit)$/))) {
+      const { out } = await C.mutate(st, (leads) => {
+        const l = leads.find((x) => x.id === m[1]);
+        if (!l) return { error: "Lead not found." };
+        if (!who.admin && l.rep && l.rep !== who.name) return { error: "This lead belongs to another rep." };
+        m[2] === "log" ? C.logCall(l, who, body) : C.editLead(l, who, body);
+        return { lead: { ...l, history: l.history.slice(0, 30) } };
+      });
+      return json(out, out.error ? 400 : 200);
+    }
+    // A rep (not head office) adds a lead they found themselves, for the call log's "new lead" case.
+    if (route === "lead/new") {
+      const { out } = await C.mutate(st, (leads) => {
+        const r = C.upsert(leads, [{ ...body, rep: who.admin ? body.rep : who.name, source: "rep" }]);
+        const l = leads.find((x) => C.digits(x.phone) === C.digits(body.phone)) || leads.find((x) => x.id === C.slugify(`${body.name} ${body.city}`));
+        return { ...r, lead: l };
+      });
+      return json(out);
+    }
+    // "I'm running low": hand over another batch if the rep has fewer than LOW_WATER uncalled leads.
+    if (route === "more") {
+      const { out } = await C.mutate(st, (leads) => {
+        const uncalled = leads.filter((l) => l.rep === who.name && l.stage === "New").length;
+        if (uncalled >= C.LOW_WATER) return { given: 0, __skip: true, message: `You still have ${uncalled} leads you haven't called. Call those first.` };
+        const g = C.assign(leads, [{ name: who.name, quota: 0 }], { extra: { [who.name]: C.MORE_BATCH } });
+        return { given: g[who.name] || 0 };
+      });
+      if (!out.given && !out.message) {
+        // nothing spare: leave a note for head office (shown on the Team tab)
+        const reqs = (await st.get("requests", { type: "json", consistency: "strong" })) || [];
+        if (!reqs.some((r) => r.rep === who.name)) { reqs.push({ rep: who.name, at: new Date().toISOString() }); await st.setJSON("requests", reqs); }
+        out.message = "No spare leads right now. Head office can see you've asked for more, and new ones go to you as soon as they're added.";
+      }
+      return json(out);
+    }
+    if (!who.admin) return json({ error: "Head office only." }, 403);
+    if (route === "assign") {
+      const { out } = await C.mutate(st, (leads) => C.assign(leads, C.activeReps()));
+      if (Object.values(out).some((n) => n > 0)) await st.setJSON("requests", []);
+      return json({ assigned: out });
+    }
+    if (route === "import") {
+      const list = Array.isArray(body.leads) ? body.leads.slice(0, 2000) : [];
+      const { out } = await C.mutate(st, (leads) => {
+        const r = C.upsert(leads, list);
+        const a = body.assign === false ? {} : C.assign(leads, C.activeReps());
+        return { ...r, assigned: a, total: leads.length };
+      });
+      if (Object.values(out.assigned).some((n) => n > 0)) await st.setJSON("requests", []);
+      return json(out);
+    }
+    if (route === "export") {
+      const { leads } = await C.load(st);
+      return json({ week: C.weekKey(), leads, team: C.teamStats(leads, C.activeReps()) });
+    }
+    return json({ error: "Not found." }, 404);
+  } catch (e) {
+    console.error(e);
+    return json({ error: e.message || "Something went wrong." }, 500);
+  }
+};
+
+export const config = { path: ["/hub/api/crm", "/hub/api/crm/*"] };

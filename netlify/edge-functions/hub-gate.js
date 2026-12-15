@@ -3,6 +3,8 @@
 //   HUB_SECRET  long random string used to sign login cookies
 //   REP_PINS    JSON like {"Dreydon":{"pin":"4821","email":"rep@example.com"}}
 // The old public Rep Hub (/rep/) now forwards here, and /tools/ (lead and rep files) is hidden.
+// Reps who signed the agreement are added to the Blobs store "hub-reps" by submission-created.mjs.
+import { getStore } from "@netlify/blobs";
 const COOKIE = "mhub";
 const DAYS = 30;
 const enc = new TextEncoder();
@@ -12,8 +14,27 @@ async function sign(data) {
   const key = await crypto.subtle.importKey("raw", enc.encode(Netlify.env.get("HUB_SECRET") || ""), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   return b64u(await crypto.subtle.sign("HMAC", key, enc.encode(data)));
 }
-function reps() {
-  try { return JSON.parse(Netlify.env.get("REP_PINS") || "{}"); } catch { return {}; }
+let REPS = {};
+// Everyone who can log in: reps added when they sign the agreement (Blobs "hub-reps"), then REP_PINS, which wins.
+async function loadReps() {
+  let env = {};
+  try { env = JSON.parse(Netlify.env.get("REP_PINS") || "{}"); } catch {}
+  const extra = {};
+  try {
+    const st = getStore({ name: "hub-reps", consistency: "strong" });
+    const { blobs } = await st.list();
+    await Promise.all(blobs.map(async ({ key }) => { const v = await st.get(key, { type: "json" }); if (v && v.active !== false) extra[key] = v; }));
+  } catch (e) { console.error("hub-reps read failed", e); }
+  REPS = { ...extra, ...env };
+}
+const reps = () => REPS;
+// REP_PINS entries hold a plain pin; agreement signups hold pin_hash = sha256("<name lowercased>:<pin>").
+async function pinOK(name, rec, pin) {
+  if (!pin) return false;
+  if (rec.pin != null) return String(rec.pin) === pin;
+  if (!rec.pin_hash) return false;
+  const h = await crypto.subtle.digest("SHA-256", enc.encode(`${name.toLowerCase()}:${pin}`));
+  return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("") === rec.pin_hash;
 }
 async function currentRep(request) {
   const m = (request.headers.get("cookie") || "").match(/(?:^|;\s*)mhub=([^;]+)/);
@@ -34,11 +55,13 @@ export default async (request, context) => {
 
   if (path === "/hub/login/" || path === "/hub/login") {
     if (request.method !== "POST") return context.next();
+    await loadReps();
     const form = await request.formData();
-    const name = String(form.get("rep") || "");
-    const pin = String(form.get("pin") || "");
+    const typed = String(form.get("rep") || "").trim().toLowerCase();
+    const pin = String(form.get("pin") || "").trim();
+    const name = Object.keys(reps()).find((k) => k.toLowerCase() === typed) || "";
     const rec = reps()[name];
-    if (!rec || !Netlify.env.get("HUB_SECRET") || String(rec.pin) !== pin) {
+    if (!rec || !Netlify.env.get("HUB_SECRET") || !(await pinOK(name, rec, pin))) {
       await new Promise((r) => setTimeout(r, 800));
       return redirect("/hub/login/?e=1");
     }
@@ -51,6 +74,10 @@ export default async (request, context) => {
     return redirect("/hub/login/", { "set-cookie": `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` });
   }
 
+  // Head-office tools (lead import/export) authenticate with a key header, checked by the function itself.
+  if (path.startsWith("/hub/api/crm/") && request.headers.get("x-admin-key")) return context.next();
+
+  await loadReps();
   const rep = await currentRep(request);
   if (!rep) return redirect("/hub/login/");
   if (path === "/hub/me" || path === "/hub/me/") {
