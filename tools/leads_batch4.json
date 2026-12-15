@@ -1,0 +1,1945 @@
+[
+ {
+  "slug": "super-plumbing-bros",
+  "name": "Super Plumbing Bros",
+  "trade": "plumbing",
+  "phone": "403-615-4004",
+  "city": "Airdrie",
+  "region": "AB",
+  "address": null,
+  "rating": 4.9,
+  "reviews": 33,
+  "tagline": "Local plumbing & heating in Airdrie. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.9 by 33 Google reviewers",
+   "Based in Airdrie",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Plumbing repairs",
+    "Leaks, drains, fixtures and pipes.",
+    "wrench"
+   ],
+   [
+    "Hot water tanks",
+    "Repair and replacement.",
+    "drop"
+   ],
+   [
+    "Heating",
+    "Furnace and boiler service.",
+    "flame"
+   ],
+   [
+    "Gas fitting",
+    "Gas lines and appliance hookups.",
+    "flame"
+   ]
+  ],
+  "areas": [
+   "Airdrie",
+   "Crossfield",
+   "Balzac",
+   "Irricana",
+   "North Calgary"
+  ],
+  "accent": "#2563eb",
+  "dark": "#0f172a"
+ },
+ {
+  "slug": "steelhead-plumbing-heating",
+  "name": "Steelhead Plumbing & Heating",
+  "trade": "plumbing",
+  "phone": "403-804-2007",
+  "city": "Airdrie",
+  "region": "AB",
+  "address": "42 Tucker Rd SE, Airdrie, AB",
+  "rating": 4.9,
+  "reviews": 38,
+  "tagline": "Local plumbing & heating in Airdrie. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.9 by 38 Google reviewers",
+   "Based in Airdrie",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Plumbing repairs",
+    "Leaks, drains, fixtures and pipes.",
+    "wrench"
+   ],
+   [
+    "Hot water tanks",
+    "Repair and replacement.",
+    "drop"
+   ],
+   [
+    "Heating",
+    "Furnace and boiler service.",
+    "flame"
+   ],
+   [
+    "Gas fitting",
+    "Gas lines and appliance hookups.",
+    "flame"
+   ]
+  ],
+  "areas": [
+   "Airdrie",
+   "Crossfield",
+   "Balzac",
+   "Irricana",
+   "North Calgary"
+  ],
+  "accent": "#dc2626",
+  "dark": "#1a1012"
+ },
+ {
+  "slug": "auto-team-services",
+  "name": "Auto Team Services",
+  "trade": "auto",
+  "phone": "403-919-8326",
+  "city": "Airdrie",
+  "region": "AB",
+  "address": "143 East Lake Blvd NE Bay #321, Airdrie, AB",
+  "rating": 4.6,
+  "reviews": 143,
+  "tagline": "Local auto repair in Airdrie. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.6 by 143 Google reviewers",
+   "Based in Airdrie",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "Airdrie",
+   "Crossfield",
+   "Balzac",
+   "Irricana",
+   "North Calgary"
+  ],
+  "accent": "#16a34a",
+  "dark": "#0c1a10"
+ },
+ {
+  "slug": "rustees-automotive-services",
+  "name": "Rustee's Automotive Services Ltd",
+  "trade": "auto",
+  "phone": "403-620-9809",
+  "city": "Airdrie",
+  "region": "AB",
+  "address": "143 East Lake Blvd NE #331, Airdrie, AB",
+  "rating": 4.9,
+  "reviews": 114,
+  "tagline": "Local auto repair in Airdrie. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.9 by 114 Google reviewers",
+   "Based in Airdrie",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "Airdrie",
+   "Crossfield",
+   "Balzac",
+   "Irricana",
+   "North Calgary"
+  ],
+  "accent": "#ea580c",
+  "dark": "#1c1410"
+ },
+ {
+  "slug": "full-throttle-auto",
+  "name": "Full Throttle Auto",
+  "trade": "auto",
+  "phone": "403-316-2839",
+  "city": "Airdrie",
+  "region": "AB",
+  "address": "520 Centre Ave E, Airdrie, AB",
+  "rating": 5.0,
+  "reviews": 18,
+  "tagline": "Local auto repair in Airdrie. Call for a straight answer.",
+  "highlights": [
+   "Rated 5.0 by 18 Google reviewers",
+   "Based in Airdrie",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "Airdrie",
+   "Crossfield",
+   "Balzac",
+   "Irricana",
+   "North Calgary"
+  ],
+  "accent": "#0891b2",
+  "dark": "#0b1d22"
+ },
+ {
+  "slug": "precision-repair-and-performance",
+  "name": "Precision Repair and Performance",
+  "trade": "auto",
+  "phone": "825-747-2474",
+  "city": "Airdrie",
+  "region": "AB",
+  "address": "2890 Kingsview Blvd SE #103, Airdrie, AB",
+  "rating": 4.7,
+  "reviews": 14,
+  "tagline": "Local auto repair in Airdrie. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.7 by 14 Google reviewers",
+   "Based in Airdrie",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "Airdrie",
+   "Crossfield",
+   "Balzac",
+   "Irricana",
+   "North Calgary"
+  ],
+  "accent": "#7c3aed",
+  "dark": "#160f24"
+ },
+ {
+  "slug": "windsong-auto-lab",
+  "name": "WINDSONG AUTO LAB",
+  "trade": "auto",
+  "phone": "587-836-9924",
+  "city": "Airdrie",
+  "region": "AB",
+  "address": "130 Windwood Grove SW, Airdrie, AB",
+  "rating": 5.0,
+  "reviews": 11,
+  "tagline": "Local auto repair in Airdrie. Call for a straight answer.",
+  "highlights": [
+   "Rated 5.0 by 11 Google reviewers",
+   "Based in Airdrie",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "Airdrie",
+   "Crossfield",
+   "Balzac",
+   "Irricana",
+   "North Calgary"
+  ],
+  "accent": "#0f766e",
+  "dark": "#0a1a18"
+ },
+ {
+  "slug": "auto-tech-repair-centre",
+  "name": "Auto Tech Repair Centre",
+  "trade": "auto",
+  "phone": "403-542-3656",
+  "city": "Okotoks",
+  "region": "AB",
+  "address": "105 Cimarron Grove Crescent, Okotoks, AB",
+  "rating": 5.0,
+  "reviews": 24,
+  "tagline": "Local auto repair in Okotoks. Call for a straight answer.",
+  "highlights": [
+   "Rated 5.0 by 24 Google reviewers",
+   "Based in Okotoks",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "Okotoks",
+   "De Winton",
+   "Aldersyde",
+   "Black Diamond",
+   "South Calgary"
+  ],
+  "accent": "#2563eb",
+  "dark": "#0f172a"
+ },
+ {
+  "slug": "appelhof-electric",
+  "name": "Appelhof Electric Ltd",
+  "trade": "electrical",
+  "phone": "587-577-6570",
+  "city": "Okotoks",
+  "region": "AB",
+  "address": "Thorson Crescent, Okotoks, AB",
+  "rating": 5.0,
+  "reviews": 12,
+  "tagline": "Local electrical in Okotoks. Call for a straight answer.",
+  "highlights": [
+   "Rated 5.0 by 12 Google reviewers",
+   "Based in Okotoks",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Electrical repairs",
+    "Troubleshooting and repairs.",
+    "wrench"
+   ],
+   [
+    "Renovations",
+    "Wiring for renos and additions.",
+    "home"
+   ],
+   [
+    "Panels & upgrades",
+    "Panel and service upgrades.",
+    "shield"
+   ],
+   [
+    "Lighting",
+    "Indoor and outdoor lighting.",
+    "check"
+   ]
+  ],
+  "areas": [
+   "Okotoks",
+   "De Winton",
+   "Aldersyde",
+   "Black Diamond",
+   "South Calgary"
+  ],
+  "accent": "#dc2626",
+  "dark": "#1a1012"
+ },
+ {
+  "slug": "allisters-auto-service",
+  "name": "Allister's Auto Service Ltd",
+  "trade": "auto",
+  "phone": "403-652-1164",
+  "city": "High River",
+  "region": "AB",
+  "address": "1001 1 St SE, High River, AB",
+  "rating": 4.6,
+  "reviews": 71,
+  "tagline": "Local auto repair in High River. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.6 by 71 Google reviewers",
+   "Based in High River",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "High River",
+   "Aldersyde",
+   "Cayley",
+   "Longview",
+   "Okotoks"
+  ],
+  "accent": "#0891b2",
+  "dark": "#0b1d22"
+ },
+ {
+  "slug": "d-s-auto",
+  "name": "D & S Auto",
+  "trade": "auto",
+  "phone": "403-652-1208",
+  "city": "High River",
+  "region": "AB",
+  "address": "805 11 Ave SE, High River, AB",
+  "rating": 5.0,
+  "reviews": 29,
+  "tagline": "Local auto repair in High River. Call for a straight answer.",
+  "highlights": [
+   "Rated 5.0 by 29 Google reviewers",
+   "Based in High River",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "High River",
+   "Aldersyde",
+   "Cayley",
+   "Longview",
+   "Okotoks"
+  ],
+  "accent": "#7c3aed",
+  "dark": "#160f24"
+ },
+ {
+  "slug": "georges-garage",
+  "name": "George's Garage",
+  "trade": "auto",
+  "phone": "587-577-7026",
+  "city": "High River",
+  "region": "AB",
+  "address": "40 2 Ave SE, High River, AB",
+  "rating": 5.0,
+  "reviews": 52,
+  "tagline": "Local auto repair in High River. Call for a straight answer.",
+  "highlights": [
+   "Rated 5.0 by 52 Google reviewers",
+   "Based in High River",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "High River",
+   "Aldersyde",
+   "Cayley",
+   "Longview",
+   "Okotoks"
+  ],
+  "accent": "#0f766e",
+  "dark": "#0a1a18"
+ },
+ {
+  "slug": "allterior-motives",
+  "name": "Allterior Motives Inc",
+  "trade": "auto",
+  "phone": "403-601-1662",
+  "city": "High River",
+  "region": "AB",
+  "address": "42A 11 Ave SE, High River, AB",
+  "rating": 5.0,
+  "reviews": 21,
+  "tagline": "Local auto repair in High River. Call for a straight answer.",
+  "highlights": [
+   "Rated 5.0 by 21 Google reviewers",
+   "Based in High River",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "High River",
+   "Aldersyde",
+   "Cayley",
+   "Longview",
+   "Okotoks"
+  ],
+  "accent": "#ca8a04",
+  "dark": "#1a1608"
+ },
+ {
+  "slug": "performance-repair-automotive",
+  "name": "Performance Repair Automotive",
+  "trade": "auto",
+  "phone": "403-345-5550",
+  "city": "Coaldale",
+  "region": "AB",
+  "address": "1425 11th St, Coaldale, AB",
+  "rating": 4.8,
+  "reviews": 49,
+  "tagline": "Local auto repair in Coaldale. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.8 by 49 Google reviewers",
+   "Based in Coaldale",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "Coaldale",
+   "Lethbridge",
+   "Picture Butte",
+   "Taber",
+   "Coalhurst"
+  ],
+  "accent": "#2563eb",
+  "dark": "#0f172a"
+ },
+ {
+  "slug": "ktech-performance",
+  "name": "Ktech Performance",
+  "trade": "auto",
+  "phone": "403-715-8390",
+  "city": "Coaldale",
+  "region": "AB",
+  "address": "1010 12 Ave Bay 1, Coaldale, AB",
+  "rating": 5.0,
+  "reviews": 14,
+  "tagline": "Local auto repair in Coaldale. Call for a straight answer.",
+  "highlights": [
+   "Rated 5.0 by 14 Google reviewers",
+   "Based in Coaldale",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "Coaldale",
+   "Lethbridge",
+   "Picture Butte",
+   "Taber",
+   "Coalhurst"
+  ],
+  "accent": "#dc2626",
+  "dark": "#1a1012"
+ },
+ {
+  "slug": "pennywise-electric",
+  "name": "Pennywise Electric",
+  "trade": "electrical",
+  "phone": "403-928-0454",
+  "city": "Medicine Hat",
+  "region": "AB",
+  "address": "11 Sundown Rd SW, Medicine Hat, AB",
+  "rating": 4.7,
+  "reviews": 23,
+  "tagline": "Local electrical in Medicine Hat. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.7 by 23 Google reviewers",
+   "Based in Medicine Hat",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Electrical repairs",
+    "Troubleshooting and repairs.",
+    "wrench"
+   ],
+   [
+    "Renovations",
+    "Wiring for renos and additions.",
+    "home"
+   ],
+   [
+    "Panels & upgrades",
+    "Panel and service upgrades.",
+    "shield"
+   ],
+   [
+    "Lighting",
+    "Indoor and outdoor lighting.",
+    "check"
+   ]
+  ],
+  "areas": [
+   "Medicine Hat",
+   "Redcliff",
+   "Dunmore",
+   "Desert Blume",
+   "Seven Persons"
+  ],
+  "accent": "#16a34a",
+  "dark": "#0c1a10"
+ },
+ {
+  "slug": "twin-electric",
+  "name": "Twin Electric",
+  "trade": "electrical",
+  "phone": "403-580-8946",
+  "city": "Medicine Hat",
+  "region": "AB",
+  "address": "57 Brier Estates Way NW, Medicine Hat, AB",
+  "rating": 4.5,
+  "reviews": 8,
+  "tagline": "Local electrical in Medicine Hat. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.5 by 8 Google reviewers",
+   "Based in Medicine Hat",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Electrical repairs",
+    "Troubleshooting and repairs.",
+    "wrench"
+   ],
+   [
+    "Renovations",
+    "Wiring for renos and additions.",
+    "home"
+   ],
+   [
+    "Panels & upgrades",
+    "Panel and service upgrades.",
+    "shield"
+   ],
+   [
+    "Lighting",
+    "Indoor and outdoor lighting.",
+    "check"
+   ]
+  ],
+  "areas": [
+   "Medicine Hat",
+   "Redcliff",
+   "Dunmore",
+   "Desert Blume",
+   "Seven Persons"
+  ],
+  "accent": "#ea580c",
+  "dark": "#1c1410"
+ },
+ {
+  "slug": "saxon-plumbing-heating",
+  "name": "Saxon Plumbing & Heating Svc",
+  "trade": "plumbing",
+  "phone": "403-581-3096",
+  "city": "Medicine Hat",
+  "region": "AB",
+  "address": "468 8 St SE, Medicine Hat, AB",
+  "rating": 4.7,
+  "reviews": 12,
+  "tagline": "Local plumbing & heating in Medicine Hat. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.7 by 12 Google reviewers",
+   "Based in Medicine Hat",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Plumbing repairs",
+    "Leaks, drains, fixtures and pipes.",
+    "wrench"
+   ],
+   [
+    "Hot water tanks",
+    "Repair and replacement.",
+    "drop"
+   ],
+   [
+    "Heating",
+    "Furnace and boiler service.",
+    "flame"
+   ],
+   [
+    "Gas fitting",
+    "Gas lines and appliance hookups.",
+    "flame"
+   ]
+  ],
+  "areas": [
+   "Medicine Hat",
+   "Redcliff",
+   "Dunmore",
+   "Desert Blume",
+   "Seven Persons"
+  ],
+  "accent": "#0891b2",
+  "dark": "#0b1d22"
+ },
+ {
+  "slug": "denz-auto-repair",
+  "name": "Denz Auto Repair",
+  "trade": "auto",
+  "phone": "780-672-9998",
+  "city": "Camrose",
+  "region": "AB",
+  "address": "3740 43 Ave, Camrose, AB",
+  "rating": 4.8,
+  "reviews": 56,
+  "tagline": "Local auto repair in Camrose. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.8 by 56 Google reviewers",
+   "Based in Camrose",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "Camrose",
+   "Bashaw",
+   "New Norway",
+   "Bawlf",
+   "Tofield"
+  ],
+  "accent": "#0f766e",
+  "dark": "#0a1a18"
+ },
+ {
+  "slug": "brian-cutting-automotive-repair",
+  "name": "Brian Cutting Automotive Repair",
+  "trade": "auto",
+  "phone": "780-678-2201",
+  "city": "Camrose",
+  "region": "AB",
+  "address": "4301 38 St, Camrose, AB",
+  "rating": 4.9,
+  "reviews": 13,
+  "tagline": "Local auto repair in Camrose. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.9 by 13 Google reviewers",
+   "Based in Camrose",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "Camrose",
+   "Bashaw",
+   "New Norway",
+   "Bawlf",
+   "Tofield"
+  ],
+  "accent": "#ca8a04",
+  "dark": "#1a1608"
+ },
+ {
+  "slug": "bomans-radiator",
+  "name": "Boman's Radiator",
+  "trade": "auto",
+  "phone": "780-672-5602",
+  "city": "Camrose",
+  "region": "AB",
+  "address": "5006 47 St, Camrose, AB",
+  "rating": 4.7,
+  "reviews": 28,
+  "tagline": "Local auto repair in Camrose. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.7 by 28 Google reviewers",
+   "Based in Camrose",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Radiators",
+    "Radiator repair and replacement.",
+    "drop"
+   ],
+   [
+    "Cooling systems",
+    "Cooling system service.",
+    "snow"
+   ],
+   [
+    "Repairs",
+    "General repair.",
+    "wrench"
+   ]
+  ],
+  "areas": [
+   "Camrose",
+   "Bashaw",
+   "New Norway",
+   "Bawlf",
+   "Tofield"
+  ],
+  "accent": "#dc2626",
+  "dark": "#1a1012"
+ },
+ {
+  "slug": "austins-plumbing",
+  "name": "Austin's Plumbing",
+  "trade": "plumbing",
+  "phone": "780-781-2795",
+  "city": "Camrose",
+  "region": "AB",
+  "address": "5801 48b Ave, Camrose, AB",
+  "rating": 4.5,
+  "reviews": 41,
+  "tagline": "Local plumbing & heating in Camrose. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.5 by 41 Google reviewers",
+   "Based in Camrose",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Plumbing repairs",
+    "Leaks, drains, fixtures and pipes.",
+    "wrench"
+   ],
+   [
+    "Hot water tanks",
+    "Repair and replacement.",
+    "drop"
+   ],
+   [
+    "Heating",
+    "Furnace and boiler service.",
+    "flame"
+   ],
+   [
+    "Gas fitting",
+    "Gas lines and appliance hookups.",
+    "flame"
+   ]
+  ],
+  "areas": [
+   "Camrose",
+   "Bashaw",
+   "New Norway",
+   "Bawlf",
+   "Tofield"
+  ],
+  "accent": "#16a34a",
+  "dark": "#0c1a10"
+ },
+ {
+  "slug": "clockwork-plumbing-gas",
+  "name": "Clockwork Plumbing & Gas",
+  "trade": "plumbing",
+  "phone": "780-781-7622",
+  "city": "Camrose",
+  "region": "AB",
+  "address": null,
+  "rating": 5.0,
+  "reviews": 21,
+  "tagline": "Local plumbing & heating in Camrose. Call for a straight answer.",
+  "highlights": [
+   "Rated 5.0 by 21 Google reviewers",
+   "Based in Camrose",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Plumbing repairs",
+    "Leaks, drains, fixtures and pipes.",
+    "wrench"
+   ],
+   [
+    "Hot water tanks",
+    "Repair and replacement.",
+    "drop"
+   ],
+   [
+    "Heating",
+    "Furnace and boiler service.",
+    "flame"
+   ],
+   [
+    "Gas fitting",
+    "Gas lines and appliance hookups.",
+    "flame"
+   ]
+  ],
+  "areas": [
+   "Camrose",
+   "Bashaw",
+   "New Norway",
+   "Bawlf",
+   "Tofield"
+  ],
+  "accent": "#ea580c",
+  "dark": "#1c1410"
+ },
+ {
+  "slug": "falun-services",
+  "name": "Falun Services",
+  "trade": "auto",
+  "phone": "780-352-4866",
+  "city": "Falun",
+  "region": "AB",
+  "address": null,
+  "rating": 4.6,
+  "reviews": 70,
+  "tagline": "Local auto repair in Falun. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.6 by 70 Google reviewers",
+   "Based in Falun",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "Falun",
+   "Wetaskiwin",
+   "Pigeon Lake",
+   "Mulhurst Bay",
+   "Westerose"
+  ],
+  "accent": "#0891b2",
+  "dark": "#0b1d22"
+ },
+ {
+  "slug": "caltech-diesel",
+  "name": "Caltech Diesel",
+  "trade": "auto",
+  "phone": "403-507-3490",
+  "city": "Olds",
+  "region": "AB",
+  "address": "4609 49 Ave, Olds, AB",
+  "rating": 4.6,
+  "reviews": 23,
+  "tagline": "Local auto repair in Olds. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.6 by 23 Google reviewers",
+   "Based in Olds",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Diesel repair",
+    "Diesel engine diagnostics and repair.",
+    "wrench"
+   ],
+   [
+    "Trucks",
+    "Light and heavy truck service.",
+    "car"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "check"
+   ]
+  ],
+  "areas": [
+   "Olds",
+   "Didsbury",
+   "Bowden",
+   "Carstairs",
+   "Sundre"
+  ],
+  "accent": "#7c3aed",
+  "dark": "#160f24"
+ },
+ {
+  "slug": "jr-mechanical",
+  "name": "JR Mechanical",
+  "trade": "auto",
+  "phone": "403-586-5751",
+  "city": "Olds",
+  "region": "AB",
+  "address": null,
+  "rating": 5.0,
+  "reviews": 14,
+  "tagline": "Local auto repair in Olds. Call for a straight answer.",
+  "highlights": [
+   "Rated 5.0 by 14 Google reviewers",
+   "Based in Olds",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "Olds",
+   "Didsbury",
+   "Bowden",
+   "Carstairs",
+   "Sundre"
+  ],
+  "accent": "#0f766e",
+  "dark": "#0a1a18"
+ },
+ {
+  "slug": "alternator-starter-experts",
+  "name": "Alternator & Starter Experts Ltd",
+  "trade": "auto",
+  "phone": "403-556-1150",
+  "city": "Olds",
+  "region": "AB",
+  "address": "4102 46 Ave, Olds, AB",
+  "rating": 4.7,
+  "reviews": 28,
+  "tagline": "Local auto repair in Olds. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.7 by 28 Google reviewers",
+   "Based in Olds",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Alternators",
+    "Testing, repair and replacement.",
+    "gauge"
+   ],
+   [
+    "Starters",
+    "Testing, repair and replacement.",
+    "wrench"
+   ],
+   [
+    "Auto electrical",
+    "Electrical troubleshooting.",
+    "gauge"
+   ]
+  ],
+  "areas": [
+   "Olds",
+   "Didsbury",
+   "Bowden",
+   "Carstairs",
+   "Sundre"
+  ],
+  "accent": "#ca8a04",
+  "dark": "#1a1608"
+ },
+ {
+  "slug": "conway-service-centre",
+  "name": "Conway Service Centre",
+  "trade": "auto",
+  "phone": "403-556-6060",
+  "city": "Olds",
+  "region": "AB",
+  "address": "5101 51 St, Olds, AB",
+  "rating": 4.3,
+  "reviews": 10,
+  "tagline": "Local auto repair in Olds. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.3 by 10 Google reviewers",
+   "Based in Olds",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "Olds",
+   "Didsbury",
+   "Bowden",
+   "Carstairs",
+   "Sundre"
+  ],
+  "accent": "#2563eb",
+  "dark": "#0f172a"
+ },
+ {
+  "slug": "excelsior-auto-service",
+  "name": "Excelsior Auto Service",
+  "trade": "auto",
+  "phone": "403-823-3325",
+  "city": "Drumheller",
+  "region": "AB",
+  "address": "801 S Railway Ave, Drumheller, AB",
+  "rating": 4.6,
+  "reviews": 81,
+  "tagline": "Local auto repair in Drumheller. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.6 by 81 Google reviewers",
+   "Based in Drumheller",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "Drumheller",
+   "Rosedale",
+   "Nacmine",
+   "Midland",
+   "Delia"
+  ],
+  "accent": "#dc2626",
+  "dark": "#1a1012"
+ },
+ {
+  "slug": "drum-diesel",
+  "name": "Drum Diesel",
+  "trade": "auto",
+  "phone": "403-823-7966",
+  "city": "Drumheller",
+  "region": "AB",
+  "address": "901 S Railway Ave #13, Drumheller, AB",
+  "rating": 4.6,
+  "reviews": 24,
+  "tagline": "Local auto repair in Drumheller. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.6 by 24 Google reviewers",
+   "Based in Drumheller",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Diesel repair",
+    "Diesel engine diagnostics and repair.",
+    "wrench"
+   ],
+   [
+    "Trucks",
+    "Light and heavy truck service.",
+    "car"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "check"
+   ]
+  ],
+  "areas": [
+   "Drumheller",
+   "Rosedale",
+   "Nacmine",
+   "Midland",
+   "Delia"
+  ],
+  "accent": "#16a34a",
+  "dark": "#0c1a10"
+ },
+ {
+  "slug": "a-plumber",
+  "name": "A Plumber",
+  "trade": "plumbing",
+  "phone": "403-334-1782",
+  "city": "Drumheller",
+  "region": "AB",
+  "address": "147 1 St, Drumheller, AB",
+  "rating": 4.7,
+  "reviews": 15,
+  "tagline": "Local plumbing & heating in Drumheller. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.7 by 15 Google reviewers",
+   "Based in Drumheller",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Plumbing repairs",
+    "Leaks, drains, fixtures and pipes.",
+    "wrench"
+   ],
+   [
+    "Hot water tanks",
+    "Repair and replacement.",
+    "drop"
+   ],
+   [
+    "Heating",
+    "Furnace and boiler service.",
+    "flame"
+   ],
+   [
+    "Gas fitting",
+    "Gas lines and appliance hookups.",
+    "flame"
+   ]
+  ],
+  "areas": [
+   "Drumheller",
+   "Rosedale",
+   "Nacmine",
+   "Midland",
+   "Delia"
+  ],
+  "accent": "#ea580c",
+  "dark": "#1c1410"
+ },
+ {
+  "slug": "north-drum-plumbing",
+  "name": "North Drum Plumbing",
+  "trade": "plumbing",
+  "phone": "403-823-6057",
+  "city": "Drumheller",
+  "region": "AB",
+  "address": "540 2 Ave W, Drumheller, AB",
+  "rating": 4.4,
+  "reviews": 13,
+  "tagline": "Local plumbing & heating in Drumheller. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.4 by 13 Google reviewers",
+   "Based in Drumheller",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Plumbing repairs",
+    "Leaks, drains, fixtures and pipes.",
+    "wrench"
+   ],
+   [
+    "Hot water tanks",
+    "Repair and replacement.",
+    "drop"
+   ],
+   [
+    "Heating",
+    "Furnace and boiler service.",
+    "flame"
+   ],
+   [
+    "Gas fitting",
+    "Gas lines and appliance hookups.",
+    "flame"
+   ]
+  ],
+  "areas": [
+   "Drumheller",
+   "Rosedale",
+   "Nacmine",
+   "Midland",
+   "Delia"
+  ],
+  "accent": "#0891b2",
+  "dark": "#0b1d22"
+ },
+ {
+  "slug": "tknt-mechanical",
+  "name": "TKNT Mechanical",
+  "trade": "plumbing",
+  "phone": "403-823-7370",
+  "city": "Drumheller",
+  "region": "AB",
+  "address": "249 4 Ave S, Drumheller, AB",
+  "rating": 4.6,
+  "reviews": 9,
+  "tagline": "Local plumbing & heating in Drumheller. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.6 by 9 Google reviewers",
+   "Based in Drumheller",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Plumbing repairs",
+    "Leaks, drains, fixtures and pipes.",
+    "wrench"
+   ],
+   [
+    "Hot water tanks",
+    "Repair and replacement.",
+    "drop"
+   ],
+   [
+    "Heating",
+    "Furnace and boiler service.",
+    "flame"
+   ],
+   [
+    "Gas fitting",
+    "Gas lines and appliance hookups.",
+    "flame"
+   ]
+  ],
+  "areas": [
+   "Drumheller",
+   "Rosedale",
+   "Nacmine",
+   "Midland",
+   "Delia"
+  ],
+  "accent": "#7c3aed",
+  "dark": "#160f24"
+ },
+ {
+  "slug": "first-choice-auto-truck-repair",
+  "name": "First Choice Auto & Truck Repair",
+  "trade": "auto",
+  "phone": "403-783-8327",
+  "city": "Ponoka",
+  "region": "AB",
+  "address": "4215 67 St, Ponoka, AB",
+  "rating": 4.3,
+  "reviews": 20,
+  "tagline": "Local auto repair in Ponoka. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.3 by 20 Google reviewers",
+   "Based in Ponoka",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "Ponoka",
+   "Lacombe",
+   "Maskwacis",
+   "Rimbey",
+   "Bentley"
+  ],
+  "accent": "#0f766e",
+  "dark": "#0a1a18"
+ },
+ {
+  "slug": "quality-paint-collision-2021",
+  "name": "Quality Paint & Collision (2021) Ltd",
+  "trade": "auto",
+  "phone": "403-783-3456",
+  "city": "Ponoka",
+  "region": "AB",
+  "address": "6403 44 Ave, Ponoka, AB",
+  "rating": 5.0,
+  "reviews": 29,
+  "tagline": "Local auto repair in Ponoka. Call for a straight answer.",
+  "highlights": [
+   "Rated 5.0 by 29 Google reviewers",
+   "Based in Ponoka",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Collision repair",
+    "Body repair after an accident.",
+    "car"
+   ],
+   [
+    "Paint",
+    "Refinishing and paint.",
+    "shield"
+   ],
+   [
+    "Estimates",
+    "Call for an estimate.",
+    "check"
+   ]
+  ],
+  "areas": [
+   "Ponoka",
+   "Lacombe",
+   "Maskwacis",
+   "Rimbey",
+   "Bentley"
+  ],
+  "accent": "#ca8a04",
+  "dark": "#1a1608"
+ },
+ {
+  "slug": "jks-automotive",
+  "name": "JKS Automotive",
+  "trade": "auto",
+  "phone": "403-704-4511",
+  "city": "Ponoka",
+  "region": "AB",
+  "address": null,
+  "rating": 5.0,
+  "reviews": 14,
+  "tagline": "Local auto repair in Ponoka. Call for a straight answer.",
+  "highlights": [
+   "Rated 5.0 by 14 Google reviewers",
+   "Based in Ponoka",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "Ponoka",
+   "Lacombe",
+   "Maskwacis",
+   "Rimbey",
+   "Bentley"
+  ],
+  "accent": "#2563eb",
+  "dark": "#0f172a"
+ },
+ {
+  "slug": "one-shot-auto",
+  "name": "One Shot Auto Ltd",
+  "trade": "auto",
+  "phone": "403-468-2005",
+  "city": "Claresholm",
+  "region": "AB",
+  "address": "5115 1 St W, Claresholm, AB",
+  "rating": 5.0,
+  "reviews": 38,
+  "tagline": "Local auto repair in Claresholm. Call for a straight answer.",
+  "highlights": [
+   "Rated 5.0 by 38 Google reviewers",
+   "Based in Claresholm",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "Claresholm",
+   "Stavely",
+   "Granum",
+   "Nanton",
+   "Fort Macleod"
+  ],
+  "accent": "#dc2626",
+  "dark": "#1a1012"
+ },
+ {
+  "slug": "buzzs-auto-repair",
+  "name": "Buzz's Auto Repair Ltd",
+  "trade": "auto",
+  "phone": "403-625-3763",
+  "city": "Claresholm",
+  "region": "AB",
+  "address": "14 Saskatchewan Crescent, Claresholm, AB",
+  "rating": 5.0,
+  "reviews": 47,
+  "tagline": "Local auto repair in Claresholm. Call for a straight answer.",
+  "highlights": [
+   "Rated 5.0 by 47 Google reviewers",
+   "Based in Claresholm",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "Claresholm",
+   "Stavely",
+   "Granum",
+   "Nanton",
+   "Fort Macleod"
+  ],
+  "accent": "#16a34a",
+  "dark": "#0c1a10"
+ },
+ {
+  "slug": "kajay-automotive",
+  "name": "KaJay Automotive",
+  "trade": "auto",
+  "phone": "403-627-5545",
+  "city": "Pincher Creek",
+  "region": "AB",
+  "address": "1009 Waterton Ave B, Pincher Creek, AB",
+  "rating": 4.8,
+  "reviews": 128,
+  "tagline": "Local auto repair in Pincher Creek. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.8 by 128 Google reviewers",
+   "Based in Pincher Creek",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "Pincher Creek",
+   "Cowley",
+   "Lundbreck",
+   "Crowsnest Pass",
+   "Twin Butte"
+  ],
+  "accent": "#ea580c",
+  "dark": "#1c1410"
+ },
+ {
+  "slug": "wild-west-automotive",
+  "name": "Wild West Automotive Ltd",
+  "trade": "auto",
+  "phone": "403-627-3353",
+  "city": "Pincher Creek",
+  "region": "AB",
+  "address": "1131 Buffalo St, Pincher Creek, AB",
+  "rating": 4.8,
+  "reviews": 28,
+  "tagline": "Local auto repair in Pincher Creek. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.8 by 28 Google reviewers",
+   "Based in Pincher Creek",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "Pincher Creek",
+   "Cowley",
+   "Lundbreck",
+   "Crowsnest Pass",
+   "Twin Butte"
+  ],
+  "accent": "#0891b2",
+  "dark": "#0b1d22"
+ },
+ {
+  "slug": "armando-russian-repairs",
+  "name": "Armando Russian Repairs Ltd",
+  "trade": "auto",
+  "phone": "403-485-6088",
+  "city": "Vulcan",
+  "region": "AB",
+  "address": "210 1 Ave N, Vulcan, AB",
+  "rating": 4.9,
+  "reviews": 42,
+  "tagline": "Local auto repair in Vulcan. Call for a straight answer.",
+  "highlights": [
+   "Rated 4.9 by 42 Google reviewers",
+   "Based in Vulcan",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "General automotive repair.",
+    "wrench"
+   ],
+   [
+    "Diagnostics",
+    "Find the problem first.",
+    "gauge"
+   ],
+   [
+    "Maintenance",
+    "Routine service.",
+    "car"
+   ],
+   [
+    "Brakes & suspension",
+    "Keep it driving right.",
+    "shield"
+   ]
+  ],
+  "areas": [
+   "Vulcan",
+   "Champion",
+   "Carmangay",
+   "Lomond",
+   "Milo"
+  ],
+  "accent": "#7c3aed",
+  "dark": "#160f24"
+ }
+]
