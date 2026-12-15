@@ -1,0 +1,66 @@
+# Instant demo builds requested from the rep home base (/hub/).
+# Started by netlify/functions/demo-request.mjs. Rep input arrives only through env vars.
+# Optional repo secrets for the "demo ready" email: GMAIL_USER, GMAIL_APP_PASSWORD.
+name: build-demo
+on:
+  workflow_dispatch:
+    inputs:
+      business: { required: true, type: string }
+      phone: { required: true, type: string }
+      town: { required: true, type: string }
+      trade: { required: false, type: string }
+      services: { required: false, type: string }
+      slug: { required: true, type: string }
+      rep: { required: false, type: string }
+      rep_email: { required: false, type: string }
+permissions:
+  contents: write
+concurrency:
+  group: demo-build
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BUSINESS: ${{ inputs.business }}
+      PHONE: ${{ inputs.phone }}
+      TOWN: ${{ inputs.town }}
+      TRADE: ${{ inputs.trade }}
+      SERVICES: ${{ inputs.services }}
+      SLUG: ${{ inputs.slug }}
+      REP: ${{ inputs.rep }}
+      REP_EMAIL: ${{ inputs.rep_email }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the demo page
+        run: |
+          python3 tools/auto_demo.py
+          python3 tools/build_home.py
+      - name: Publish
+        run: |
+          git config user.name MerritonGroup
+          git config user.email 365803862+MerritonGroup@users.noreply.github.com
+          git add -A "$SLUG" tools/leads_auto.json tools/hub_leads.json hub
+          git commit -m "Instant demo: $SLUG (requested by $REP)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+      - name: Wait until it is live
+        run: |
+          for i in $(seq 1 60); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://merriton-previews.netlify.app/$SLUG/")
+            [ "$code" = 200 ] && echo live && exit 0
+            sleep 6
+          done
+          echo "not live after 6 minutes"; exit 1
+      - name: Email the rep
+        if: ${{ inputs.rep_email != '' }}
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: python3 tools/email_rep.py
+      - name: Social preview image
+        continue-on-error: true
+        run: |
+          pip install -q playwright && python3 -m playwright install --with-deps chromium >/dev/null
+          mkdir -p /tmp/og && ln -s "$PWD/$SLUG" "/tmp/og/$SLUG" && python3 tools/og.py /tmp/og
+          git add "$SLUG/og.png" && git commit -m "og image: $SLUG" && for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

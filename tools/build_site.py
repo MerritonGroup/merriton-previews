@@ -20,6 +20,9 @@ TRADE = {
     "hvac": dict(label="heating & air", cta="Request service", opts=["Repair", "New system quote", "Maintenance"]),
     "auto": dict(label="auto repair", cta="Book an appointment", opts=["Repair or diagnosis", "Maintenance", "Something else"]),
     "roofing": dict(label="roofing & exteriors", cta="Request an estimate", opts=["Roof repair", "Replacement estimate", "Storm damage"]),
+    "electrical": dict(label="electrical", cta="Request service", opts=["Repair or troubleshooting", "New install quote", "Something else"]),
+    "landscaping": dict(label="landscaping", cta="Request a quote", opts=["Yard project quote", "Maintenance", "Something else"]),
+    "general": dict(label="services", cta="Request service", opts=["Repair or service call", "Quote for a project", "Something else"]),
 }
 ICON = {  # simple stroke icons, 24x24
     "wrench": "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z",
@@ -58,7 +61,7 @@ def build(L, live=False, client_email=""):
     why = "".join(f'<li>{svg("check","ck")}<span>{e(h)}</span></li>' for h in hl)
     opts = "".join(f"<option>{e(o)}</option>" for o in t["opts"])
     faq = [
-        ("What areas do you serve?", f"We're based in {L['city']} and work across " + ", ".join(L["areas"][1:4]) + " and nearby."),
+        ("What areas do you serve?", (f"We're based in {L['city']} and work across " + ", ".join(L["areas"][1:4]) + " and nearby.") if len(L["areas"]) > 1 else f"We're based in {L['city']} and serve the surrounding area."),
         (f"How do I {'book' if L['trade']=='auto' else 'get started'}?", f"Call us at {L['phone']}, or send a request with the form above and we'll get back to you."),
         ("Do you work with businesses too?" if L["trade"] != "auto" else "Do you work on all makes?",
          "Give us a call and tell us what you need. We'll let you know right away if it's something we handle."),

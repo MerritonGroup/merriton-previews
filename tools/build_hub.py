@@ -87,3 +87,7 @@ if(v)setMe(v);
 (ROOT/"rep").mkdir(exist_ok=True)
 (ROOT/"rep/index.html").write_text(page)
 print(f"hub built: {len(leads)} leads, {len(reps)} reps")
+
+# Keep the private home base (/hub/) in step with the same lead and rep files.
+import runpy
+runpy.run_path(str(ROOT / "tools/build_home.py"), run_name="__main__")
