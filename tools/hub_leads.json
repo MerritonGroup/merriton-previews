@@ -1,24 +1,186 @@
 [
- {"name":"Max Auto Service","city":"Medicine Hat","phone":"403-526-8655","slug":"max-auto-service","stage":"Demo ready","rep":""},
- {"name":"Badlands Exteriors","city":"Medicine Hat","phone":"403-977-3909","slug":"badlands-exteriors","stage":"Demo ready","rep":""},
- {"name":"MTON Roofing Ltd","city":"Medicine Hat","phone":"403-928-5368","slug":"mton-roofing","stage":"Demo ready","rep":""},
- {"name":"Warren Appell Plumbing","city":"Medicine Hat","phone":"403-977-1997","slug":"warren-appell-plumbing","stage":"Demo ready","rep":""},
- {"name":"North Hill Services","city":"Medicine Hat","phone":"403-528-8405","slug":"north-hill-services","stage":"Demo ready","rep":""},
- {"name":"Sperling Plumbing and Gas Fitting","city":"Medicine Hat","phone":"403-952-8489","slug":"sperling-plumbing","stage":"Demo ready","rep":""},
- {"name":"Cloud 9 Plumbing","city":"Medicine Hat","phone":"403-458-2396","slug":"cloud-9-plumbing","stage":"Demo ready","rep":""},
- {"name":"JMR - Jay's Mechanical Repairs","city":"Strathmore","phone":"403-324-8241","slug":"jmr-mechanical","stage":"Demo ready","rep":""},
- {"name":"Impact Performance & Auto Services","city":"Strathmore","phone":"403-902-2239","slug":"impact-performance-auto","stage":"Demo ready","rep":""},
- {"name":"Weir Auto Solutions","city":"Strathmore","phone":"403-934-4110","slug":"weir-auto-solutions","stage":"Demo ready","rep":""},
- {"name":"Newell Flow Plumbing & Heating","city":"Brooks","phone":"403-427-7374","slug":"newell-flow-plumbing","stage":"Demo ready","rep":""},
- {"name":"A To Z Plumbing & Heating","city":"Brooks","phone":"403-362-2734","slug":"a-to-z-plumbing","stage":"Demo ready","rep":""},
- {"name":"Reids Plumbing & Heating Ltd","city":"Brooks","phone":"403-501-1519","slug":"reids-plumbing","stage":"Demo ready","rep":""},
- {"name":"Star Tech Automotive Ltd","city":"Brooks","phone":"403-501-3837","slug":"star-tech-automotive","stage":"Demo ready","rep":""},
- {"name":"Advance Automotive Ltd","city":"Brooks","phone":"403-362-6811","slug":"advance-automotive","stage":"Demo ready","rep":""},
- {"name":"Badlands Roofing Ltd","city":"Brooks","phone":"403-793-0385","slug":"badlands-roofing","stage":"Demo ready","rep":""},
- {"name":"TLC Auto Service & Repair Ltd","city":"Lethbridge","phone":"403-327-5993","slug":"tlc-auto-service","stage":"Demo ready","rep":""},
- {"name":"Carlson Automotive","city":"Lethbridge","phone":"403-320-2232","slug":"carlson-automotive","stage":"Demo ready","rep":""},
- {"name":"CongoGenix Roofing","city":"Lethbridge","phone":"403-942-2951","slug":"congogenix-roofing","stage":"Demo ready","rep":""},
- {"name":"Cruisin' Auto Repair","city":"Red Deer","phone":"403-346-5059","slug":"cruisin-auto-repair","stage":"Demo ready","rep":""},
- {"name":"Robson Automotive Ltd","city":"Red Deer","phone":"403-340-8458","slug":"robson-automotive","stage":"Demo ready","rep":""},
- {"name":"Boss Roofing and Contracting","city":"Red Deer","phone":"587-877-2877","slug":"boss-roofing","stage":"Demo ready","rep":""}
+ {
+  "name": "Max Auto Service",
+  "city": "Medicine Hat",
+  "phone": "403-526-8655",
+  "slug": "max-auto-service",
+  "stage": "Demo ready",
+  "rep": ""
+ },
+ {
+  "name": "Badlands Exteriors",
+  "city": "Medicine Hat",
+  "phone": "403-977-3909",
+  "slug": "badlands-exteriors",
+  "stage": "Demo ready",
+  "rep": ""
+ },
+ {
+  "name": "MTON Roofing Ltd",
+  "city": "Medicine Hat",
+  "phone": "403-928-5368",
+  "slug": "mton-roofing",
+  "stage": "Demo ready",
+  "rep": ""
+ },
+ {
+  "name": "Warren Appell Plumbing",
+  "city": "Medicine Hat",
+  "phone": "403-977-1997",
+  "slug": "warren-appell-plumbing",
+  "stage": "Demo ready",
+  "rep": ""
+ },
+ {
+  "name": "North Hill Services",
+  "city": "Medicine Hat",
+  "phone": "403-528-8405",
+  "slug": "north-hill-services",
+  "stage": "Demo ready",
+  "rep": ""
+ },
+ {
+  "name": "Sperling Plumbing and Gas Fitting",
+  "city": "Medicine Hat",
+  "phone": "403-952-8489",
+  "slug": "sperling-plumbing",
+  "stage": "Demo ready",
+  "rep": ""
+ },
+ {
+  "name": "Cloud 9 Plumbing",
+  "city": "Medicine Hat",
+  "phone": "403-458-2396",
+  "slug": "cloud-9-plumbing",
+  "stage": "Demo ready",
+  "rep": ""
+ },
+ {
+  "name": "JMR - Jay's Mechanical Repairs",
+  "city": "Strathmore",
+  "phone": "403-324-8241",
+  "slug": "jmr-mechanical",
+  "stage": "Demo ready",
+  "rep": ""
+ },
+ {
+  "name": "Impact Performance & Auto Services",
+  "city": "Strathmore",
+  "phone": "403-902-2239",
+  "slug": "impact-performance-auto",
+  "stage": "Demo ready",
+  "rep": ""
+ },
+ {
+  "name": "Weir Auto Solutions",
+  "city": "Strathmore",
+  "phone": "403-934-4110",
+  "slug": "weir-auto-solutions",
+  "stage": "Demo ready",
+  "rep": ""
+ },
+ {
+  "name": "Newell Flow Plumbing & Heating",
+  "city": "Brooks",
+  "phone": "403-427-7374",
+  "slug": "newell-flow-plumbing",
+  "stage": "Demo ready",
+  "rep": ""
+ },
+ {
+  "name": "A To Z Plumbing & Heating",
+  "city": "Brooks",
+  "phone": "403-362-2734",
+  "slug": "a-to-z-plumbing",
+  "stage": "Demo ready",
+  "rep": ""
+ },
+ {
+  "name": "Reids Plumbing & Heating Ltd",
+  "city": "Brooks",
+  "phone": "403-501-1519",
+  "slug": "reids-plumbing",
+  "stage": "Demo ready",
+  "rep": ""
+ },
+ {
+  "name": "Star Tech Automotive Ltd",
+  "city": "Brooks",
+  "phone": "403-501-3837",
+  "slug": "star-tech-automotive",
+  "stage": "Demo ready",
+  "rep": ""
+ },
+ {
+  "name": "Advance Automotive Ltd",
+  "city": "Brooks",
+  "phone": "403-362-6811",
+  "slug": "advance-automotive",
+  "stage": "Demo ready",
+  "rep": ""
+ },
+ {
+  "name": "Badlands Roofing Ltd",
+  "city": "Brooks",
+  "phone": "403-793-0385",
+  "slug": "badlands-roofing",
+  "stage": "Demo ready",
+  "rep": ""
+ },
+ {
+  "name": "TLC Auto Service & Repair Ltd",
+  "city": "Lethbridge",
+  "phone": "403-327-5993",
+  "slug": "tlc-auto-service",
+  "stage": "Demo ready",
+  "rep": ""
+ },
+ {
+  "name": "Carlson Automotive",
+  "city": "Lethbridge",
+  "phone": "403-320-2232",
+  "slug": "carlson-automotive",
+  "stage": "Demo ready",
+  "rep": ""
+ },
+ {
+  "name": "CongoGenix Roofing",
+  "city": "Lethbridge",
+  "phone": "403-942-2951",
+  "slug": "congogenix-roofing",
+  "stage": "Demo ready",
+  "rep": ""
+ },
+ {
+  "name": "Cruisin' Auto Repair",
+  "city": "Red Deer",
+  "phone": "403-346-5059",
+  "slug": "cruisin-auto-repair",
+  "stage": "Demo ready",
+  "rep": ""
+ },
+ {
+  "name": "Robson Automotive Ltd",
+  "city": "Red Deer",
+  "phone": "403-340-8458",
+  "slug": "robson-automotive",
+  "stage": "Demo ready",
+  "rep": ""
+ },
+ {
+  "name": "Boss Roofing and Contracting",
+  "city": "Red Deer",
+  "phone": "587-877-2877",
+  "slug": "boss-roofing",
+  "stage": "Demo ready",
+  "rep": ""
+ },
+ {
+  "name": "Merriton Test Plumbing",
+  "city": "Medicine Hat",
+  "phone": "587-366-0999",
+  "slug": "merriton-test-plumbing",
+  "stage": "Demo ready",
+  "rep": "Dreydon"
+ }
 ]

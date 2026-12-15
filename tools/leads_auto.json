@@ -1,0 +1,47 @@
+[
+ {
+  "slug": "merriton-test-plumbing",
+  "name": "Merriton Test Plumbing",
+  "trade": "plumbing",
+  "phone": "587-366-0999",
+  "city": "Medicine Hat",
+  "region": "AB",
+  "tagline": "Local plumbing & heating in Medicine Hat. Call for a straight answer.",
+  "highlights": [
+   "Based in Medicine Hat",
+   "Locally owned",
+   "Easy to reach: call or send a request"
+  ],
+  "services": [
+   [
+    "Repairs",
+    "Leaks, clogs, fixtures and pipes.",
+    "wrench"
+   ],
+   [
+    "Water heaters",
+    "Repair and replacement.",
+    "flame"
+   ],
+   [
+    "Drains",
+    "Clearing and camera checks.",
+    "drop"
+   ],
+   [
+    "Renovations",
+    "Kitchens, baths and basements.",
+    "home"
+   ]
+  ],
+  "areas": [
+   "Medicine Hat",
+   "Redcliff",
+   "Dunmore",
+   "Desert Blume",
+   "Seven Persons"
+  ],
+  "accent": "#0284c7",
+  "dark": "#0b1724"
+ }
+]
