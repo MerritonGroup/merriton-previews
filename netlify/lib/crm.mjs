@@ -11,6 +11,12 @@ export const LOW_WATER = 10;       // "running low" = fewer than this many uncal
 
 // ---------- auth (same cookie as netlify/edge-functions/hub-gate.js) ----------
 let REPS = null; // set by loadReps() at the start of each request
+let PAUSED = new Set(); // reps who log in but get no leads yet (head office toggles this on the Team tab)
+export async function loadPaused(crmStore) {
+  try { PAUSED = new Set(((await crmStore.get("paused-reps", { type: "json", consistency: "strong" })) || []).map((n) => n.toLowerCase())); } catch { PAUSED = new Set(); }
+  return PAUSED;
+}
+export const isPaused = (name) => PAUSED.has(String(name).toLowerCase());
 /** Everyone who can log in: REP_PINS (env) plus reps added when they sign the agreement (Blobs store "hub-reps"). REP_PINS wins. */
 export async function loadReps(repStore) {
   let env = {};
@@ -55,7 +61,7 @@ export function hasAdminKey(req) {
 /** Reps who get leads: everyone in REP_PINS except admins (unless an admin also has "rep": true) and inactive ones. */
 export function activeReps() {
   return Object.entries(reps()).filter(([n, r]) => (r.rep !== false && !isAdmin(n, r)) || r.rep === true)
-    .filter(([, r]) => r.active !== false).map(([name, r]) => ({ name, quota: Number(r.quota) || WEEKLY_QUOTA }));
+    .filter(([n, r]) => r.active !== false && !isPaused(n)).map(([name, r]) => ({ name, quota: Number(r.quota) || WEEKLY_QUOTA }));
 }
 
 // ---------- helpers ----------

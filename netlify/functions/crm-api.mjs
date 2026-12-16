@@ -15,6 +15,7 @@ export default async (req) => {
   if (!who) return json({ error: "Please log in again." }, 401);
   const body = req.method === "POST" ? await req.json().catch(() => ({})) : {};
   const st = store();
+  await C.loadPaused(st);
 
   try {
     // Load my leads. Tops up everyone's weekly allocation first, so new reps and new leads flow straight away.
@@ -24,7 +25,8 @@ export default async (req) => {
         return Object.values(g).some((n) => n > 0) ? g : { ...g, __skip: true };
       });
       const requests = who.admin ? (await st.get("requests", { type: "json", consistency: "strong" })) || [] : undefined;
-      return json({ me: who, leads: C.view(leads, who), team: who.admin ? C.teamStats(leads, C.activeReps()) : undefined, requests,
+      const allReps = Object.entries(C.reps()).filter(([n, r]) => !C.isAdmin(n, r) && r.active !== false).map(([n]) => ({ name: n, quota: C.WEEKLY_QUOTA }));
+      return json({ me: who, leads: C.view(leads, who), team: who.admin ? C.teamStats(leads, allReps).map((t) => ({ ...t, paused: C.isPaused(t.rep) })) : undefined, requests,
         reps: who.admin ? C.activeReps().map((r) => r.name) : undefined, assignedNow: out, week: C.weekKey() });
     }
     // Log a call or edit a lead.
@@ -65,6 +67,25 @@ export default async (req) => {
       return json(out);
     }
     if (!who.admin) return json({ error: "Head office only." }, 403);
+    // Pause a rep (keeps their login, hands their untouched leads back, gives them none) or switch them back on.
+    if (route === "rep-pause") {
+      const name = Object.keys(C.reps()).find((k) => k.toLowerCase() === C.clean(body.name, 80).toLowerCase());
+      if (!name) return json({ error: "No rep by that name." }, 404);
+      const list = ((await st.get("paused-reps", { type: "json", consistency: "strong" })) || []).filter((n) => n.toLowerCase() !== name.toLowerCase());
+      if (body.paused !== false) list.push(name);
+      await st.setJSON("paused-reps", list);
+      await C.loadPaused(st);
+      let freed = 0, given = 0;
+      if (body.paused !== false) {
+        await C.mutate(st, (leads) => { for (const l of leads) if (l.rep === name && (l.stage === "New" || body.all)) {
+          l.rep = ""; l.assignedAt = ""; l.assignedWeek = ""; l.updated = new Date().toISOString();
+          l.history.unshift({ at: l.updated, by: who.name, type: "edit", note: `Unassigned from ${name} (rep paused)` }); freed++; } });
+      } else {
+        const { out } = await C.mutate(st, (leads) => C.assign(leads, C.activeReps()));
+        given = out[name] || 0;
+      }
+      return json({ name, paused: body.paused !== false, freed, given, pausedReps: list });
+    }
     if (route === "assign") {
       const { out } = await C.mutate(st, (leads) => C.assign(leads, C.activeReps()));
       if (Object.values(out).some((n) => n > 0)) await st.setJSON("requests", []);

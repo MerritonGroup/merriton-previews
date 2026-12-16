@@ -4,6 +4,7 @@ import * as C from "../lib/crm.mjs";
 
 export default async () => {
   await C.loadReps(getStore({ name: "hub-reps", consistency: "strong" }));
+  await C.loadPaused(getStore({ name: "crm", consistency: "strong" }));
   const { out } = await C.mutate(getStore({ name: "crm", consistency: "strong" }), (leads) => C.assign(leads, C.activeReps()));
   console.log("weekly assignment", JSON.stringify(out));
 };

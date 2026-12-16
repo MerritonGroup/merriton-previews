@@ -256,7 +256,8 @@ function renderMe(){
 }
 function renderTeam(){
   if(!TEAM)return;
-  $("#teamTbl").innerHTML="<tr><th>Rep</th><th>This week</th><th>Not called</th><th>Open</th><th>Appts</th><th>Won</th><th>Calls</th><th>Avg value</th></tr>"+TEAM.map(r=>`<tr><td><b>${esc(r.rep)}</b></td><td>${r.thisWeek} / ${r.quota}</td><td>${r.uncalled}</td><td>${r.open}</td><td>${r.appointments}</td><td>${r.won}</td><td>${r.calls}</td><td>${r.value}</td></tr>`).join("");
+  $("#teamTbl").innerHTML="<tr><th>Rep</th><th>Leads</th><th>This week</th><th>Not called</th><th>Open</th><th>Appts</th><th>Won</th><th>Calls</th><th>Avg value</th></tr>"+TEAM.map(r=>`<tr><td><b>${esc(r.rep)}</b>${r.paused?' <span class="stg" data-s="Lost">Paused</span>':""}</td><td><button class="btn ghost" style="padding:6px 10px;font-size:12px" data-pause="${esc(r.rep)}" data-p="${r.paused?"0":"1"}">${r.paused?"Start leads":"Pause leads"}</button></td><td>${r.thisWeek} / ${r.quota}</td><td>${r.uncalled}</td><td>${r.open}</td><td>${r.appointments}</td><td>${r.won}</td><td>${r.calls}</td><td>${r.value}</td></tr>`).join("");
+  $$("[data-pause]").forEach(b=>b.onclick=async()=>{const p=b.dataset.p==="1";try{const d=await api("/rep-pause",{name:b.dataset.pause,paused:p});toast(p?`${d.name} paused, ${d.freed} leads back in the pool`:`${d.name} switched on, ${d.given} leads handed out`);await refresh()}catch(e){toast(e.message)}});
   const pool=LEADS.filter(l=>!l.rep&&l.stage==="New"&&!l.paused), paused=LEADS.filter(l=>l.paused).length;
   const asks=(REQS||[]).map(r=>`${r.rep} (${fmtT(r.at)})`).join(", ");
   $("#poolTxt").innerHTML=`${pool.length} unassigned new leads waiting${paused?`, ${paused} paused (US leads, not handed out)`:""}. ${LEADS.length} leads in total.`+(asks?`<br><b>Asked for more leads:</b> ${esc(asks)}`:"");
