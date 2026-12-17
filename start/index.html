@@ -6,28 +6,28 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f5f5f4;color:#1f2937;line-height:1.55}
-.top{background:#0f172a;color:#fff;padding:36px 20px 28px;text-align:center}
+.top{background:radial-gradient(70% 120% at 100% 0%,rgba(251,191,36,.16),transparent 60%),radial-gradient(120% 140% at 0% 0%,#1c2740 0%,#0b1220 60%);color:#fff;padding:36px 20px 40px;text-align:center}
 .top h1{font-size:clamp(26px,5vw,36px);letter-spacing:-.02em}
 .top p{opacity:.8;margin-top:6px}
 .steps{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px;font-size:13px}
 .steps span{background:rgba(255,255,255,.1);padding:5px 12px;border-radius:999px}
-.steps .on{background:#38bdf8;color:#0f172a;font-weight:700}
-form{max-width:680px;margin:-12px auto 40px;background:#fff;border-radius:18px;padding:28px;box-shadow:0 20px 50px -25px rgba(0,0,0,.3);display:grid;gap:18px}
+.steps .on{background:#fbbf24;color:#0b1220;font-weight:700}
+form{max-width:680px;margin:-20px auto 40px;background:#fff;border-radius:18px;padding:28px;box-shadow:0 20px 50px -25px rgba(0,0,0,.3);display:grid;gap:18px}
 fieldset{border:0;display:grid;gap:14px}
 legend{font-weight:800;font-size:18px;margin-bottom:6px}
 label{display:grid;gap:6px;font-weight:600;font-size:14px}
 .hint{font-weight:400;color:#6b7280;font-size:13px}
 input,textarea,select{width:100%;padding:12px 14px;border:1px solid #d6d3d1;border-radius:10px;font:inherit}
-input:focus,textarea:focus,select:focus{outline:2px solid #0ea5e9;border-color:transparent}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input:focus,textarea:focus,select:focus{outline:2px solid #f59e0b;border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
 .check input{width:auto;margin-top:4px}
-button{background:#0ea5e9;color:#fff;border:0;padding:16px;border-radius:12px;font-weight:800;font-size:17px;cursor:pointer}
+button{background:#fbbf24;color:#0b1220;border:0;padding:16px;border-radius:12px;font-weight:800;font-size:17px;cursor:pointer}
 hr{border:0;border-top:1px solid #e7e5e4}
 @media(max-width:600px){.two{grid-template-columns:1fr}form{padding:20px;border-radius:0;margin-top:0}}
 </style><link rel="icon" href="/brand/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/brand/merriton-mark.svg"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"></head><body>
 <div class="top"><img src="/brand/merriton-logo-white.svg" alt="Merriton Digital Group" style="display:block;height:40px;width:auto;margin:0 auto 20px"><h1>Let's get your website live</h1><p>About 5 minutes. Skip anything you're unsure of and we'll ask.</p>
-<div class="steps"><span>1. Preview</span><span>2. Payment</span><span class="on">3. Your details</span><span>4. Live in 3 days</span></div></div>
+<div class="steps"><span>1. Preview</span><span>2. Payment</span><span class="on">3. Your details</span><span>4. Live in about a week</span></div></div>
 
 <form name="client-intake" method="POST" data-netlify="true" netlify-honeypot="company_website" enctype="multipart/form-data" action="/start/thanks/">
 <input type="hidden" name="form-name" value="client-intake">
