@@ -29,3 +29,24 @@ Env var changes need a new deploy before functions see them.
 - Export everything: GET /hub/api/crm/export with the same header.
 - Pause a rep (login kept, no leads; their New leads go back to the pool): Team tab button, or POST /hub/api/crm/rep-pause `{"name","paused":true|false}`.
 - Switch a signed-up rep off/on: POST /hub/api/crm/rep-active `{"name","active":false}` (head office). Their uncalled leads go back to the pool.
+
+## Owner deck (Austin and Cam only)
+
+Head office logins (anyone in `HUB_ADMINS`, or a hub-reps entry with `admin: true`) see two extra tabs. Reps never get them:
+the edge gate returns 404 for `/hub/owner.js` to non-admins, and the `owner`, `lead/<id>/paid` and `spiffs` API routes return 403.
+Rep API responses strip the payment record and only say when a lead was paid (`paidAt`).
+
+- **Team:** this month's paid closes and money collected, a rep leaderboard (revenue, wins, close rate, calls, bonus progress),
+  the bonus program editor and lead distribution (pause or start a rep, share out leads).
+- **Revenue:** all-time and monthly money collected, commission, Stripe fees, bonuses and net to Merriton, sales still waiting on
+  payment, and every payment received.
+
+**Payments are marked by hand.** Open a won lead and use "Mark payment received" once the money shows in Stripe. Only marked
+payments count toward revenue and bonuses. There is no Stripe sync yet.
+
+### Bonus program (spiffs)
+
+Stored in the `crm` Blobs store, key `spiffs`. Off by default: reps see nothing until an owner ticks "Show the bonus tracker to reps"
+and saves. Tiers count paid closes in a calendar month (Alberta time) and each tier pays once, on top of the 25% commission.
+Default proposal: 10 closes +$200, 20 closes +$300 more, 30 closes +$400 more ($900 total at 30). The editor shows what each tier
+costs as a share of net, assuming Standard sales. Bonuses are not paid automatically: head office pays them with commission.
