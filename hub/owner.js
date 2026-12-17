@@ -1,0 +1,143 @@
+// Owner deck: served only to head office (see netlify/edge-functions/hub-gate.js).
+(function () {
+  let H, R = null, busy = false, showAll = false;
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const NET_PER_SALE = 900 * 0.75 - (900 * 0.029 + 0.3); // Standard sale after 25% commission and Stripe fees
+  const mon = (m) => new Date(m + "-15").toLocaleDateString([], { month: "short" });
+  const monLong = (m) => new Date(m + "-15").toLocaleDateString([], { month: "long", year: "numeric" });
+
+  function shell() {
+    $("#ownerPanels").innerHTML = `
+<section class="panel" id="team-p">
+ <span class="own-badge">Owners only</span>
+ <div class="kpis" id="tKpis"></div>
+ <div class="card"><h2>Rep leaderboard</h2><p class="sub">Ranked by revenue collected, then wins, appointments and calls. Close rate is wins out of leads they've reached.</p>
+  <div class="wrap"><table class="tbl" id="lbTbl"></table></div></div>
+ <div class="card"><h2>Bonus program</h2><p class="sub">Monthly spiffs for paid closes: each tier pays once a month, on top of the 25% commission. Only sales marked as paid count. Reps see their progress only when it's switched on.</p>
+  <label class="switch" style="margin-bottom:14px"><input type="checkbox" id="spOn"> Show the bonus tracker to reps</label>
+  <div class="tiers" id="spTiers"></div>
+  <div class="btnrow" style="margin-top:10px"><button class="btn ghost sm" id="spAdd" type="button">Add tier</button><button class="btn call" id="spSave" type="button">Save bonus program</button></div>
+  <div id="spCost" style="margin-top:14px"></div></div>
+ <div class="card"><h2>Lead distribution</h2><p class="sub">Leads go out best value first, evenly by count and value. Each active rep is topped up to 100 a week, every Monday at 6 a.m. and whenever new leads come in.</p>
+  <div class="wrap"><table class="tbl" id="teamTbl"></table></div>
+  <div class="btnrow" style="margin-top:14px"><button class="btn ghost" id="assignBtn" type="button">Share out unassigned leads now</button></div>
+  <p class="sub" id="poolTxt" style="margin-top:10px"></p></div>
+</section>
+<section class="panel" id="revenue-p">
+ <span class="own-badge">Owners only</span>
+ <div class="kpis" id="rKpis"></div>
+ <div class="card"><h2>Collected by month</h2><p class="sub">Payments marked as received. Net is after rep commission, Stripe fees and bonuses.</p><div class="bars" id="rBars"></div>
+  <div class="wrap" style="margin-top:16px"><table class="tbl" id="rMonths"></table></div></div>
+ <div class="card"><h2>Waiting on payment</h2><p class="sub">Closed, but no payment marked yet. Open one to mark it paid once it shows in Stripe.</p><div id="rWait"></div></div>
+ <div class="card"><h2>Payments received</h2><div class="wrap"><table class="tbl" id="rPaid"></table></div></div>
+</section>`;
+    $("#assignBtn").onclick = async () => {
+      try { const d = await H.api("/assign", {}); const n = Object.values(d.assigned || {}).reduce((a, b) => a + b, 0);
+        H.toast(n ? `${n} leads shared out` : "Everyone is at quota, paused, or no leads are waiting"); await H.refresh(); } catch (e) { H.toast(e.message); }
+    };
+    $("#spAdd").onclick = () => { const t = readTiers(); const last = t[t.length - 1] || { closes: 0, bonus: 200 }; t.push({ closes: last.closes + 10, bonus: last.bonus + 100 }); drawTiers(t); };
+    $("#spSave").onclick = saveSpiffs;
+  }
+
+  async function load() {
+    if (busy) return; busy = true;
+    try { R = await H.api("/owner"); } catch (e) { H.toast(e.message); } finally { busy = false; }
+    render();
+  }
+
+  function render() {
+    if (!$("#team-p")) return;
+    const { TEAM, LEADS, REQS } = H.state(), money = H.money, esc = H.esc;
+    // distribution
+    if (TEAM) {
+      $("#teamTbl").innerHTML = "<tr><th>Rep</th><th></th><th class='num'>This week</th><th class='num'>Not called</th><th class='num'>Open</th><th class='num'>Avg value</th></tr>" +
+        TEAM.map((r) => `<tr><td><b>${esc(r.rep)}</b>${r.paused ? ' <span class="stg off">Paused</span>' : ""}</td><td><button class="btn ghost sm" data-pause="${esc(r.rep)}" data-p="${r.paused ? 0 : 1}">${r.paused ? "Start leads" : "Pause leads"}</button></td><td class="num">${r.thisWeek} / ${r.quota}</td><td class="num">${r.uncalled}</td><td class="num">${r.open}</td><td class="num">${r.value}</td></tr>`).join("");
+      $$("[data-pause]").forEach((b) => b.onclick = async () => { const p = b.dataset.p === "1";
+        try { const d = await H.api("/rep-pause", { name: b.dataset.pause, paused: p }); H.toast(p ? `${d.name} paused, ${d.freed} leads back in the pool` : `${d.name} switched on, ${d.given} leads handed out`); await H.refresh(); } catch (e) { H.toast(e.message); } });
+      const pool = LEADS.filter((l) => !l.rep && l.stage === "New" && !l.paused).length, us = LEADS.filter((l) => l.paused).length;
+      const asks = (REQS || []).map((r) => `${r.rep} (${H.fmtT(r.at)})`).join(", ");
+      $("#poolTxt").innerHTML = `${pool} unassigned leads waiting${us ? `, ${us} US leads paused` : ""}. ${LEADS.length} leads in total.` + (asks ? `<br><b>Asked for more leads:</b> ${esc(asks)}` : "");
+    }
+    if (!R) { $("#tKpis").innerHTML = $("#rKpis").innerHTML = '<p class="load">Loading…</p>'; return; }
+    const cur = R.monthly[R.monthly.length - 1];
+    const callsWk = R.reps.reduce((a, r) => a + r.callsWeek, 0), appts = R.reps.reduce((a, r) => a + r.appointments, 0);
+    $("#tKpis").innerHTML = kpi("Paid closes", cur.sales, monLong(cur.month), 1) + kpi("Collected", money(cur.gross), "this month") + kpi("Calls", callsWk, "last 7 days") + kpi("Appointments", appts, "all time");
+    // leaderboard
+    $("#lbTbl").innerHTML = "<tr><th>#</th><th>Rep</th><th class='num'>Calls 7d</th><th class='num'>Appts</th><th class='num'>Won</th><th class='num'>Close rate</th><th class='num'>Paid</th><th class='num'>Revenue</th><th>Bonus this month</th></tr>" +
+      (R.reps.length ? R.reps.map((r, i) => {
+        const t = R.spiffs.tiers, nx = r.nextSpiff, goal = nx ? nx.closes : (t[t.length - 1] || {}).closes || 1;
+        const pct = Math.min(100, Math.round((r.paidThisMonth / goal) * 100));
+        return `<tr><td><span class="rank ${i === 0 && r.revenue > 0 ? "r1" : ""}">${i + 1}</span></td><td><b>${esc(r.rep)}</b><br><small style="color:var(--mut)">${r.leads} leads · ${r.uncalled} not called</small></td>
+        <td class="num">${r.callsWeek}</td><td class="num">${r.appointments}</td><td class="num">${r.won}</td><td class="num">${r.reached ? r.closeRate + "%" : "–"}</td><td class="num">${r.paidCloses}</td><td class="num">${money(r.revenue)}</td>
+        <td><small>${r.paidThisMonth} paid${r.spiffThisMonth ? ` · <b style="color:var(--amb)">${money(r.spiffThisMonth)} earned</b>` : ""}${nx ? ` · ${nx.toGo} to +${money(nx.bonus)}` : ""}</small><div class="prog"><i style="width:${pct}%"></i></div></td></tr>`;
+      }).join("") : `<tr><td colspan="9" class="empty">No active reps yet.</td></tr>`);
+    // bonus program
+    if (!$("#spTiers").dataset.drawn) { $("#spOn").checked = !!R.spiffs.enabled; drawTiers(R.spiffs.tiers); $("#spTiers").dataset.drawn = 1; }
+    // revenue
+    $("#rKpis").innerHTML = kpi("Collected all time", money(R.all.gross), `${R.all.sales} paid sales`, 1) + kpi("This month", money(cur.gross), `${cur.sales} sales`) +
+      kpi("Net to Merriton", money(cur.net), "this month, after costs") + kpi("Owed to reps", money(cur.commission + cur.spiffs), "commission + bonuses this month");
+    const max = Math.max(1, ...R.monthly.map((m) => m.gross));
+    $("#rBars").innerHTML = R.monthly.map((m) => `<div class="barrow"><span>${mon(m.month)}</span><div class="track"><div class="fill" style="width:${(m.gross / max) * 100}%"></div></div><span class="v">${money(m.gross)}</span></div>`).join("");
+    $("#rMonths").innerHTML = "<tr><th>Month</th><th class='num'>Sales</th><th class='num'>Collected</th><th class='num'>Commission</th><th class='num'>Stripe fees</th><th class='num'>Bonuses</th><th class='num'>Net</th></tr>" +
+      [...R.monthly].reverse().map((m) => `<tr><td>${monLong(m.month)}</td><td class="num">${m.sales}</td><td class="num">${money(m.gross)}</td><td class="num">${money(m.commission)}</td><td class="num">${money(m.fees)}</td><td class="num">${money(m.spiffs)}</td><td class="num"><b>${money(m.net)}</b></td></tr>`).join("");
+    $("#rWait").innerHTML = R.awaiting.length ? R.awaiting.map((a) => `<div class="row" data-id="${esc(a.id)}"><div class="grow"><h3>${esc(a.name)}</h3><div class="meta">${esc(a.rep || "No rep")}</div></div><span class="stg" data-s="Won">Won</span><button class="btn ghost sm" type="button">Mark paid</button></div>`).join("") : '<p class="empty">Nothing waiting.</p>';
+    $$("#rWait .row").forEach((r) => r.onclick = () => H.openLead(r.dataset.id));
+    $("#rPaid").innerHTML = R.paid.length ? "<tr><th>Date</th><th>Client</th><th>Rep</th><th>Package</th><th class='num'>Amount</th></tr>" +
+      R.paid.slice(0, showAll ? 1e9 : 15).map((p) => `<tr><td>${new Date(p.at).toLocaleDateString([], { month: "short", day: "numeric", year: "2-digit" })}</td><td>${esc(p.name)}</td><td>${esc(p.rep)}</td><td>${esc(p.package || "")}</td><td class="num">${money(p.amount)}</td></tr>`).join("") +
+      (R.paid.length > 15 && !showAll ? `<tr><td colspan="5"><button class="btn ghost sm" type="button" id="rAll">Show all ${R.paid.length} payments</button></td></tr>` : "") : '<tr><td class="empty">No payments marked yet. First one is the hardest.</td></tr>';
+    const all = $("#rAll"); if (all) all.onclick = () => { showAll = true; render(); };
+  }
+  const kpi = (label, val, small, hl) => `<div class="kpi ${hl ? "hl" : ""}"><span>${label}</span><b>${val}</b><small>${small}</small></div>`;
+
+  // ----- bonus tiers -----
+  function drawTiers(t) {
+    $("#spTiers").innerHTML = t.map((x, i) => `<div class="tierrow"><label>Paid closes in a month<input type="number" min="1" data-k="closes" value="${x.closes}"></label><label>Bonus ($)<input type="number" min="0" step="50" data-k="bonus" value="${x.bonus}"></label><div style="font-size:12px;color:var(--mut);padding-bottom:12px" class="tcost"></div><button class="btn ghost sm" data-del="${i}" type="button" style="margin-bottom:6px">Remove</button></div>`).join("");
+    $$("#spTiers input").forEach((inp) => inp.oninput = cost);
+    $$("[data-del]").forEach((b) => b.onclick = () => { const t2 = readTiers(); t2.splice(Number(b.dataset.del), 1); drawTiers(t2); });
+    cost();
+  }
+  function readTiers() { return $$("#spTiers .tierrow").map((r) => ({ closes: Number(r.querySelector("[data-k=closes]").value) || 0, bonus: Number(r.querySelector("[data-k=bonus]").value) || 0 })); }
+  function cost() {
+    const t = readTiers().filter((x) => x.closes > 0).sort((a, b) => a.closes - b.closes);
+    let total = 0;
+    const rows = t.map((x) => { total += x.bonus; const net = x.closes * NET_PER_SALE, pct = (total / net) * 100;
+      return `<tr><td>${x.closes} paid closes</td><td class="num">${H.money(x.closes * 900)}</td><td class="num">${H.money(net)}</td><td class="num">${H.money(total)}</td><td class="num" style="color:${pct > 6 ? "var(--red)" : pct > 4.5 ? "var(--amb)" : "var(--grn)"}">${pct.toFixed(1)}%</td></tr>`; });
+    $("#spCost").innerHTML = t.length ? `<p class="sub" style="margin:0 0 6px">What it costs (Standard $900 sales, net after 25% commission and Stripe fees, about ${H.money(NET_PER_SALE)} a sale):</p>
+      <div class="wrap"><table class="tbl"><tr><th>Rep reaches</th><th class="num">Sales</th><th class="num">Net to us</th><th class="num">Bonus paid</th><th class="num">Share of net</th></tr>${rows.join("")}</table></div>
+      <p class="sub" style="margin:8px 0 0;font-size:12px">Green is under 4.5% of net, amber up to 6%, red above. Premium sales make it cheaper.</p>` : "";
+  }
+  async function saveSpiffs() {
+    try { const d = await H.api("/spiffs", { enabled: $("#spOn").checked, tiers: readTiers() }); H.toast(d.enabled ? "Bonus program saved and shown to reps" : "Bonus program saved (hidden from reps)"); R && (R.spiffs = d); drawTiers(d.tiers); load(); }
+    catch (e) { H.toast(e.message); }
+  }
+
+  // ----- lead page: payment received -----
+  function lead(l) {
+    const box = $("#dOwner"), money = H.money;
+    if (l.paid) {
+      box.innerHTML = `<div class="card" style="border-color:rgba(74,222,128,.35)"><span class="own-badge">Owners only</span><h2>Payment received</h2>
+        <p class="sub" style="margin:6px 0 12px"><b style="color:var(--grn);font-family:var(--mono);font-size:20px">${money(l.paid.amount)}</b> · ${esc2(l.paid.package)} · ${new Date(l.paid.at).toLocaleDateString([], { month: "long", day: "numeric" })} · credited to ${esc2(l.paid.rep || "House")}</p>
+        <button class="btn ghost sm" id="unpay" type="button">Remove payment mark</button></div>`;
+      $("#unpay").onclick = () => pay(l.id, { undo: true });
+      return;
+    }
+    box.innerHTML = `<div class="card"><span class="own-badge">Owners only</span><h2>Mark payment received</h2><p class="sub">Do this once the payment shows in Stripe. It counts toward revenue, commission and the rep's bonus.</p>
+      <form id="payF"><div class="two"><label>Package<select name="package"><option value="Standard">Standard $900</option><option value="Premium">Premium $1,200</option></select></label><label>Amount received<input name="amount" type="number" step="0.01" value="900"></label></div>
+      <label>Date paid<input name="date" type="date" value="${new Date().toLocaleDateString("en-CA", { timeZone: "America/Edmonton" })}"></label><button class="btn call" type="submit">Mark paid</button></form></div>`;
+    const f = $("#payF");
+    f.package.onchange = () => { f.amount.value = f.package.value === "Premium" ? 1200 : 900; };
+    f.onsubmit = (e) => { e.preventDefault(); pay(l.id, { amount: f.amount.value, package: f.package.value, date: f.date.value }); };
+  }
+  const esc2 = (s) => H.esc(s || "");
+  async function pay(id, body) {
+    try { await H.api(`/lead/${id}/paid`, body); H.toast(body.undo ? "Payment mark removed" : "Payment recorded 💰"); await H.refresh(); load(); }
+    catch (e) { H.toast(e.message); }
+  }
+
+  window.OWNER = {
+    init(h) { H = h; shell(); render(); load(); },
+    render() { if (H) render(); },
+    lead(l) { if (H) lead(l); },
+  };
+  // the deck may already be built when this loads
+})();

@@ -4,7 +4,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const tel=p=>"+1"+String(p).replace(/\D/g,"").slice(-10);
 const STAGES=["New","Contacted","Call back","Appointment","Demo sent","Won","Lost","Do not contact"], OPEN=new Set(STAGES.slice(0,5));
 const ICON={phone:'__PHONE__',eye:'__EYE__'};
-let ME={name:""}, LEADS=[], TEAM=null, REPS=[], REQS=[], stageF="Open", cur=null;
+let ME={name:""}, LEADS=[], TEAM=null, REPS=[], REQS=[], SPIFF=null, stageF="Open", cur=null;
 const todayISO=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/Edmonton"});
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2600)}
 function show(tab){$$(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));$$(".panel").forEach(p=>p.classList.toggle("on",p.id===tab+"-p"));scrollTo({top:0,behavior:"smooth"})}
@@ -16,7 +16,7 @@ async function post(form,extra){const fd=new FormData(form);if(extra)for(const[k
 function due(l){if(!l.nextDate||!OPEN.has(l.stage))return"";const t=todayISO();if(l.nextDate<t)return`<span class="over">Overdue ${fmtD(l.nextDate)}</span>`;if(l.nextDate===t)return`<span class="due">Due today</span>`;return`Next ${fmtD(l.nextDate)}`}
 function fmtD(d){if(!d)return"";const x=new Date(d+"T12:00:00");return x.toLocaleDateString([], {month:"short",day:"numeric"})}
 function fmtT(iso){return new Date(iso).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}
-function row(l){return `<div class="row" data-id="${esc(l.id)}"><span class="tier ${l.tier}" title="Lead value ${l.value}/100">${l.tier}</span><div class="grow"><h3>${esc(l.name)}</h3><div class="meta">${esc(l.city)}${l.trade?" · "+esc(l.trade):""}${ME.admin&&l.rep?" · "+esc(l.rep):""} ${due(l)}</div></div><span class="stg" data-s="${esc(l.stage)}">${esc(l.stage)}</span><a class="btn call" href="tel:${tel(l.phone)}" onclick="event.stopPropagation()">${ICON.phone}</a></div>`}
+function row(l){return `<div class="row" data-id="${esc(l.id)}"><span class="tier ${l.tier}" title="Lead value ${l.value}/100">${l.tier}</span><div class="grow"><h3>${esc(l.name)}</h3><div class="meta">${esc(l.city)}${l.trade?" · "+esc(l.trade):""}${ME.admin&&l.rep?" · "+esc(l.rep):""} ${due(l)}</div></div>${l.paid||l.paidAt?'<span class="stg paid">Paid</span>':`<span class="stg" data-s="${esc(l.stage)}">${esc(l.stage)}</span>`}<a class="btn call" href="tel:${tel(l.phone)}" onclick="event.stopPropagation()">${ICON.phone}</a></div>`}
 function bindRows(root){root.querySelectorAll(".row").forEach(r=>r.onclick=()=>openLead(r.dataset.id))}
 function mine(){return ME.admin?LEADS:LEADS.filter(l=>l.rep===ME.name)}
 function renderToday(){
@@ -54,19 +54,30 @@ function renderMe(){
   $("#pay").innerHTML=L?[["Standard","$900",L.standard],["Premium","$1,200",L.premium]].map(([n,p,u])=>`<div class="payrow"><div><b>${n} ${p}</b><span>Your personal checkout link</span></div><button class="btn ghost" data-copy="${esc(u)}">Copy</button></div>`).join(""):'<p class="empty">Your links are being set up. Ask head office.</p>';
   $$("[data-copy]").forEach(b=>b.onclick=()=>copy(b.dataset.copy));
 }
-function renderTeam(){
-  if(!TEAM)return;
-  $("#teamTbl").innerHTML="<tr><th>Rep</th><th>Leads</th><th>This week</th><th>Not called</th><th>Open</th><th>Appts</th><th>Won</th><th>Calls</th><th>Avg value</th></tr>"+TEAM.map(r=>`<tr><td><b>${esc(r.rep)}</b>${r.paused?' <span class="stg" data-s="Lost">Paused</span>':""}</td><td><button class="btn ghost" style="padding:6px 10px;font-size:12px" data-pause="${esc(r.rep)}" data-p="${r.paused?"0":"1"}">${r.paused?"Start leads":"Pause leads"}</button></td><td>${r.thisWeek} / ${r.quota}</td><td>${r.uncalled}</td><td>${r.open}</td><td>${r.appointments}</td><td>${r.won}</td><td>${r.calls}</td><td>${r.value}</td></tr>`).join("");
-  $$("[data-pause]").forEach(b=>b.onclick=async()=>{const p=b.dataset.p==="1";try{const d=await api("/rep-pause",{name:b.dataset.pause,paused:p});toast(p?`${d.name} paused, ${d.freed} leads back in the pool`:`${d.name} switched on, ${d.given} leads handed out`);await refresh()}catch(e){toast(e.message)}});
-  const pool=LEADS.filter(l=>!l.rep&&l.stage==="New"&&!l.paused), paused=LEADS.filter(l=>l.paused).length;
-  const asks=(REQS||[]).map(r=>`${r.rep} (${fmtT(r.at)})`).join(", ");
-  $("#poolTxt").innerHTML=`${pool.length} unassigned new leads waiting${paused?`, ${paused} paused (US leads, not handed out)`:""}. ${LEADS.length} leads in total.`+(asks?`<br><b>Asked for more leads:</b> ${esc(asks)}`:"");
+function renderAll(){renderStats();renderToday();renderLeads();renderMe();renderSpiff();window.OWNER?.render?.()}
+function money(n){return "$"+Number(n||0).toLocaleString("en-CA",{maximumFractionDigits:0})}
+function renderSpiff(){
+  const S=SPIFF;if(!S||ME.admin){$("#spiffCard").innerHTML="";$("#spiffBanner").innerHTML="";return}
+  const mon=new Date(S.month+"-15").toLocaleDateString([], {month:"long"});
+  const ladder=S.tiers.map(t=>`<div class="rung ${S.paidCloses>=t.closes?"hit":""}"><span>${t.closes} paid closes</span><b>${S.paidCloses>=t.closes?"✓ ":""}+${money(t.bonus)}</b></div>`).join("");
+  const pct=S.next?Math.min(100,Math.round(S.paidCloses/S.next.closes*100)):100;
+  $("#spiffCard").innerHTML=`<div class="spiff"><h2>${mon} bonus</h2><p class="sub">Paid closes this month count toward a cash bonus, on top of your 25%. Only sales where the client's payment has gone through count.</p>
+    <div class="big">${S.paidCloses} <small style="font-size:14px;color:var(--mut)">paid closes</small></div><div class="prog"><i style="width:${pct}%"></i></div>
+    <p class="sub" style="margin:8px 0 0">${S.next?`${S.next.toGo} more to unlock +${money(S.next.bonus)}.`:"Every tier unlocked this month. Outstanding."}${S.earned?` You've earned <b style="color:var(--amb)">${money(S.earned)}</b> in bonuses this month.`:""}</p>
+    <div class="ladder">${ladder}</div><p class="sub" style="margin:10px 0 0;font-size:12px">Bonuses are confirmed by head office and paid with your commission.</p></div>`;
+  const key="mhub_spiff_"+S.month, seen=Number(localStorage.getItem(key)||0);
+  if(S.tiersHit>seen){localStorage.setItem(key,S.tiersHit);toast(`Bonus unlocked: you may be entitled to ${money(S.earned)} this month 🚀`)}
+  $("#spiffBanner").innerHTML=S.earned||(S.next&&S.next.toGo<=3)?`<div class="spiff" style="padding:14px 16px"><b style="color:var(--amb)">${S.earned?`Bonus unlocked: ${money(S.earned)} this month.`:`${S.next.toGo} paid close${S.next.toGo>1?"s":""} from a ${money(S.next.bonus)} bonus.`}</b> <span class="sub">See Me for details.</span></div>`:"";
 }
-function renderAll(){renderStats();renderToday();renderLeads();renderMe();renderTeam()}
+let ownerLoading=false;
+function loadOwner(){if(ownerLoading)return;ownerLoading=true;const s=document.createElement("script");s.src="/hub/owner.js";s.onload=()=>window.OWNER?.init?.(HUB);document.body.appendChild(s)}
+const HUB={api,toast,esc,fmtT,fmtD,money,show,refresh:()=>refresh(),openLead:(id)=>openLead(id),state:()=>({ME,LEADS,TEAM,REPS,REQS})};
 function copy(u){navigator.clipboard?.writeText(u).then(()=>toast("Link copied"),()=>prompt("Copy this link",u))}
 async function refresh(){const d=await api("/me");ME=d.me;LEADS=d.leads;TEAM=d.team||null;REPS=d.reps||[];REQS=d.requests||[];
   $$(".repf").forEach(i=>i.value=ME.name);
-  if(ME.admin&&!$("[data-tab=team]")){$("#tabbar").insertAdjacentHTML("beforeend",'<button data-tab="team">Team</button>');$("#tabbar").className="six";
+  SPIFF=d.spiff||null;
+  if(ME.admin&&!$("[data-tab=team]")){$("#tabbar").insertAdjacentHTML("beforeend",'<button data-tab="team" class="own">Team</button><button data-tab="revenue" class="own">Revenue</button>');$("#tabbar").className="seven";
+    $("#deckName").textContent="Command deck";loadOwner();
     $("#leadsTitle").textContent="All leads";$("#repF").style.display="";$("#repF").innerHTML='<option value="">All reps</option><option value="-">Unassigned</option>'+REPS.map(r=>`<option>${esc(r)}</option>`).join("");
     $("#dRep").innerHTML='<option value="">Unassigned</option>'+REPS.map(r=>`<option>${esc(r)}</option>`).join("");$("#dRepL").style.display=""}
   const assigned=Object.entries(d.assignedNow||{}).find(([n,c])=>n===ME.name&&c>0);
@@ -83,6 +94,7 @@ function openLead(id,keep){const l=LEADS.find(x=>x.id===id);if(!l)return;cur=id;
   const e=$("#dEdit");e.stage.value=l.stage;e.nextDate.value=l.nextDate||"";e.nextAction.value=l.nextAction||"";e.ownerName.value=l.ownerName||"";e.ownerEmail.value=l.ownerEmail||"";e.note.value="";if(ME.admin)e.rep.value=l.rep||"";
   if(!keep){$("#dLog").reset();$$("#dLog .more").forEach(m=>m.classList.remove("on"))}
   $("#dHist").innerHTML=(l.history||[]).length?l.history.map(h=>`<div class="hi2"><b>${esc(h.type==="call"?h.outcome||"Call":h.type==="assigned"?"Assigned":h.type==="note"?"Note":"Updated")}</b>${h.note?" · "+esc(h.note):""}<small>${esc(h.by)} · ${fmtT(h.at)}</small></div>`).join(""):'<p class="empty">No history yet.</p>';
+  $("#dOwner").innerHTML="";window.OWNER?.lead?.(l);
   $("#sheet").classList.add("on");document.body.style.overflow="hidden"}
 function close_(){$("#sheet").classList.remove("on");document.body.style.overflow="";cur=null}
 $$("[data-close]").forEach(b=>b.onclick=close_);
@@ -117,7 +129,6 @@ callForm.onsubmit=async ev=>{ev.preventDefault();$("#callErr").textContent="";co
   catch(err){$("#callErr").textContent=err.message}finally{btn.disabled=false}};
 // More leads, team
 $("#moreBtn").onclick=async()=>{$("#moreMsg").textContent="";try{const d=await api("/more",{});if(d.given){toast(`${d.given} new leads added`);await refresh();show("today")}else $("#moreMsg").textContent=d.message||"No spare leads right now."}catch(e){$("#moreMsg").textContent=e.message}};
-$("#assignBtn").onclick=async()=>{try{const d=await api("/assign",{});const n=Object.values(d.assigned||{}).reduce((a,b)=>a+b,0);toast(n?`${n} leads shared out`:"Everyone is at their quota, or no leads are waiting");await refresh()}catch(e){toast(e.message)}};
 // Instant demo
 const demoForm=$("#demoForm");
 function step(n,state){const el=$("#st"+n);el.className="step "+state;el.querySelector(".dot").textContent=state==="done"?"✓":""}
@@ -136,5 +147,6 @@ demoForm.onsubmit=async ev=>{ev.preventDefault();$("#demoErr").textContent="";co
     demoForm.reset()}catch(err){$("#demoErr").textContent=err.message}finally{btn.disabled=false;btn.textContent="Build my demo"}};
 // start
 (async()=>{const h=new Date().getHours();$("#today").textContent=new Date().toLocaleDateString([], {weekday:"long",month:"long",day:"numeric"});
-  try{await refresh();$("#hello").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+", "+ME.name.split(" ")[0]+".";}
+  try{await refresh();$("#hello").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+", "+ME.name.split(" ")[0]+".";
+    $("#status").textContent=ME.admin?"Command deck · all systems go":"Flight deck · cleared for calls";}
   catch(e){$("#todayList").innerHTML=`<p class="err">${esc(e.message)}</p>`}})();

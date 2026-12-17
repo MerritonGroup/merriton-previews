@@ -232,7 +232,7 @@ export function addDays(d, n) { const t = new Date(new Date(d).toLocaleString("e
 /** What a rep sees: their own leads (admins see everything), with history trimmed. */
 export function view(leads, who) {
   const mine = who.admin ? leads : leads.filter((l) => l.rep === who.name);
-  return mine.map((l) => ({ ...l, history: (l.history || []).slice(0, 30) }));
+  return mine.map((l) => { const v = { ...l, history: (l.history || []).slice(0, 30) }; return who.admin ? v : forRep(v); });
 }
 export function teamStats(leads, repsList, now = new Date()) {
   const wk = weekKey(now);
@@ -243,4 +243,80 @@ export function teamStats(leads, repsList, now = new Date()) {
       uncalled: by("New"), open: m.filter((l) => OPEN.has(l.stage)).length, appointments: by("Appointment"), won: by("Won"),
       calls: m.reduce((a, l) => a + (l.calls || 0), 0), value: Math.round(m.filter((l) => l.stage === "New").reduce((a, l) => a + l.value, 0) / Math.max(1, by("New"))) };
   });
+}
+
+// ---------- money: payments received, commission, spiffs (head office only) ----------
+export const COMMISSION = 0.25;
+export const PRICES = { Standard: 900, Premium: 1200 };
+export const stripeFee = (amt) => Math.round((amt * 0.029 + 0.3) * 100) / 100;
+export const DEFAULT_SPIFFS = { enabled: false, period: "month", tiers: [{ closes: 10, bonus: 200 }, { closes: 20, bonus: 300 }, { closes: 30, bonus: 400 }] };
+export function monthKey(d = new Date()) { return new Date(d).toLocaleDateString("en-CA", { timeZone: "America/Edmonton" }).slice(0, 7); }
+/** Spiff earned for a number of paid closes in one month: every tier reached pays its bonus once. */
+export function spiffFor(closes, tiers) {
+  const t = [...tiers].sort((a, b) => a.closes - b.closes);
+  const hit = t.filter((x) => closes >= x.closes), next = t.find((x) => closes < x.closes);
+  return { earned: hit.reduce((a, x) => a + x.bonus, 0), tiersHit: hit.length, next: next ? { ...next, toGo: next.closes - closes } : null };
+}
+/** Mark a Won lead as paid (or undo). Only head office calls this. */
+export function markPaid(l, who, b, now = new Date()) {
+  const iso = now.toISOString();
+  if (b.undo) { if (l.paid) l.history.unshift({ at: iso, by: who.name, type: "edit", note: "Payment mark removed" }); delete l.paid; l.updated = iso; return; }
+  const amount = Math.round(Number(b.amount) * 100) / 100;
+  if (!(amount > 0 && amount < 100000)) throw new Error("Enter the amount received.");
+  const at = /^\d{4}-\d{2}-\d{2}$/.test(b.date || "") ? `${b.date}T12:00:00.000Z` : iso;
+  l.paid = { amount, at, by: who.name, package: clean(b.package, 30) || (amount >= 1200 ? "Premium" : "Standard"), rep: l.rep || "" };
+  if (l.stage !== "Won") l.stage = "Won";
+  l.nextDate = ""; l.nextAction = "";
+  l.history.unshift({ at: iso, by: who.name, type: "paid", note: `Payment received: $${amount.toLocaleString("en-CA")}` });
+  l.updated = iso;
+}
+/** What reps may see of a lead: no money amounts. */
+export function forRep(l) {
+  const { paid, ...rest } = l;
+  return { ...rest, paidAt: paid ? paid.at : "" };
+}
+/** Paid closes per rep for a month (credited to the rep on the lead when payment was marked). */
+export function paidCloses(leads, month = monthKey()) {
+  const out = {};
+  for (const l of leads) if (l.paid && monthKey(l.paid.at) === month) { const r = l.paid.rep || l.rep || "House"; out[r] = (out[r] || 0) + 1; }
+  return out;
+}
+export function ownerReport(leads, repNames, spiffs, now = new Date()) {
+  const paid = leads.filter((l) => l.paid).map((l) => ({ id: l.id, name: l.name, city: l.city, rep: l.paid.rep || l.rep || "House", amount: l.paid.amount, at: l.paid.at, package: l.paid.package }))
+    .sort((a, b) => b.at.localeCompare(a.at));
+  const sum = (a) => Math.round(a.reduce((s, x) => s + x.amount, 0) * 100) / 100;
+  const thisMonth = monthKey(now);
+  // last 6 months
+  const months = [];
+  for (let i = 5; i >= 0; i--) { const d = new Date(now); d.setUTCDate(15); d.setUTCMonth(d.getUTCMonth() - i); months.push(monthKey(d)); }
+  const monthly = months.map((m) => {
+    const p = paid.filter((x) => monthKey(x.at) === m), gross = sum(p);
+    const comm = Math.round(p.filter((x) => x.rep !== "House").reduce((s, x) => s + x.amount * COMMISSION, 0) * 100) / 100;
+    const fees = Math.round(p.reduce((s, x) => s + stripeFee(x.amount), 0) * 100) / 100;
+    const per = {}; for (const x of p) if (x.rep !== "House") per[x.rep] = (per[x.rep] || 0) + 1;
+    const spiff = Object.values(per).reduce((s, n) => s + spiffFor(n, spiffs.tiers).earned, 0);
+    return { month: m, sales: p.length, gross, commission: comm, fees, spiffs: spiff, net: Math.round((gross - comm - fees - spiff) * 100) / 100 };
+  });
+  const all = { sales: paid.length, gross: sum(paid) };
+  all.commission = Math.round(paid.filter((x) => x.rep !== "House").reduce((s, x) => s + x.amount * COMMISSION, 0) * 100) / 100;
+  all.fees = Math.round(paid.reduce((s, x) => s + stripeFee(x.amount), 0) * 100) / 100;
+  // rep performance
+  const wk = weekKey(now), weekAgo = now.getTime() - 7 * 864e5;
+  const pcm = paidCloses(leads, thisMonth);
+  const reps = repNames.map((name) => {
+    const m = leads.filter((l) => l.rep === name);
+    const calls = m.flatMap((l) => (l.history || []).filter((h) => h.type === "call" && h.by === name));
+    const reached = m.filter((l) => l.stage !== "New").length;
+    const won = m.filter((l) => l.stage === "Won").length;
+    const mine = paid.filter((x) => x.rep === name);
+    const sp = spiffFor(pcm[name] || 0, spiffs.tiers);
+    return { rep: name, leads: m.length, uncalled: m.filter((l) => l.stage === "New").length, calls: calls.length,
+      callsWeek: calls.filter((h) => new Date(h.at).getTime() > weekAgo).length,
+      appointments: calls.filter((h) => h.outcome === "Appointment set").length, won, reached,
+      closeRate: reached ? Math.round((won / reached) * 1000) / 10 : 0,
+      paidCloses: mine.length, revenue: sum(mine), commission: Math.round(sum(mine) * COMMISSION * 100) / 100,
+      paidThisMonth: pcm[name] || 0, spiffThisMonth: sp.earned, nextSpiff: sp.next };
+  }).sort((a, b) => b.revenue - a.revenue || b.won - a.won || b.appointments - a.appointments || b.calls - a.calls);
+  const awaiting = leads.filter((l) => l.stage === "Won" && !l.paid).map((l) => ({ id: l.id, name: l.name, rep: l.rep }));
+  return { thisMonth, monthly, all, paid: paid.slice(0, 100), reps, awaiting, spiffs, wk };
 }

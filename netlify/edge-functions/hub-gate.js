@@ -80,6 +80,13 @@ export default async (request, context) => {
   await loadReps();
   const rep = await currentRep(request);
   if (!rep) return redirect("/hub/login/");
+  // The owner deck's code is served to head office only (Austin, Cam). Reps get a 404.
+  if (path.startsWith("/hub/owner")) {
+    const rec = REPS[rep] || {};
+    const admins = String(Netlify.env.get("HUB_ADMINS") || "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
+    const isAdmin = !!rec.admin || admins.includes(rep.toLowerCase()) || (!!rec.email && admins.includes(String(rec.email).toLowerCase()));
+    if (!isAdmin) return new Response("Not found", { status: 404 });
+  }
   if (path === "/hub/me" || path === "/hub/me/") {
     return Response.json({ rep }, { headers: { "cache-control": "no-store" } });
   }

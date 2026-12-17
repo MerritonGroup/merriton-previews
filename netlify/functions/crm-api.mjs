@@ -25,8 +25,14 @@ export default async (req) => {
         return Object.values(g).some((n) => n > 0) ? g : { ...g, __skip: true };
       });
       const requests = who.admin ? (await st.get("requests", { type: "json", consistency: "strong" })) || [] : undefined;
+      const spiffs = (await st.get("spiffs", { type: "json", consistency: "strong" })) || C.DEFAULT_SPIFFS;
+      let mySpiff;
+      if (!who.admin && spiffs.enabled) {
+        const n = C.paidCloses(leads)[who.name] || 0;
+        mySpiff = { month: C.monthKey(), paidCloses: n, tiers: spiffs.tiers, ...C.spiffFor(n, spiffs.tiers) };
+      }
       const allReps = Object.entries(C.reps()).filter(([n, r]) => !C.isAdmin(n, r) && r.active !== false).map(([n]) => ({ name: n, quota: C.WEEKLY_QUOTA }));
-      return json({ me: who, leads: C.view(leads, who), team: who.admin ? C.teamStats(leads, allReps).map((t) => ({ ...t, paused: C.isPaused(t.rep) })) : undefined, requests,
+      return json({ me: who, leads: C.view(leads, who), team: who.admin ? C.teamStats(leads, allReps).map((t) => ({ ...t, paused: C.isPaused(t.rep) })) : undefined, requests, spiff: mySpiff,
         reps: who.admin ? C.activeReps().map((r) => r.name) : undefined, assignedNow: out, week: C.weekKey() });
     }
     // Log a call or edit a lead.
@@ -37,7 +43,8 @@ export default async (req) => {
         if (!l) return { error: "Lead not found." };
         if (!who.admin && l.rep && l.rep !== who.name) return { error: "This lead belongs to another rep." };
         m[2] === "log" ? C.logCall(l, who, body) : C.editLead(l, who, body);
-        return { lead: { ...l, history: l.history.slice(0, 30) } };
+        const v = { ...l, history: l.history.slice(0, 30) };
+        return { lead: who.admin ? v : C.forRep(v) };
       });
       return json(out, out.error ? 400 : 200);
     }
@@ -46,7 +53,7 @@ export default async (req) => {
       const { out } = await C.mutate(st, (leads) => {
         const r = C.upsert(leads, [{ ...body, rep: who.admin ? body.rep : who.name, source: "rep" }]);
         const l = leads.find((x) => C.digits(x.phone) === C.digits(body.phone)) || leads.find((x) => x.id === C.slugify(`${body.name} ${body.city}`));
-        return { ...r, lead: l };
+        return { ...r, lead: l && (who.admin ? l : C.forRep(l)) };
       });
       return json(out);
     }
@@ -67,6 +74,30 @@ export default async (req) => {
       return json(out);
     }
     if (!who.admin) return json({ error: "Head office only." }, 403);
+    // ----- owner deck -----
+    if (route === "owner") {
+      const { leads } = await C.load(st);
+      const spiffs = (await st.get("spiffs", { type: "json", consistency: "strong" })) || C.DEFAULT_SPIFFS;
+      const names = Object.entries(C.reps()).filter(([n, r]) => !C.isAdmin(n, r) && r.active !== false).map(([n]) => n);
+      return json(C.ownerReport(leads, names, spiffs));
+    }
+    if ((m = route.match(/^lead\/([a-z0-9-]+)\/paid$/))) {
+      const { out } = await C.mutate(st, (leads) => {
+        const l = leads.find((x) => x.id === m[1]);
+        if (!l) return { error: "Lead not found." };
+        try { C.markPaid(l, who, body); } catch (e) { return { error: e.message }; }
+        return { lead: { ...l, history: l.history.slice(0, 30) } };
+      });
+      return json(out, out.error ? 400 : 200);
+    }
+    if (route === "spiffs") {
+      const tiers = (Array.isArray(body.tiers) ? body.tiers : []).map((t) => ({ closes: Math.round(Number(t.closes)), bonus: Math.round(Number(t.bonus)) }))
+        .filter((t) => t.closes > 0 && t.closes <= 500 && t.bonus >= 0 && t.bonus <= 10000).sort((a, b) => a.closes - b.closes).slice(0, 6);
+      if (!tiers.length) return json({ error: "Add at least one tier." }, 400);
+      const saved = { enabled: body.enabled === true, period: "month", tiers, updatedBy: who.name, updatedAt: new Date().toISOString() };
+      await st.setJSON("spiffs", saved);
+      return json(saved);
+    }
     // Pause a rep (keeps their login, hands their untouched leads back, gives them none) or switch them back on.
     if (route === "rep-pause") {
       const name = Object.keys(C.reps()).find((k) => k.toLowerCase() === C.clean(body.name, 80).toLowerCase());
