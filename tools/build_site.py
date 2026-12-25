@@ -421,7 +421,7 @@ def top(L, c, home):
     if c["live"]: banner = ""
     else:
         banner = (f'<div class="demo"><span><b>Preview</b> built for {c["n"]} by {AGENCY}. Not the official website.</span>'
-                  f'<a href="tel:{tel(AGENCY_PHONE)}">Want it live? {AGENCY_PHONE}</a></div>')
+                  f'<a href="/buy/?site={L["slug"]}">Is this yours? Make it live</a></div>')
     h = "" if home else c["up"]
     letter = e((re.sub(r"[^A-Za-z0-9]", "", L["name"])[:1] or "M").upper())
     return f"""<body class="L{c['layout']}"><a class="skip" href="#main">Skip to content</a>

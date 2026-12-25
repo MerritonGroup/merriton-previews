@@ -8,6 +8,7 @@
 import crypto from "node:crypto";
 import { getStore } from "@netlify/blobs";
 import nodemailer from "nodemailer";
+import { tellOffice } from "../lib/site.mjs";
 
 const HUB = "https://merriton-previews.netlify.app/hub/";
 const clean = (v, n) => String(v ?? "").replace(/[\u0000-\u001f<>]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
@@ -90,15 +91,25 @@ Merriton Digital Group
   return;
 }
 
+// "client-intake" (the details form a client fills in after paying): email everything to head office.
+async function onIntake(d) {
+  const skip = new Set(["form-name", "company_website", "ip", "user_agent", "referrer"]);
+  const val = (v) => (v && typeof v === "object" ? v.url || v.filename || JSON.stringify(v) : String(v ?? "")).slice(0, 3000);
+  const lines = Object.entries(d).filter(([k, v]) => !skip.has(k) && val(v)).map(([k, v]) => `${k.replace(/_/g, " ")}: ${val(v)}`);
+  await tellOffice(`Client details in: ${clean(d.business_name, 100) || "new client"}`, `A client sent their website details.\n\n${lines.join("\n")}`, clean(d.contact_email, 120) || undefined);
+  console.log("client-intake: emailed head office");
+}
+
 // File name "submission-created" makes Netlify call this for every verified form submission.
 export default async (req) => {
   let payload;
   try { ({ payload } = await req.json()); } catch { return new Response("bad request", { status: 400 }); }
-  if (!payload || payload.form_name !== "rep-agreement") return new Response("ignored");
+  if (!payload || !["rep-agreement", "client-intake"].includes(payload.form_name)) return new Response("ignored");
   try {
+    if (payload.form_name === "client-intake") { await onIntake(payload.data || {}); return new Response("ok"); }
     await onSignature(payload.data || {}, payload.id || "", payload.created_at || new Date().toISOString());
   } catch (e) {
-    console.error("rep-agreement: failed", e?.stack || e);
+    console.error(`${payload.form_name}: failed`, e?.stack || e);
   }
   return new Response("ok");
 };
