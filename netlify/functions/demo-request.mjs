@@ -3,10 +3,10 @@
 // (a fine-grained GitHub token for MerritonGroup/merriton-previews with only "Actions: read and write").
 import { getStore } from "@netlify/blobs";
 import * as C from "../lib/crm.mjs";
+import { RESERVED } from "../lib/site.mjs";
 
 const SITE = "https://merriton-previews.netlify.app";
 const REPO = "MerritonGroup/merriton-previews";
-const RESERVED = new Set(["hub", "rep", "start", "tools", "clients", "netlify", "live-test"]);
 
 async function currentRep(req) {
   await C.loadReps(getStore({ name: "hub-reps", consistency: "strong" }));

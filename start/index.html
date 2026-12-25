@@ -71,6 +71,7 @@ hr{border:0;border-top:1px solid #e7e5e4}
 <script>
 const q=new URLSearchParams(location.search);
 if(q.get('session_id'))document.getElementById('cs').value=q.get('session_id');
-if(q.get('preview'))document.getElementById('pv').value=q.get('preview');
+let pv=q.get('preview');try{pv=pv||localStorage.getItem('mdg_preview')}catch{}
+if(pv)document.getElementById('pv').value=pv;
 </script>
 </body></html>

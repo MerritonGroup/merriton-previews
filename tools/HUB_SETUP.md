@@ -42,7 +42,7 @@ Rep API responses strip the payment record and only say when a lead was paid (`p
   payment, and every payment received.
 
 **Payments are marked by hand.** Open a won lead and use "Mark payment received" once the money shows in Stripe. Only marked
-payments count toward revenue and bonuses. There is no Stripe sync yet.
+payments count toward revenue and bonuses. Website checkouts are marked automatically (see Self-serve sales).
 
 ### Bonus program (spiffs)
 
@@ -50,3 +50,12 @@ Stored in the `crm` Blobs store, key `spiffs`. Off by default: reps see nothing 
 and saves. Tiers count paid closes in a calendar month (Alberta time) and each tier pays once, on top of the 25% commission.
 Default proposal: 10 closes +$200, 20 closes +$300 more, 30 closes +$400 more ($900 total at 30). The editor shows what each tier
 costs as a share of net, assuming Standard sales. Bonuses are not paid automatically: head office pays them with commission.
+
+## Self-serve sales (public site)
+- Pages: `python3 tools/build_public.py` rebuilds the trade pages, /buy/, /preview/, /terms/, /sample/, sitemap and robots from index.html.
+- /api/preview (preview-request.mjs): saves the request (Blobs `previews`), adds it to the CRM as source "website" (no rep, not in the weekly split), starts the build, emails office and owner. Caps in netlify/lib/site.mjs: 5 builds a day, 25 a month.
+- /api/preview-status: emails the owner once, when the preview is live. Called by the waiting page and the build workflow.
+- preview-daily.mjs: retries waiting builds; follow-ups on day 2 and day 6 with a stop link.
+- /buy/?site=<demo>: house Stripe links with client_reference_id=<demo>. stripe-webhook.mjs (env `STRIPE_WEBHOOK_SECRET`) then emails office and buyer and marks the CRM lead paid, crediting the rep on the lead if there is one.
+- client-intake (the /start/ form) is emailed to head office by submission-created.mjs.
+- The repo and its Actions logs are public: never pass an owner's name or email to the build workflow.

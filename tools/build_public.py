@@ -1,0 +1,272 @@
+#!/usr/bin/env python3
+"""Build Merriton's own public pages from index.html (header, footer, icons and pricing are shared).
+
+Writes: the preview form inside index.html, the trade pages, /buy/, /preview/, /terms/, /sample/, sitemap.xml and robots.txt.
+Edit index.html or the text below, then run: python3 tools/build_public.py
+New domain: change SITE here, in index.html's <head> and in netlify/lib/site.mjs, then run this again.
+"""
+import datetime, html, pathlib, re, sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import build_site  # noqa: E402
+
+SITE = "https://merriton-previews.netlify.app"
+PAY = {"Standard": "https://buy.stripe.com/00w3cu51e25pbNAfdY9MY02", "Premium": "https://buy.stripe.com/eVqdR89hudO77xk4zk9MY03"}  # house links
+OPTIONS = ["Plumbing & heating", "HVAC", "Electrical", "Roofing & exteriors", "Auto repair", "Landscaping", "Other"]
+e = lambda s: html.escape(str(s), quote=True)
+
+def form(src, trade=""):
+    opts = "".join(f"<option{' selected' if o == trade else ''}>{e(o)}</option>" for o in OPTIONS)
+    first = "" if trade else '<option value="">Choose one</option>'
+    return f"""<section class="sec ask" id="preview">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Free preview</span>
+      <h2>See your site first. It takes a minute to ask.</h2>
+      <p class="lead" style="margin-top:16px">No card, no call, no obligation.</p>
+      <ol>
+        <li>Tell us who you are and what you do.</li>
+        <li>We email you a link to your preview, usually within minutes.</li>
+        <li>Like it? Pick a package and pay online. If not, you owe nothing.</li>
+      </ol>
+    </div>
+    <form class="formcard" method="POST" action="/api/preview">
+      <input type="hidden" name="from" value="{e(src)}">
+      <p hidden><label>Leave this empty<input name="website_url" tabindex="-1" autocomplete="off"></label></p>
+      <label>Business name<input required name="business" minlength="2" maxlength="80" autocomplete="organization"></label>
+      <div class="two"><label>Your trade<select required name="trade">{first}{opts}</select></label>
+      <label>Town<input required name="town" minlength="2" maxlength="40" autocomplete="address-level2"></label></div>
+      <label>Main services <small>Optional, separated by commas</small><input name="services" maxlength="300"></label>
+      <div class="two"><label>Your name<input required name="name" maxlength="60" autocomplete="name"></label>
+      <label>Business phone<input required type="tel" name="phone" maxlength="30" autocomplete="tel" pattern="(\\D*\\d){{10,11}}\\D*" title="10-digit phone number"></label></div>
+      <label>Email <small>Where we send your preview</small><input required type="email" name="email" maxlength="120" autocomplete="email"></label>
+      <button class="btn btn-amber" type="submit">Build my free preview</button>
+      <p class="note">Your preview goes on a web page that anyone with the link can open. It shows your business name, phone, town and services, never your email. We may follow up by email about it, and you can stop that any time. <a href="/terms/#privacy">Privacy</a></p>
+    </form>
+  </div>
+</section>"""
+
+home = (ROOT / "index.html").read_text()
+home = re.sub(r"<!--FORM home-->(?:.*?<!--/FORM-->)?", lambda m: "<!--FORM home-->\n" + form("home") + "\n<!--/FORM-->", home, count=1, flags=re.S)
+(ROOT / "index.html").write_text(home)
+
+abs_links = lambda s: s.replace('href="#preview"', 'href="/#preview"').replace('href="#how"', 'href="/#how"').replace('href="#pricing"', 'href="/#pricing"').replace('href="#faq"', 'href="/#faq"')
+grab = lambda pat: re.search(pat, home, re.S).group(0)
+ICONS = grab(r'<svg width="0" height="0".*?</symbol>\n</svg>')
+HEADER = grab(r'<header class="top">.*?</header>')
+FOOTER = grab(r"<footer>.*?</footer>\n<script>.*?</script>")
+PLANS = grab(r'<div class="plans">.*?\n    </div>\n').rstrip()
+
+def page(path, title, desc, main, index=True, local_form=False, script=""):
+    url = f"{SITE}/{path}/"
+    header = abs_links(HEADER).replace('class="btn btn-amber" href="/#preview"', 'class="btn btn-amber" href="#preview"') if local_form else abs_links(HEADER)
+    robots = "" if index else '<meta name="robots" content="noindex">\n'
+    out = f"""<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+{robots}<meta name="theme-color" content="#0b1220">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/brand/og-home.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/brand/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/brand/merriton-mark.svg"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+{ICONS}
+{header}
+<main>
+{main}
+</main>
+{abs_links(FOOTER)}
+{script}</body>
+</html>
+"""
+    (ROOT / path).mkdir(exist_ok=True)
+    (ROOT / path / "index.html").write_text(out)
+
+# ---------- trade pages ----------
+TRADES = {
+    "plumber-websites": dict(opt="Plumbing & heating", who="plumbers", title="Website Design for Plumbers in Alberta | From $900",
+        h1="Websites for Alberta plumbers", lead="When a pipe bursts, people search on their phone and call. Your site should show your number, your town and what you fix, right away.",
+        points=[("phone", "Emergency calls first", "A call button that stays on screen on a phone, so someone standing in water doesn't have to hunt for your number."),
+                ("form", "Quotes for planned work", "Water heaters, bathroom renos and gas lines are jobs people compare. A short form gets you the details by email."),
+                ("map", "The towns you'll drive to", "List every community you cover, so the calls you get are ones you can take."),
+                ("search", "A page per service, if you want it", "Premium adds up to 5 service pages, such as drain cleaning or hot water tanks, each with its own address for Google to find.")],
+        faq=[("What should a plumber's website have?", "Your phone number at the top, the services you offer, the towns you cover, whether you take after-hours calls, and a simple quote form. Reviews and job photos help people choose you."),
+             ("I get work by word of mouth. Do I need a site?", "People who hear your name often look you up before they call. A site gives them your number, hours and services in one place."),
+             ("Can you list my after-hours rate or call-out fee?", "Yes. Tell us how you want it worded in the details form and we'll add it.")]),
+    "electrician-websites": dict(opt="Electrical", who="electricians", title="Website Design for Electricians in Alberta | From $900",
+        h1="Websites for Alberta electricians", lead="Homeowners want to know you're qualified and that you'll call back. A clear site answers both before they pick up the phone.",
+        points=[("shield", "Your credentials up front", "Send us your licence, certification and insurance details and we'll put them where customers look first."),
+                ("form", "Better quote requests", "Panel upgrades, EV chargers, hot tubs: the form asks what the job is, so you can price it or book a visit."),
+                ("map", "Homes, farms or shops", "Say who you work for and where, so rural and commercial customers know you'll come out."),
+                ("phone", "One tap to call", "Your number is on every page and stays on screen on a phone.")],
+        faq=[("What should an electrician's website have?", "The work you do, your certification, the areas you cover, a phone number that's easy to tap, and a way to ask for a quote. Photos of tidy panel work say a lot."),
+             ("Can I show residential and commercial work separately?", "Yes. Standard can list both on one page. Premium gives you up to 5 extra pages, so each can have its own."),
+             ("Will you write the text for me?", "Yes. We write it from the services you give us, and you check it before it goes live.")]),
+    "hvac-websites": dict(opt="HVAC", who="HVAC companies", title="HVAC Website Design in Alberta | From $900",
+        h1="Websites for Alberta HVAC companies", lead="No-heat calls in January and AC calls in July come from people searching on their phones. Give them a number to tap.",
+        points=[("phone", "No-heat calls, fast", "Your number at the top and a call button that stays on screen on a phone."),
+                ("form", "New system quotes", "Furnace and air conditioner replacements are bigger decisions. A form lets people ask any time of day."),
+                ("bolt", "Change it with the season", "Lead with furnaces in fall and cooling in spring. Care Plus covers small edits like that every month."),
+                ("search", "Pages for heating and cooling", "Premium adds up to 5 service pages, so furnace repair, AC and maintenance can each have their own.")],
+        faq=[("What should an HVAC website have?", "Heating and cooling services listed separately, your service area, whether you take emergency calls, brands you work with if you want them shown, and a quote form."),
+             ("Can I add financing or rebate information?", "Yes. Send us the details or a link in the form after you pay, and we'll add it."),
+             ("Can customers book online?", "Every site has a request form that goes to your email. A live booking calendar is quoted separately.")]),
+    "roofing-websites": dict(opt="Roofing & exteriors", who="roofers", title="Roofing Website Design in Alberta | From $900",
+        h1="Websites for Alberta roofers", lead="After a hailstorm, homeowners compare several roofers in one evening. A professional site helps you make the short list.",
+        points=[("form", "Estimate requests around the clock", "People look at their roof on the weekend. The form takes the request and emails it to you."),
+                ("eye", "Your work on display", "Send your best job photos and we'll put them on the site. Phone photos are fine."),
+                ("shield", "Warranty and insurance details", "Tell homeowners you're insured and what your warranty covers, in your own words."),
+                ("map", "Local, and easy to check", "Your town, phone number and service area show you're a local roofer, not a storm chaser.")],
+        faq=[("What should a roofing website have?", "Job photos, the kinds of roofs you do, your warranty and insurance details, the areas you cover, and an estimate form."),
+             ("Can you add siding, eavestroughs and windows?", "Yes. List everything you do in the form. With Premium, each can have its own page."),
+             ("Can I add new job photos later?", "Yes. Premium includes 6 months of small edits, and Care Plus covers up to 4 small edits a month.")]),
+    "auto-repair-websites": dict(opt="Auto repair", who="auto repair shops", title="Auto Repair Shop Website Design in Alberta | From $900",
+        h1="Websites for Alberta auto repair shops", lead="Drivers want to know what you work on, when you're open and how to book. Put it all in one place they can find.",
+        points=[("map", "Find the shop", "Your address, hours and a map, so a new customer can drive straight to your door."),
+                ("form", "Appointment requests", "Customers send the vehicle and the problem by form, and it lands in your email."),
+                ("bolt", "What you work on", "Diesel, imports, fleet, tires, inspections: spell it out so the right vehicles show up."),
+                ("star", "Your Google reviews", "Send us your Google profile link and we'll feature your best reviews on the finished site.")],
+        faq=[("What should an auto repair website have?", "Your address, hours, phone number, the makes and jobs you take on, and a way to ask for an appointment. Reviews help people trust a new shop."),
+             ("I only have a Facebook page. Is that enough?", "It's a good start, but not everyone uses Facebook, and hours and services can be hard to find there. A site gives you one address to put on your sign, invoices and Google profile."),
+             ("Can you link to my Facebook page?", "Yes. Send us the link and we'll add it.")]),
+    "landscaping-websites": dict(opt="Landscaping", who="landscapers", title="Landscaping Website Design in Alberta | From $900",
+        h1="Websites for Alberta landscapers", lead="Alberta's season is short. A site that shows your work and takes quote requests over the winter helps you fill spring early.",
+        points=[("eye", "Photos do the selling", "Send your best before-and-after shots and we'll build the page around them."),
+                ("form", "Quote requests all winter", "Homeowners plan patios and yards in the cold months. The form takes requests any time."),
+                ("bolt", "Summer and snow", "Show lawn care, landscaping and snow removal clearly, and change the order as the season turns."),
+                ("map", "Keep the drive short", "List the neighbourhoods and towns you serve, so your crew spends less time on the road.")],
+        faq=[("What should a landscaping website have?", "Photos of finished yards, a clear list of services, the areas you serve, and a quote form. If you do snow removal, give it its own section."),
+             ("Can I show lawn care and big projects separately?", "Yes. Premium gives you up to 5 extra pages, so design work, maintenance and snow can each have one."),
+             ("I don't have many photos yet. Is that a problem?", "No. We start with professional images and swap in your own as you take them.")]),
+}
+for path, t in TRADES.items():
+    pts = "".join(f'<div class="f"><span class="ic"><svg><use href="#i-{i}"/></svg></span><h3>{e(h)}</h3><p>{e(p)}</p></div>' for i, h, p in t["points"])
+    qs = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in t["faq"])
+    others = "".join(f'<a href="/{p}/">{e(o["h1"].replace("Websites for Alberta ", "").capitalize().replace("Hvac", "HVAC"))}</a>' for p, o in TRADES.items() if p != path)
+    page(path, t["title"], f'{t["h1"]}, from $900 one time. See a free preview of your own site before you pay. Domain and first year of hosting included.', f"""<section class="phero"><div class="wrap">
+  <span class="eyebrow">From $900, one time</span>
+  <h1>{e(t["h1"])}</h1>
+  <p class="lead">{e(t["lead"])}</p>
+  <div class="cta"><a class="btn btn-amber" href="#preview">Get my free preview<svg><use href="#i-arrow"/></svg></a><a class="btn btn-ghost" href="/sample/"><svg><use href="#i-eye"/></svg>See a sample site</a></div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><h2>What your site does for you</h2></div>
+  <div class="feat">{pts}</div>
+</div></section>
+{form(path, t["opt"])}
+<section class="sec"><div class="wrap">
+  <div class="sec-head center"><span class="eyebrow">Pricing</span><h2>One flat price</h2><p class="lead">Domain and first year of hosting included. Canadian dollars, plus GST where applicable.</p></div>
+  {PLANS}
+</div></section>
+<section class="sec alt"><div class="wrap">
+  <div class="sec-head center"><h2>Questions {e(t["who"])} ask</h2></div>
+  <div class="faq">{qs}</div>
+  <p class="fine">More answers on the <a href="/#faq">main FAQ</a>.</p>
+</div></section>
+<section class="sec"><div class="wrap"><p class="eyebrow">Also for</p><div class="links" style="margin-top:12px">{others}</div></div></section>""", local_form=True)
+
+# ---------- buy ----------
+buy_plans = PLANS
+for name, url in PAY.items():
+    buy_plans = re.sub(r'<a class="btn btn-(line|amber)" href="#preview">Get my free preview</a>', lambda m: f'<a class="btn btn-{m.group(1)} pay" href="{url}">Choose {name}<svg><use href="#i-arrow"/></svg></a>', buy_plans, count=1)
+page("buy", "Choose your website package | Merriton Digital Group", "Standard $900 or Premium $1,200, one time. Pay online and your site goes live in about a week.", f"""<section class="sec" style="padding-top:64px"><div class="wrap">
+  <div class="sec-head center"><h1 style="font-size:clamp(32px,4.4vw,48px)">Take your site live</h1>
+  <p class="lead" id="for">Pick a package and pay online. You'll go straight to a 5-minute form for your logo, photos and changes.</p>
+  <p id="nopv" style="margin-top:12px">Haven't seen a preview yet? <a href="/#preview">Get yours free first</a>.</p></div>
+  {buy_plans}
+  <p class="fine">Secure card checkout by Stripe. One payment, in Canadian dollars. By paying you agree to our <a href="/terms/">terms</a>.</p>
+</div></section>
+<section class="sec alt"><div class="wrap"><div class="sec-head"><h2>What happens after you pay</h2></div>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><h3>Send your details</h3><p>A 5-minute form for your logo, photos, hours, services and the domain you want. Skip anything you're unsure of.</p></div>
+    <div class="step"><span class="n">2</span><h3>Check it over</h3><p>We finish your site and send it to you. Two rounds of changes are included, and we fix our own mistakes free.</p></div>
+    <div class="step"><span class="n">3</span><h3>Go live</h3><p>We connect your domain and launch, about a week from when we have your details.</p></div>
+  </div>
+  <p class="fine">Questions first? Call or text <a href="tel:+15873660999">587-366-0999</a> or email <a href="mailto:merritongroup@gmail.com">merritongroup@gmail.com</a>.</p>
+</div></section>""", index=False, script="""<script>
+const site=new URLSearchParams(location.search).get("site")||"";
+if(/^[a-z0-9][a-z0-9-]{1,60}$/.test(site)){
+  document.querySelectorAll(".pay").forEach(a=>a.href+="?client_reference_id="+site);
+  const n=document.getElementById("nopv");n.textContent="Your preview: ";const a=document.createElement("a");a.href="/"+site+"/";a.textContent=location.host+"/"+site+"/";n.append(a);
+  try{localStorage.setItem("mdg_preview",location.origin+"/"+site+"/")}catch{}
+}
+</script>
+""")
+
+# ---------- waiting page ----------
+page("preview", "Your website preview | Merriton Digital Group", "Your free website preview is being built.", """<section class="sec"><div class="wrap wait" aria-live="polite">
+  <div id="w-build"><div class="spin" aria-hidden="true"></div><h1>We're building your preview</h1><p class="lead">This usually takes a few minutes. You can wait here or close this page. We'll email you the link either way.</p></div>
+  <div id="w-ready" hidden><h1>Your preview is ready</h1><p class="lead">Take a look, on your phone if you can. We've emailed you the link too.</p><div class="cta"><a class="btn btn-amber" id="open" href="#">Open my preview</a><a class="btn btn-line" id="buy" href="/buy/">Choose a package</a></div></div>
+  <div id="w-later" hidden><h1>Got it, thank you</h1><p class="lead">We'll build your preview and email you the link within one business day.</p></div>
+  <div id="w-fields" hidden><h1>Something was missing</h1><p class="lead">Check that you filled in your business name, town, email and a 10-digit phone number, with no web links in the boxes.</p><div class="cta"><a class="btn btn-amber" href="/#preview">Back to the form</a></div></div>
+  <div id="w-busy" hidden><h1>We couldn't take that request</h1><p class="lead">Please email your business name, trade and town to <a href="mailto:merritongroup@gmail.com?subject=Free%20website%20preview">merritongroup@gmail.com</a>, or text them to <a href="tel:+15873660999">587-366-0999</a>, and we'll build it for you.</p></div>
+</div></section>""", index=False, script="""<script>
+const q=new URLSearchParams(location.search),s=q.get("s")||"",err=q.get("e");
+const show=id=>["build","ready","later","fields","busy"].forEach(x=>document.getElementById("w-"+x).hidden=x!==id);
+if(err)show(err==="busy"?"busy":"fields");
+else if(q.get("later")||s==="thanks")show("later");
+else if(!/^[a-z0-9][a-z0-9-]{1,60}$/.test(s))show("fields");
+else{const t0=Date.now();(async function poll(){
+  const d=await fetch("/api/preview-status?s="+s,{cache:"no-store"}).then(r=>r.json()).catch(()=>({}));
+  if(d.ready){document.getElementById("open").href="/"+s+"/";document.getElementById("buy").href="/buy/?site="+s;return show("ready")}
+  if(Date.now()-t0>12*6e4)return show("later");setTimeout(poll,6000)})()}
+</script>
+""")
+
+# ---------- terms and privacy ----------
+page("terms", "Terms and privacy | Merriton Digital Group", "What you get, what it costs, and how Merriton Digital Group handles your information.", """<section class="sec"><div class="wrap prose">
+<h1 style="font-size:clamp(32px,4.4vw,46px)">Terms and privacy</h1>
+<p>Plain answers about buying a website from Merriton Digital Group. Questions? Call or text <a href="tel:+15873660999">587-366-0999</a> or email <a href="mailto:merritongroup@gmail.com">merritongroup@gmail.com</a>.</p>
+<h2>Previews</h2>
+<p>Previews are free, with no obligation. A preview is marked as unofficial, and we ask search engines not to list it. If you want yours taken down, tell us and we'll remove it.</p>
+<h2>What you're buying</h2>
+<ul><li><b>Standard, $900 one time:</b> your preview finished with your photos and logo, click-to-call, a quote form to your email, your Google reviews and service-area map, and your own domain and hosting for the first year.</li>
+<li><b>Premium, $1,200 one time:</b> everything in Standard, plus up to 5 extra service pages, Google Business Profile setup, and 6 months of free edits, up to 2 small edits a month.</li>
+<li><b>Care plan, $39 a month, optional:</b> hosting, domain renewal and one small edit a month after year one.</li>
+<li><b>Care Plus, $79 a month, optional:</b> up to 4 small edits a month (1 hour in total), your Google Business Profile kept current, and hosting and domain renewal after year one. Cancel any time.</li></ul>
+<p>Prices are in Canadian dollars, plus GST where applicable.</p>
+<h2>Changes and timing</h2>
+<p>Your price includes two rounds of changes before launch. Send each round as one list. Anything we got wrong, we fix free. A small edit is a change to text, photos, hours, prices or services on a page you already have, 30 minutes or less. Extra work is $75 an hour, and we always quote it first.</p>
+<p>Your site goes live in about a week from when we have your payment and your details form. Missing details or late replies can make it longer.</p>
+<h2>What we need from you</h2>
+<p>Accurate details, and photos and a logo you own or have permission to use.</p>
+<h2>Ownership</h2>
+<p>Your domain is registered in your name and stays yours. There's no long-term contract.</p>
+<h2>If something goes wrong</h2>
+<p>Contact us and we'll work it out with you directly.</p>
+<h2 id="privacy">Privacy</h2>
+<p><b>What we collect:</b> what you type into our forms (business name, your name, email, phone, town, trade and services), and after you buy, the details, photos and logo you send us. Stripe takes your payment. We never see your full card number.</p>
+<p><b>What we use it for:</b> building your preview and website, answering you, and following up about your request. We don't sell it.</p>
+<p><b>What's public:</b> your preview is a web page anyone with the link can open, and the files behind it are publicly viewable. It shows your business name, phone, town and services. Your own name and email are not on it.</p>
+<p><b>Who stores it:</b> Netlify (this website and its forms), GitHub (preview pages), Google (our email) and Stripe (payments). Some of them store information outside Canada.</p>
+<p><b>Your choices:</b> ask us to show you, correct or delete your information at any time. Every follow-up email has a link to stop them. Austin Thornhill is responsible for privacy at Merriton: merritongroup@gmail.com.</p>
+</div></section>""")
+
+# ---------- sample site (made-up business, so people can see the product) ----------
+import auto_demo  # noqa: E402
+acc, dark = auto_demo.PALETTE["plumbing"]
+sample = {"slug": "sample", "name": "Your Business Plumbing", "trade": "plumbing", "phone": "587-366-0999", "city": "Medicine Hat", "region": "AB",
+          "tagline": "This is a sample. Yours will have your name, number, town and services.", "highlights": ["Your selling points go here", "Your towns, your hours", "One tap to call you"],
+          "services": auto_demo.DEFAULT_SERVICES["plumbing"], "areas": ["Medicine Hat"] + auto_demo.NEARBY["medicine hat"], "accent": acc, "dark": dark}
+s = build_site.build(sample)
+s, n = re.subn(r'<div class="demo">.*?</a></div>', '<div class="demo"><span><b>Sample site</b> by Merriton Digital Group. Not a real business.</span><a href="/#preview">Get yours free</a></div>', s, count=1, flags=re.S)
+assert n == 1
+s = re.sub(r"Preview by Merriton Digital Group · 587-366-0999\. Not affiliated with or endorsed by [^.]*\.", "Sample by Merriton Digital Group · 587-366-0999. Not a real business.", s)
+s = s.replace("Your Business Plumbing | website preview", "Sample website by Merriton Digital Group").replace("A free website preview built for Your Business Plumbing by Merriton Digital Group.", "See what a Merriton website looks like.").replace(f"{SITE}/sample/og.png", f"{SITE}/brand/og-home.png")
+(ROOT / "sample").mkdir(exist_ok=True)
+(ROOT / "sample/index.html").write_text(s)
+
+# ---------- search engines ----------
+today = datetime.date.today().isoformat()
+urls = [""] + [f"{p}/" for p in TRADES] + ["terms/"]
+(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+# Demos and private pages carry a noindex tag. Search engines must be able to read them to see it, so they are not blocked here.
+(ROOT / "robots.txt").write_text(f"User-agent: *\nDisallow: /hub/\nDisallow: /tools/\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n")
+print("built", len(TRADES), "trade pages, buy, preview, terms, sample, sitemap, robots")

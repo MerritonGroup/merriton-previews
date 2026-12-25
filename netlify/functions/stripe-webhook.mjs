@@ -1,0 +1,64 @@
+// Stripe tells us a payment went through: email head office, send the buyer their next step, and mark the CRM lead paid.
+// Env var: STRIPE_WEBHOOK_SECRET (signing secret of the webhook endpoint /api/stripe-webhook).
+import crypto from "node:crypto";
+import { getStore } from "@netlify/blobs";
+import * as C from "../lib/crm.mjs";
+import * as S from "../lib/site.mjs";
+
+export function verified(raw, header, secret, now = Date.now()) {
+  if (!secret || !header) return false;
+  const parts = header.split(",").map((p) => p.split("=")), t = parts.find(([k]) => k === "t")?.[1];
+  if (!t || Math.abs(now / 1000 - Number(t)) > 300) return false;
+  const good = Buffer.from(crypto.createHmac("sha256", secret).update(`${t}.${raw}`).digest("hex"));
+  return parts.some(([k, v]) => k === "v1" && v?.length === good.length && crypto.timingSafeEqual(Buffer.from(v), good));
+}
+
+export default async (req) => {
+  const raw = await req.text();
+  if (!verified(raw, req.headers.get("stripe-signature"), process.env.STRIPE_WEBHOOK_SECRET)) return new Response("bad signature", { status: 400 });
+  const ev = JSON.parse(raw), s = ev.data?.object || {};
+  if (!["checkout.session.completed", "checkout.session.async_payment_succeeded"].includes(ev.type) || s.payment_status !== "paid") return new Response("ignored");
+
+  const done = getStore({ name: "stripe-sessions", consistency: "strong" });
+  if (await done.get(s.id)) return new Response("already handled");
+
+  const c = s.customer_details || {}, business = c.business_name || s.collected_information?.business_name || c.name || "Unknown business";
+  const amount = (s.amount_total || 0) / 100, care = s.mode === "subscription";
+  const pkg = care ? "Care Plus" : /premium/i.test(s.metadata?.package || "") ? "Premium" : "Standard";
+  const slug = S.SLUG.test(s.client_reference_id || "") ? s.client_reference_id : "";
+
+  let crm = "No matching lead in the home base. Add it there by hand.";
+  try {
+    const { out } = await C.mutate(getStore({ name: "crm", consistency: "strong" }), (leads) => {
+      const l = (slug && leads.find((x) => x.demo === slug)) || (C.digits(c.phone).length === 10 && leads.find((x) => C.digits(x.phone) === C.digits(c.phone)));
+      if (!l) return { __skip: true };
+      if (care) return { __skip: true, text: `Lead: ${l.name}. Record the Care Plus payment on it in the home base.` };
+      const text = `Home base: ${l.name} marked paid${l.rep ? `, rep ${l.rep} (25% commission)` : ", house sale (no commission)"}.`;
+      if (l.paid) return { __skip: true, text };
+      C.markPaid(l, { name: "Stripe" }, { amount, package: pkg });
+      return { text };
+    });
+    if (out?.text) crm = out.text;
+  } catch (e) { console.error("crm mark paid failed", e); crm = "The home base could not be updated. Mark this payment by hand."; }
+
+  if (slug && !care) for (const key of await S.recordsFor(slug)) { const r = await S.previews().get(key, { type: "json" }); if (r) await S.previews().setJSON(key, { ...r, paidAt: new Date().toISOString() }); }
+
+  const next = `${S.SITE}/start/?session_id=${encodeURIComponent(s.id)}${slug ? `&preview=${encodeURIComponent(`${S.SITE}/${slug}/`)}` : ""}`;
+  // If this one fails, Stripe retries the whole event.
+  await S.tellOffice(`PAID $${amount}: ${business} (${pkg})`, `${business} paid $${amount} CAD for ${pkg}.\n\nEmail: ${c.email || "-"}\nPhone: ${c.phone || "-"}\nPreview: ${slug ? `${S.SITE}/${slug}/` : "not given"}\n${crm}\n\n${care ? "" : "They've been emailed the details form. Their answers will arrive here as a separate email.\n"}`, c.email);
+  await done.set(s.id, new Date().toISOString());
+  if (!care && c.email) await S.sendMail({ to: c.email, subject: "Payment received. Here's the next step for your website", text: `Hi,
+
+Thanks, we've received your $${amount} payment for ${business} (${pkg}).
+
+Next step: send us your details, logo and photos. It takes about 5 minutes, and you can skip anything you're unsure of:
+${next}
+
+Already filled it in? You're all set. Your site goes live in about a week from when we have your details, with two rounds of changes before launch.
+
+Questions? Reply to this email or call or text ${S.PHONE}.
+
+${S.FOOT}` }).catch((e) => console.error("buyer email failed", e.message));
+  return new Response("ok");
+};
+export const config = { path: "/api/stripe-webhook" };

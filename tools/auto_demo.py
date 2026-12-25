@@ -13,6 +13,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import build_site  # noqa: E402
 
+# Same list as RESERVED in netlify/lib/site.mjs.
+RESERVED = {"hub", "rep", "start", "starter", "agreement", "tools", "clients", "netlify", "live-test", "brand", "assets", "api",
+            "buy", "preview", "sample", "terms", "plumber-websites", "hvac-websites", "electrician-websites", "roofing-websites",
+            "auto-repair-websites", "landscaping-websites"}
 TRADES = {  # rep-facing label keyword -> builder trade
     "plumb": "plumbing", "heat": "plumbing", "gas": "plumbing",
     "hvac": "hvac", "furnace": "hvac", "air": "hvac",
@@ -59,7 +63,7 @@ def main():
     phone = env["PHONE"].strip()[:30]
     town = env["TOWN"].strip().title()[:40]
     slug = env["SLUG"].strip()
-    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,60}", slug) or slug in {"hub", "rep", "start", "tools", "clients", "netlify"}:
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,60}", slug) or slug in RESERVED:
         sys.exit(f"bad slug {slug!r}")
     if (ROOT / slug).exists():
         sys.exit(f"{slug} already exists")
