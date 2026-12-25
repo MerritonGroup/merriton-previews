@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build Merriton's own public pages from index.html (header, footer, icons and pricing are shared).
 
-Writes: the preview form inside index.html, the trade pages, /buy/, /preview/, /terms/, /sample/, sitemap.xml and robots.txt.
+Writes: the preview form inside index.html, the trade pages, /no-website/, /buy/, /preview/, /terms/, /sample/, sitemap.xml and robots.txt.
 Edit index.html or the text below, then run: python3 tools/build_public.py
 New domain: change SITE here, in index.html's <head> and in netlify/lib/site.mjs, then run this again.
 """
@@ -46,7 +46,7 @@ def form(src, trade=""):
       <p class="note">Your preview goes on a web page that anyone with the link can open. It shows your business name, phone, town and services, never your email. We may follow up by email about it, and you can stop that any time. <a href="/terms/#privacy">Privacy</a></p>
       <noscript><p class="note">This form needs JavaScript. You can also text your business name, trade and town to 587-366-0999.</p></noscript>
     </form>
-    <script>(f=>f.addEventListener("focusin",()=>{{f.started.value=f.started.value||Date.now()}}))(document.querySelector(".formcard"))</script>
+    <script>(f=>{{f.addEventListener("focusin",()=>{{f.started.value=f.started.value||Date.now()}});let t=new URLSearchParams(location.search).get("src")||"";try{{t=t||sessionStorage.src||"";sessionStorage.src=t}}catch{{}}if(/^[a-z0-9-]{{1,16}}$/.test(t))f.from.value+=" / "+t}})(document.querySelector("form.formcard"))</script>
   </div>
 </section>"""
 
@@ -175,6 +175,61 @@ for path, t in TRADES.items():
 </div></section>
 <section class="sec"><div class="wrap"><p class="eyebrow">Also for</p><div class="links" style="margin-top:12px">{others}</div></div></section>""", local_form=True)
 
+# ---------- the case for a website (posts and ads point here, with ?src=name so the request email says which one) ----------
+SOURCES = {
+    "cira": ("CIRA, 2026 Internet Trends survey, March to April 2026. 2,000 Canadian internet users, 152 of them in Alberta.", "https://www.cira.ca/uploads/2026/07/2026-Internet-Trends-by-CIRA_Full-survey-results.pdf"),
+    "bright": ("BrightLocal, Local Consumer Review Survey 2026. 1,002 US adults.", "https://www.brightlocal.com/research/local-consumer-review-survey/"),
+    "cfib": ("Canadian Federation of Independent Business, Your Voice survey, September 2025. 2,478 business owners.", "https://www.cfib-fcei.ca/en/research-economic-analysis/sme-digital-presence"),
+}
+FACTS = [("59%", "of Albertans surveyed said they're more likely to do business with a company that has a website.", "CIRA, 2026"),
+         ("38%", "of Albertans surveyed said they don't trust a business that doesn't have one.", "CIRA, 2026"),
+         ("54%", "of Americans surveyed go to a business's website after reading good reviews. With no site, that's where they stop finding out about you.", "BrightLocal, 2026"),
+         ("70%", "of the smallest Canadian businesses surveyed, with fewer than five people, already use a website. You're being compared with them.", "CFIB, 2025")]
+facts = "".join(f'<div class="fact"><b>{n}</b><p>{e(t)}</p><small>{e(s)}</small></div>' for n, t, s in FACTS)
+refs = "".join(f'<li>{e(t)} <a href="{u}" rel="noopener">Read it</a></li>' for t, u in SOURCES.values())
+page("no-website", "What having no website costs an Alberta trades business", "Sourced numbers on how customers treat a business with no website, and a quick way to work out what missed jobs cost yours.", f"""<section class="phero"><div class="wrap">
+  <h1>You don't hear from the customers who couldn't find you</h1>
+  <p class="lead">Nobody phones to say they went with someone else because you had no website. So here's what people say when a survey asks them, and a way to work out what it could mean for your shop.</p>
+  <div class="cta"><a class="btn btn-amber" href="#math">Work out my number</a><a class="btn btn-ghost" href="#preview">Get a free preview</a></div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><h2>What customers say</h2></div>
+  <div class="facts">{facts}</div>
+</div></section>
+<section class="sec alt" id="math"><div class="wrap">
+  <div class="sec-head"><h2>Put your own numbers in</h2><p class="lead">We don't know how many jobs you miss, and nobody else does either. You know what a job is worth, so try a guess you think is fair.</p></div>
+  <div class="formcard math">
+    <div class="two"><label for="job">What's a typical job worth to you?<input id="job" type="number" inputmode="numeric" min="1" max="100000" value="400"></label>
+    <label for="miss">Jobs you might miss in a month<input id="miss" type="number" inputmode="numeric" min="0" max="100" value="1"></label></div>
+    <p class="out" aria-live="polite"><b id="yr-cost">$4,800</b> <span>a year in missed work.</span></p>
+    <p id="pays">A $900 website is paid for after 3 jobs.</p>
+    <p class="note">The $400 and 1 are only a starting point, so change them. This is sales, not profit, and a website doesn't guarantee any number of jobs.</p>
+  </div>
+</div></section>
+<section class="sec"><div class="wrap prose">
+  <h2 style="margin-top:0">"I get all my work from word of mouth"</h2>
+  <p>Good. That's the best kind of work, and a website won't replace it. It helps it along. Somebody gives out your name, and the next thing that person does is look you up. A site gives them your number, your towns, what you do and what past customers said.</p>
+  <h2>"I've got a Facebook page"</h2>
+  <p>Keep it. But some people don't use Facebook, and on a page it can take some digging to find your hours, your services and your number. A website puts them on one screen, at an address you own and can paint on the truck.</p>
+  <h2>"I'm busy enough"</h2>
+  <p>Then you may not need one right now, and that's fine. Where it helps is choosing your work: you can say which jobs you want and which towns you'll drive to, so fewer calls waste your time.</p>
+  <h2>"The last guy wanted thousands"</h2>
+  <p>Ours is $900 one time, or $1,200 with extra pages, plus GST where applicable. That includes your domain and the first year of hosting. After that, hosting is $39 a month if you'd like us to keep doing it. You see your site before you pay anything.</p>
+</div></section>
+{form("no-website")}
+<section class="sec"><div class="wrap prose">
+  <h2 style="margin-top:0">Where the numbers come from</h2>
+  <p>We sell websites, so don't take our word for it. These are surveys of what people say, which isn't always what they do. The Alberta group is small, and the American survey may not match Alberta exactly.</p>
+  <ul>{refs}</ul>
+</div></section>""", local_form=True, script="""<script>
+{const $=i=>document.getElementById(i),m=n=>"$"+Math.round(n).toLocaleString("en-CA"),go=()=>{
+  const j=Math.max(0,+$("job").value||0),n=Math.max(0,+$("miss").value||0),k=j?Math.ceil(900/j):0;
+  $("yr-cost").textContent=m(j*n*12);
+  $("pays").textContent=k?`A $900 website is paid for after ${k} job${k>1?"s":""}.`:"";
+};$("job").oninput=$("miss").oninput=go;go()}
+</script>
+""")
+
 # ---------- buy ----------
 buy_plans = PLANS
 for name, url in PAY.items():
@@ -270,7 +325,7 @@ s = s.replace("Your Business Plumbing | website preview", "Sample website by Mer
 
 # ---------- search engines ----------
 today = datetime.date.today().isoformat()
-urls = [""] + [f"{p}/" for p in TRADES] + ["terms/"]
+urls = [""] + [f"{p}/" for p in TRADES] + ["no-website/", "terms/"]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 # Demos and private pages carry a noindex tag. Search engines must be able to read them to see it, so they are not blocked here.
 (ROOT / "robots.txt").write_text(f"User-agent: *\nDisallow: /hub/\nDisallow: /tools/\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n")
