@@ -51,7 +51,7 @@ function renderStats(){
 }
 function renderMe(){
   const L=LINKS[ME.name];
-  $("#pay").innerHTML=L?[["Standard","$900",L.standard],["Premium","$1,200",L.premium]].map(([n,p,u])=>`<div class="payrow"><div><b>${n} ${p}</b><span>Your personal checkout link</span></div><button class="btn ghost" data-copy="${esc(u)}">Copy</button></div>`).join(""):'<p class="empty">Your links are being set up. Ask head office.</p>';
+  $("#pay").innerHTML=L?[["Standard","$900",L.standard],["Premium","$1,200",L.premium],["Care Plus","$79/month",L.care]].filter(x=>x[2]).map(([n,p,u])=>`<div class="payrow"><div><b>${n} ${p}</b><span>${n==="Care Plus"?"25% of the first 12 payments. Offer it only after they've paid for the site.":"Your personal checkout link"}</span></div><button class="btn ghost" data-copy="${esc(u)}">Copy</button></div>`).join(""):'<p class="empty">Your links are being set up. Ask head office.</p>';
   $$("[data-copy]").forEach(b=>b.onclick=()=>copy(b.dataset.copy));
 }
 function renderAll(){renderStats();renderToday();renderLeads();renderMe();renderSpiff();window.OWNER?.render?.()}
