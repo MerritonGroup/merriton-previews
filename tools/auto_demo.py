@@ -15,7 +15,7 @@ import build_site  # noqa: E402
 
 # Same list as RESERVED in netlify/lib/site.mjs.
 RESERVED = {"hub", "rep", "start", "starter", "agreement", "tools", "clients", "netlify", "live-test", "brand", "assets", "api",
-            "buy", "preview", "open", "sample", "terms", "plumber-websites", "hvac-websites", "electrician-websites", "roofing-websites",
+            "buy", "preview", "open", "sample", "no-website", "terms", "plumber-websites", "hvac-websites", "electrician-websites", "roofing-websites",
             "auto-repair-websites", "landscaping-websites"}
 TRADES = {  # rep-facing label keyword -> builder trade
     "plumb": "plumbing", "heat": "plumbing", "gas": "plumbing",
