@@ -33,6 +33,7 @@ def form(src, trade=""):
     </div>
     <form class="formcard" method="POST" action="/api/preview">
       <input type="hidden" name="from" value="{e(src)}">
+      <input type="hidden" name="started">
       <p hidden><label>Leave this empty<input name="website_url" tabindex="-1" autocomplete="off"></label></p>
       <label>Business name<input required name="business" minlength="2" maxlength="80" autocomplete="organization"></label>
       <div class="two"><label>Your trade<select required name="trade">{first}{opts}</select></label>
@@ -43,7 +44,9 @@ def form(src, trade=""):
       <label>Email <small>Where we send your preview</small><input required type="email" name="email" maxlength="120" autocomplete="email"></label>
       <button class="btn btn-amber" type="submit">Build my free preview</button>
       <p class="note">Your preview goes on a web page that anyone with the link can open. It shows your business name, phone, town and services, never your email. We may follow up by email about it, and you can stop that any time. <a href="/terms/#privacy">Privacy</a></p>
+      <noscript><p class="note">This form needs JavaScript. You can also text your business name, trade and town to 587-366-0999.</p></noscript>
     </form>
+    <script>(f=>f.addEventListener("focusin",()=>{{f.started.value=f.started.value||Date.now()}}))(document.querySelector(".formcard"))</script>
   </div>
 </section>"""
 
@@ -243,7 +246,7 @@ page("terms", "Terms and privacy | Merriton Digital Group", "What you get, what 
 <p>Contact us and we'll work it out with you directly.</p>
 <h2 id="privacy">Privacy</h2>
 <p><b>What we collect:</b> what you type into our forms (business name, your name, email, phone, town, trade and services), and after you buy, the details, photos and logo you send us. Stripe takes your payment. We never see your full card number.</p>
-<p><b>What we use it for:</b> building your preview and website, answering you, and following up about your request. We don't sell it.</p>
+<p><b>What we use it for:</b> building your preview and website, answering you, and following up about your request. We note when you open the preview link we email you, and we use a scrambled form of your internet address to limit spam. We don't sell it.</p>
 <p><b>What's public:</b> your preview is a web page anyone with the link can open, and the files behind it are publicly viewable. It shows your business name, phone, town and services. Your own name and email are not on it.</p>
 <p><b>Who stores it:</b> Netlify (this website and its forms), GitHub (preview pages), Google (our email) and Stripe (payments). Some of them store information outside Canada.</p>
 <p><b>Your choices:</b> ask us to show you, correct or delete your information at any time. Every follow-up email has a link to stop them. Austin Thornhill is responsible for privacy at Merriton: merritongroup@gmail.com.</p>

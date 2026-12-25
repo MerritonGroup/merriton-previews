@@ -2,6 +2,8 @@
 // except import/export, which also accept the x-admin-key header (CRM_ADMIN_KEY) for head office tools.
 import { getStore } from "@netlify/blobs";
 import * as C from "../lib/crm.mjs";
+import { previews } from "../lib/site.mjs";
+import { runFollowups } from "../lib/followups.mjs";
 
 const json = (d, s = 200) => Response.json(d, { status: s, headers: { "cache-control": "no-store" } });
 const store = () => getStore({ name: "crm", consistency: "strong" });
@@ -144,6 +146,15 @@ export default async (req) => {
         return { ...r, assigned: a, total: leads.length };
       });
       if (Object.values(out.assigned).some((n) => n > 0)) await st.setJSON("requests", []);
+      return json(out);
+    }
+    // Test the preview follow-ups: runs the real daily pass "days" ahead, only for a preview requested with our own inbox.
+    if (route === "followup-test") {
+      const pv = previews(), out = [];
+      for (const { key } of (await pv.list({ prefix: `${C.clean(body.slug, 60)}/` })).blobs) {
+        if ((await pv.get(key, { type: "json" }))?.email !== process.env.GMAIL_USER) continue;
+        out.push({ key, ...(await runFollowups({ only: key, now: Date.now() + (Number(body.days) || 0) * 864e5 })) });
+      }
       return json(out);
     }
     if (route === "export") {
