@@ -67,6 +67,7 @@
     </div>
     <form class="formcard" method="POST" action="/api/preview">
       <input type="hidden" name="from" value="electrician-websites">
+      <input type="hidden" name="started">
       <p hidden><label>Leave this empty<input name="website_url" tabindex="-1" autocomplete="off"></label></p>
       <label>Business name<input required name="business" minlength="2" maxlength="80" autocomplete="organization"></label>
       <div class="two"><label>Your trade<select required name="trade"><option>Plumbing &amp; heating</option><option>HVAC</option><option selected>Electrical</option><option>Roofing &amp; exteriors</option><option>Auto repair</option><option>Landscaping</option><option>Other</option></select></label>
@@ -77,7 +78,9 @@
       <label>Email <small>Where we send your preview</small><input required type="email" name="email" maxlength="120" autocomplete="email"></label>
       <button class="btn btn-amber" type="submit">Build my free preview</button>
       <p class="note">Your preview goes on a web page that anyone with the link can open. It shows your business name, phone, town and services, never your email. We may follow up by email about it, and you can stop that any time. <a href="/terms/#privacy">Privacy</a></p>
+      <noscript><p class="note">This form needs JavaScript. You can also text your business name, trade and town to 587-366-0999.</p></noscript>
     </form>
+    <script>(f=>f.addEventListener("focusin",()=>{f.started.value=f.started.value||Date.now()}))(document.querySelector(".formcard"))</script>
   </div>
 </section>
 <section class="sec"><div class="wrap">

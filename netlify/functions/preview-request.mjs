@@ -38,11 +38,14 @@ async function addToCrm(r) {
   });
 }
 
-export default async (req) => {
+export default async (req, context) => {
   if (req.method !== "POST") return go("e=fields");
   let f;
   try { f = await req.formData(); } catch { return go("e=fields"); }
   if (f.get("website_url")) return go("s=thanks"); // honeypot
+  // Filled in by the page's script when a person starts typing. Simple bots post without it, or instantly.
+  const t = Number(f.get("started")), age = Date.now() - t;
+  if (!t || age < 3000 || age > 864e5) return go("e=busy");
   const r = {
     business: clean(f.get("business"), 80), name: clean(f.get("name"), 60), email: clean(f.get("email"), 120).toLowerCase(),
     phone: clean(f.get("phone"), 30), town: clean(f.get("town"), 40), trade: clean(f.get("trade"), 40), services: clean(f.get("services"), 300),
@@ -53,7 +56,7 @@ export default async (req) => {
     || [r.business, r.name, r.town, r.services].some((x) => linky.test(x))) return go("e=fields");
 
   try {
-    const lim = await S.counts();
+    const who = [context?.ip, r.email], lim = await S.counts({}, who);
     if (!lim.canRequest) return go("e=busy");
     const { leads } = await C.load(getStore({ name: "crm", consistency: "strong" }));
     const { slug, live } = await pickSlug(r, leads);
@@ -68,7 +71,7 @@ export default async (req) => {
       status = ok ? "building" : lim.canBuild ? "failed" : "queued";
       if (ok) await st.setJSON(key, { ...r, buildAt: r.at });
     }
-    await S.counts({ requests: 1, builds: status === "building" ? 1 : 0 });
+    await S.counts({ requests: 1, builds: status === "building" ? 1 : 0 }, who);
     await addToCrm(r).catch((e) => console.error("crm add failed", e));
 
     const note = { ready: "Their demo already existed, so they got the link right away.", building: "The preview is building now and the link will be emailed to them automatically.",
