@@ -185,6 +185,8 @@ page("buy", "Choose your website package | Merriton Digital Group", "Standard $9
   <p id="nopv" style="margin-top:12px">Haven't seen a preview yet? <a href="/#preview">Get yours free first</a>.</p></div>
   {buy_plans}
   <p class="fine">Secure card checkout by Stripe. One payment, in Canadian dollars. By paying you agree to our <a href="/terms/">terms</a>.</p>
+  <p class="fine"><b>After year one,</b> we can keep hosting your site for $39 a month, with domain renewal and one small edit a month. It's optional, and the domain is yours either way.</p>
+  <p class="fine"><b>Want us to handle regular updates?</b> Care Plus is $79 a month, also optional. Premium already includes edits for the first 6 months, so there's no need for Care Plus before month 7.</p>
 </div></section>
 <section class="sec alt"><div class="wrap"><div class="sec-head"><h2>What happens after you pay</h2></div>
   <div class="steps">
