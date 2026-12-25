@@ -248,6 +248,9 @@ export function teamStats(leads, repsList, now = new Date()) {
 // ---------- money: payments received, commission, spiffs (head office only) ----------
 export const COMMISSION = 0.25;
 export const PRICES = { Standard: 900, Premium: 1200 };
+/** Care Plus: monthly plan. Reps earn commission on a client's first CARE_MONTHS payments only. */
+export const CARE = { price: 79, months: 12 };
+export const careFee = (amt) => Math.round((amt * 0.036 + 0.3) * 100) / 100; // card fee plus 0.7% Stripe Billing
 export const stripeFee = (amt) => Math.round((amt * 0.029 + 0.3) * 100) / 100;
 export const DEFAULT_SPIFFS = { enabled: false, period: "month", tiers: [{ closes: 10, bonus: 200 }, { closes: 20, bonus: 300 }, { closes: 30, bonus: 400 }] };
 export function monthKey(d = new Date()) { return new Date(d).toLocaleDateString("en-CA", { timeZone: "America/Edmonton" }).slice(0, 7); }
@@ -260,6 +263,7 @@ export function spiffFor(closes, tiers) {
 /** Mark a Won lead as paid (or undo). Only head office calls this. */
 export function markPaid(l, who, b, now = new Date()) {
   const iso = now.toISOString();
+  if (b.undo && l.care) throw new Error("Remove the Care Plus payments first.");
   if (b.undo) { if (l.paid) l.history.unshift({ at: iso, by: who.name, type: "edit", note: "Payment mark removed" }); delete l.paid; l.updated = iso; return; }
   const amount = Math.round(Number(b.amount) * 100) / 100;
   if (!(amount > 0 && amount < 100000)) throw new Error("Enter the amount received.");
@@ -270,9 +274,36 @@ export function markPaid(l, who, b, now = new Date()) {
   l.history.unshift({ at: iso, by: who.name, type: "paid", note: `Payment received: $${amount.toLocaleString("en-CA")}` });
   l.updated = iso;
 }
+/** Record one Care Plus monthly payment on a paid client (or undo the last one). Only head office calls this. */
+export function markCare(l, who, b, now = new Date()) {
+  const iso = now.toISOString(), list = l.care ? l.care.payments : [];
+  if (b.undo) {
+    if (!list.length) throw new Error("No Care Plus payments to remove.");
+    list.pop(); if (!list.length) delete l.care;
+    l.history.unshift({ at: iso, by: who.name, type: "edit", note: "Last Care Plus payment removed" }); l.updated = iso; return;
+  }
+  if (!l.paid) throw new Error("Mark the website payment first.");
+  const amount = Math.round(Number(b.amount) * 100) / 100;
+  if (!(amount > 0 && amount < 10000)) throw new Error("Enter the amount received, before GST.");
+  const at = /^\d{4}-\d{2}-\d{2}$/.test(b.date || "") ? `${b.date}T12:00:00.000Z` : iso;
+  if (list.some((p) => p.at.slice(0, 10) === at.slice(0, 10))) throw new Error("A Care Plus payment is already recorded for that date.");
+  if (!l.care) l.care = { rep: l.paid.rep || l.rep || "", payments: list };
+  list.push({ at, amount, by: who.name });
+  list.sort((x, y) => x.at.localeCompare(y.at));
+  l.history.unshift({ at: iso, by: who.name, type: "paid", note: `Care Plus payment ${list.length} received` });
+  l.updated = iso;
+}
+/** Every Care Plus payment, with the commission owed on it. */
+export function carePayments(leads) {
+  return leads.filter((l) => l.care).flatMap((l) => {
+    const rep = l.care.rep || "House";
+    return l.care.payments.map((p, i) => ({ id: l.id, name: l.name, rep, at: p.at, amount: p.amount, n: i + 1,
+      commission: rep !== "House" && i < CARE.months ? Math.round(p.amount * COMMISSION * 100) / 100 : 0 }));
+  });
+}
 /** What reps may see of a lead: no money amounts. */
 export function forRep(l) {
-  const { paid, ...rest } = l;
+  const { paid, care, ...rest } = l;
   return { ...rest, paidAt: paid ? paid.at : "" };
 }
 /** Paid closes per rep for a month (credited to the rep on the lead when payment was marked). */
@@ -285,21 +316,23 @@ export function ownerReport(leads, repNames, spiffs, now = new Date()) {
   const paid = leads.filter((l) => l.paid).map((l) => ({ id: l.id, name: l.name, city: l.city, rep: l.paid.rep || l.rep || "House", amount: l.paid.amount, at: l.paid.at, package: l.paid.package }))
     .sort((a, b) => b.at.localeCompare(a.at));
   const sum = (a) => Math.round(a.reduce((s, x) => s + x.amount, 0) * 100) / 100;
-  const thisMonth = monthKey(now);
+  const thisMonth = monthKey(now), care = carePayments(leads);
+  const cents = (n) => Math.round(n * 100) / 100, careSum = (a, k) => cents(a.reduce((s, x) => s + x[k], 0));
+  const careFees = (a) => cents(a.reduce((s, x) => s + careFee(x.amount), 0));
   // last 6 months
   const months = [];
   for (let i = 5; i >= 0; i--) { const d = new Date(now); d.setUTCDate(15); d.setUTCMonth(d.getUTCMonth() - i); months.push(monthKey(d)); }
   const monthly = months.map((m) => {
-    const p = paid.filter((x) => monthKey(x.at) === m), gross = sum(p);
-    const comm = Math.round(p.filter((x) => x.rep !== "House").reduce((s, x) => s + x.amount * COMMISSION, 0) * 100) / 100;
-    const fees = Math.round(p.reduce((s, x) => s + stripeFee(x.amount), 0) * 100) / 100;
+    const p = paid.filter((x) => monthKey(x.at) === m), c = care.filter((x) => monthKey(x.at) === m), gross = cents(sum(p) + sum(c));
+    const comm = cents(careSum(c, "commission") + p.filter((x) => x.rep !== "House").reduce((s, x) => s + x.amount * COMMISSION, 0));
+    const fees = cents(careFees(c) + p.reduce((s, x) => s + stripeFee(x.amount), 0));
     const per = {}; for (const x of p) if (x.rep !== "House") per[x.rep] = (per[x.rep] || 0) + 1;
     const spiff = Object.values(per).reduce((s, n) => s + spiffFor(n, spiffs.tiers).earned, 0);
-    return { month: m, sales: p.length, gross, commission: comm, fees, spiffs: spiff, net: Math.round((gross - comm - fees - spiff) * 100) / 100 };
+    return { month: m, sales: p.length, gross, care: sum(c), commission: comm, fees, spiffs: spiff, net: Math.round((gross - comm - fees - spiff) * 100) / 100 };
   });
-  const all = { sales: paid.length, gross: sum(paid) };
-  all.commission = Math.round(paid.filter((x) => x.rep !== "House").reduce((s, x) => s + x.amount * COMMISSION, 0) * 100) / 100;
-  all.fees = Math.round(paid.reduce((s, x) => s + stripeFee(x.amount), 0) * 100) / 100;
+  const all = { sales: paid.length, gross: cents(sum(paid) + sum(care)), care: sum(care) };
+  all.commission = cents(careSum(care, "commission") + paid.filter((x) => x.rep !== "House").reduce((s, x) => s + x.amount * COMMISSION, 0));
+  all.fees = cents(careFees(care) + paid.reduce((s, x) => s + stripeFee(x.amount), 0));
   // rep performance
   const wk = weekKey(now), weekAgo = now.getTime() - 7 * 864e5;
   const pcm = paidCloses(leads, thisMonth);
@@ -308,13 +341,13 @@ export function ownerReport(leads, repNames, spiffs, now = new Date()) {
     const calls = m.flatMap((l) => (l.history || []).filter((h) => h.type === "call" && h.by === name));
     const reached = m.filter((l) => l.stage !== "New").length;
     const won = m.filter((l) => l.stage === "Won").length;
-    const mine = paid.filter((x) => x.rep === name);
+    const mine = paid.filter((x) => x.rep === name), mineCare = care.filter((x) => x.rep === name);
     const sp = spiffFor(pcm[name] || 0, spiffs.tiers);
     return { rep: name, leads: m.length, uncalled: m.filter((l) => l.stage === "New").length, calls: calls.length,
       callsWeek: calls.filter((h) => new Date(h.at).getTime() > weekAgo).length,
       appointments: calls.filter((h) => h.outcome === "Appointment set").length, won, reached,
       closeRate: reached ? Math.round((won / reached) * 1000) / 10 : 0,
-      paidCloses: mine.length, revenue: sum(mine), commission: Math.round(sum(mine) * COMMISSION * 100) / 100,
+      paidCloses: mine.length, revenue: cents(sum(mine) + sum(mineCare)), commission: cents(sum(mine) * COMMISSION + careSum(mineCare, "commission")),
       paidThisMonth: pcm[name] || 0, spiffThisMonth: sp.earned, nextSpiff: sp.next };
   }).sort((a, b) => b.revenue - a.revenue || b.won - a.won || b.appointments - a.appointments || b.calls - a.calls);
   const awaiting = leads.filter((l) => l.stage === "Won" && !l.paid).map((l) => ({ id: l.id, name: l.name, rep: l.rep }));

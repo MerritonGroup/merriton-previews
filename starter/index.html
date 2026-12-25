@@ -33,6 +33,7 @@ ul,ol{padding-left:22px}li{margin:4px 0}
 .step h4{font-size:17px;margin-top:4px}
 .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--mut);background:#eef2f6;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
 table{width:100%;border-collapse:collapse;font-size:15px}
+@media(max-width:480px){table{font-size:13px}th,td{padding:8px 5px!important}}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
 .obj{border-bottom:1px solid var(--line);padding:12px 0}
@@ -98,9 +99,10 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
 <h3 style="margin-top:0">What you're selling</h3>
 <table>
 <tr><th>Package</th><th>Price (CAD)</th><th>What they get</th><th>You earn</th></tr>
-<tr><td><b>Standard</b><br><span class="note">Pitch this first</span></td><td>$900 one time</td><td>Their demo turned into their real site: their photos and logo, click-to-call, quote form to their email, service-area map, own domain and hosting for year one. Live in about a week.</td><td><b>$225</b></td></tr>
-<tr><td><b>Premium</b></td><td>$1,200 one time</td><td>Everything in Standard plus up to 5 extra service pages, Google Business Profile setup, and 6 months of free edits.</td><td><b>$300</b></td></tr>
-<tr><td>Care plan</td><td>$39/month from year 2</td><td>Hosting, domain renewal, small edits. Optional, only after the first year.</td><td>—</td></tr>
+<tr><td><b>Standard</b><br><span class="note">Pitch this first</span></td><td>$900 one time</td><td>Their demo turned into their real site: their photos and logo, click-to-call, quote form to their email, service-area map, own domain and hosting for year one, and two rounds of changes before launch. Live in about a week.</td><td><b>$225</b></td></tr>
+<tr><td><b>Premium</b></td><td>$1,200 one time</td><td>Everything in Standard plus up to 5 extra service pages, Google Business Profile setup, and 6 months of free edits (up to 2 small edits a month).</td><td><b>$300</b></td></tr>
+<tr><td>Care plan</td><td>$39/month from year 2</td><td>Hosting, domain renewal, one small edit a month. Optional, only after the first year.</td><td>—</td></tr>
+<tr><td><b>Care Plus</b><br><span class="note">Offer after they've paid</span></td><td>$79 a month from launch (month 7 on Premium)</td><td>Up to 4 small edits a month (1 hour in total), Google Business Profile kept current, a monthly email, and hosting and domain renewal after year one. Optional, cancel any time.</td><td><b>$19.75</b><br><span class="note">a month, first 12</span></td></tr>
 </table>
 <p class="note">Offer Premium when they do several kinds of work, cover several towns, or ask about Google. Otherwise stay on Standard.</p>
 </div>
@@ -141,6 +143,7 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
 <div class="step"><div class="num">5</div><div><h4>Price <span class="tag">say it plainly, then stop talking</span></h4>
 <div class="say">It's <b>$900, one time</b>. That covers finishing it with your real photos and logo, your own domain, the quote form to your email, and hosting for the first year. It's live in about a week. After the first year it's $39 a month if you want us to keep hosting it, and that's optional.</div>
 <p class="then">Several services or towns? Add: <b>"There's also Premium at $1,200 with extra pages for each service, your Google Business Profile set up, and six months of free edits."</b></p>
+<p class="then">All prices are in Canadian dollars, plus GST where applicable.</p>
 </div></div>
 
 <div class="step"><div class="num">6</div><div><h4>Close</h4>
@@ -149,7 +152,13 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
 <p class="then">Not today: <b>"No problem. Your sample stays up for 14 days. Can I call you Thursday morning or Friday afternoon?"</b> Book a real time and log it.</p>
 </div></div>
 
-<div class="step"><div class="num">7</div><div><h4>After you hang up <span class="tag">2 minutes</span></h4>
+<div class="step"><div class="num">7</div><div><h4>Offer Care Plus <span class="tag">only after they've paid, 15 seconds</span></h4>
+<div class="say">You're all set. One optional thing: your hosting's covered for the first year, but if you'd rather not deal with updates yourself, we've got Care Plus at $79 a month. Text or email us when your hours, prices or photos change and we'll handle it, up to four a month. We keep your Google profile current too. No contract, cancel any time. Want me to add it?</div>
+<p class="then">Yes: send <b>your</b> Care Plus link from the home base. No: leave it there. Never ask twice on the same call.</p>
+<p class="then">Premium buyer? Don't sell it yet, they already have six months of edits: <b>"Your first six months of edits are included, so you don't need this yet. We'll check in around month six to see if you want to keep it going."</b></p>
+</div></div>
+
+<div class="step"><div class="num">8</div><div><h4>After you hang up <span class="tag">2 minutes</span></h4>
 <ul>
 <li>Log the call in the home base: outcome, notes, callback time, and consent (who agreed to receive the link and how).</li>
 <li>Closed? Log the sale too, with package and owner's name and email.</li>
@@ -223,14 +232,15 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
 <div class="say">Nice. How long has that been in the works? Ours is already built and can be live in a week. No pressure, keep the link and compare.</div></details>
 
 <details class="obj"><summary>"Are there monthly fees?"</summary>
-<div class="say">Not for the first year; it's one payment. After that it's $39 a month for hosting and small edits, and only if you want it.</div></details>
+<div class="say">None you have to pay in the first year; it's one payment. After that it's $39 a month for hosting and one small edit a month, and only if you want it. If you'd like us to handle regular updates for you, there's an optional plan at $79.</div></details>
 
 <details class="obj"><summary>"Can I pay after it's live?" / "Can I pay half?"</summary>
 <div class="say">Payment's up front through a secure Stripe link, that's how we keep the price at $900. You've already seen your site, so you know exactly what you're getting.</div>
 <p class="then">If they push, say you'll check with the office. Don't promise terms we don't offer.</p></details>
 
 <details class="obj"><summary>"What if I want changes?"</summary>
-<div class="say">That's built in. After payment you fill out a short form with your photos, hours and services, and we update it before launch. Premium also includes six months of free edits.</div></details>
+<div class="say">That's built in. After payment you fill out a short form with your photos, hours and services, and we update it. You get two rounds of changes before launch, and anything we got wrong we fix free. Premium also includes six months of small edits, up to two a month.</div>
+<p class="then">More than that is $75 an hour, always quoted first by head office. Don't promise extra rounds.</p></details>
 
 <details class="obj"><summary>"Will this get me to the top of Google?"</summary>
 <div class="say">Nobody honest can promise rankings. What it does is give people who search your name a proper site with your number, services and a quote form.</div></details>
@@ -272,6 +282,7 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
 <ul style="margin-top:14px">
 <li><b>25% of what the client actually pays.</b> Commission only, no base pay, no fees to join.</li>
 <li><b>Every sale is credited to you automatically</b> because you close with your own personal checkout link.</li>
+<li><b>Care Plus:</b> 25% of each of the client's first 12 monthly payments, $19.75 a month and up to $237 per client. It stops if they cancel, and it doesn't count toward bonuses.</li>
 <li><b>When you're paid:</b> once the client's card payment clears in our account, by e-transfer within 14 days.</li>
 <li><b>Refunds:</b> if a client is refunded or disputes the charge within 60 days, the commission on that sale is reversed.</li>
 <li><b>Track it live</b> on the leaderboard: calls, demos sent, closes and commission owed.</li>

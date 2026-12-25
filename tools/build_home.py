@@ -13,7 +13,8 @@ reps = json.loads((ROOT / "tools/reps.json").read_text())
 e = lambda s: html.escape(str(s), quote=True)
 j = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
 
-LINKS = {r["name"]: {"standard": r["standard"], "premium": r["premium"]} for r in reps}
+# "care" (the Care Plus link) is optional: the hub hides Care Plus until a rep has one.
+LINKS = {r["name"]: {k: r[k] for k in ("standard", "premium", "care") if r.get(k)} for r in reps}
 PLAYBOOK = "https://claude.ai/artifact/X6A1FBaxaFTzhqX5kw3oRZ"
 
 SRC = ROOT / "tools/hub_src"
