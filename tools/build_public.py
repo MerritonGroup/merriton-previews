@@ -9,7 +9,9 @@ import datetime, html, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-import build_site  # noqa: E402
+import build_site, export_data  # noqa: E402
+
+export_data.main()
 
 SITE = "https://merriton-previews.netlify.app"
 PAY = {"Standard": "https://buy.stripe.com/00w3cu51e25pbNAfdY9MY02", "Premium": "https://buy.stripe.com/eVqdR89hudO77xk4zk9MY03"}  # house links
@@ -23,11 +25,11 @@ def form(src, trade=""):
   <div class="wrap">
     <div>
       <span class="eyebrow">Free preview</span>
-      <h2>See your site first. It takes a minute to ask.</h2>
+      <h2>See your site first. It takes about a minute.</h2>
       <p class="lead" style="margin-top:16px">No card, no call, no obligation.</p>
       <ol>
         <li>Tell us who you are and what you do.</li>
-        <li>We email you a link to your preview, usually within minutes.</li>
+        <li>Your preview opens right away. We email you the link too.</li>
         <li>Like it? Pick a package and pay online. If not, you owe nothing.</li>
       </ol>
     </div>
@@ -42,7 +44,7 @@ def form(src, trade=""):
       <div class="two"><label>Your name<input required name="name" maxlength="60" autocomplete="name"></label>
       <label>Business phone<input required type="tel" name="phone" maxlength="30" autocomplete="tel" pattern="(\\D*\\d){{10,11}}\\D*" title="10-digit phone number"></label></div>
       <label>Email <small>Where we send your preview</small><input required type="email" name="email" maxlength="120" autocomplete="email"></label>
-      <button class="btn btn-amber" type="submit">Build my free preview</button>
+      <button class="btn btn-amber" type="submit">Show me my free preview</button>
       <p class="note">Your preview goes on a web page that anyone with the link can open. It shows your business name, phone, town and services, never your email. We may follow up by email about it, and you can stop that any time. <a href="/terms/#privacy">Privacy</a></p>
       <noscript><p class="note">This form needs JavaScript. You can also text your business name, trade and town to 587-366-0999.</p></noscript>
     </form>
@@ -234,9 +236,9 @@ page("no-website", "What having no website costs an Alberta trades business", "S
 buy_plans = PLANS
 for name, url in PAY.items():
     buy_plans = re.sub(r'<a class="btn btn-(line|amber)" href="#preview">Get my free preview</a>', lambda m: f'<a class="btn btn-{m.group(1)} pay" href="{url}">Choose {name}<svg><use href="#i-arrow"/></svg></a>', buy_plans, count=1)
-page("buy", "Choose your website package | Merriton Digital Group", "Standard $900 or Premium $1,200, one time. Pay online and your site goes live in about a week.", f"""<section class="sec" style="padding-top:64px"><div class="wrap">
+page("buy", "Choose your website package | Merriton Digital Group", "Standard $900 or Premium $1,200, one time. Pay online and your preview becomes your own site right away.", f"""<section class="sec" style="padding-top:64px"><div class="wrap">
   <div class="sec-head center"><h1 style="font-size:clamp(32px,4.4vw,48px)">Take your site live</h1>
-  <p class="lead" id="for">Pick a package and pay online. You'll go straight to a 5-minute form for your logo, photos and changes.</p>
+  <p class="lead" id="for">Pick a package and pay online. Your preview becomes your own site as soon as the payment goes through.</p>
   <p id="nopv" style="margin-top:12px">Haven't seen a preview yet? <a href="/#preview">Get yours free first</a>.</p></div>
   {buy_plans}
   <p class="fine">Secure card checkout by Stripe. One payment, in Canadian dollars. By paying you agree to our <a href="/terms/">terms</a>.</p>
@@ -245,9 +247,9 @@ page("buy", "Choose your website package | Merriton Digital Group", "Standard $9
 </div></section>
 <section class="sec alt"><div class="wrap"><div class="sec-head"><h2>What happens after you pay</h2></div>
   <div class="steps">
-    <div class="step"><span class="n">1</span><h3>Send your details</h3><p>A 5-minute form for your logo, photos, hours, services and the domain you want. Skip anything you're unsure of.</p></div>
-    <div class="step"><span class="n">2</span><h3>Check it over</h3><p>We finish your site and send it to you. Two rounds of changes are included, and we fix our own mistakes free.</p></div>
-    <div class="step"><span class="n">3</span><h3>Go live</h3><p>We connect your domain and launch, about a week from when we have your details.</p></div>
+    <div class="step"><span class="n">1</span><h3>Add your details</h3><p>A 5-minute form for your logo, photos, hours, services and the domain you want. Your site updates as soon as you send it.</p></div>
+    <div class="step"><span class="n">2</span><h3>Check it over</h3><p>Change your details any time with the same form. For anything the form can't do, two rounds of changes by us are included, and we fix our own mistakes free.</p></div>
+    <div class="step"><span class="n">3</span><h3>Go live on your own domain</h3><p>We connect your domain about a week from when we have your details.</p></div>
   </div>
   <p class="fine">Questions first? Call or text <a href="tel:+15873660999">587-366-0999</a> or email <a href="mailto:merritongroup@gmail.com">merritongroup@gmail.com</a>.</p>
 </div></section>""", index=False, script="""<script>
@@ -260,23 +262,14 @@ if(/^[a-z0-9][a-z0-9-]{1,60}$/.test(site)){
 </script>
 """)
 
-# ---------- waiting page ----------
-page("preview", "Your website preview | Merriton Digital Group", "Your free website preview is being built.", """<section class="sec"><div class="wrap wait" aria-live="polite">
-  <div id="w-build"><div class="spin" aria-hidden="true"></div><h1>We're building your preview</h1><p class="lead">This usually takes a few minutes. You can wait here or close this page. We'll email you the link either way.</p></div>
-  <div id="w-ready" hidden><h1>Your preview is ready</h1><p class="lead">Take a look, on your phone if you can. We've emailed you the link too.</p><div class="cta"><a class="btn btn-amber" id="open" href="#">Open my preview</a><a class="btn btn-line" id="buy" href="/buy/">Choose a package</a></div></div>
-  <div id="w-later" hidden><h1>Got it, thank you</h1><p class="lead">We'll build your preview and email you the link within one business day.</p></div>
-  <div id="w-fields" hidden><h1>Something was missing</h1><p class="lead">Check that you filled in your business name, town, email and a 10-digit phone number, with no web links in the boxes.</p><div class="cta"><a class="btn btn-amber" href="/#preview">Back to the form</a></div></div>
-  <div id="w-busy" hidden><h1>We couldn't take that request</h1><p class="lead">Please email your business name, trade and town to <a href="mailto:merritongroup@gmail.com?subject=Free%20website%20preview">merritongroup@gmail.com</a>, or text them to <a href="tel:+15873660999">587-366-0999</a>, and we'll build it for you.</p></div>
+# ---------- shown when a preview request can't be taken (a good one goes straight to the preview) ----------
+page("preview", "Your website preview | Merriton Digital Group", "Your free website preview.", """<section class="sec"><div class="wrap wait">
+  <div id="w-fields"><h1>Something was missing</h1><p class="lead">Check that you filled in your business name, town, email and a 10-digit phone number, with no web links in the boxes.</p><div class="cta"><a class="btn btn-amber" href="/#preview">Back to the form</a></div></div>
+  <div id="w-thanks" hidden><h1>Got it, thank you</h1><p class="lead">We'll email you.</p></div>
+  <div id="w-busy" hidden><h1>We couldn't take that request</h1><p class="lead">Please email your business name, trade and town to <a href="mailto:merritongroup@gmail.com?subject=Free%20website%20preview">merritongroup@gmail.com</a>, or text them to <a href="tel:+15873660999">587-366-0999</a>, and we'll make it for you.</p></div>
 </div></section>""", index=False, script="""<script>
-const q=new URLSearchParams(location.search),s=q.get("s")||"",err=q.get("e");
-const show=id=>["build","ready","later","fields","busy"].forEach(x=>document.getElementById("w-"+x).hidden=x!==id);
-if(err)show(err==="busy"?"busy":"fields");
-else if(q.get("later")||s==="thanks")show("later");
-else if(!/^[a-z0-9][a-z0-9-]{1,60}$/.test(s))show("fields");
-else{const t0=Date.now();(async function poll(){
-  const d=await fetch("/api/preview-status?s="+s,{cache:"no-store"}).then(r=>r.json()).catch(()=>({}));
-  if(d.ready){document.getElementById("open").href="/"+s+"/";document.getElementById("buy").href="/buy/?site="+s;return show("ready")}
-  if(Date.now()-t0>12*6e4)return show("later");setTimeout(poll,6000)})()}
+const q=new URLSearchParams(location.search),is=q.get("e")==="busy"?"busy":q.get("s")?"thanks":"fields";
+for(const x of ["fields","thanks","busy"])document.getElementById("w-"+x).hidden=x!==is;
 </script>
 """)
 
@@ -285,7 +278,7 @@ page("terms", "Terms and privacy | Merriton Digital Group", "What you get, what 
 <h1 style="font-size:clamp(32px,4.4vw,46px)">Terms and privacy</h1>
 <p>Plain answers about buying a website from Merriton Digital Group. Questions? Call or text <a href="tel:+15873660999">587-366-0999</a> or email <a href="mailto:merritongroup@gmail.com">merritongroup@gmail.com</a>.</p>
 <h2>Previews</h2>
-<p>Previews are free, with no obligation. A preview is marked as unofficial, and we ask search engines not to list it. If you want yours taken down, tell us and we'll remove it.</p>
+<p>Previews are free, with no obligation. A preview is marked as unofficial, and we ask search engines not to list it. The email with your preview link also has a link to take it down, or you can ask us to.</p>
 <h2>What you're buying</h2>
 <ul><li><b>Standard, $900 one time:</b> your preview finished with your photos and logo, click-to-call, a quote form to your email, your Google reviews and service-area map, and your own domain and hosting for the first year.</li>
 <li><b>Premium, $1,200 one time:</b> everything in Standard, plus up to 5 extra service pages, Google Business Profile setup, and 6 months of free edits, up to 2 small edits a month.</li>
@@ -294,7 +287,7 @@ page("terms", "Terms and privacy | Merriton Digital Group", "What you get, what 
 <p>Prices are in Canadian dollars, plus GST where applicable.</p>
 <h2>Changes and timing</h2>
 <p>Your price includes two rounds of changes before launch. Send each round as one list. Anything we got wrong, we fix free. A small edit is a change to text, photos, hours, prices or services on a page you already have, 30 minutes or less. Extra work is $75 an hour, and we always quote it first.</p>
-<p>Your site goes live in about a week from when we have your payment and your details form. Missing details or late replies can make it longer.</p>
+<p>Your site is online at a Merriton address as soon as you pay, and it updates when you send your details form. It goes live on your own domain in about a week from when we have your payment and your details form. Missing details or late replies can make it longer.</p>
 <h2>What we need from you</h2>
 <p>Accurate details, and photos and a logo you own or have permission to use.</p>
 <h2>Ownership</h2>
@@ -304,8 +297,8 @@ page("terms", "Terms and privacy | Merriton Digital Group", "What you get, what 
 <h2 id="privacy">Privacy</h2>
 <p><b>What we collect:</b> what you type into our forms (business name, your name, email, phone, town, trade and services), and after you buy, the details, photos and logo you send us. Stripe takes your payment. We never see your full card number.</p>
 <p><b>What we use it for:</b> building your preview and website, answering you, and following up about your request. We note when you open the preview link we email you, and we use a scrambled form of your internet address to limit spam. We don't sell it.</p>
-<p><b>What's public:</b> your preview is a web page anyone with the link can open, and the files behind it are publicly viewable. It shows your business name, phone, town and services. Your own name and email are not on it.</p>
-<p><b>Who stores it:</b> Netlify (this website and its forms), GitHub (preview pages), Google (our email) and Stripe (payments). Some of them store information outside Canada.</p>
+<p><b>What's public:</b> your preview is a web page anyone with the link can open. It shows your business name, phone, town and services. Your own name and email are not on it.</p>
+<p><b>Who stores it:</b> Netlify (this website, its forms, your preview and your site), GitHub (previews our reps make), Google (our email) and Stripe (payments). Some of them store information outside Canada.</p>
 <p><b>Your choices:</b> ask us to show you, correct or delete your information at any time. Every follow-up email has a link to stop them. Austin Thornhill is responsible for privacy at Merriton: merritongroup@gmail.com.</p>
 </div></section>""")
 

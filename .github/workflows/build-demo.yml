@@ -48,7 +48,7 @@ jobs:
         run: |
           git config user.name MerritonGroup
           git config user.email 365803862+MerritonGroup@users.noreply.github.com
-          git add -A "$SLUG" tools/leads_auto.json tools/hub_leads.json hub
+          git add -A "$SLUG" tools/leads_auto.json tools/hub_leads.json hub netlify/lib/site-data.mjs
           git commit -m "Instant demo: $SLUG (requested by $REP)"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
       - name: Wait until it is live
@@ -59,9 +59,6 @@ jobs:
             sleep 6
           done
           echo "not live after 6 minutes"; exit 1
-      - name: Tell the owner it is ready (website requests)
-        if: ${{ inputs.rep == 'website' }}
-        run: curl -fsS "https://merriton-previews.netlify.app/api/preview-status?s=$SLUG"
       - name: Email the rep
         if: ${{ inputs.rep_email != '' }}
         env:

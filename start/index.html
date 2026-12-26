@@ -9,6 +9,7 @@ body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-se
 .top{background:radial-gradient(70% 120% at 100% 0%,rgba(251,191,36,.16),transparent 60%),radial-gradient(120% 140% at 0% 0%,#1c2740 0%,#0b1220 60%);color:#fff;padding:36px 20px 40px;text-align:center}
 .top h1{font-size:clamp(26px,5vw,36px);letter-spacing:-.02em}
 .top p{opacity:.8;margin-top:6px}
+[hidden]{display:none!important}
 .steps{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px;font-size:13px}
 .steps span{background:rgba(255,255,255,.1);padding:5px 12px;border-radius:999px}
 .steps .on{background:#fbbf24;color:#0b1220;font-weight:700}
@@ -26,12 +27,13 @@ button{background:#fbbf24;color:#0b1220;border:0;padding:16px;border-radius:12px
 hr{border:0;border-top:1px solid #e7e5e4}
 @media(max-width:600px){.two{grid-template-columns:1fr}form{padding:20px;border-radius:0;margin-top:0}}
 </style><link rel="icon" href="/brand/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/brand/merriton-mark.svg"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"></head><body>
-<div class="top"><img src="/brand/merriton-logo-white.svg" alt="Merriton Digital Group" style="display:block;height:40px;width:auto;margin:0 auto 20px"><h1>Let's get your website live</h1><p>About 5 minutes. Skip anything you're unsure of and we'll ask.</p>
-<div class="steps"><span>1. Preview</span><span>2. Payment</span><span class="on">3. Your details</span><span>4. Live in about a week</span></div></div>
+<div class="top"><img src="/brand/merriton-logo-white.svg" alt="Merriton Digital Group" style="display:block;height:40px;width:auto;margin:0 auto 20px"><h1>Let's get your website live</h1><p>About 5 minutes. Your site updates as soon as you send this. Skip anything you're unsure of.</p><p id="st" role="status" style="font-weight:700"></p>
+<div class="steps"><span>1. Preview</span><span>2. Payment</span><span class="on">3. Your details</span><span>4. On your domain in about a week</span></div></div>
 
 <form name="client-intake" method="POST" data-netlify="true" netlify-honeypot="company_website" enctype="multipart/form-data" action="/start/thanks/">
 <input type="hidden" name="form-name" value="client-intake">
 <input type="hidden" name="checkout_session" id="cs">
+<input type="hidden" name="prefilled" id="pf">
 <p hidden><input name="company_website"></p>
 
 <fieldset><legend>Your business</legend>
@@ -43,18 +45,21 @@ hr{border:0;border-top:1px solid #e7e5e4}
 <label>Address to show<span class="hint">Leave blank if you work from home or don't want it shown</span><input name="site_address"></label>
 </fieldset><hr>
 
-<fieldset><legend>Your preview</legend>
+<div class="two new"><label>Your trade<select name="trade"><option value="">Choose one</option><option>Plumbing &amp; heating</option><option>HVAC</option><option>Electrical</option><option>Roofing &amp; exteriors</option><option>Auto repair</option><option>Landscaping</option><option>Other</option></select></label>
+<label>Your town<input name="town" maxlength="40"></label></div>
+
+<fieldset><legend>What your site says</legend>
 <label>Preview link<span class="hint">Pasted for you if you came from your preview</span><input name="preview_url" id="pv" placeholder="merriton-previews.netlify.app/..."></label>
 <label>Hours<textarea rows="2" name="hours" placeholder="Mon–Fri 8–5, Sat by appointment"></textarea></label>
-<label>Services: anything to add, remove or reword?<textarea rows="3" name="services_changes" placeholder="e.g. We don't do eavestroughs. Add furnace installs."></textarea></label>
-<label>Areas you serve<textarea rows="2" name="areas"></textarea></label>
-<label>Anything else to change?<textarea rows="3" name="other_changes"></textarea></label>
+<label>Services<span class="hint">One per line, up to 12. Add, remove or reword them. With Premium, the first 5 get their own page.</span><textarea rows="6" name="services"></textarea></label>
+<label>Towns and areas you serve<span class="hint">One per line</span><textarea rows="4" name="areas"></textarea></label>
+<label>Anything else to change?<span class="hint">We do these by hand and email you when they're done</span><textarea rows="3" name="other_changes"></textarea></label>
 </fieldset><hr>
 
 <fieldset><legend>Photos and logo (optional)</legend>
-<label>Logo<input type="file" name="logo" accept="image/*"></label>
-<label>A photo of your work, truck or team<input type="file" name="photo1" accept="image/*"></label>
-<label>Another photo<input type="file" name="photo2" accept="image/*"></label>
+<label>Logo<input type="file" name="logo" accept="image/jpeg,image/png,image/webp"></label>
+<label>A photo of your work, truck or team<input type="file" name="photo1" accept="image/jpeg,image/png,image/webp"></label>
+<label>Another photo<input type="file" name="photo2" accept="image/jpeg,image/png,image/webp"></label>
 <span class="hint">Max 8 MB total. You can also text photos to 587-366-0999.</span>
 </fieldset><hr>
 
@@ -73,5 +78,19 @@ const q=new URLSearchParams(location.search);
 if(q.get('session_id'))document.getElementById('cs').value=q.get('session_id');
 let pv=q.get('preview');try{pv=pv||localStorage.getItem('mdg_preview')}catch{}
 if(pv)document.getElementById('pv').value=pv;
+// Show what their site says now, so they only change what's wrong. Stripe's message can land a few seconds after they do.
+const sid=q.get('session_id'),st=document.getElementById('st'),f=document.forms[0],fresh=document.querySelector('.new');
+if(sid){
+  f.action='/start/thanks/?session_id='+encodeURIComponent(sid);
+  let touched=false;f.addEventListener('input',()=>touched=true,{once:true});
+  (async()=>{for(let i=0;i<8;i++){
+    const o=await fetch('/api/order?session_id='+encodeURIComponent(sid)).then(r=>r.json()).catch(()=>({}));
+    if(o.paid){
+      st.textContent='Payment received, thank you. ';
+      if(o.url){const a=document.createElement('a');a.href=o.url;a.target='_blank';a.textContent='See your site';a.style.color='#fbbf24';st.append(a);fresh.remove()}
+      if(!touched){for(const[k,v]of Object.entries(o.now))if(f.elements[k])f.elements[k].value=v;if(o.url)document.getElementById('pf').value='1'}
+      return}
+    await new Promise(r=>setTimeout(r,2500))}})()
+}
 </script>
 </body></html>

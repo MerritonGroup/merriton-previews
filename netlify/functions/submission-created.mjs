@@ -8,6 +8,7 @@
 import crypto from "node:crypto";
 import { getStore } from "@netlify/blobs";
 import nodemailer from "nodemailer";
+import { takeDetails } from "../lib/orders.mjs";
 import { tellOffice } from "../lib/site.mjs";
 
 const HUB = "https://merriton-previews.netlify.app/hub/";
@@ -91,13 +92,17 @@ Merriton Digital Group
   return;
 }
 
-// "client-intake" (the details form a client fills in after paying): email everything to head office.
+// "client-intake" (the details form a client fills in after paying): put it on their site and email head office a copy.
 async function onIntake(d) {
-  const skip = new Set(["form-name", "company_website", "ip", "user_agent", "referrer"]);
+  const skip = new Set(["form-name", "company_website", "ip", "user_agent", "referrer", "prefilled"]);
   const val = (v) => (v && typeof v === "object" ? v.url || v.filename || JSON.stringify(v) : String(v ?? "")).slice(0, 3000);
-  const lines = Object.entries(d).filter(([k, v]) => !skip.has(k) && val(v)).map(([k, v]) => `${k.replace(/_/g, " ")}: ${val(v)}`);
-  await tellOffice(`Client details in: ${clean(d.business_name, 100) || "new client"}`, `A client sent their website details.\n\n${lines.join("\n")}`, clean(d.contact_email, 120) || undefined);
-  console.log("client-intake: emailed head office");
+  const copy = Object.entries(d).filter(([k, v]) => !skip.has(k) && val(v)).map(([k, v]) => `${k.replace(/_/g, " ")}: ${val(v)}`).join("\n");
+  let result;
+  try { result = await takeDetails(d); } catch (e) { console.error("client-intake: not applied", e?.stack || e); result = { todo: ["Put these details on their site by hand. The automatic update failed."] }; }
+  const todo = result.todo || [];
+  await tellOffice(`${todo.length ? "ACTION: " : ""}Client details in: ${clean(d.business_name, 100) || "new client"}`,
+    `${result.url ? `Their site is updated: ${result.url}\n\n` : ""}${todo.length ? `Still to do:\n${todo.map((t) => `- ${t}`).join("\n")}\n\n` : ""}What they sent:\n\n${copy}`, clean(d.contact_email, 120) || undefined);
+  console.log("client-intake: handled", result.url ? "and applied" : "not applied");
 }
 
 // File name "submission-created" makes Netlify call this for every verified form submission.
