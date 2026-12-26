@@ -2,6 +2,7 @@
 // except import/export, which also accept the x-admin-key header (CRM_ADMIN_KEY) for head office tools.
 import { getStore } from "@netlify/blobs";
 import * as C from "../lib/crm.mjs";
+import { makeDemo } from "../lib/demos.mjs";
 import { previews, tellOffice } from "../lib/site.mjs";
 import { runFollowups } from "../lib/followups.mjs";
 
@@ -159,6 +160,8 @@ export default async (req) => {
       }
       return json(out);
     }
+    // Head office: make a demo for an owner who asked for one, e.g. by replying to an email. Nothing is sent to anyone.
+    if (route === "demo") { const d = await makeDemo(body); return json(d, d.error ? 400 : 200); }
     if (route === "export") {
       const { leads } = await C.load(st);
       return json({ week: C.weekKey(), leads, team: C.teamStats(leads, C.activeReps()) });
