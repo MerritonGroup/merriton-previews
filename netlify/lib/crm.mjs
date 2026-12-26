@@ -81,7 +81,7 @@ export function weekKey(d = new Date()) { // ISO week, e.g. 2026-W51, in Alberta
 const TRADE_W = { roofing: 30, hvac: 30, plumbing: 25, electrical: 22, auto: 18, landscaping: 15 };
 export function tradeKey(t) {
   t = String(t || "").toLowerCase();
-  if (/roof|exterior/.test(t)) return "roofing"; if (/hvac|furnace|heating & air|air/.test(t)) return "hvac";
+  if (/roof|exterior/.test(t)) return "roofing"; if (/hvac|furnace|heating & air|\bair\b/.test(t)) return "hvac";
   if (/plumb|gas/.test(t)) return "plumbing"; if (/electric/.test(t)) return "electrical";
   if (/auto|mechanic|car/.test(t)) return "auto"; if (/landscap|yard|tree/.test(t)) return "landscaping";
   return "other";
@@ -97,6 +97,25 @@ export function score(l) {
   return Math.round(Math.min(100, s));
 }
 export const tier = (v) => (v >= 65 ? "A" : v >= 45 ? "B" : "C");
+
+/**
+ * One-time fix (Dec 26, 2026): "Auto repair" used to score as HVAC because it contains "air". Saves the old scores under
+ * "scores-backup-2026-12-26", then scores every lead again. Changes nothing else, so assignments stay as they are.
+ */
+let rescored = false;
+export async function rescoreOnce(store) {
+  if (rescored || await store.get("rescored-2026-12-26")) { rescored = true; return null; }
+  const { leads } = await load(store);
+  await store.setJSON("scores-backup-2026-12-26", Object.fromEntries(leads.map((l) => [l.id, { value: l.value, tier: l.tier }])), { onlyIfNew: true });
+  const { out } = await mutate(store, (all) => {
+    const changed = [];
+    for (const l of all) { const v = score(l); if (v !== l.value || tier(v) !== l.tier) { changed.push(`${l.name} (${l.trade}): ${l.value} to ${v}${l.rep ? `, stays with ${l.rep}` : ""}`); l.value = v; l.tier = tier(v); } }
+    return { total: all.length, changed, ...(changed.length ? {} : { __skip: true }) };
+  });
+  await store.set("rescored-2026-12-26", new Date().toISOString());
+  rescored = true;
+  return out;
+}
 
 // ---------- storage ----------
 export async function load(store) {

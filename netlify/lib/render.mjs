@@ -1,5 +1,5 @@
 // Draws a customer site on request, so a preview exists the moment it is asked for (no build, no deploy).
-// Same output as tools/build_site.py, which still builds the reps' demos. tools/check_render.py compares the two.
+// Same output as tools/build_site.py, which built the first 68 demos. tools/check_render.py compares the two.
 import crypto from "node:crypto";
 import D from "./site-data.mjs";
 
@@ -75,7 +75,7 @@ function head(L, c, ttl, desc, sub = false) {
   const css = D.CSS.replace(/%\((\w+)\)s/g, (_, k) => v[k]).replace(/%%/g, "%") + (L.logo ? ".brand .logo{height:44px;width:auto;max-width:180px;object-fit:contain}\n" : "");
   const icon = `<link rel="icon" href="data:image/svg+xml,${quote(favicon(L, c.pal))}">`;
   const og = c.paid ? `<meta property="og:title" content="${e(ttl)}"><meta property="og:description" content="${e(desc)}">`
-    : `<meta property="og:title" content="${c.n} | website preview"><meta property="og:description" content="A free website preview built for ${c.n} by ${AGENCY}."><meta property="og:image" content="${D.LEADS[L.slug] ? `${c.url}og.png` : `${BASE}/brand/og-home.png`}"><meta property="og:url" content="${c.url}"><meta name="twitter:card" content="summary_large_image">`;
+    : `<meta property="og:title" content="${c.n} | website preview"><meta property="og:description" content="A free website preview built for ${c.n} by ${AGENCY}."><meta property="og:image" content="${D.LEADS[L.slug] ? `${c.url}og.png` : `${BASE}/assets/hero/${L.hero}-1600.webp`}"><meta property="og:url" content="${c.url}"><meta name="twitter:card" content="summary_large_image">`;
   const p = `${c.assets}${L.hero}`;
   const preload = sub ? "" : `<link rel="preload" as="image" href="${p}-800.webp" imagesrcset="${p}-800.webp 800w, ${p}-1600.webp 1600w" imagesizes="${L.layout === 2 ? "(max-width:860px) 100vw, 480px" : "100vw"}" fetchpriority="high">`;
   return `<!DOCTYPE html>

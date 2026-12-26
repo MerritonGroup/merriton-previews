@@ -2,7 +2,7 @@
 // except import/export, which also accept the x-admin-key header (CRM_ADMIN_KEY) for head office tools.
 import { getStore } from "@netlify/blobs";
 import * as C from "../lib/crm.mjs";
-import { previews } from "../lib/site.mjs";
+import { previews, tellOffice } from "../lib/site.mjs";
 import { runFollowups } from "../lib/followups.mjs";
 
 const json = (d, s = 200) => Response.json(d, { status: s, headers: { "cache-control": "no-store" } });
@@ -12,6 +12,8 @@ export default async (req) => {
   const url = new URL(req.url);
   const route = url.pathname.replace(/^\/hub\/api\/crm\/?/, "").replace(/\/$/, "");
   await C.loadReps(getStore({ name: "hub-reps", consistency: "strong" }));
+  const fix = await C.rescoreOnce(store()).catch((e) => console.error("rescore failed", e));
+  if (fix) await tellOffice(`Lead scores fixed: ${fix.changed.length} of ${fix.total} changed`, `"Auto repair" leads were scored as HVAC. The old scores are saved and assignments did not change.\n\n${fix.changed.join("\n")}`).catch((e) => console.error("office email failed", e.message));
   const keyOK = C.hasAdminKey(req);
   const who = C.currentUser(req) || (keyOK ? { name: "Head office", admin: true, rep: false } : null);
   if (!who) return json({ error: "Please log in again." }, 401);
