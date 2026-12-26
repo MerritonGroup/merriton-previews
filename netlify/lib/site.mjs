@@ -7,7 +7,7 @@ import * as R from "./render.mjs";
 
 export const SITE = "https://merriton-previews.netlify.app";
 export const PHONE = "587-366-0999";
-/** Top-level folders a demo can never use as its address. Keep tools/auto_demo.py RESERVED in step. */
+/** Top-level folders a demo can never use as its address. */
 export const RESERVED = new Set(["hub", "rep", "site", "start", "starter", "agreement", "tools", "clients", "netlify", "live-test", "brand", "assets", "api",
   "buy", "preview", "open", "sample", "no-website", "terms", "plumber-websites", "hvac-websites", "electrician-websites", "roofing-websites", "auto-repair-websites", "landscaping-websites"]);
 export const SLUG = /^[a-z0-9][a-z0-9-]{1,60}$/;

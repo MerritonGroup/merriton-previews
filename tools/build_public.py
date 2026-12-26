@@ -298,7 +298,7 @@ page("terms", "Terms and privacy | Merriton Digital Group", "What you get, what 
 <p><b>What we collect:</b> what you type into our forms (business name, your name, email, phone, town, trade and services), and after you buy, the details, photos and logo you send us. Stripe takes your payment. We never see your full card number.</p>
 <p><b>What we use it for:</b> building your preview and website, answering you, and following up about your request. We note when you open the preview link we email you, and we use a scrambled form of your internet address to limit spam. We don't sell it.</p>
 <p><b>What's public:</b> your preview is a web page anyone with the link can open. It shows your business name, phone, town and services. Your own name and email are not on it.</p>
-<p><b>Who stores it:</b> Netlify (this website, its forms, your preview and your site), GitHub (previews our reps make), Google (our email) and Stripe (payments). Some of them store information outside Canada.</p>
+<p><b>Who stores it:</b> Netlify (this website, its forms, your preview and your site), GitHub (some older previews), Google (our email) and Stripe (payments). Some of them store information outside Canada.</p>
 <p><b>Your choices:</b> ask us to show you, correct or delete your information at any time. Every follow-up email has a link to stop them. Austin Thornhill is responsible for privacy at Merriton: merritongroup@gmail.com.</p>
 </div></section>""")
 

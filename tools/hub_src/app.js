@@ -132,19 +132,16 @@ $("#moreBtn").onclick=async()=>{$("#moreMsg").textContent="";try{const d=await a
 // Instant demo
 const demoForm=$("#demoForm");
 function step(n,state){const el=$("#st"+n);el.className="step "+state;el.querySelector(".dot").textContent=state==="done"?"✓":""}
-demoForm.onsubmit=async ev=>{ev.preventDefault();$("#demoErr").textContent="";const btn=$("#demoBtn");btn.disabled=true;btn.textContent="Starting…";
+demoForm.onsubmit=async ev=>{ev.preventDefault();$("#demoErr").textContent="";const btn=$("#demoBtn");btn.disabled=true;btn.textContent="Building…";
   const v=k=>demoForm[k].value.trim(), name=v("business");
   try{post(demoForm);
     const r=await fetch("/hub/api/demo",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({business:name,phone:v("business_phone"),town:v("town"),trade:v("trade"),services:v("services")})});
-    const d=await r.json().catch(()=>({}));if(r.status===401){location.href="/hub/login/";return}if(!r.ok)throw new Error(d.error||"Couldn't start the build.");
+    const d=await r.json().catch(()=>({}));if(r.status===401){location.href="/hub/login/";return}if(!r.ok)throw new Error(d.error||"Couldn't make the demo.");
     $("#build").classList.add("on");$("#bName").textContent=name;$("#bLink").textContent=d.url;$("#bReady").classList.remove("on");
-    step(1,"done");step(2,d.ready?"done":"doing");step(3,d.ready?"done":"");refresh().catch(()=>{});
+    step(1,"done");refresh().catch(()=>{});
     const done=()=>{step(2,"done");step(3,"done");$("#bReady").classList.add("on");$("#bOpen").href=d.url;$("#bCopy").onclick=()=>copy(d.url);
       $("#bText").href="sms:?&body="+encodeURIComponent("Here's the website preview we built for "+name+": "+d.url);toast(d.existed?"This demo already exists. Link ready.":"Your demo is live 🚀")};
-    if(d.ready)return done();const t0=Date.now();
-    (async function poll(){if(Date.now()-t0>25e3)step(3,"doing");const h=await fetch("/"+d.slug+"/",{method:"HEAD",cache:"no-store"}).catch(()=>null);
-      if(h&&h.ok)return done();if(Date.now()-t0>8*60e3){$("#demoErr").textContent="Still building. It will be built tonight at the latest.";return}setTimeout(poll,5000)})();
-    demoForm.reset()}catch(err){$("#demoErr").textContent=err.message}finally{btn.disabled=false;btn.textContent="Build my demo"}};
+    done();demoForm.reset()}catch(err){$("#demoErr").textContent=err.message}finally{btn.disabled=false;btn.textContent="Build my demo"}};
 // start
 (async()=>{const h=new Date().getHours();$("#today").textContent=new Date().toLocaleDateString([], {weekday:"long",month:"long",day:"numeric"});
   try{await refresh();$("#hello").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+", "+ME.name.split(" ")[0]+".";

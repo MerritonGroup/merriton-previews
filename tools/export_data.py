@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write netlify/lib/site-data.mjs: the wording, styles and demo leads that netlify/lib/render.mjs uses to draw sites on request.
 
-build_site.py and auto_demo.py stay the source. Run this after editing them (build_public.py and auto_demo.py do it for you),
+build_site.py and auto_demo.py stay the source. Run this after editing them (build_public.py does it for you),
 then check with: python3 tools/check_render.py
 """
 import json, pathlib, sys
