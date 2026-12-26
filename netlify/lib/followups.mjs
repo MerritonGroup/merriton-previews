@@ -1,4 +1,4 @@
-// Preview follow-ups: starts waiting builds, then sends at most two emails per preview (day 2 and day 6), only to owners who opened theirs.
+// Preview follow-ups: finishes any request that got cut off, then sends at most two emails per preview (day 2 and day 6), only to owners who opened theirs.
 import * as S from "./site.mjs";
 
 const DAY = 864e5;
@@ -27,14 +27,12 @@ export async function runFollowups({ only = "", now = Date.now() } = {}) {
       const r = await st.get(key, { type: "json" });
       if (!r) continue;
       if (!r.readyAt) {
-        if (await S.isLive(r.slug)) { await S.markReady(key); continue; }
-        if (r.buildAt && Date.now() - new Date(r.buildAt) < 36e5) continue; // still building
+        if (r.stopped) continue;
+        // The ready email failed, or the request was cut off. Finish it now.
         if ((r.tries || 0) >= 3) { log.stuck.push(`${r.business}, ${r.town} (${r.email}, ${r.phone})`); continue; }
-        if ((await S.counts()).canBuild && await S.startBuild(r)) {
-          await S.counts({ builds: 1 }); log.built++;
-          await st.setJSON(key, { ...r, buildAt: new Date().toISOString(), tries: (r.tries || 0) + 1 });
-          await new Promise((res) => setTimeout(res, 1500));
-        }
+        await st.setJSON(key, { ...r, tries: (r.tries || 0) + 1 });
+        if (!await S.getSite(r.slug) && !await S.isLive(r.slug)) { await S.createSite(r, leads); log.built++; }
+        await S.markReady(key);
         continue;
       }
       const n = r.followups || 0, m = MAILS[n];
@@ -44,7 +42,7 @@ export async function runFollowups({ only = "", now = Date.now() } = {}) {
       log.sent++;
     } catch (e) { console.error("preview-daily", key, e.message); }
   }
-  if (log.stuck.length) await S.tellOffice("ACTION: previews that won't build", `These owners asked for a preview and the automatic build failed 3 times:\n\n${log.stuck.join("\n")}`);
+  if (log.stuck.length) await S.tellOffice("ACTION: preview emails that won't send", `These owners asked for a preview and we couldn't email them the link after 3 tries:\n\n${log.stuck.join("\n")}`);
   console.log("preview-daily", JSON.stringify({ ...log, stuck: log.stuck.length }));
   return log;
 }

@@ -1,8 +1,9 @@
-// Stripe tells us a payment went through: email head office, send the buyer their next step, and mark the CRM lead paid.
+// Stripe tells us a payment went through: turn the preview into the buyer's own site, email the buyer and head office, and mark the CRM lead paid.
 // Env var: STRIPE_WEBHOOK_SECRET (signing secret of the webhook endpoint /api/stripe-webhook).
 import crypto from "node:crypto";
 import { getStore } from "@netlify/blobs";
 import * as C from "../lib/crm.mjs";
+import * as O from "../lib/orders.mjs";
 import * as S from "../lib/site.mjs";
 
 export function verified(raw, header, secret, now = Date.now()) {
@@ -43,22 +44,25 @@ export default async (req) => {
 
   if (slug && !care) for (const key of await S.recordsFor(slug)) { const r = await S.previews().get(key, { type: "json" }); if (r) await S.previews().setJSON(key, { ...r, paidAt: new Date().toISOString() }); }
 
-  const next = `${S.SITE}/start/?session_id=${encodeURIComponent(s.id)}${slug ? `&preview=${encodeURIComponent(`${S.SITE}/${slug}/`)}` : ""}`;
+  let order = null;
+  if (!care) order = await O.openOrder({ id: s.id, slug, pkg, amount, email: (c.email || "").toLowerCase(), business, phone: c.phone || "", at: new Date().toISOString() }); // if this fails, Stripe retries the event
+  const next = O.formLink(s.id), site = order?.slug ? O.siteLink(order.slug) : "";
   // If this one fails, Stripe retries the whole event.
-  await S.tellOffice(`PAID $${amount}: ${business} (${pkg})`, `${business} paid $${amount} CAD for ${pkg}.\n\nEmail: ${c.email || "-"}\nPhone: ${c.phone || "-"}\nPreview: ${slug ? `${S.SITE}/${slug}/` : "not given"}\n${crm}\n\n${care ? "" : "They've been emailed the details form. Their answers will arrive here as a separate email.\n"}`, c.email);
+  await S.tellOffice(`PAID $${amount}: ${business} (${pkg})`, `${business} paid $${amount} CAD for ${pkg}.\n\nEmail: ${c.email || "-"}\nPhone: ${c.phone || "-"}\nPreview: ${slug ? `${S.SITE}/${slug}/` : "not given"}\n${crm}\n\n${care ? "" : `${site ? `Their own site is up: ${site}` : "Their site will be made from their details form."}\nThey've been emailed the form. Their answers go onto the site automatically, and you'll get a copy.${order?.clash ? "\n\nACTION: that preview was already paid for by an earlier checkout. Check whether this is a double payment." : ""}\n`}`, c.email);
   await done.set(s.id, new Date().toISOString());
   if (!care && c.email) await S.sendMail({ to: c.email, subject: "Payment received. Here's the next step for your website", text: `Hi,
 
 Thanks, we've received your $${amount} payment for ${business} (${pkg}).
 
-Next step: send us your details, logo and photos. It takes about 5 minutes, and you can skip anything you're unsure of:
+${site ? `Your site is up, without the preview banner:\n${site}\n\n` : ""}Next step: add your details, logo and photos. It takes about 5 minutes, you can skip anything you're unsure of, and your site updates as soon as you send it:
 ${next}
 
-Already filled it in? You're all set. Your site goes live in about a week from when we have your details, with two rounds of changes before launch.
+Keep this email. You can use that link again to make more changes. Once your details are in, we connect your own domain, within about a week.
 
 Questions? Reply to this email or call or text ${S.PHONE}.
 
 ${S.FOOT}` }).catch((e) => console.error("buyer email failed", e.message));
+  if (order) await O.applyWaiting(s.id).catch((e) => console.error("waiting details failed", e));
   return new Response("ok");
 };
 export const config = { path: "/api/stripe-webhook" };

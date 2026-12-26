@@ -14,10 +14,10 @@ sys.path.insert(0, str(ROOT / "tools"))
 import build_site  # noqa: E402
 
 # Same list as RESERVED in netlify/lib/site.mjs.
-RESERVED = {"hub", "rep", "start", "starter", "agreement", "tools", "clients", "netlify", "live-test", "brand", "assets", "api",
+RESERVED = {"hub", "rep", "site", "start", "starter", "agreement", "tools", "clients", "netlify", "live-test", "brand", "assets", "api",
             "buy", "preview", "open", "sample", "no-website", "terms", "plumber-websites", "hvac-websites", "electrician-websites", "roofing-websites",
             "auto-repair-websites", "landscaping-websites"}
-TRADES = {  # rep-facing label keyword -> builder trade
+TRADES = {  # start of a word in the rep-facing label -> builder trade ("air" must not match "Auto repair")
     "plumb": "plumbing", "heat": "plumbing", "gas": "plumbing",
     "hvac": "hvac", "furnace": "hvac", "air": "hvac",
     "auto": "auto", "mechanic": "auto", "car": "auto",
@@ -54,7 +54,7 @@ NEARBY = {
 def pick_trade(text):
     t = text.lower()
     for k, v in TRADES.items():
-        if k in t: return v
+        if re.search(r"\b" + k, t): return v
     return "general"
 
 def main():
@@ -87,6 +87,7 @@ def main():
         p = ROOT / "tools" / f
         data = json.loads(p.read_text()) if p.exists() else []
         data.append(item); p.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
+    import export_data; export_data.main()  # so a paid copy of this demo can be served by netlify/functions/site-page.mjs
     print("built", out)
 
 if __name__ == "__main__":

@@ -3,12 +3,12 @@ import { getStore } from "@netlify/blobs";
 import nodemailer from "nodemailer";
 import crypto from "node:crypto";
 import * as C from "./crm.mjs";
+import * as R from "./render.mjs";
 
 export const SITE = "https://merriton-previews.netlify.app";
-export const REPO = "MerritonGroup/merriton-previews";
 export const PHONE = "587-366-0999";
 /** Top-level folders a demo can never use as its address. Keep tools/auto_demo.py RESERVED in step. */
-export const RESERVED = new Set(["hub", "rep", "start", "starter", "agreement", "tools", "clients", "netlify", "live-test", "brand", "assets", "api",
+export const RESERVED = new Set(["hub", "rep", "site", "start", "starter", "agreement", "tools", "clients", "netlify", "live-test", "brand", "assets", "api",
   "buy", "preview", "open", "sample", "no-website", "terms", "plumber-websites", "hvac-websites", "electrician-websites", "roofing-websites", "auto-repair-websites", "landscaping-websites"]);
 export const SLUG = /^[a-z0-9][a-z0-9-]{1,60}$/;
 export const FOOT = `Merriton Digital Group\n52 Vista Rd SE, Medicine Hat, AB T1B 4S9 · ${PHONE}`;
@@ -27,37 +27,55 @@ export async function sendMail({ to, subject, text, replyTo }) {
 /** Email to head office's own inbox. */
 export const tellOffice = (subject, text, replyTo) => sendMail({ subject, text, replyTo });
 
-/** Start the GitHub build. The repo and its logs are public: never pass the customer's name or email here. */
-export async function startBuild(r) {
-  const token = process.env.GH_DISPATCH_TOKEN;
-  if (!token) return false;
-  const res = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/build-demo.yml/dispatches`, {
-    method: "POST",
-    headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "user-agent": "merriton-site" },
-    body: JSON.stringify({ ref: "main", inputs: { business: r.business, phone: r.phone, town: r.town, trade: r.trade, services: r.services, slug: r.slug, rep: "website", rep_email: "" } }),
-  }).catch((e) => ({ ok: false, status: e.message, text: async () => "" }));
-  if (!res.ok) console.error("dispatch failed", res.status, await res.text());
-  return res.ok;
+// ---------- customer sites (Blobs store "sites", key "<slug>") ----------
+// { lead, createdAt, paid?: {session, pkg, at}, leadsEmail?, updatedAt? }. Drawn on request by site-page.mjs, so there is no build and no deploy.
+export const sites = () => getStore({ name: "sites", consistency: "strong" });
+export const getSite = (slug) => (SLUG.test(slug || "") ? sites().get(slug, { type: "json" }) : null);
+/** An address nobody else uses: not a page, not a demo, not another customer. */
+export async function freeSlug(business, town, phone, leads) {
+  const base = C.slugify(business).slice(0, 40).replace(/-+$/, ""), t = C.slugify(town).slice(0, 15).replace(/-+$/, "");
+  for (const slug of [base, `${base}-${t}`, `${base}-${t}-${C.digits(phone).slice(-4)}`]) {
+    if (!SLUG.test(slug) || RESERVED.has(slug) || leads.some((l) => l.demo === slug) || await isLive(slug)) continue;
+    return slug;
+  }
+  return `${base || "site"}-${crypto.randomBytes(3).toString("hex")}`;
+}
+/** Create the site for a request. It is viewable as soon as this returns. */
+export async function createSite(r, leads = []) {
+  const near = leads.filter((l) => l.demo && l.city?.toLowerCase() === r.town.toLowerCase()).length;
+  const lead = R.newLead(r, near);
+  const w = await sites().setJSON(r.slug, { lead, createdAt: new Date().toISOString() }, { onlyIfNew: true });
+  if (w?.modified === false) throw new Error(`site ${r.slug} already exists`);
+  return lead;
+}
+/** Save a change to a site without losing another one made at the same moment. fn returns the new record. */
+export async function editSite(slug, fn) {
+  for (let i = 0; i < 5; i++) {
+    const got = await sites().getWithMetadata(slug, { type: "json" }), next = await fn(got?.data || null);
+    if (!next) return got?.data || null;
+    const w = await sites().setJSON(slug, next, got ? { onlyIfMatch: got.etag } : { onlyIfNew: true });
+    if (w?.modified !== false) return next;
+  }
+  throw new Error(`site ${slug} is busy`);
 }
 
 // ---------- preview requests (Blobs store "previews", key "<slug>/<token>") ----------
 export const previews = () => getStore({ name: "previews", consistency: "strong" });
 export const today = (d = new Date()) => d.toLocaleDateString("en-CA", { timeZone: "America/Edmonton" });
-/** Each build is one Netlify production deploy (15 credits), so automatic builds are capped. Extra requests wait for the daily run. */
-export const MAX_BUILDS_DAY = 5, MAX_BUILDS_MONTH = 25, MAX_REQUESTS_DAY = 20, MAX_PER_VISITOR = 3;
+/** Previews cost nothing to make. The daily limit protects our Gmail sending limit from abuse. */
+export const MAX_REQUESTS_DAY = 100, MAX_PER_VISITOR = 3;
 /** who = the visitor's IP and email, kept only as short hashes and only in the current month's counter. */
 export async function counts(add = {}, who = []) {
   const st = getStore({ name: "preview-limits", consistency: "strong" }), day = today(), month = day.slice(0, 7);
   const c = (await st.get(month, { type: "json" })) || {};
-  c.builds = (c.builds || 0) + (add.builds || 0);
   c.days = c.days || {};
-  const d = (c.days[day] = c.days[day] || { builds: 0, requests: 0 });
-  d.builds += add.builds || 0; d.requests += add.requests || 0;
+  const d = (c.days[day] = c.days[day] || { requests: 0 });
+  d.requests += add.requests || 0;
   d.who = d.who || {};
   const ids = who.filter(Boolean).map((w) => crypto.createHash("sha256").update(`${day}:${w}`).digest("hex").slice(0, 12));
   if (add.requests) for (const h of ids) d.who[h] = (d.who[h] || 0) + 1;
-  if (add.builds || add.requests) await st.setJSON(month, c);
-  return { canBuild: c.builds < MAX_BUILDS_MONTH && d.builds < MAX_BUILDS_DAY, canRequest: d.requests < MAX_REQUESTS_DAY && ids.every((h) => (d.who[h] || 0) < MAX_PER_VISITOR) };
+  if (add.requests) await st.setJSON(month, c);
+  return { canRequest: d.requests < MAX_REQUESTS_DAY && ids.every((h) => (d.who[h] || 0) < MAX_PER_VISITOR) };
 }
 export const stopLink = (key) => `${SITE}/api/preview-stop?k=${encodeURIComponent(key)}`;
 /** Private link in the "ready" email. Opening it shows the person really wanted this, so follow-ups may go out. */
@@ -92,9 +110,12 @@ Open it on your phone. That's how most of your customers will see it.
 Like it? Pick a package and check out here, and we'll take it live:
 ${SITE}/buy/?site=${r.slug}
 
-Standard is $900 and Premium is $1,200, one time. After you pay, a 5-minute form collects your logo, photos and changes. You get two rounds of changes before launch, and your site goes live in about a week.
+Standard is $900 and Premium is $1,200, one time. After you pay, a 5-minute form collects your details, logo and photos, and your site updates itself right away. Then we connect your own domain. That takes about a week.
 
-Something not right? Reply to this email and tell us what to change. If you don't want it, you don't owe anything. If you didn't ask for this, ignore it and we won't email you again.
+Something not right? Reply to this email and tell us what to change. If you don't want it, you don't owe anything, and you can take the preview down here:
+${stopLink(key)}&remove=1
+
+If you didn't ask for this, ignore it and we won't email you again.
 
 ${FOOT}` });
   } catch (e) {

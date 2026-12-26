@@ -53,9 +53,10 @@ costs as a share of net, assuming Standard sales. Bonuses are not paid automatic
 
 ## Self-serve sales (public site)
 - Pages: `python3 tools/build_public.py` rebuilds the trade pages, /buy/, /preview/, /terms/, /sample/, sitemap and robots from index.html.
-- /api/preview (preview-request.mjs): saves the request (Blobs `previews`), adds it to the CRM as source "website" (no rep, not in the weekly split), starts the build, emails office and owner. Caps in netlify/lib/site.mjs: 5 builds a day, 25 a month.
-- /api/preview-status: emails the owner once, when the preview is live. Called by the waiting page and the build workflow.
-- preview-daily.mjs: retries waiting builds; follow-ups on day 2 and day 6 with a stop link.
-- /buy/?site=<demo>: house Stripe links with client_reference_id=<demo>. stripe-webhook.mjs (env `STRIPE_WEBHOOK_SECRET`) then emails office and buyer and marks the CRM lead paid, crediting the rep on the lead if there is one.
-- client-intake (the /start/ form) is emailed to head office by submission-created.mjs.
+- /api/preview (preview-request.mjs): saves the request (Blobs `previews`), makes the site (Blobs `sites`), sends the owner straight to it, then adds it to the CRM as source "website" (no rep, not in the weekly split) and emails office and owner. No build and no deploy, so no Netlify build credits. Limits: 100 requests a day, 3 per person.
+- site-page.mjs draws /<slug>/ (preview) and /site/<slug>/ (paid) from storage with netlify/lib/render.mjs. Files in the repo win over /<slug>/. The wording and styles come from build_site.py through tools/export_data.py; `python3 tools/check_render.py` checks both draw the same page.
+- preview-daily.mjs: finishes any request that got cut off; follow-ups on day 2 and day 6 with a stop link. The stop page can also take the preview down.
+- /buy/?site=<demo>: house Stripe links with client_reference_id=<demo>. stripe-webhook.mjs (env `STRIPE_WEBHOOK_SECRET`) then switches on /site/<demo>/ without the banner, emails office and buyer, and marks the CRM lead paid, crediting the rep on the lead if there is one. Works for the reps' demos too. No demo? The details form makes the site.
+- /start/?session_id=…: the details form shows what the site says now (/api/order). submission-created.mjs applies the answers, logo and photos to the site (netlify/lib/orders.mjs), emails the buyer the link, and emails head office a copy with what is left to do by hand: the domain, any "anything else" request, and the Google profile for Premium.
+- /api/site-form: requests from a paid site go to that business's email.
 - The repo and its Actions logs are public: never pass an owner's name or email to the build workflow.

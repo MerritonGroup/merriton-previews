@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b1220">
 <title>Your website preview | Merriton Digital Group</title>
-<meta name="description" content="Your free website preview is being built.">
+<meta name="description" content="Your free website preview.">
 <link rel="canonical" href="https://merriton-previews.netlify.app/preview/">
-<meta property="og:type" content="website"><meta property="og:title" content="Your website preview | Merriton Digital Group"><meta property="og:description" content="Your free website preview is being built.">
+<meta property="og:type" content="website"><meta property="og:title" content="Your website preview | Merriton Digital Group"><meta property="og:description" content="Your free website preview.">
 <meta property="og:url" content="https://merriton-previews.netlify.app/preview/"><meta property="og:image" content="https://merriton-previews.netlify.app/brand/og-home.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/brand/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/brand/merriton-mark.svg"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
@@ -44,12 +44,10 @@
   </div>
 </header>
 <main>
-<section class="sec"><div class="wrap wait" aria-live="polite">
-  <div id="w-build"><div class="spin" aria-hidden="true"></div><h1>We're building your preview</h1><p class="lead">This usually takes a few minutes. You can wait here or close this page. We'll email you the link either way.</p></div>
-  <div id="w-ready" hidden><h1>Your preview is ready</h1><p class="lead">Take a look, on your phone if you can. We've emailed you the link too.</p><div class="cta"><a class="btn btn-amber" id="open" href="#">Open my preview</a><a class="btn btn-line" id="buy" href="/buy/">Choose a package</a></div></div>
-  <div id="w-later" hidden><h1>Got it, thank you</h1><p class="lead">We'll build your preview and email you the link within one business day.</p></div>
-  <div id="w-fields" hidden><h1>Something was missing</h1><p class="lead">Check that you filled in your business name, town, email and a 10-digit phone number, with no web links in the boxes.</p><div class="cta"><a class="btn btn-amber" href="/#preview">Back to the form</a></div></div>
-  <div id="w-busy" hidden><h1>We couldn't take that request</h1><p class="lead">Please email your business name, trade and town to <a href="mailto:merritongroup@gmail.com?subject=Free%20website%20preview">merritongroup@gmail.com</a>, or text them to <a href="tel:+15873660999">587-366-0999</a>, and we'll build it for you.</p></div>
+<section class="sec"><div class="wrap wait">
+  <div id="w-fields"><h1>Something was missing</h1><p class="lead">Check that you filled in your business name, town, email and a 10-digit phone number, with no web links in the boxes.</p><div class="cta"><a class="btn btn-amber" href="/#preview">Back to the form</a></div></div>
+  <div id="w-thanks" hidden><h1>Got it, thank you</h1><p class="lead">We'll email you.</p></div>
+  <div id="w-busy" hidden><h1>We couldn't take that request</h1><p class="lead">Please email your business name, trade and town to <a href="mailto:merritongroup@gmail.com?subject=Free%20website%20preview">merritongroup@gmail.com</a>, or text them to <a href="tel:+15873660999">587-366-0999</a>, and we'll make it for you.</p></div>
 </div></section>
 </main>
 <footer>
@@ -68,15 +66,8 @@
 </footer>
 <script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
 <script>
-const q=new URLSearchParams(location.search),s=q.get("s")||"",err=q.get("e");
-const show=id=>["build","ready","later","fields","busy"].forEach(x=>document.getElementById("w-"+x).hidden=x!==id);
-if(err)show(err==="busy"?"busy":"fields");
-else if(q.get("later")||s==="thanks")show("later");
-else if(!/^[a-z0-9][a-z0-9-]{1,60}$/.test(s))show("fields");
-else{const t0=Date.now();(async function poll(){
-  const d=await fetch("/api/preview-status?s="+s,{cache:"no-store"}).then(r=>r.json()).catch(()=>({}));
-  if(d.ready){document.getElementById("open").href="/"+s+"/";document.getElementById("buy").href="/buy/?site="+s;return show("ready")}
-  if(Date.now()-t0>12*6e4)return show("later");setTimeout(poll,6000)})()}
+const q=new URLSearchParams(location.search),is=q.get("e")==="busy"?"busy":q.get("s")?"thanks":"fields";
+for(const x of ["fields","thanks","busy"])document.getElementById("w-"+x).hidden=x!==is;
 </script>
 </body>
 </html>
