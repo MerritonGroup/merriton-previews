@@ -81,6 +81,13 @@ export const stopLink = (key) => `${SITE}/api/preview-stop?k=${encodeURIComponen
 /** Private link in the "ready" email. Opening it shows the person really wanted this, so follow-ups may go out. */
 export const openLink = (key) => `${SITE}/open/${key}`;
 export const loadCrm = async () => (await C.load(getStore({ name: "crm", consistency: "strong" }))).leads;
+/** Run the one-time lead re-score if it hasn't happened yet, and email head office what changed. Never throws. */
+export async function fixScores() {
+  try {
+    const fix = await C.rescoreOnce(getStore({ name: "crm", consistency: "strong" }));
+    if (fix) await tellOffice(`Lead scores fixed: ${fix.changed.length} of ${fix.total} changed`, `"Auto repair" leads were scored as HVAC. The old scores are saved and assignments did not change.\n\n${fix.changed.join("\n")}`);
+  } catch (e) { console.error("rescore failed", e); }
+}
 /** Stages where someone is already dealing with the owner, or they said no. The outreach emails use the same rule. */
 const NO_FOLLOWUP = new Set(["Do not contact", "Lost", "Won", "Appointment", "Call back"]);
 /** No follow-ups: used a stop link before, or the CRM lead is in one of the stages above. */
