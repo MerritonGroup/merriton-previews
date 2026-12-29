@@ -77,7 +77,7 @@ def page(path, title, desc, main, index=True, local_form=False, script=""):
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/brand/og-home.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/brand/og-home.png?v=2"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/brand/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/brand/merriton-mark.svg"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
@@ -312,7 +312,7 @@ s = build_site.build(sample)
 s, n = re.subn(r'<div class="demo">.*?</a></div>', '<div class="demo"><span><b>Sample site</b> by Merriton Digital Group. Not a real business.</span><a href="/#preview">Get yours free</a></div>', s, count=1, flags=re.S)
 assert n == 1
 s = re.sub(r"Preview by Merriton Digital Group · 587-366-0999\. Not affiliated with or endorsed by [^.]*\.", "Sample by Merriton Digital Group · 587-366-0999. Not a real business.", s)
-s = s.replace("Your Business Plumbing | website preview", "Sample website by Merriton Digital Group").replace("A free website preview built for Your Business Plumbing by Merriton Digital Group.", "See what a Merriton website looks like.").replace(f"{SITE}/sample/og.png", f"{SITE}/brand/og-home.png")
+s = s.replace("Your Business Plumbing | website preview", "Sample website by Merriton Digital Group").replace("A free website preview built for Your Business Plumbing by Merriton Digital Group.", "See what a Merriton website looks like.").replace(f"{SITE}/sample/og.png", f"{SITE}/brand/og-home.png?v=2")
 (ROOT / "sample").mkdir(exist_ok=True)
 (ROOT / "sample/index.html").write_text(s)
 
