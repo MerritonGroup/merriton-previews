@@ -26,7 +26,7 @@
 <section class="panel" id="revenue-p">
  <span class="own-badge">Owners only</span>
  <div class="kpis" id="rKpis"></div>
- <div class="card"><h2>Collected by month</h2><p class="sub">Payments marked as received, Care Plus included. Net is after rep commission, Stripe fees and bonuses.</p><div class="bars" id="rBars"></div>
+ <div class="card"><h2>Collected by month</h2><p class="sub">Payments marked as received, Care Plus and Local SEO included. Net is after rep commission, Stripe fees and bonuses.</p><div class="bars" id="rBars"></div>
   <div class="wrap" style="margin-top:16px"><table class="tbl" id="rMonths"></table></div></div>
  <div class="card"><h2>Waiting on payment</h2><p class="sub">Closed, but no payment marked yet. Open one to mark it paid once it shows in Stripe.</p><div id="rWait"></div></div>
  <div class="card"><h2>Payments received</h2><div class="wrap"><table class="tbl" id="rPaid"></table></div></div>
@@ -78,7 +78,7 @@
       kpi("Net to Merriton", money(cur.net), "this month, after costs") + kpi("Owed to reps", money(cur.commission + cur.spiffs), "commission + bonuses this month");
     const max = Math.max(1, ...R.monthly.map((m) => m.gross));
     $("#rBars").innerHTML = R.monthly.map((m) => `<div class="barrow"><span>${mon(m.month)}</span><div class="track"><div class="fill" style="width:${(m.gross / max) * 100}%"></div></div><span class="v">${money(m.gross)}</span></div>`).join("");
-    $("#rMonths").innerHTML = "<tr><th>Month</th><th class='num'>Sales</th><th class='num'>Collected</th><th class='num'>Care Plus</th><th class='num'>Commission</th><th class='num'>Stripe fees</th><th class='num'>Bonuses</th><th class='num'>Net</th></tr>" +
+    $("#rMonths").innerHTML = "<tr><th>Month</th><th class='num'>Sales</th><th class='num'>Collected</th><th class='num'>Monthly plans</th><th class='num'>Commission</th><th class='num'>Stripe fees</th><th class='num'>Bonuses</th><th class='num'>Net</th></tr>" +
       [...R.monthly].reverse().map((m) => `<tr><td>${monLong(m.month)}</td><td class="num">${m.sales}</td><td class="num">${money(m.gross)}</td><td class="num">${money(m.care)}</td><td class="num">${money(m.commission)}</td><td class="num">${money(m.fees)}</td><td class="num">${money(m.spiffs)}</td><td class="num"><b>${money(m.net)}</b></td></tr>`).join("");
     $("#rWait").innerHTML = R.awaiting.length ? R.awaiting.map((a) => `<div class="row" data-id="${esc(a.id)}"><div class="grow"><h3>${esc(a.name)}</h3><div class="meta">${esc(a.rep || "No rep")}</div></div><span class="stg" data-s="Won">Won</span><button class="btn ghost sm" type="button">Mark paid</button></div>`).join("") : '<p class="empty">Nothing waiting.</p>';
     $$("#rWait .row").forEach((r) => r.onclick = () => H.openLead(r.dataset.id));
@@ -114,37 +114,45 @@
   // ----- lead page: payment received -----
   function lead(l) {
     const box = $("#dOwner"), money = H.money;
-    if (l.paid) {
-      box.innerHTML = `<div class="card" style="border-color:rgba(74,222,128,.35)"><span class="own-badge">Owners only</span><h2>Payment received</h2>
-        <p class="sub" style="margin:6px 0 12px"><b style="color:var(--grn);font-family:var(--mono);font-size:20px">${money(l.paid.amount)}</b> · ${esc2(l.paid.package)} · ${new Date(l.paid.at).toLocaleDateString([], { month: "long", day: "numeric" })} · credited to ${esc2(l.paid.rep || "House")}</p>
-        <button class="btn ghost sm" id="unpay" type="button">Remove payment mark</button></div>` + careCard(l);
-      $("#unpay").onclick = () => pay(l.id, { undo: true });
-      $("#careF").onsubmit = (e) => { e.preventDefault(); const f = e.target; care(l.id, { amount: f.amount.value, date: f.date.value }); };
-      if ($("#careUndo")) $("#careUndo").onclick = () => care(l.id, { undo: true });
-      return;
-    }
-    box.innerHTML = `<div class="card"><span class="own-badge">Owners only</span><h2>Mark payment received</h2><p class="sub">Do this once the payment shows in Stripe. It counts toward revenue, commission and the rep's bonus.</p>
-      <form id="payF"><div class="two"><label>Package<select name="package"><option value="Standard">Standard $900</option><option value="Premium">Premium $1,200</option></select></label><label>Amount received<input name="amount" type="number" step="0.01" value="900"></label></div>
-      <label>Date paid<input name="date" type="date" value="${new Date().toLocaleDateString("en-CA", { timeZone: "America/Edmonton" })}"></label><button class="btn call" type="submit">Mark paid</button></form></div>`;
+    const day = (d) => new Date(d).toLocaleDateString([], { month: "long", day: "numeric" });
+    const got = (p, name, id) => `<div class="card" style="border-color:rgba(74,222,128,.35)"><span class="own-badge">Owners only</span><h2>${name} payment received</h2>
+        <p class="sub" style="margin:6px 0 12px"><b style="color:var(--grn);font-family:var(--mono);font-size:20px">${money(p.amount)}</b> · ${day(p.at)} · credited to ${esc2(p.rep || "House")}</p>
+        <button class="btn ghost sm" id="${id}" type="button">Remove payment mark</button></div>`;
+    const packs = [!l.paid && ["Standard", 900], !l.paid && ["Premium", 1200], !l.setup && ["Google Setup", 450]].filter(Boolean);
+    box.innerHTML = (l.paid ? got(l.paid, esc2(l.paid.package), "unpay") : "") + (l.setup ? got(l.setup, "Google Setup", "unsetup") : "") +
+      (packs.length ? `<div class="card"><span class="own-badge">Owners only</span><h2>Mark ${l.paid || l.setup ? "another" : "a"} payment received</h2><p class="sub">Do this once the payment shows in Stripe. It counts toward revenue and commission. Websites also count toward the rep's bonus.</p>
+      <form id="payF"><div class="two"><label>Package<select name="package">${packs.map(([n, p]) => `<option value="${n}">${n} ${money(p)}</option>`).join("")}</select></label><label>Amount received<input name="amount" type="number" step="0.01" value="${packs[0][1]}"></label></div>
+      <label>Date paid<input name="date" type="date" value="${today()}"></label><button class="btn call" type="submit">Mark paid</button></form></div>` : "") + (l.paid || l.setup ? careCard(l) : "");
+    if ($("#unpay")) $("#unpay").onclick = () => pay(l.id, { undo: true });
+    if ($("#unsetup")) $("#unsetup").onclick = () => pay(l.id, { undo: true }, "setup");
     const f = $("#payF");
-    f.package.onchange = () => { f.amount.value = f.package.value === "Premium" ? 1200 : 900; };
-    f.onsubmit = (e) => { e.preventDefault(); pay(l.id, { amount: f.amount.value, package: f.package.value, date: f.date.value }); };
+    if (f) {
+      f.package.onchange = () => { f.amount.value = packs.find((x) => x[0] === f.package.value)[1]; };
+      f.onsubmit = (e) => { e.preventDefault(); pay(l.id, { amount: f.amount.value, package: f.package.value, date: f.date.value }, f.package.value === "Google Setup" ? "setup" : "paid"); };
+    }
+    const c = $("#careF");
+    if (c) {
+      c.plan.onchange = () => { c.amount.value = c.plan.value; };
+      c.onsubmit = (e) => { e.preventDefault(); care(l.id, { amount: c.amount.value, date: c.date.value, plan: c.plan.selectedOptions[0].textContent }); };
+    }
+    if ($("#careUndo")) $("#careUndo").onclick = () => care(l.id, { undo: true });
   }
   const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Edmonton" });
   function careCard(l) {
-    const n = l.care ? l.care.payments.length : 0, left = Math.max(0, 12 - n);
-    return `<div class="card"><span class="own-badge">Owners only</span><h2>Care Plus payments</h2>
-      <p class="sub">${n ? `${n} received. ${left ? `${left} more earn commission.` : "Commission has ended for this client."}` : "None yet. Record each monthly payment once it shows in Stripe. The first 12 earn the rep 25%."}</p>
-      <form id="careF"><div class="two"><label>Amount before GST<input name="amount" type="number" step="0.01" value="79"></label><label>Date paid<input name="date" type="date" value="${today()}"></label></div>
+    const ps = l.care ? l.care.payments : [], n = ps.length, seo = ps.filter((p) => p.plan === "Local SEO").length;
+    const last = n && ps[n - 1].plan === "Local SEO" || !l.paid ? "Local SEO" : "Care Plus", got = [[n - seo, "Care Plus"], [seo, "Local SEO"]].filter((x) => x[0]).map(([k, t]) => `${k} ${t} received, ${Math.max(0, 12 - k)} more earn commission.`).join(" ");
+    return `<div class="card"><span class="own-badge">Owners only</span><h2>Monthly plan payments</h2>
+      <p class="sub">${n ? got : "None yet. Record each monthly payment once it shows in Stripe. The first 12 earn the rep 25%."}</p>
+      <form id="careF"><label>Plan<select name="plan"><option value="79"${last === "Care Plus" ? " selected" : ""}>Care Plus</option><option value="299"${last === "Local SEO" ? " selected" : ""}>Local SEO</option></select></label><div class="two"><label>Amount before GST<input name="amount" type="number" step="0.01" value="${last === "Local SEO" ? 299 : 79}"></label><label>Date paid<input name="date" type="date" value="${today()}"></label></div>
       <button class="btn call" type="submit">Record payment</button></form>${n ? '<button class="btn ghost sm" id="careUndo" type="button" style="margin-top:10px">Remove last payment</button>' : ""}</div>`;
   }
   async function care(id, body) {
-    try { await H.api(`/lead/${id}/care`, body); H.toast(body.undo ? "Care Plus payment removed" : "Care Plus payment recorded"); await H.refresh(); load(); }
+    try { await H.api(`/lead/${id}/care`, body); H.toast(body.undo ? "Payment removed" : "Payment recorded"); await H.refresh(); load(); }
     catch (e) { H.toast(e.message); }
   }
   const esc2 = (s) => H.esc(s || "");
-  async function pay(id, body) {
-    try { await H.api(`/lead/${id}/paid`, body); H.toast(body.undo ? "Payment mark removed" : "Payment recorded 💰"); await H.refresh(); load(); }
+  async function pay(id, body, kind = "paid") {
+    try { await H.api(`/lead/${id}/${kind}`, body); H.toast(body.undo ? "Payment mark removed" : "Payment recorded 💰"); await H.refresh(); load(); }
     catch (e) { H.toast(e.message); }
   }
 

@@ -51,7 +51,8 @@ function renderStats(){
 }
 function renderMe(){
   const L=LINKS[ME.name];
-  $("#pay").innerHTML=L?[["Standard","$900",L.standard],["Premium","$1,200",L.premium],["Care Plus","$79/month",L.care]].filter(x=>x[2]).map(([n,p,u])=>`<div class="payrow"><div><b>${n} ${p}</b><span>${n==="Care Plus"?"25% of the first 12 payments. Offer it only after they've paid for the site.":"Your personal checkout link"}</span></div><button class="btn ghost" data-copy="${esc(u)}">Copy</button></div>`).join(""):'<p class="empty">Your links are being set up. Ask head office.</p>';
+  $("#pay").innerHTML=L?[["Standard","$900",L.standard],["Premium","$1,200",L.premium],["Care Plus","$79/month",L.care],["Google Setup","$450",L.setup],["Local SEO","$299/month",L.seo]].filter(x=>x[2]).map(([n,p,u])=>`<div class="payrow"><div><b>${n} ${p}</b><span>${({"Care Plus":"25% of the first 12 payments. Offer it only after they've paid for the site.","Google Setup":"You earn $112.50. For owners who already have a website.","Local SEO":"25% of the first 12 payments, $74.75 each. After Google Setup or Premium."})[n]||"Your personal checkout link"}</span></div><button class="btn ghost" data-copy="${esc(u)}">Copy</button></div>`).join(""):'<p class="empty">Your links are being set up. Ask head office.</p>';
+  $("#seoCheck").href="/local-seo/?src="+encodeURIComponent("rep-"+ME.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,12))+"#check";
   $$("[data-copy]").forEach(b=>b.onclick=()=>copy(b.dataset.copy));
 }
 function renderAll(){renderStats();renderToday();renderLeads();renderMe();renderSpiff();window.OWNER?.render?.()}

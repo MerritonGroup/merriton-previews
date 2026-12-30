@@ -232,6 +232,67 @@ page("no-website", "What having no website costs an Alberta trades business", "S
 </script>
 """)
 
+# ---------- local SEO (free Google check, setup, monthly) ----------
+NOTICE = "https://support.google.com/business/answer/7163406"  # Google requires agencies to link this
+ck = lambda items: "".join(f'<li><svg><use href="#i-check"/></svg>{e(i)}</li>' for i in items)
+qs = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in [
+    ("Can you get me to number one on Google?", "Nobody can promise that, and Google says the same. We promise the work listed here and a plain report of what changed."),
+    ("How long does it take?", "Profile fixes can show up quickly. Moving up for busy searches usually takes months, and some searches may not move at all."),
+    ("Do you need my Google password?", "No, and please don't send it. You add us as a manager on your Business Profile. You stay the owner and can remove us any time."),
+    ("Does Google charge for a Business Profile?", "No. The profile is free from Google. You pay us for the work on it."),
+    ("I already have a website. Can you work on it?", "Usually, if you can give us editor access. If not, we fix your Google profile and quote the website work separately."),
+    ("Do I need the monthly plan?", "Not always. In a small town with a few competitors, the one-time setup may be all you need. We'll tell you if we think so."),
+    ("Will you get me reviews?", "We give you a link and QR code so it's easy to ask, and we draft replies for you to approve. We never write reviews or offer rewards for them. Google doesn't allow it."),
+])
+page("local-seo", "Local SEO for Alberta Trades | $450 Setup, $299 a Month", "Get your Google profile and website set up so local customers can find you. $450 one time, optional $299 a month. Start with a free Google check.", f"""<section class="phero"><div class="wrap">
+  <span class="eyebrow">Local SEO for Alberta trades</span>
+  <h1>Make it easier for local customers to find you on Google</h1>
+  <p class="lead">Already have a website? We fix your Google profile and the pages behind it, then show you what changed. No ranking promises.</p>
+  <div class="cta"><a class="btn btn-amber" href="#check">Get my free Google check<svg><use href="#i-arrow"/></svg></a><a class="btn btn-ghost" href="#prices">See prices</a></div>
+</div></section>
+<section class="sec" id="prices"><div class="wrap">
+  <div class="sec-head center"><span class="eyebrow">Pricing</span><h2>Set it up once. Keep going only if it helps.</h2><p class="lead">Canadian dollars, plus GST where applicable.</p></div>
+  <div class="plans">
+    <div class="plan"><h3>Google Setup</h3><p class="for">For any local business with a website.</p><div class="price"><b>$450</b><span>one time</span></div>
+      <ul>{ck(["Google Business Profile: category, services, hours, area, photos", "Titles, headings and business details fixed on your site", "Up to 3 service or town pages", "Google Search Console connected", "A review link and QR code for your customers", "A before snapshot of 5 searches you care about"])}</ul>
+      <a class="btn btn-line" href="#check">Start with a free check</a></div>
+    <div class="plan hot"><span class="badge">Ongoing</span><h3>Local SEO</h3><p class="for">For busier areas, or several towns.</p><div class="price"><b>$299</b><span>a month, cancel any time</span></div>
+      <ul>{ck(["One new or rewritten page every month", "Profile checked and updated with your new photos", "Replies to new reviews drafted for your OK", "Up to 4 small website edits", "One-page report: calls, directions, clicks and your 5 searches"])}</ul>
+      <a class="btn btn-amber" href="#check">Start with a free check</a></div>
+  </div>
+  <p class="fine">Local SEO starts after Google Setup. Bought our Premium website? Your setup is already done, so you skip the $450. Local SEO includes everything in Care Plus.</p>
+</div></section>
+<section class="sec ask" id="check"><div class="wrap">
+  <div>
+    <span class="eyebrow">Free Google check</span>
+    <h2>See what's holding your listing back</h2>
+    <p class="lead" style="margin-top:16px">No card, no obligation.</p>
+    <ol><li>Tell us your business and town.</li><li>We look you up the way a customer would.</li><li>You get a one-page list of what to fix by email, within 2 business days. Fix it yourself or ask us to.</li></ol>
+  </div>
+  <form class="formcard" name="seo-check" method="POST" action="/local-seo/thanks/" data-netlify="true" netlify-honeypot="company_website">
+    <input type="hidden" name="form-name" value="seo-check"><input type="hidden" name="from" value="local-seo">
+    <p hidden><label>Leave this empty<input name="company_website" tabindex="-1" autocomplete="off"></label></p>
+    <div class="two"><label>Business name<input required name="business" maxlength="80" autocomplete="organization"></label>
+    <label>Town<input required name="town" maxlength="40" autocomplete="address-level2"></label></div>
+    <label>Website <small>Optional</small><input name="site" maxlength="120" inputmode="url"></label>
+    <label>What should people find you for? <small>Optional, such as "furnace repair Brooks"</small><input name="searches" maxlength="300"></label>
+    <div class="two"><label>Your name<input required name="name" maxlength="60" autocomplete="name"></label>
+    <label>Business phone<input required type="tel" name="phone" maxlength="30" autocomplete="tel"></label></div>
+    <label>Email <small>Where we send your check</small><input required type="email" name="email" maxlength="120" autocomplete="email"></label>
+    <button class="btn btn-amber" type="submit">Send me my free check</button>
+    <p class="note">We use this to do your check and to follow up about it. Tell us to stop any time. <a href="/terms/#privacy">Privacy</a></p>
+  </form>
+</div></section>
+<section class="sec alt"><div class="wrap">
+  <div class="sec-head center"><h2>Straight answers</h2></div>
+  <div class="faq">{qs}</div>
+  <p class="fine">Google asks companies like ours to share its notice on <a href="{NOTICE}" rel="noopener">working with a third party</a>.</p>
+</div></section>""", script="""<script>
+{let t=new URLSearchParams(location.search).get("src")||"";try{t=t||sessionStorage.src||"";sessionStorage.src=t}catch{}if(/^[a-z0-9-]{1,16}$/.test(t))document.querySelector("form.formcard").from.value+=" / "+t}
+</script>
+""")
+page("local-seo/thanks", "Request received | Merriton Digital Group", "Your free Google check request.", """<section class="sec"><div class="wrap wait"><h1>Got it, thank you</h1><p class="lead">We'll email your one-page Google check within 2 business days.</p><div class="cta"><a class="btn btn-amber" href="/">Back to home</a></div></div></section>""", index=False)
+
 # ---------- buy ----------
 buy_plans = PLANS
 for name, url in PAY.items():
@@ -283,7 +344,10 @@ page("terms", "Terms and privacy | Merriton Digital Group", "What you get, what 
 <ul><li><b>Standard, $900 one time:</b> your preview finished with your photos and logo, click-to-call, a quote form to your email, your Google reviews and service-area map, and your own domain and hosting for the first year.</li>
 <li><b>Premium, $1,200 one time:</b> everything in Standard, plus up to 5 extra service pages, Google Business Profile setup, and 6 months of free edits, up to 2 small edits a month.</li>
 <li><b>Care plan, $39 a month, optional:</b> hosting, domain renewal and one small edit a month after year one.</li>
-<li><b>Care Plus, $79 a month, optional:</b> up to 4 small edits a month (1 hour in total), your Google Business Profile kept current, and hosting and domain renewal after year one. Cancel any time.</li></ul>
+<li><b>Care Plus, $79 a month, optional:</b> up to 4 small edits a month (1 hour in total), your Google Business Profile kept current, and hosting and domain renewal after year one. Cancel any time.</li>
+<li><b>Google Setup, $450 one time:</b> your Google Business Profile set up or corrected, website titles and business details fixed, up to 3 service or town pages, Google Search Console, and a review link with a QR code.</li>
+<li><b>Local SEO, $299 a month, optional:</b> one new or rewritten page, profile upkeep, draft review replies, up to 4 small edits and a report each month. It starts after Google Setup or a Premium website. Cancel any time.</li></ul>
+<p>We don't promise Google rankings, calls or sales. You stay the owner of your Google Business Profile, which Google provides free. If you leave, we give up our access within 7 business days.</p>
 <p>Prices are in Canadian dollars, plus GST where applicable.</p>
 <h2>Changes and timing</h2>
 <p>Your price includes two rounds of changes before launch. Send each round as one list. Anything we got wrong, we fix free. A small edit is a change to text, photos, hours, prices or services on a page you already have, 30 minutes or less. Extra work is $75 an hour, and we always quote it first.</p>
@@ -318,7 +382,7 @@ s = s.replace("Your Business Plumbing | website preview", "Sample website by Mer
 
 # ---------- search engines ----------
 today = datetime.date.today().isoformat()
-urls = [""] + [f"{p}/" for p in TRADES] + ["no-website/", "terms/"]
+urls = [""] + [f"{p}/" for p in TRADES] + ["no-website/", "local-seo/", "terms/"]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 # Demos and private pages carry a noindex tag. Search engines must be able to read them to see it, so they are not blocked here.
 (ROOT / "robots.txt").write_text(f"User-agent: *\nDisallow: /hub/\nDisallow: /tools/\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n")

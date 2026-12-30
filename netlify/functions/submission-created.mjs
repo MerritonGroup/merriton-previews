@@ -105,13 +105,21 @@ async function onIntake(d) {
   console.log("client-intake: handled", result.url ? "and applied" : "not applied");
 }
 
+// "seo-check" (free Google check request from /local-seo/): email head office, who sends the check by hand.
+async function onSeoCheck(d) {
+  const v = (k, n = 120) => clean(d[k], n);
+  await tellOffice(`Free Google check: ${v("business", 80) || "unknown business"}, ${v("town", 40)}`,
+    `Send their one-page Google check within 2 business days.\n\nBusiness: ${v("business", 80)}\nTown: ${v("town", 40)}\nWebsite: ${v("site") || "-"}\nSearches they want: ${v("searches", 300) || "-"}\nName: ${v("name", 60)}\nPhone: ${v("phone", 30)}\nEmail: ${v("email")}\nCame from: ${v("from", 40)}`, v("email") || undefined);
+}
+
 // File name "submission-created" makes Netlify call this for every verified form submission.
 export default async (req) => {
   let payload;
   try { ({ payload } = await req.json()); } catch { return new Response("bad request", { status: 400 }); }
-  if (!payload || !["rep-agreement", "client-intake"].includes(payload.form_name)) return new Response("ignored");
+  if (!payload || !["rep-agreement", "client-intake", "seo-check"].includes(payload.form_name)) return new Response("ignored");
   try {
     if (payload.form_name === "client-intake") { await onIntake(payload.data || {}); return new Response("ok"); }
+    if (payload.form_name === "seo-check") { await onSeoCheck(payload.data || {}); return new Response("ok"); }
     await onSignature(payload.data || {}, payload.id || "", payload.created_at || new Date().toISOString());
   } catch (e) {
     console.error(`${payload.form_name}: failed`, e?.stack || e);

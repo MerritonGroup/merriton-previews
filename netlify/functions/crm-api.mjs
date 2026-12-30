@@ -85,11 +85,11 @@ export default async (req) => {
       const names = Object.entries(C.reps()).filter(([n, r]) => !C.isAdmin(n, r) && r.active !== false).map(([n]) => n);
       return json(C.ownerReport(leads, names, spiffs));
     }
-    if ((m = route.match(/^lead\/([a-z0-9-]+)\/(paid|care)$/))) {
+    if ((m = route.match(/^lead\/([a-z0-9-]+)\/(paid|care|setup)$/))) {
       const { out } = await C.mutate(st, (leads) => {
         const l = leads.find((x) => x.id === m[1]);
         if (!l) return { error: "Lead not found." };
-        try { (m[2] === "care" ? C.markCare : C.markPaid)(l, who, body); } catch (e) { return { error: e.message }; }
+        try { ({ care: C.markCare, setup: C.markSetup, paid: C.markPaid })[m[2]](l, who, body); } catch (e) { return { error: e.message }; }
         return { lead: { ...l, history: l.history.slice(0, 30) } };
       });
       return json(out, out.error ? 400 : 200);
