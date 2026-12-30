@@ -64,4 +64,4 @@ costs as a share of net, assuming Standard sales. Bonuses are not paid automatic
 - Rep links: optional "setup" and "seo" in tools/reps.json. A new rep needs both links made in Stripe. The link's `package` metadata must be "Google Setup" or "Local SEO", because stripe-webhook.mjs uses it to keep SEO payments from opening a website order.
 - House links: Google Setup https://buy.stripe.com/bJe9AS79mh0j9Fse9U9MY07, Local SEO https://buy.stripe.com/28E28q79m5hBbNA2rc9MY09
 - The first Google Setup payment is marked in the home base automatically. Monthly payments are recorded by hand on the lead (Monthly plan payments, plan "Local SEO"). Commission is 25% of the first 12, counted apart from Care Plus.
-- Free Google check requests (Netlify form `seo-check`) are emailed to head office, who send the one-page check by hand within 2 business days.
+- Free Google check requests (/api/seo-check, seo-check.mjs) are emailed to head office, who send the one-page check by hand within 2 business days.

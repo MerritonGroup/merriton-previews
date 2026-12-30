@@ -44,7 +44,8 @@
   </div>
 </header>
 <main>
-<section class="sec"><div class="wrap wait"><h1>Got it, thank you</h1><p class="lead">We'll email your one-page Google check within 2 business days.</p><div class="cta"><a class="btn btn-amber" href="/">Back to home</a></div></div></section>
+<section class="sec"><div class="wrap wait"><div id="ok"><h1>Got it, thank you</h1><p class="lead">We'll email your one-page Google check within 2 business days.</p><div class="cta"><a class="btn btn-amber" href="/">Back to home</a></div></div>
+<div id="no" hidden><h1>We couldn't take that request</h1><p class="lead">Please email your business name and town to <a href="mailto:merritongroup@gmail.com?subject=Free%20Google%20check">merritongroup@gmail.com</a>, or text them to <a href="tel:+15873660999">587-366-0999</a>, and we'll do your check.</p></div></div></section>
 </main>
 <footer>
   <div class="wrap">
@@ -61,5 +62,8 @@
   <div class="wrap"><p class="copy">© <span id="yr">2026</span> Merriton Digital Group. Alberta, Canada.</p></div>
 </footer>
 <script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+<script>
+if(new URLSearchParams(location.search).get("e")){document.getElementById("ok").hidden=true;document.getElementById("no").hidden=false}
+</script>
 </body>
 </html>
