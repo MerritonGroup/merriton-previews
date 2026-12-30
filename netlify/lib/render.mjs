@@ -2,6 +2,7 @@
 // Same output as tools/build_site.py, which built the first 68 demos. tools/check_render.py compares the two.
 import crypto from "node:crypto";
 import D from "./site-data.mjs";
+import { claimBar } from "./claim.mjs";
 
 const AGENCY = "Merriton Digital Group", AGENCY_PHONE = "587-366-0999", BASE = "https://merriton-previews.netlify.app";
 /** Premium includes up to 5 extra service pages. */
@@ -44,15 +45,15 @@ export function servicesFor(names, trade, before = []) {
   return names.map((n) => known.get(n.toLowerCase()) || [cap(n), "Call for details and a quote.", "check"]);
 }
 /** near = how many other demos are in the same town, so neighbours don't get the same look. */
-export function newLead({ slug, business, phone, town, trade: label, services }, near = 0) {
+export function newLead({ slug, business, phone, town, trade: label, services, claim }, near = 0) {
   const trade = pickTrade(label), city = title(town.toLowerCase()), key = city.toLowerCase();
   const typed = listOf(services, 6), cards = servicesFor(typed, trade), have = new Set(cards.map((s) => s[0].toLowerCase()));
   cards.push(...D.DEFAULT_SERVICES[trade].filter((s) => !have.has(s[0].toLowerCase())).slice(0, Math.max(0, 4 - cards.length)));
   const n = (s) => parseInt(crypto.createHash("md5").update(s).digest("hex").slice(0, 8), 16) + near, photos = D.TRADE_PHOTOS[trade] || D.PHOTOS, heads = D.HEADLINES[trade];
   const [accent, dark] = D.PALETTE[trade];
-  return { slug, name: business, trade, phone: nice(phone), city, region: "AB",
+  return { slug, name: business, trade, phone: nice(phone), city, region: "AB", ...(claim ? { claim: true } : {}),
     tagline: `Local ${D.TRADE[trade].label} in ${city}. Call for a straight answer.`,
-    highlights: [`Based in ${city}`, "Locally owned", "Easy to reach: call or send a request"],
+    highlights: [`Based in ${city}`, claim ? `Serving ${city} and area` : "Locally owned", "Easy to reach: call or send a request"],
     services: cards, areas: [city, ...(D.NEARBY[key] || [])], accent, dark,
     layout: n(key + "layout") % 3, headline: heads[n(key + trade) % heads.length], hero: photos[n(key + "photo") % photos.length] };
 }
@@ -93,7 +94,7 @@ ${preload}
 }
 function top(L, c, home) {
   const words = c.fresh ? `<b>Your free preview is ready.</b> We've emailed you the link too.` : `<b>Preview</b> built for ${c.n} by ${AGENCY}. Not the official website.`;
-  const banner = c.paid ? "" : `<div class="demo"><span>${words}</span><a href="/buy/?site=${L.slug}">${c.fresh ? "Like it? Make it live" : "Is this yours? Make it live"}</a></div>`;
+  const banner = c.paid ? "" : L.claim && !c.fresh ? claimBar(L, AGENCY) : `<div class="demo"><span>${words}</span><a href="/buy/?site=${L.slug}">${c.fresh ? "Like it? Make it live" : "Is this yours? Make it live"}</a></div>`;
   const h = home ? "" : c.up;
   const mark = L.logo ? `<img class="logo" src="${e(L.logo)}" alt="${c.n}">` : `<span class="mark" aria-hidden="true">${e(letterOf(L))}</span>${c.n}`;
   return `<body class="L${L.layout}"><a class="skip" href="#main">Skip to content</a>
