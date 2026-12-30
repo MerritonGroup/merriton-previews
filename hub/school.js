@@ -449,7 +449,7 @@ q: [["\"I'll think about it.\" You say:", ["\"Of course. What part, the price or
 > Nice. How long has that been in the works? No pressure. Keep the link and compare.
 Never knock the nephew. Time usually makes the argument for you.
 # "I already have a website."
-> Good, then you don't need one from us. Do you know how you show up when someone in [town] searches for [trade]? We do a free one-page Google check: what's working, what's missing, what to fix. Want me to have one sent over?
+> Good, then you don't need one from us. Do you know how you show up when someone in [town] searches for [trade]? We do a free Google check. We look at your site and your listing and email you up to three things to fix first, with what we saw. Want me to have one sent over?
 There's a whole section on that call next.
 ! Agree with whatever they already have. You're adding to it, not insulting it.
 ~ Practise "Keep it, we'll link to it" until it sounds relaxed. It's the friendliest line in the script.`,
@@ -480,7 +480,7 @@ q: [["\"Who else have you built sites for?\" You say:", ["\"We're new, which is 
 Most reps hang up here. You've got a second product.
 > Good, then you don't need one from us. Do you know how you show up when someone in [town] searches for [trade]?
 Let them answer. Most will say "not really" or "pretty good, I think."
-> We do a free one-page Google check: what's working, what's missing, what to fix. Want me to have one sent over? What's the best email?
+> We do a free Google check. We look at your site and your listing and email you up to three things to fix first, with what we saw. Want me to have one sent over? What's the best email?
 # Then do these three things
 1. Get their OK and their email on the call.
 2. In the home base, open **Me** and press **Request a free Google check**. Fill in their details.
@@ -497,7 +497,7 @@ The check is the sample site of this call. Get them looking at it, then ask.
 > Hi [name], it's [your name] from Merriton. Did the Google check come through? Do you have it handy?
 > What stood out to you?
 Let them name the problem. Then:
-> We can fix everything on that page for you. It's called Google Setup, $450 one time: your Google profile, the titles and details on your site, up to three service or town pages, and a review link with a QR code. Want me to get it started?
+> We can fix those for you. It's called Google Setup, $450 one time: your Google profile, the titles and details on your site, up to three service or town pages, and a review link with a QR code. Want me to get it started?
 Then silence, same as always.
 # Local SEO comes second
 Only after Google Setup or Premium, and only where it helps, like a busy area or several towns:
@@ -607,7 +607,7 @@ gym: [
 ["Can I pay half now?", "Payment's up front through a secure Stripe link, that's how we keep the price at $900. You've already seen your site, so you know exactly what you're getting."],
 ["Will this get me to the top of Google?", "Nobody honest can promise rankings. What it does is give people who search your name a proper site with your number, services and a quote form."],
 ["Are there monthly fees?", "None you have to pay in the first year. After that it's $39 a month for hosting and one small edit a month, and only if you want it."],
-["I already have a website.", "Good, then you don't need one from us. Do you know how you show up when someone in town searches for what you do? We do a free one-page Google check. Want me to have one sent over?"],
+["I already have a website.", "Good, then you don't need one from us. Do you know how you show up when someone in town searches for what you do? We do a free Google check. We look at your site and your listing and email you up to three things to fix first, with what we saw. Want me to have one sent over?"],
 ["Can you knock a couple hundred off?", "I can't, the price is the same for everyone. What I can do is make sure it's exactly how you want it before it goes live. What would you change on it?"],
 ["Take me off your list.", "Of course, sorry to bother you. I'll do that right now. Have a good day. (Then log Do not call, straight away.)"]
 ],
@@ -630,8 +630,8 @@ sims: [
 ["I need to run it by my husband.", [["Makes sense. The link's on your phone, so show him tonight. When tomorrow could I call you both?", 2, "You're helping them decide together, with a real time booked."], ["Can't you decide on your own?", -3, "Insulting, and the call is over."], ["Sure, call me when you're ready.", -1, "They won't. Always hold on to the next step."]]] ] },
 { id: "sim-3", t: "\"We've already got a website\"", d: "Sandeep, Lethbridge. HVAC, decent website, very sure of himself.", lvl: "Expert", s: [
 ["We already have a website, thanks.", [["Good, then you don't need one from us. Do you know how you show up when someone in Lethbridge searches for furnace repair?", 2, "You agreed, and then asked something he can't quite answer."], ["Oh okay, sorry, bye.", -2, "You just walked away from a Google Setup lead."], ["Yeah, I saw it. It's pretty dated.", -3, "You insulted his site before saying anything useful."]]],
-["I think we're up there. My web guy handles it.", [["Good, then this is a free second opinion. We send a one-page check: what's working, what's missing. If it's all fine, you've lost nothing.", 2, "No fight with the web guy, and no risk for him."], ["Your web guy is probably ripping you off.", -3, "You don't know that, and he likes his web guy."], ["Are you sure about that?", -1, "A bit smug. Offer something useful instead."]]],
-["Free, huh. Then what, you sell me something?", [["If something needs fixing and you want us to do it, sure. Or you hand the page to your guy. What's the best email for it?", 2, "Completely honest, and right back to the ask."], ["No, no, it's totally free, nothing to sell!", -2, "Not true, and he knows it."], ["Well, our packages start at $450...", -1, "He hasn't seen the check yet. Get him looking first."]]],
+["I think we're up there. My web guy handles it.", [["Good, then this is a free second opinion. We email you up to three things to fix first, with what we saw. If it's all fine, we'll say so.", 2, "No fight with the web guy, and no risk for him."], ["Your web guy is probably ripping you off.", -3, "You don't know that, and he likes his web guy."], ["Are you sure about that?", -1, "A bit smug. Offer something useful instead."]]],
+["Free, huh. Then what, you sell me something?", [["If something needs fixing and you want us to do it, sure. Or you hand the list to your guy. What's the best email for it?", 2, "Completely honest, and right back to the ask."], ["No, no, it's totally free, nothing to sell!", -2, "Not true, and he knows it."], ["Well, our packages start at $450...", -1, "He hasn't seen the check yet. Get him looking first."]]],
 ["Alright, send it to office@... So can you get me to number one?", [["Nobody can promise that, and Google says the same. We promise the work, and a plain report of what changed.", 2, "The answer that separates you from every spam call he gets."], ["Yes, usually within 90 days.", -3, "Never promise a ranking or a date."], ["It depends how much you spend.", -2, "Not true for this work, and it sounds like a shakedown."]]],
 ["(3 days later) Yeah, I got your check. Bit of a mess, eh?", [["What stood out to you?", 2, "He names the problem, so he owns the problem."], ["Yeah, it's really bad. You need us.", -1, "Rubbing it in puts him on the defensive."], ["So, $450?", -1, "Close. Let him say what bothers him first."]]],
 ["Our hours are wrong and half our services aren't on there.", [["We can fix all of that. It's Google Setup, $450 one time: your profile, your site's details, up to three service or town pages, and a review link. Want me to get it started?", 2, "You tied it to what he said, gave the price and asked."], ["You should start with the $299 a month plan.", -2, "Local SEO comes after Google Setup or Premium."], ["Your web guy should have caught that.", -1, "Taking a shot at the web guy sells nothing."]]],
