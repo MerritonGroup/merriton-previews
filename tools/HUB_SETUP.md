@@ -65,3 +65,10 @@ costs as a share of net, assuming Standard sales. Bonuses are not paid automatic
 - House links: Google Setup https://buy.stripe.com/bJe9AS79mh0j9Fse9U9MY07, Local SEO https://buy.stripe.com/28E28q79m5hBbNA2rc9MY09
 - The first Google Setup payment is marked in the home base automatically. Monthly payments are recorded by hand on the lead (Monthly plan payments, plan "Local SEO"). Commission is 25% of the first 12, counted apart from Care Plus.
 - Free Google check requests (/api/seo-check, seo-check.mjs) are emailed to head office, who send the one-page check by hand within 2 business days.
+
+## Sales school (School tab, added Dec 30, 2026)
+- Everyone sees it. Words live in tools/hub_src/school_data.js, the page in tools/hub_src/school.js. build_home.py joins them into hub/school.js.
+- Keep it in line with the starter pack (/starter/). When a price, script line or rule changes there, change it here too. No client results or averages until we have real ones.
+- Lesson ids ("4-3") are what progress is saved under, so don't renumber them.
+- Progress: Blobs store `school`, one record per person: `{done: {id: date}, exam: best score, at}`. API: GET/POST /hub/api/crm/school. Head office also gets everyone's progress.
+- It's optional. Reps are contractors, so leads and pay never depend on it.
