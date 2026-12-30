@@ -269,9 +269,9 @@ page("local-seo", "Local SEO for Alberta Trades | $450 Setup, $299 a Month", "Ge
     <p class="lead" style="margin-top:16px">No card, no obligation.</p>
     <ol><li>Tell us your business and town.</li><li>We look you up the way a customer would.</li><li>You get a one-page list of what to fix by email, within 2 business days. Fix it yourself or ask us to.</li></ol>
   </div>
-  <form class="formcard" name="seo-check" method="POST" action="/local-seo/thanks/" data-netlify="true" netlify-honeypot="company_website">
-    <input type="hidden" name="form-name" value="seo-check"><input type="hidden" name="from" value="local-seo">
-    <p hidden><label>Leave this empty<input name="company_website" tabindex="-1" autocomplete="off"></label></p>
+  <form class="formcard" method="POST" action="/api/seo-check">
+    <input type="hidden" name="from" value="local-seo"><input type="hidden" name="started">
+    <p hidden><label>Leave this empty<input name="website_url" tabindex="-1" autocomplete="off"></label></p>
     <div class="two"><label>Business name<input required name="business" maxlength="80" autocomplete="organization"></label>
     <label>Town<input required name="town" maxlength="40" autocomplete="address-level2"></label></div>
     <label>Website <small>Optional</small><input name="site" maxlength="120" inputmode="url"></label>
@@ -288,10 +288,14 @@ page("local-seo", "Local SEO for Alberta Trades | $450 Setup, $299 a Month", "Ge
   <div class="faq">{qs}</div>
   <p class="fine">Google asks companies like ours to share its notice on <a href="{NOTICE}" rel="noopener">working with a third party</a>.</p>
 </div></section>""", script="""<script>
-{let t=new URLSearchParams(location.search).get("src")||"";try{t=t||sessionStorage.src||"";sessionStorage.src=t}catch{}if(/^[a-z0-9-]{1,16}$/.test(t))document.querySelector("form.formcard").from.value+=" / "+t}
+{let t=new URLSearchParams(location.search).get("src")||"";try{t=t||sessionStorage.src||"";sessionStorage.src=t}catch{}if(/^[a-z0-9-]{1,16}$/.test(t))document.querySelector("form.formcard").from.value+=" / "+t;const f=document.querySelector("form.formcard");f.addEventListener("focusin",()=>{f.started.value=f.started.value||Date.now()})}
 </script>
 """)
-page("local-seo/thanks", "Request received | Merriton Digital Group", "Your free Google check request.", """<section class="sec"><div class="wrap wait"><h1>Got it, thank you</h1><p class="lead">We'll email your one-page Google check within 2 business days.</p><div class="cta"><a class="btn btn-amber" href="/">Back to home</a></div></div></section>""", index=False)
+page("local-seo/thanks", "Request received | Merriton Digital Group", "Your free Google check request.", """<section class="sec"><div class="wrap wait"><div id="ok"><h1>Got it, thank you</h1><p class="lead">We'll email your one-page Google check within 2 business days.</p><div class="cta"><a class="btn btn-amber" href="/">Back to home</a></div></div>
+<div id="no" hidden><h1>We couldn't take that request</h1><p class="lead">Please email your business name and town to <a href="mailto:merritongroup@gmail.com?subject=Free%20Google%20check">merritongroup@gmail.com</a>, or text them to <a href="tel:+15873660999">587-366-0999</a>, and we'll do your check.</p></div></div></section>""", index=False, script="""<script>
+if(new URLSearchParams(location.search).get("e")){document.getElementById("ok").hidden=true;document.getElementById("no").hidden=false}
+</script>
+""")
 
 # ---------- buy ----------
 buy_plans = PLANS
