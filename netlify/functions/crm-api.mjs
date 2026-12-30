@@ -5,6 +5,7 @@ import * as C from "../lib/crm.mjs";
 import { makeDemo } from "../lib/demos.mjs";
 import { fixScores, previews } from "../lib/site.mjs";
 import { runFollowups } from "../lib/followups.mjs";
+import { saveSchool } from "../lib/school.mjs";
 
 const json = (d, s = 200) => Response.json(d, { status: s, headers: { "cache-control": "no-store" } });
 const store = () => getStore({ name: "crm", consistency: "strong" });
@@ -76,6 +77,16 @@ export default async (req) => {
         out.message = "No spare leads right now. Head office can see you've asked for more, and new ones go to you as soon as they're added.";
       }
       return json(out);
+    }
+    // Sales school progress, one record per person. Head office also sees everyone's.
+    if (route === "school") {
+      if (keyOK && !C.currentUser(req)) return json({ error: "Log in to use the school." }, 400);
+      const ss = getStore({ name: "school", consistency: "strong" }), key = encodeURIComponent(who.name);
+      const get = async (k) => (await ss.get(k, { type: "json" })) || { done: {}, exam: 0 };
+      if (req.method === "POST") return json({ me: await saveSchool(ss, key, body) });
+      const names = who.admin ? Object.entries(C.reps()).filter(([, r]) => r.active !== false).map(([n]) => n) : [];
+      const team = await Promise.all(names.map(async (n) => ({ name: n, ...(await get(encodeURIComponent(n))) })));
+      return json({ me: await get(key), team: who.admin ? team : undefined });
     }
     if (!who.admin) return json({ error: "Head office only." }, 403);
     // ----- owner deck -----
