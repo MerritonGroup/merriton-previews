@@ -212,7 +212,7 @@ export function assign(leads, repsList, { now = new Date(), extra = {} } = {}) {
 // ---------- logging a call / editing a lead ----------
 const OUTCOME_STAGE = {
   "Sold": "Won", "Appointment set": "Appointment", "Interested, sent demo": "Demo sent", "Call back later": "Call back",
-  "No answer": "Contacted", "Left voicemail": "Contacted", "Not interested": "Lost", "Already has a website": "Lost",
+  "No answer": "Contacted", "Left voicemail": "Contacted", "Not interested": "Lost", "Already has a website": "Lost", "Has a site, wants Google check": "Contacted",
   "Do not contact": "Do not contact", "Other": null,
 };
 export function logCall(l, who, b, now = new Date()) {
@@ -224,6 +224,7 @@ export function logCall(l, who, b, now = new Date()) {
   if (b.ownerEmail) l.ownerEmail = clean(b.ownerEmail, 120);
   if (outcome === "Appointment set" && b.apptDate) { l.nextDate = clean(b.apptDate, 10); l.nextAction = `Appointment${b.apptTime ? " at " + clean(b.apptTime, 8) : ""}`; }
   else if (outcome === "Call back later" && b.callbackDate) { l.nextDate = clean(b.callbackDate, 10); l.nextAction = "Call back"; }
+  else if (outcome === "Has a site, wants Google check") { l.nextDate = addDays(now, 3); l.nextAction = "Follow up on the free Google check"; }
   else if (outcome === "Interested, sent demo") { l.nextDate = addDays(now, 2); l.nextAction = "Follow up on the demo"; }
   else if (["Won", "Lost", "Do not contact"].includes(l.stage)) { l.nextDate = ""; l.nextAction = ""; }
   else if (l.stage === "Contacted" && !l.nextDate) { l.nextDate = addDays(now, 1); l.nextAction = "Try again"; }
@@ -269,6 +270,9 @@ export const COMMISSION = 0.25;
 export const PRICES = { Standard: 900, Premium: 1200 };
 /** Care Plus: monthly plan. Reps earn commission on a client's first CARE_MONTHS payments only. */
 export const CARE = { price: 79, months: 12 };
+/** Google Setup (one time) and Local SEO (monthly). Local SEO payments live beside Care Plus ones, with their own 12-payment commission count. */
+export const SEO = { setup: 450, price: 299 };
+export const planOf = (p) => p.plan || "Care Plus";
 export const careFee = (amt) => Math.round((amt * 0.036 + 0.3) * 100) / 100; // card fee plus 0.7% Stripe Billing
 export const stripeFee = (amt) => Math.round((amt * 0.029 + 0.3) * 100) / 100;
 export const DEFAULT_SPIFFS = { enabled: false, period: "month", tiers: [{ closes: 10, bonus: 200 }, { closes: 20, bonus: 300 }, { closes: 30, bonus: 400 }] };
@@ -282,7 +286,7 @@ export function spiffFor(closes, tiers) {
 /** Mark a Won lead as paid (or undo). Only head office calls this. */
 export function markPaid(l, who, b, now = new Date()) {
   const iso = now.toISOString();
-  if (b.undo && l.care) throw new Error("Remove the Care Plus payments first.");
+  if (b.undo && l.care && !l.setup) throw new Error("Remove the Care Plus payments first.");
   if (b.undo) { if (l.paid) l.history.unshift({ at: iso, by: who.name, type: "edit", note: "Payment mark removed" }); delete l.paid; l.updated = iso; return; }
   const amount = Math.round(Number(b.amount) * 100) / 100;
   if (!(amount > 0 && amount < 100000)) throw new Error("Enter the amount received.");
@@ -297,33 +301,51 @@ export function markPaid(l, who, b, now = new Date()) {
 export function markCare(l, who, b, now = new Date()) {
   const iso = now.toISOString(), list = l.care ? l.care.payments : [];
   if (b.undo) {
-    if (!list.length) throw new Error("No Care Plus payments to remove.");
+    if (!list.length) throw new Error("No monthly payments to remove.");
     list.pop(); if (!list.length) delete l.care;
-    l.history.unshift({ at: iso, by: who.name, type: "edit", note: "Last Care Plus payment removed" }); l.updated = iso; return;
+    l.history.unshift({ at: iso, by: who.name, type: "edit", note: "Last monthly payment removed" }); l.updated = iso; return;
   }
-  if (!l.paid) throw new Error("Mark the website payment first.");
+  if (!l.paid && !l.setup) throw new Error("Mark the website or Google Setup payment first.");
   const amount = Math.round(Number(b.amount) * 100) / 100;
   if (!(amount > 0 && amount < 10000)) throw new Error("Enter the amount received, before GST.");
   const at = /^\d{4}-\d{2}-\d{2}$/.test(b.date || "") ? `${b.date}T12:00:00.000Z` : iso;
-  if (list.some((p) => p.at.slice(0, 10) === at.slice(0, 10))) throw new Error("A Care Plus payment is already recorded for that date.");
-  if (!l.care) l.care = { rep: l.paid.rep || l.rep || "", payments: list };
-  list.push({ at, amount, by: who.name });
+  if (list.some((p) => p.at.slice(0, 10) === at.slice(0, 10))) throw new Error("A monthly payment is already recorded for that date.");
+  const plan = b.plan === "Local SEO" ? "Local SEO" : "Care Plus";
+  if (!l.care) l.care = { rep: (l.paid || l.setup).rep || l.rep || "", payments: list };
+  list.push({ at, amount, by: who.name, ...(plan === "Local SEO" ? { plan } : {}) });
   list.sort((x, y) => x.at.localeCompare(y.at));
-  l.history.unshift({ at: iso, by: who.name, type: "paid", note: `Care Plus payment ${list.length} received` });
+  l.history.unshift({ at: iso, by: who.name, type: "paid", note: `${plan} payment ${list.filter((p) => planOf(p) === plan).length} received` });
   l.updated = iso;
 }
-/** Every Care Plus payment, with the commission owed on it. */
+/** Record the one-time Google Setup payment (or undo it). It does not count toward bonuses. */
+export function markSetup(l, who, b, now = new Date()) {
+  const iso = now.toISOString();
+  if (b.undo) {
+    if (l.care && !l.paid) throw new Error("Remove the monthly payments first.");
+    if (l.setup) l.history.unshift({ at: iso, by: who.name, type: "edit", note: "Google Setup payment removed" }); delete l.setup; l.updated = iso; return;
+  }
+  if (l.setup) throw new Error("Google Setup is already marked paid.");
+  const amount = Math.round(Number(b.amount) * 100) / 100;
+  if (!(amount > 0 && amount < 10000)) throw new Error("Enter the amount received, before GST.");
+  const at = /^\d{4}-\d{2}-\d{2}$/.test(b.date || "") ? `${b.date}T12:00:00.000Z` : iso;
+  l.setup = { amount, at, by: who.name, rep: l.rep || l.paid?.rep || "" };
+  l.stage = "Won"; l.nextDate = ""; l.nextAction = "";
+  l.history.unshift({ at: iso, by: who.name, type: "paid", note: "Google Setup payment received" });
+  l.updated = iso;
+}
+/** Every monthly payment (Care Plus and Local SEO), with the commission owed on it. */
 export function carePayments(leads) {
   return leads.filter((l) => l.care).flatMap((l) => {
     const rep = l.care.rep || "House";
-    return l.care.payments.map((p, i) => ({ id: l.id, name: l.name, rep, at: p.at, amount: p.amount, n: i + 1,
-      commission: rep !== "House" && i < CARE.months ? Math.round(p.amount * COMMISSION * 100) / 100 : 0 }));
+    const seen = {};
+    return l.care.payments.map((p) => { const plan = planOf(p), n = (seen[plan] = (seen[plan] || 0) + 1); return { id: l.id, name: l.name, rep, at: p.at, amount: p.amount, plan, n,
+      commission: rep !== "House" && n <= CARE.months ? Math.round(p.amount * COMMISSION * 100) / 100 : 0 }; });
   });
 }
 /** What reps may see of a lead: no money amounts. */
 export function forRep(l) {
-  const { paid, care, ...rest } = l;
-  return { ...rest, paidAt: paid ? paid.at : "" };
+  const { paid, care, setup, ...rest } = l;
+  return { ...rest, paidAt: paid ? paid.at : setup ? setup.at : "" };
 }
 /** Paid closes per rep for a month (credited to the rep on the lead when payment was marked). */
 export function paidCloses(leads, month = monthKey()) {
@@ -333,6 +355,7 @@ export function paidCloses(leads, month = monthKey()) {
 }
 export function ownerReport(leads, repNames, spiffs, now = new Date()) {
   const paid = leads.filter((l) => l.paid).map((l) => ({ id: l.id, name: l.name, city: l.city, rep: l.paid.rep || l.rep || "House", amount: l.paid.amount, at: l.paid.at, package: l.paid.package }))
+    .concat(leads.filter((l) => l.setup).map((l) => ({ id: l.id, name: l.name, city: l.city, rep: l.setup.rep || l.rep || "House", amount: l.setup.amount, at: l.setup.at, package: "Google Setup" })))
     .sort((a, b) => b.at.localeCompare(a.at));
   const sum = (a) => Math.round(a.reduce((s, x) => s + x.amount, 0) * 100) / 100;
   const thisMonth = monthKey(now), care = carePayments(leads);
@@ -345,7 +368,7 @@ export function ownerReport(leads, repNames, spiffs, now = new Date()) {
     const p = paid.filter((x) => monthKey(x.at) === m), c = care.filter((x) => monthKey(x.at) === m), gross = cents(sum(p) + sum(c));
     const comm = cents(careSum(c, "commission") + p.filter((x) => x.rep !== "House").reduce((s, x) => s + x.amount * COMMISSION, 0));
     const fees = cents(careFees(c) + p.reduce((s, x) => s + stripeFee(x.amount), 0));
-    const per = {}; for (const x of p) if (x.rep !== "House") per[x.rep] = (per[x.rep] || 0) + 1;
+    const per = {}; for (const x of p) if (x.rep !== "House" && x.package !== "Google Setup") per[x.rep] = (per[x.rep] || 0) + 1;
     const spiff = Object.values(per).reduce((s, n) => s + spiffFor(n, spiffs.tiers).earned, 0);
     return { month: m, sales: p.length, gross, care: sum(c), commission: comm, fees, spiffs: spiff, net: Math.round((gross - comm - fees - spiff) * 100) / 100 };
   });
@@ -369,6 +392,6 @@ export function ownerReport(leads, repNames, spiffs, now = new Date()) {
       paidCloses: mine.length, revenue: cents(sum(mine) + sum(mineCare)), commission: cents(sum(mine) * COMMISSION + careSum(mineCare, "commission")),
       paidThisMonth: pcm[name] || 0, spiffThisMonth: sp.earned, nextSpiff: sp.next };
   }).sort((a, b) => b.revenue - a.revenue || b.won - a.won || b.appointments - a.appointments || b.calls - a.calls);
-  const awaiting = leads.filter((l) => l.stage === "Won" && !l.paid).map((l) => ({ id: l.id, name: l.name, rep: l.rep }));
+  const awaiting = leads.filter((l) => l.stage === "Won" && !l.paid && !l.setup).map((l) => ({ id: l.id, name: l.name, rep: l.rep }));
   return { thisMonth, monthly, all, paid: paid.slice(0, 100), reps, awaiting, spiffs, wk };
 }

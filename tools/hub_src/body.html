@@ -20,7 +20,7 @@
 <label>Lead name <small>pick from your leads or type a new one</small><input name="business" list="leadNames" required autocomplete="off" placeholder="e.g. Max Auto Service"><datalist id="leadNames"></datalist></label>
 <div class="more two" id="mNew"><label>Their phone <small>new lead</small><input name="new_phone" type="tel" placeholder="403-555-0123"></label><label>Town<input name="new_town" placeholder="e.g. Brooks"></label></div>
 <div><label style="margin-bottom:8px">What happened?</label><div class="outs">__OUTS__</div></div>
-<div class="more" id="mSold"><div class="two"><label>Package<select name="package"><option>Standard $900</option><option>Premium $1,200</option></select></label><label>Paid yet?<select name="paid"><option>Yes, they paid with my link</option><option>Not yet, link sent</option></select></label></div>
+<div class="more" id="mSold"><div class="two"><label>Package<select name="package"><option>Standard $900</option><option>Premium $1,200</option><option>Google Setup $450</option><option>Local SEO $299/month</option></select></label><label>Paid yet?<select name="paid"><option>Yes, they paid with my link</option><option>Not yet, link sent</option></select></label></div>
 <p class="note">Send your payment link from <b>Me</b>. Never take card numbers over the phone.</p></div>
 <div class="more" id="mAppt"><div class="two"><label>Appointment date<input type="date" name="appt_date"></label><label>Time<input type="time" name="appt_time"></label></div></div>
 <div class="more" id="mBack"><label>Call back on<input type="date" name="callback_date"></label></div>
@@ -44,6 +44,7 @@
 
 <section class="panel" id="me-p"><div id="spiffCard"></div><div class="card"><h2>Need more leads?</h2><p class="sub" id="quotaTxt">You get 100 fresh leads every Monday. Call through them and you can ask for more any time.</p><button class="btn big" id="moreBtn" type="button">Send me more leads</button><p class="err" id="moreMsg"></p></div>
 <div class="card"><h2>Your payment links</h2><p class="sub">Every sale through your links is credited to you automatically. 25% commission once the payment clears.</p><div class="pay" id="pay"></div></div>
+<div class="card"><h2>They already have a website?</h2><p class="sub">Offer a free Google check: one page on what's holding their listing back. Get their OK and email on the call, then send it in here. Head office emails it to them within 2 business days, and you follow up.</p><a class="btn big" id="seoCheck" href="/local-seo/#check" target="_blank" rel="noopener">Request a free Google check</a></div>
 <div class="card"><h2>Help</h2><p class="sub" style="margin:0">Scripts and objections: <a href="__PLAYBOOK__" target="_blank"><b>Sales playbook</b></a>. Questions: call or text <a href="tel:+15873660999"><b>587-366-0999</b></a>.</p></div></section>
 
 <div id="ownerPanels"></div>
@@ -55,7 +56,7 @@
 <div class="card"><h2>Log this call</h2><form id="dLog" style="margin-top:12px"><div class="outs">__OUTS2__</div>
 <div class="more" id="dmAppt"><div class="two"><label>Appointment date<input type="date" name="apptDate"></label><label>Time<input type="time" name="apptTime"></label></div></div>
 <div class="more" id="dmBack"><label>Call back on<input type="date" name="callbackDate"></label></div>
-<div class="more" id="dmSold"><div class="two"><label>Package<select name="package"><option>Standard $900</option><option>Premium $1,200</option></select></label><label>Paid yet?<select name="paid"><option>Yes, they paid with my link</option><option>Not yet, link sent</option></select></label></div></div>
+<div class="more" id="dmSold"><div class="two"><label>Package<select name="package"><option>Standard $900</option><option>Premium $1,200</option><option>Google Setup $450</option><option>Local SEO $299/month</option></select></label><label>Paid yet?<select name="paid"><option>Yes, they paid with my link</option><option>Not yet, link sent</option></select></label></div></div>
 <label>Notes<textarea name="notes" rows="2" placeholder="What happened"></textarea></label><button class="btn big" type="submit">Log call</button><p class="err" id="dLogErr"></p></form></div>
 <div class="card"><h2>Lead details</h2><form id="dEdit" style="margin-top:12px">
 <div class="two"><label>Stage<select name="stage">__STAGES__</select></label><label>Next follow-up<input type="date" name="nextDate"></label></div>

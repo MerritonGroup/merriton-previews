@@ -13,8 +13,8 @@ reps = json.loads((ROOT / "tools/reps.json").read_text())
 e = lambda s: html.escape(str(s), quote=True)
 j = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
 
-# "care" (the Care Plus link) is optional: the hub hides Care Plus until a rep has one.
-LINKS = {r["name"]: {k: r[k] for k in ("standard", "premium", "care") if r.get(k)} for r in reps}
+# "care" (the Care Plus link) and "setup"/"seo" (Google Setup, Local SEO) are optional: the hub hides each one until a rep has a link for it.
+LINKS = {r["name"]: {k: r[k] for k in ("standard", "premium", "care", "setup", "seo") if r.get(k)} for r in reps}
 PLAYBOOK = "https://claude.ai/artifact/X6A1FBaxaFTzhqX5kw3oRZ"
 
 SRC = ROOT / "tools/hub_src"
@@ -35,6 +35,7 @@ OUTCOMES = [  # value (what the tracker reads), label, emoji
 outs = "".join(f'<label><input type="radio" name="outcome" value="{e(v)}" required><span><i>{i}</i>{e(lbl)}</span></label>' for v, lbl, i in OUTCOMES)
 outs += '<label><input type="radio" name="outcome" value="Other" required><span><i>📝</i>Other</span></label>'
 outs += '<label><input type="radio" name="outcome" value="Already has a website" required><span><i>🌐</i>Has a site</span></label>'
+outs += '<label><input type="radio" name="outcome" value="Has a site, wants Google check" required><span><i>🔎</i>Wants Google check</span></label>'
 outs += '<label><input type="radio" name="outcome" value="Do not contact" required><span><i>⛔</i>Do not call</span></label>'
 
 STAGES = ["New", "Contacted", "Call back", "Appointment", "Demo sent", "Won", "Lost", "Do not contact"]

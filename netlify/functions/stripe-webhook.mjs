@@ -25,7 +25,8 @@ export default async (req) => {
 
   const c = s.customer_details || {}, business = c.business_name || s.collected_information?.business_name || c.name || "Unknown business";
   const amount = (s.amount_total || 0) / 100, care = s.mode === "subscription";
-  const pkg = care ? "Care Plus" : /premium/i.test(s.metadata?.package || "") ? "Premium" : "Standard";
+  const seo = /seo|google setup/i.test(s.metadata?.package || ""), isSite = !care && !seo; // SEO payments never open a website order
+  const pkg = seo ? (care ? "Local SEO" : "Google Setup") : care ? "Care Plus" : /premium/i.test(s.metadata?.package || "") ? "Premium" : "Standard";
   const slug = S.SLUG.test(s.client_reference_id || "") ? s.client_reference_id : "";
 
   let crm = "No matching lead in the home base. Add it there by hand.";
@@ -33,6 +34,14 @@ export default async (req) => {
     const { out } = await C.mutate(getStore({ name: "crm", consistency: "strong" }), (leads) => {
       const l = (slug && leads.find((x) => x.demo === slug)) || (C.digits(c.phone).length === 10 && leads.find((x) => C.digits(x.phone) === C.digits(c.phone)));
       if (!l) return { __skip: true };
+      const who = l.rep ? `rep ${l.rep} (25% commission)` : "house sale (no commission)";
+      if (seo && care) return { __skip: true, text: `Lead: ${l.name}, ${who}. Record the Local SEO payment on it in the home base.` };
+      if (seo) {
+        const text = `Home base: ${l.name} marked paid for Google Setup, ${who}.`;
+        if (l.setup) return { __skip: true, text };
+        C.markSetup(l, { name: "Stripe" }, { amount });
+        return { text };
+      }
       if (care) return { __skip: true, text: `Lead: ${l.name}. Record the Care Plus payment on it in the home base.` };
       const text = `Home base: ${l.name} marked paid${l.rep ? `, rep ${l.rep} (25% commission)` : ", house sale (no commission)"}.`;
       if (l.paid) return { __skip: true, text };
@@ -42,15 +51,26 @@ export default async (req) => {
     if (out?.text) crm = out.text;
   } catch (e) { console.error("crm mark paid failed", e); crm = "The home base could not be updated. Mark this payment by hand."; }
 
-  if (slug && !care) for (const key of await S.recordsFor(slug)) { const r = await S.previews().get(key, { type: "json" }); if (r) await S.previews().setJSON(key, { ...r, paidAt: new Date().toISOString() }); }
+  if (slug && isSite) for (const key of await S.recordsFor(slug)) { const r = await S.previews().get(key, { type: "json" }); if (r) await S.previews().setJSON(key, { ...r, paidAt: new Date().toISOString() }); }
 
   let order = null;
-  if (!care) order = await O.openOrder({ id: s.id, slug, pkg, amount, email: (c.email || "").toLowerCase(), business, phone: c.phone || "", at: new Date().toISOString() }); // if this fails, Stripe retries the event
+  if (isSite) order = await O.openOrder({ id: s.id, slug, pkg, amount, email: (c.email || "").toLowerCase(), business, phone: c.phone || "", at: new Date().toISOString() }); // if this fails, Stripe retries the event
   const next = O.formLink(s.id), site = order?.slug ? O.siteLink(order.slug) : "";
   // If this one fails, Stripe retries the whole event.
-  await S.tellOffice(`PAID $${amount}: ${business} (${pkg})`, `${business} paid $${amount} CAD for ${pkg}.\n\nEmail: ${c.email || "-"}\nPhone: ${c.phone || "-"}\nPreview: ${slug ? `${S.SITE}/${slug}/` : "not given"}\n${crm}\n\n${care ? "" : `${site ? `Their own site is up: ${site}` : "Their site will be made from their details form."}\nThey've been emailed the form. Their answers go onto the site automatically, and you'll get a copy.${order?.clash ? "\n\nACTION: that preview was already paid for by an earlier checkout. Check whether this is a double payment." : ""}\n`}`, c.email);
+  await S.tellOffice(`PAID $${amount}: ${business} (${pkg})`, `${business} paid $${amount} CAD for ${pkg}.\n\nEmail: ${c.email || "-"}\nPhone: ${c.phone || "-"}\nPreview: ${slug ? `${S.SITE}/${slug}/` : "not given"}\n${crm}\n\n${!isSite ? (seo ? "ACTION: email them to get manager access to their Google Business Profile, then start the work." : "") : `${site ? `Their own site is up: ${site}` : "Their site will be made from their details form."}\nThey've been emailed the form. Their answers go onto the site automatically, and you'll get a copy.${order?.clash ? "\n\nACTION: that preview was already paid for by an earlier checkout. Check whether this is a double payment." : ""}\n`}`, c.email);
   await done.set(s.id, new Date().toISOString());
-  if (!care && c.email) await S.sendMail({ to: c.email, subject: "Payment received. Here's the next step for your website", text: `Hi,
+  if (seo && c.email) await S.sendMail({ to: c.email, subject: `Payment received: ${pkg} for ${business}`, text: `Hi,
+
+Thanks, we've received your $${amount} payment for ${business} (${pkg}).
+
+Next step: add merritongroup@gmail.com as a manager on your Google Business Profile. You stay the owner, and we never need your password. (Already did this? You are all set.) Search your business name on Google while signed in, then open the menu, Business Profile settings, and People and access. No profile yet, or stuck? Reply to this email and we'll help.
+
+Good to know: Google doesn't charge for a Business Profile. You're paying us for the work on it. Google's notice about working with a company like ours: https://support.google.com/business/answer/7163406
+
+Questions? Reply to this email or call or text ${S.PHONE}.
+
+${S.FOOT}` }).catch((e) => console.error("buyer email failed", e.message));
+  if (isSite && c.email) await S.sendMail({ to: c.email, subject: "Payment received. Here's the next step for your website", text: `Hi,
 
 Thanks, we've received your $${amount} payment for ${business} (${pkg}).
 
