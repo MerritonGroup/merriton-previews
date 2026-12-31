@@ -174,7 +174,7 @@ export function upsert(leads, incoming) {
 }
 
 // ---------- assignment ----------
-const assignable = (l) => !l.rep && l.stage === "New" && !l.paused;
+const assignable = (l) => !l.rep && l.stage === "New" && !l.paused && !l.visit; // visits belong to head office
 /**
  * Fair weekly assignment. Each rep is topped up to their weekly quota of new leads.
  * Leads go out best-value first in a snake draft (A,B,C,C,B,A,...) so every rep gets
@@ -241,6 +241,7 @@ export function editLead(l, who, b, now = new Date()) {
   }
   if (who.admin && b.rep !== undefined && b.rep !== l.rep) {
     changes.push(`Rep: ${l.rep || "none"} → ${b.rep || "none"}`); l.rep = clean(b.rep, 60);
+    if (l.rep) delete l.visit; // handed to a rep, so it leaves head office's visits
     l.assignedAt = l.rep ? iso : ""; l.assignedWeek = l.rep ? weekKey(now) : "";
   }
   const note = clean(b.note, 1000);
@@ -383,10 +384,10 @@ export function carePayments(leads) {
       commission: rep !== "House" && n <= CARE.months ? Math.round(p.amount * COMMISSION * 100) / 100 : 0 }; });
   });
 }
-/** What reps may see of a lead: no money amounts. */
+/** What reps may see of a lead: no money amounts, nothing about head office's in-person visits. */
 export function forRep(l) {
-  const { paid, care, setup, launch, ...rest } = l;
-  return { ...rest, paidAt: paid ? paid.at : setup ? setup.at : "" };
+  const { paid, care, setup, launch, visit, ...rest } = l;
+  return { ...rest, history: (l.history || []).filter((h) => h.type !== "visit"), paidAt: paid ? paid.at : setup ? setup.at : "" };
 }
 /** Paid closes per rep for a month (credited to the rep on the lead when payment was marked). */
 export function paidCloses(leads, month = monthKey()) {

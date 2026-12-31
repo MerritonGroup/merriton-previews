@@ -56,6 +56,14 @@ Rep API responses strip the payment record and only say when a lead was paid (`p
 **Payments are marked by hand.** Open a won lead and use "Mark payment received" once the money shows in Stripe. Only marked
 payments count toward revenue and bonuses. Website checkouts are marked automatically (see Self-serve sales).
 
+### In-person visits (Visits tab)
+
+Only Austin and Cam. The page is tools/hub_src/visits.js, served as /hub/owner-visits.js, which the edge gate 404s for reps. The API is netlify/lib/visits.mjs.
+A stop is a CRM lead with a `visit` record (`{date, order, by, hours, done, n, last, outcome}`). Those leads are never shared out to reps, reps
+can't open or claim them, and rep responses strip the record and visit history. Giving the lead to a rep, or taking it off visits, ends that.
+Head office tools can use the same calls with `x-admin-key`: POST /hub/api/crm/visits/add `{"id"}` (or `{name, phone, city, address, trade}`) plus
+optional `date`, `by`, `hours`; then /visits/<lead id>/plan, /log, /up or /remove. Visits don't count as calls.
+
 ### Bonus program (spiffs)
 
 Stored in the `crm` Blobs store, key `spiffs`. Off by default: reps see nothing until an owner ticks "Show the bonus tracker to reps"

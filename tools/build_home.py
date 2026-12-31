@@ -74,7 +74,8 @@ button{{border:0;border-radius:12px;padding:15px;font:inherit;font-weight:800;fo
 (ROOT / "hub/login").mkdir(exist_ok=True)
 (ROOT / "hub/index.html").write_text(PAGE)
 (ROOT / "hub/login/index.html").write_text(LOGIN)
-(ROOT / "hub/owner.js").write_text((SRC / "owner.js").read_text())  # owners only: the edge gate 404s it for reps
+(ROOT / "hub/owner.js").write_text((SRC / "owner.js").read_text())  # owners only: the edge gate 404s /hub/owner* for reps
+(ROOT / "hub/owner-visits.js").write_text((SRC / "visits.js").read_text())  # in-person visits tab, also owners only
 # Sales school: course words (school_data.js) + the page that runs it (school.js), loaded when the School tab is opened.
 (ROOT / "hub/school.js").write_text((SRC / "school_data.js").read_text() + (SRC / "school.js").read_text())
 print("built hub/ for", len(reps), "reps")

@@ -9,6 +9,7 @@ import { saveSchool } from "../lib/school.mjs";
 import { CALLS_OPEN } from "../lib/calls.mjs";
 import { repRef } from "../lib/links.mjs";
 import { sendOne } from "../lib/outbox.mjs";
+import { visits } from "../lib/visits.mjs";
 
 const json = (d, s = 200) => Response.json(d, { status: s, headers: { "cache-control": "no-store" } });
 const store = () => getStore({ name: "crm", consistency: "strong" });
@@ -49,6 +50,7 @@ export default async (req) => {
       const { out } = await C.mutate(st, (leads) => {
         const l = leads.find((x) => x.id === m[1]);
         if (!l) return { error: "Lead not found." };
+        if (!who.admin && l.visit && l.rep !== who.name) return { error: "Lead not found." };
         if (!who.admin && l.rep && l.rep !== who.name) return { error: "This lead belongs to another rep." };
         m[2] === "log" ? C.logCall(l, who, body) : C.editLead(l, who, body);
         const v = { ...l, history: l.history.slice(0, 30) };
@@ -61,6 +63,7 @@ export default async (req) => {
       const { out } = await C.mutate(st, (leads) => {
         const r = C.upsert(leads, [{ ...body, rep: who.admin ? body.rep : who.name, source: "rep" }]);
         const l = leads.find((x) => C.digits(x.phone) === C.digits(body.phone)) || leads.find((x) => x.id === C.slugify(`${body.name} ${body.city}`));
+        if (l?.visit && !who.admin && l.rep !== who.name) return { error: "Head office is already talking to this business.", __skip: true };
         return { ...r, lead: l && (who.admin ? l : C.forRep(l)) };
       });
       return json(out);
@@ -92,6 +95,8 @@ export default async (req) => {
       return json({ me: await get(key), team: who.admin ? team : undefined });
     }
     if (!who.admin) return json({ error: "Head office only." }, 403);
+    // In-person visits (Austin and Cam only)
+    if (route === "visits" || route.startsWith("visits/")) { const d = await visits(st, route.slice(7), who, body, req.method); return json(d, d.error ? 400 : 200); }
     // ----- owner deck -----
     if (route === "owner") {
       const { leads } = await C.load(st);
