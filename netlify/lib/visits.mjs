@@ -49,7 +49,7 @@ function add(leads, who, b, iso) {
 
 function log(leads, l, who, b, now, iso) {
   const outcome = C.clean(b.outcome, 40);
-  if (!(outcome in STAGE)) return { error: "Pick what happened." };
+  if (!Object.hasOwn(STAGE, outcome)) return { error: "Pick what happened." };
   if (b.ownerName) l.ownerName = C.clean(b.ownerName, 80);
   if (b.ownerEmail) l.ownerEmail = C.clean(b.ownerEmail, 120);
   // A client who has already paid stays Won, whatever is logged.

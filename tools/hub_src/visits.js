@@ -19,7 +19,8 @@
  .vs-h h3{font-size:16px}.vs .meta{margin-top:3px}.vs .btnrow{margin-top:12px}.vs .btnrow .btn{flex:1 1 auto;min-height:44px}.vs form{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line2)}
  .vs .outs{grid-template-columns:repeat(4,1fr)}.vs-n{font-family:var(--mono);font-weight:800;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--amb-soft);color:var(--amb)}
  .vs-day{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}.vs-say{padding-left:20px;display:grid;gap:10px;color:var(--ink2);margin-top:14px}.vs-sum{cursor:pointer;font-weight:800;font-size:18px}
- @media(max-width:700px){.vs .outs{grid-template-columns:repeat(2,1fr)}.vs .outs span{padding:11px 6px}}
+ @media(max-width:700px){body:has(#visits-p.on) :is(.hero,.stats,#callGate){display:none!important}#vKpis{grid-template-columns:repeat(4,1fr);gap:6px}#vKpis .kpi{padding:10px 8px}#vKpis .kpi span{font-size:9px;letter-spacing:.3px}#vKpis .kpi b{font-size:20px}
+ .vs .outs{grid-template-columns:repeat(2,1fr)}.vs .outs span{padding:11px 6px}}
  </style>
  <span class="own-badge">Austin and Cam only</span>
  <div class="kpis" id="vKpis"></div>
