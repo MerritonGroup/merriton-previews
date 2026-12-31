@@ -8,7 +8,7 @@ import * as S from "../lib/site.mjs";
 async function currentRep(req) {
   await C.loadReps(getStore({ name: "hub-reps", consistency: "strong" }));
   const u = C.currentUser(req);
-  return u ? { name: u.name, email: u.email } : null;
+  return u ? { name: u.name, email: u.email, admin: u.admin } : null;
 }
 
 export default async (req, context) => {
@@ -19,7 +19,7 @@ export default async (req, context) => {
   let body;
   try { body = await req.json(); } catch { return Response.json({ error: "Bad request." }, { status: 400 }); }
   try {
-    const { error, slug, url, existed, business, town } = await makeDemo(body, rep.name);
+    const { error, slug, url, existed, business, town } = await makeDemo({ ...body, claim: false }, rep.admin ? "" : rep.name); // head office demos are house sales, not commission
     if (error) return Response.json({ error }, { status: 400 });
     if (!existed && rep.email) {
       const mail = S.sendMail({ to: rep.email, subject: `Demo ready: ${business}`, text: `Hi ${rep.name.split(" ")[0]},

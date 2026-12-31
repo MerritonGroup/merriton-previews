@@ -35,6 +35,10 @@ Set it to true and deploy only after the National Do Not Call List registration 
 ## Checkout links and credit
 Every rep's links work from the first login, with nothing to make in Stripe. The home base adds `client_reference_id=rep_<name in hex>` (plus `_<demo>` when copied from a lead) to the house links, and stripe-webhook.mjs credits that rep. Links in tools/reps.json still win if a rep has their own.
 
+## Launch offer (Austin, Dec 31, 2026)
+First three Standard ($900) buyers in total, every channel: six months of free small edits (two a month, from the day the site goes live), and we may show their site. A spot is given automatically when a Standard payment is marked (Stripe or by hand) and freed if the mark is removed.
+Count and edits owed: Team tab, or GET /hub/api/crm/launch with `x-admin-key` -> `{used, left, clients}`. Check `left` before offering it. When a site goes live, open the lead and set the date; log each free edit there.
+
 ## Sending email
 Never send links through the Gmail connector: it rewrites them to google.com/url addresses. Instead POST /hub/api/crm/email with `x-admin-key`, body `{to, subject, text}`: one address, plain text, at most 40 a day, copy in the Gmail Sent folder. It refuses leads marked Do not contact.
 
