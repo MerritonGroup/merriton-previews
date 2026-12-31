@@ -5,13 +5,14 @@ Replace {FIRST}, {NAME_URL} (full name, spaces as %20) and {EMAIL}.
 
 Pages:
 - /starter/   rep starter pack: welcome, sales playbook + objections, opportunity and pay, link to sign
-- /agreement/ Independent Sales Representative Agreement with e-signature (version MDG-ISR-1.0)
+- /agreement/ Independent Sales Representative Agreement with e-signature (version MDG-ISR-1.1)
 
 Signature log: every signature is a submission of the Netlify form `rep-agreement`
 (Netlify > merriton-previews > Forms). Each record holds legal name, email, phone, drawn signature (PNG data URL),
 signed_at_utc, signed_at_local, timezone, agreement_version, agreement_sha256 (fingerprint of the exact text signed),
 user agent and page URL; Netlify adds its own received time and IP.
-If the agreement text changes, bump data-version on #terms (e.g. MDG-ISR-1.1) and in the checkbox label,
+Versions: 1.0 (Dec 15, 2026), 1.1 (Dec 31, 2026: section 5 item 2, calling hours). The exact 1.0 page is in git at commit 72416b4.
+If the agreement text changes, bump data-version on #terms (e.g. MDG-ISR-1.2) and in the checkbox label,
 so old and new signatures stay distinguishable.
 
 ---
