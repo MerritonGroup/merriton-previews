@@ -25,8 +25,9 @@ export async function makeDemo(body, rep = "") {
   // Put the lead in this rep's CRM, or attach the demo to the lead if it's already there.
   await C.mutate(crm, (all) => {
     const hit = all.find((l) => C.digits(l.phone) === C.digits(phone));
-    if (hit) { hit.demo = slug; if (rep && !hit.rep) { hit.rep = rep; hit.assignedAt = new Date().toISOString(); hit.assignedWeek = C.weekKey(); } return; }
-    C.upsert(all, [{ name: business, city: town, phone, trade, slug, rep: rep, source: rep ? "own demo" : "head office", info: services ? `Services: ${services}` : "" }]);
+    if (hit) { hit.demo = slug; if (rep && !hit.rep) { hit.rep = rep; hit.assignedAt = new Date().toISOString(); hit.assignedWeek = C.weekKey(); } if (!rep && !hit.rep) hit.paused = true; return; }
+    C.upsert(all, [{ name: business, city: town, phone, trade, slug, rep: rep, source: rep ? "own demo" : "head office", paused: !rep, // head office is working this owner, so the weekly split leaves it alone
+      info: services ? `Services: ${services}` : "" }]);
   }).catch((e) => console.error("crm add failed", e));
   return { slug, url, existed, business, town };
 }

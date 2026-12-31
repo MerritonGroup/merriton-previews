@@ -283,11 +283,51 @@ export function spiffFor(closes, tiers) {
   const hit = t.filter((x) => closes >= x.closes), next = t.find((x) => closes < x.closes);
   return { earned: hit.reduce((a, x) => a + x.bonus, 0), tiersHit: hit.length, next: next ? { ...next, toGo: next.closes - closes } : null };
 }
-/** Mark a Won lead as paid (or undo). Only head office calls this. */
-export function markPaid(l, who, b, now = new Date()) {
+/**
+ * Launch offer (Austin, Dec 31, 2026): the first three Standard buyers get six months of free small edits, up to two a month,
+ * counted from the day their site goes live, and we may show their site as our example. The price stays $900.
+ * Kept on the lead as launch: { n, at, liveAt, edits: [{at, by, note}] }. TEST leads never take a spot.
+ */
+export const LAUNCH = { spots: 3, months: 6, perMonth: 2 };
+export function launchStatus(leads) {
+  const clients = leads.filter((l) => l.launch).map((l) => ({ id: l.id, name: l.name, city: l.city, ...l.launch, ...launchUse(l.launch) })).sort((a, b) => a.n - b.n);
+  return { spots: LAUNCH.spots, used: clients.length, left: Math.max(0, LAUNCH.spots - clients.length), clients };
+}
+const ymd = (d) => new Date(d).toLocaleDateString("en-CA", { timeZone: "America/Edmonton" });
+export function launchUse(x, now = new Date()) {
+  let endsAt = "";
+  if (x.liveAt) { const d = new Date(`${x.liveAt}T12:00:00Z`), day = d.getUTCDate(); d.setUTCMonth(d.getUTCMonth() + LAUNCH.months); if (d.getUTCDate() !== day) d.setUTCDate(0); endsAt = d.toISOString().slice(0, 10); }
+  const month = monthKey(now), used = (x.edits || []).filter((e) => monthKey(e.at) === month).length, ended = !!endsAt && ymd(now) >= endsAt;
+  return { endsAt, ended, usedThisMonth: used, leftThisMonth: ended ? 0 : Math.max(0, LAUNCH.perMonth - used) };
+}
+function giveLaunchSpot(l, leads, iso) {
+  if (l.launch || l.paid?.package !== "Standard" || /^test\b/i.test(l.name)) return;
+  const taken = new Set(leads.filter((x) => x.launch).map((x) => x.launch.n)), n = [1, 2, 3].slice(0, LAUNCH.spots).find((i) => !taken.has(i));
+  if (!n) return;
+  l.launch = { n, at: iso, liveAt: "", edits: [] };
+  l.history.unshift({ at: iso, by: "system", type: "edit", note: `Launch customer ${n} of ${LAUNCH.spots}: six months of free small edits` });
+}
+/** Head office: set the day the site went live, log a free edit, or undo the last one. */
+export function editLaunch(l, who, b, now = new Date()) {
+  if (!l.launch) throw new Error("This client doesn't have the launch offer.");
+  const iso = now.toISOString(), x = l.launch;
+  let note;
+  if (b.liveAt) { if (!/^\d{4}-\d{2}-\d{2}$/.test(b.liveAt)) throw new Error("Pick the date their site went live."); x.liveAt = b.liveAt; note = `Site live ${b.liveAt}: free edits run to ${launchUse(x, now).endsAt}`; }
+  else if (b.undo) { if (!x.edits.length) throw new Error("No edits to remove."); x.edits.pop(); note = "Last free edit removed"; }
+  else {
+    const u = launchUse(x, now);
+    if (u.ended) throw new Error(`Their free edits ended ${u.endsAt}.`);
+    if (!u.leftThisMonth) throw new Error("Both free edits for this month are used.");
+    const what = clean(b.note, 300); if (!what) throw new Error("Say what was changed.");
+    x.edits.push({ at: iso, by: who.name, note: what }); note = `Free edit done: ${what}`;
+  }
+  l.history.unshift({ at: iso, by: who.name, type: "edit", note }); l.updated = iso;
+}
+/** Mark a Won lead as paid (or undo). Only head office calls this. Pass all leads so the launch offer can be counted. */
+export function markPaid(l, who, b, now = new Date(), leads = []) {
   const iso = now.toISOString();
   if (b.undo && l.care && !l.setup) throw new Error("Remove the Care Plus payments first.");
-  if (b.undo) { if (l.paid) l.history.unshift({ at: iso, by: who.name, type: "edit", note: "Payment mark removed" }); delete l.paid; l.updated = iso; return; }
+  if (b.undo) { if (l.paid) l.history.unshift({ at: iso, by: who.name, type: "edit", note: "Payment mark removed" }); delete l.paid; delete l.launch; l.updated = iso; return; }
   const amount = Math.round(Number(b.amount) * 100) / 100;
   if (!(amount > 0 && amount < 100000)) throw new Error("Enter the amount received.");
   const at = /^\d{4}-\d{2}-\d{2}$/.test(b.date || "") ? `${b.date}T12:00:00.000Z` : iso;
@@ -295,6 +335,7 @@ export function markPaid(l, who, b, now = new Date()) {
   if (l.stage !== "Won") l.stage = "Won";
   l.nextDate = ""; l.nextAction = "";
   l.history.unshift({ at: iso, by: who.name, type: "paid", note: `Payment received: $${amount.toLocaleString("en-CA")}` });
+  if (leads.length) giveLaunchSpot(l, leads, iso);
   l.updated = iso;
 }
 /** Record one Care Plus monthly payment on a paid client (or undo the last one). Only head office calls this. */
@@ -344,7 +385,7 @@ export function carePayments(leads) {
 }
 /** What reps may see of a lead: no money amounts. */
 export function forRep(l) {
-  const { paid, care, setup, ...rest } = l;
+  const { paid, care, setup, launch, ...rest } = l;
   return { ...rest, paidAt: paid ? paid.at : setup ? setup.at : "" };
 }
 /** Paid closes per rep for a month (credited to the rep on the lead when payment was marked). */
@@ -393,5 +434,5 @@ export function ownerReport(leads, repNames, spiffs, now = new Date()) {
       paidThisMonth: pcm[name] || 0, spiffThisMonth: sp.earned, nextSpiff: sp.next };
   }).sort((a, b) => b.revenue - a.revenue || b.won - a.won || b.appointments - a.appointments || b.calls - a.calls);
   const awaiting = leads.filter((l) => l.stage === "Won" && !l.paid && !l.setup).map((l) => ({ id: l.id, name: l.name, rep: l.rep }));
-  return { thisMonth, monthly, all, paid: paid.slice(0, 100), reps, awaiting, spiffs, wk };
+  return { thisMonth, monthly, all, paid: paid.slice(0, 100), reps, awaiting, spiffs, wk, launch: launchStatus(leads) };
 }
