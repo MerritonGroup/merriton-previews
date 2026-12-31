@@ -54,7 +54,7 @@
         TEAM.map((r) => `<tr><td><b>${esc(r.rep)}</b>${r.paused ? ' <span class="stg off">Paused</span>' : ""}</td><td><button class="btn ghost sm" data-pause="${esc(r.rep)}" data-p="${r.paused ? 0 : 1}">${r.paused ? "Start leads" : "Pause leads"}</button></td><td class="num">${r.thisWeek} / ${r.quota}</td><td class="num">${r.uncalled}</td><td class="num">${r.open}</td><td class="num">${r.value}</td></tr>`).join("");
       $$("[data-pause]").forEach((b) => b.onclick = async () => { const p = b.dataset.p === "1";
         try { const d = await H.api("/rep-pause", { name: b.dataset.pause, paused: p }); H.toast(p ? `${d.name} paused, ${d.freed} leads back in the pool` : `${d.name} switched on, ${d.given} leads handed out`); await H.refresh(); } catch (e) { H.toast(e.message); } });
-      const pool = LEADS.filter((l) => !l.rep && l.stage === "New" && !l.paused).length, us = LEADS.filter((l) => l.paused).length;
+      const pool = LEADS.filter((l) => !l.rep && l.stage === "New" && !l.paused && !l.visit).length, us = LEADS.filter((l) => l.paused).length;
       const asks = (REQS || []).map((r) => `${r.rep} (${H.fmtT(r.at)})`).join(", ");
       $("#poolTxt").innerHTML = `${pool} unassigned leads waiting${us ? `, ${us} US leads paused` : ""}. ${LEADS.length} leads in total.` + (asks ? `<br><b>Asked for more leads:</b> ${esc(asks)}` : "");
     }
@@ -157,8 +157,8 @@
   }
 
   window.OWNER = {
-    init(h) { H = h; shell(); render(); load(); },
-    render() { if (H) render(); },
+    init(h) { H = h; shell(); render(); load(); const s = document.createElement("script"); s.src = "/hub/owner-visits.js"; s.onload = () => window.VISITS.init(H); document.body.appendChild(s); },
+    render() { if (H) render(); window.VISITS?.render(); },
     lead(l) { if (H) lead(l); },
   };
   // the deck may already be built when this loads
