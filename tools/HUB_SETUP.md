@@ -28,6 +28,16 @@ Env var changes need a new deploy before functions see them.
 - Pause a rep (login kept, no leads; their New leads go back to the pool): Team tab button, or POST /hub/api/crm/rep-pause `{"name","paused":true|false}`.
 - Switch a signed-up rep off/on: POST /hub/api/crm/rep-active `{"name","active":false}` (head office). Their uncalled leads go back to the pool.
 
+## Are sales calls open?
+One switch: `CALLS_OPEN` in netlify/lib/calls.mjs. While it's false, the home base shows "Don't call yet", reps get no call buttons, and the login email says to wait.
+Set it to true and deploy only after the National Do Not Call List registration is confirmed. Then email the reps.
+
+## Checkout links and credit
+Every rep's links work from the first login, with nothing to make in Stripe. The home base adds `client_reference_id=rep_<name in hex>` (plus `_<demo>` when copied from a lead) to the house links, and stripe-webhook.mjs credits that rep. Links in tools/reps.json still win if a rep has their own.
+
+## Sending email
+Never send links through the Gmail connector: it rewrites them to google.com/url addresses. Instead POST /hub/api/crm/email with `x-admin-key`, body `{to, subject, text}`: one address, plain text, at most 40 a day, copy in the Gmail Sent folder. It refuses leads marked Do not contact.
+
 ## Owner deck (Austin and Cam only)
 
 Head office logins (anyone in `HUB_ADMINS`, or a hub-reps entry with `admin: true`) see two extra tabs. Reps never get them:
@@ -61,7 +71,7 @@ costs as a share of net, assuming Standard sales. Bonuses are not paid automatic
 
 ## Local SEO (added Dec 30, 2026)
 - Offer: Google Setup $450 one time, Local SEO $299 a month (after Google Setup or Premium). Page: /local-seo/, built by build_public.py.
-- Rep links: optional "setup" and "seo" in tools/reps.json. A new rep needs both links made in Stripe. The link's `package` metadata must be "Google Setup" or "Local SEO", because stripe-webhook.mjs uses it to keep SEO payments from opening a website order.
+- Rep links: optional "setup" and "seo" in tools/reps.json. Reps without their own use the house links, tagged with their name. The link's `package` metadata must be "Google Setup" or "Local SEO", because stripe-webhook.mjs uses it to keep SEO payments from opening a website order.
 - House links: Google Setup https://buy.stripe.com/bJe9AS79mh0j9Fse9U9MY07, Local SEO https://buy.stripe.com/28E28q79m5hBbNA2rc9MY09
 - The first Google Setup payment is marked in the home base automatically. Monthly payments are recorded by hand on the lead (Monthly plan payments, plan "Local SEO"). Commission is 25% of the first 12, counted apart from Care Plus.
 - Free Google check requests (/api/seo-check, seo-check.mjs) are emailed to head office, who send the one-page check by hand within 2 business days.

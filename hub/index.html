@@ -238,6 +238,8 @@ body:has(#school-p.on .sc-back) :is(.hero,.stats){display:none}
  main{padding-top:14px}
  .tierrow{grid-template-columns:1fr 1fr}
 }
+
+.btn.off{cursor:default;opacity:.7}
 </style></head><body>
 <header class="hero"><div class="bar"><div class="brand"><img class="logo" src="/brand/merriton-mark.svg" alt="Merriton"><div>Merriton<small id="deckName">Flight deck</small></div></div><a class="out" href="/hub/logout">Log out</a></div>
 <div class="hi"><div class="kicker"><i></i><span id="status">All systems go</span></div><h1 id="hello">Let's book some calls.</h1><p id="today"></p></div></header>
@@ -249,6 +251,7 @@ body:has(#school-p.on .sc-back) :is(.hero,.stats){display:none}
 <nav class="tabs"><div role="tablist" class="six" id="tabbar">
 <button class="on" data-tab="today">Today</button><button data-tab="leads">My leads</button><button data-tab="log">Log call</button><button data-tab="demo">New demo</button><button data-tab="school">School</button><button data-tab="me">Me</button></div></nav>
 <main>
+<div class="card" id="callGate" hidden style="border-color:var(--amb)"><h2>Don't call yet</h2><p class="sub" style="margin:0">Sales calls open once Merriton's telemarketer registration is confirmed. We'll email you that day. Until then, work through <b>School</b>, practise the script out loud and get to know your leads.</p></div>
 <section class="panel on" id="today-p"><div id="spiffBanner"></div><div class="card"><h2>Your call list</h2><p class="sub">Follow-ups that are due come first, then your best new leads. Tap a lead for details.</p><div id="todayList"><p class="load">Loading your leads…</p></div></div></section>
 
 <section class="panel" id="leads-p"><div class="card"><h2 id="leadsTitle">My leads</h2><p class="sub">Your whole pipeline. Tap a lead to log a call, add notes or set a follow-up.</p>
@@ -288,7 +291,7 @@ body:has(#school-p.on .sc-back) :is(.hero,.stats){display:none}
 <section class="panel" id="me-p"><div id="spiffCard"></div><div class="card"><h2>Need more leads?</h2><p class="sub" id="quotaTxt">You get 100 fresh leads every Monday. Call through them and you can ask for more any time.</p><button class="btn big" id="moreBtn" type="button">Send me more leads</button><p class="err" id="moreMsg"></p></div>
 <div class="card"><h2>Your payment links</h2><p class="sub">Every sale through your links is credited to you automatically. 25% commission once the payment clears.</p><div class="pay" id="pay"></div></div>
 <div class="card"><h2>They already have a website?</h2><p class="sub">Offer a free Google check: up to three real problems with their site or listing, and how to fix each one. Get their OK and email on the call, then send it in here. Head office emails it to them within 2 business days, and you follow up.</p><a class="btn big" id="seoCheck" href="/local-seo/#check" target="_blank" rel="noopener">Request a free Google check</a></div>
-<div class="card"><h2>Help</h2><p class="sub" style="margin:0">Scripts and objections: <a href="https://claude.ai/artifact/X6A1FBaxaFTzhqX5kw3oRZ" target="_blank"><b>Sales playbook</b></a>. Questions: call or text <a href="tel:+15873660999"><b>587-366-0999</b></a>.</p></div></section>
+<div class="card"><h2>Help</h2><p class="sub" style="margin:0">Scripts and objections: <a href="/starter/#playbook" target="_blank"><b>Sales playbook</b></a>. Questions: call or text <a href="tel:+15873660999"><b>587-366-0999</b></a>.</p></div></section>
 
 <div id="ownerPanels"></div>
 </main>
@@ -296,6 +299,7 @@ body:has(#school-p.on .sc-back) :is(.hero,.stats){display:none}
 <div class="sheet" id="sheet"><div class="bg" data-close></div><div class="pnl"><div class="hd"><div><h2 id="dName"></h2><p id="dSub"></p></div><button class="x" data-close>Close</button></div><div class="body">
 <div class="bar3" id="dBtns"></div>
 <div class="card"><div class="grid" id="dGrid"></div></div>
+<div id="dPay"></div>
 <div class="card"><h2>Log this call</h2><form id="dLog" style="margin-top:12px"><div class="outs"><label><input type="radio" name="outcome" value="Sold" required><span><i>🎉</i>Closed</span></label><label><input type="radio" name="outcome" value="Appointment set" required><span><i>📅</i>Appointment</span></label><label><input type="radio" name="outcome" value="Interested, sent demo" required><span><i>📨</i>Sent demo</span></label><label><input type="radio" name="outcome" value="Call back later" required><span><i>🔁</i>Call back</span></label><label><input type="radio" name="outcome" value="No answer" required><span><i>📵</i>No answer</span></label><label><input type="radio" name="outcome" value="Not interested" required><span><i>✋</i>Not interested</span></label><label><input type="radio" name="outcome" value="Other" required><span><i>📝</i>Other</span></label><label><input type="radio" name="outcome" value="Already has a website" required><span><i>🌐</i>Has a site</span></label><label><input type="radio" name="outcome" value="Has a site, wants Google check" required><span><i>🔎</i>Wants Google check</span></label><label><input type="radio" name="outcome" value="Do not contact" required><span><i>⛔</i>Do not call</span></label></div>
 <div class="more" id="dmAppt"><div class="two"><label>Appointment date<input type="date" name="apptDate"></label><label>Time<input type="time" name="apptTime"></label></div></div>
 <div class="more" id="dmBack"><label>Call back on<input type="date" name="callbackDate"></label></div>
@@ -312,13 +316,13 @@ body:has(#school-p.on .sc-back) :is(.hero,.stats){display:none}
 <form name="rep-sale" data-netlify="true" netlify-honeypot="hp" hidden><input name="form-name" value="rep-sale"><input name="hp"><input name="rep"><input name="business"><input name="package"><input name="paid"><input name="owner_name"><input name="owner_email"><textarea name="notes"></textarea></form>
 <div class="toast" id="toast"></div>
 <script>
-const LINKS={"Dreydon": {"standard": "https://buy.stripe.com/fZudR8ctGaBV3h44zk9MY04", "premium": "https://buy.stripe.com/14A8wO9hu8tN6tg9TE9MY05", "setup": "https://buy.stripe.com/00w00ibpCaBVcREc1M9MY08", "seo": "https://buy.stripe.com/5kQeVc51e6lF7xkgi29MY0a"}}, SITE="https://merriton-previews.netlify.app";
+const LINKS={"Dreydon": {"standard": "https://buy.stripe.com/fZudR8ctGaBV3h44zk9MY04", "premium": "https://buy.stripe.com/14A8wO9hu8tN6tg9TE9MY05", "setup": "https://buy.stripe.com/00w00ibpCaBVcREc1M9MY08", "seo": "https://buy.stripe.com/5kQeVc51e6lF7xkgi29MY0a"}}, HOUSE={"standard": "https://buy.stripe.com/00w3cu51e25pbNAfdY9MY02", "premium": "https://buy.stripe.com/eVqdR89hudO77xk4zk9MY03", "care": "https://buy.stripe.com/5kQ4gy3Xa5hBdVI9TE9MY06", "setup": "https://buy.stripe.com/bJe9AS79mh0j9Fse9U9MY07", "seo": "https://buy.stripe.com/28E28q79m5hBbNA2rc9MY09"}, SITE="https://merriton-previews.netlify.app";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tel=p=>"+1"+String(p).replace(/\D/g,"").slice(-10);
 const STAGES=["New","Contacted","Call back","Appointment","Demo sent","Won","Lost","Do not contact"], OPEN=new Set(STAGES.slice(0,5));
 const ICON={phone:'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',eye:'<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'};
-let ME={name:""}, LEADS=[], TEAM=null, REPS=[], REQS=[], SPIFF=null, stageF="Open", cur=null;
+let CALLS=false, REF="", ME={name:""}, LEADS=[], TEAM=null, REPS=[], REQS=[], SPIFF=null, stageF="Open", cur=null;
 const todayISO=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/Edmonton"});
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2600)}
 function show(tab){$$(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));$$(".panel").forEach(p=>p.classList.toggle("on",p.id===tab+"-p"));scrollTo({top:0,behavior:"smooth"})}
@@ -330,7 +334,11 @@ async function post(form,extra){const fd=new FormData(form);if(extra)for(const[k
 function due(l){if(!l.nextDate||!OPEN.has(l.stage))return"";const t=todayISO();if(l.nextDate<t)return`<span class="over">Overdue ${fmtD(l.nextDate)}</span>`;if(l.nextDate===t)return`<span class="due">Due today</span>`;return`Next ${fmtD(l.nextDate)}`}
 function fmtD(d){if(!d)return"";const x=new Date(d+"T12:00:00");return x.toLocaleDateString([], {month:"short",day:"numeric"})}
 function fmtT(iso){return new Date(iso).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}
-function row(l){return `<div class="row" data-id="${esc(l.id)}"><span class="tier ${l.tier}" title="Lead value ${l.value}/100">${l.tier}</span><div class="grow"><h3>${esc(l.name)}</h3><div class="meta">${esc(l.city)}${l.trade?" · "+esc(l.trade):""}${ME.admin&&l.rep?" · "+esc(l.rep):""} ${due(l)}</div></div>${l.paid||l.paidAt?'<span class="stg paid">Paid</span>':`<span class="stg" data-s="${esc(l.stage)}">${esc(l.stage)}</span>`}<a class="btn call" href="tel:${tel(l.phone)}" onclick="event.stopPropagation()">${ICON.phone}</a></div>`}
+function row(l){return `<div class="row" data-id="${esc(l.id)}"><span class="tier ${l.tier}" title="Lead value ${l.value}/100">${l.tier}</span><div class="grow"><h3>${esc(l.name)}</h3><div class="meta">${esc(l.city)}${l.trade?" · "+esc(l.trade):""}${ME.admin&&l.rep?" · "+esc(l.rep):""} ${due(l)}</div></div>${l.paid||l.paidAt?'<span class="stg paid">Paid</span>':`<span class="stg" data-s="${esc(l.stage)}">${esc(l.stage)}</span>`}${canCall()?`<a class="btn call" href="tel:${tel(l.phone)}" onclick="event.stopPropagation()">${ICON.phone}</a>`:""}</div>`}
+// Reps can't call until head office opens calls (netlify/lib/calls.mjs). Head office keeps the buttons, to answer owners who asked for a call.
+function canCall(){return CALLS||ME.admin}
+// Checkout links: the rep's own Stripe link or the house one, tagged so the sale is credited to them. With a demo, the preview becomes the owner's site.
+function payLink(kind,demo){const u=(LINKS[ME.name]||{})[kind]||HOUSE[kind], ref=REF?REF+(demo?"_"+demo:""):demo||"";return ref?u+"?client_reference_id="+ref:u}
 function bindRows(root){root.querySelectorAll(".row").forEach(r=>r.onclick=()=>openLead(r.dataset.id))}
 function mine(){return ME.admin?LEADS:LEADS.filter(l=>l.rep===ME.name)}
 function renderToday(){
@@ -364,8 +372,7 @@ function renderStats(){
   $("#sClosed").textContent=L.filter(l=>l.stage==="Won").length;$("#sOpen").textContent=L.filter(l=>l.stage==="New").length;
 }
 function renderMe(){
-  const L=LINKS[ME.name];
-  $("#pay").innerHTML=L?[["Standard","$900",L.standard],["Premium","$1,200",L.premium],["Care Plus","$79/month",L.care],["Google Setup","$450",L.setup],["Local SEO","$299/month",L.seo]].filter(x=>x[2]).map(([n,p,u])=>`<div class="payrow"><div><b>${n} ${p}</b><span>${({"Care Plus":"25% of the first 12 payments. Offer it only after they've paid for the site.","Google Setup":"You earn $112.50. For owners who already have a website.","Local SEO":"25% of the first 12 payments, $74.75 each. After Google Setup or Premium."})[n]||"Your personal checkout link"}</span></div><button class="btn ghost" data-copy="${esc(u)}">Copy</button></div>`).join(""):'<p class="empty">Your links are being set up. Ask head office.</p>';
+  $("#pay").innerHTML=[["Standard","$900","standard"],["Premium","$1,200","premium"],["Care Plus","$79/month","care"],["Google Setup","$450","setup"],["Local SEO","$299/month","seo"]].map(([n,p,k])=>`<div class="payrow"><div><b>${n} ${p}</b><span>${({"Care Plus":"25% of the first 12 payments. Offer it only after they've paid for the site.","Google Setup":"You earn $112.50. For owners who already have a website.","Local SEO":"25% of the first 12 payments, $74.75 each. After Google Setup or Premium."})[n]||"Has a demo? Copy the link from the lead instead, so it turns into their site."}</span></div><button class="btn ghost" data-copy="${esc(payLink(k))}">Copy</button></div>`).join("");
   $("#seoCheck").href="/local-seo/?src="+encodeURIComponent("rep-"+ME.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,12))+"#check";
   $$("[data-copy]").forEach(b=>b.onclick=()=>copy(b.dataset.copy));
 }
@@ -392,7 +399,7 @@ function loadSchool(){if(schoolState==="ready")return window.SCHOOL.open();if(sc
   s.onload=()=>{schoolState="ready";window.SCHOOL.init(HUB)};s.onerror=()=>{schoolState="";s.remove();$("#schoolRoot").innerHTML='<p class="err">The school didn\'t load. Check your connection and tap School again.</p>'};document.body.appendChild(s)}
 const HUB={api,toast,esc,fmtT,fmtD,money,show,refresh:()=>refresh(),openLead:(id)=>openLead(id),state:()=>({ME,LEADS,TEAM,REPS,REQS})};
 function copy(u){navigator.clipboard?.writeText(u).then(()=>toast("Link copied"),()=>prompt("Copy this link",u))}
-async function refresh(){const d=await api("/me");ME=d.me;LEADS=d.leads;TEAM=d.team||null;REPS=d.reps||[];REQS=d.requests||[];
+async function refresh(){const d=await api("/me");ME=d.me;CALLS=d.callsOpen===true;REF=d.payRef||"";$("#callGate").hidden=CALLS;LEADS=d.leads;TEAM=d.team||null;REPS=d.reps||[];REQS=d.requests||[];
   $$(".repf").forEach(i=>i.value=ME.name);
   SPIFF=d.spiff||null;
   if(ME.admin&&!$("[data-tab=team]")){$("#tabbar").insertAdjacentHTML("beforeend",'<button data-tab="team" class="own">Team</button><button data-tab="revenue" class="own">Revenue</button>');$("#tabbar").className="eight";
@@ -406,10 +413,12 @@ $("#q").oninput=renderLeads;$("#sort").onchange=renderLeads;$("#repF").onchange=
 // lead detail
 function openLead(id,keep){const l=LEADS.find(x=>x.id===id);if(!l)return;cur=id;
   $("#dName").textContent=l.name;$("#dSub").textContent=`${l.city}${l.trade?" · "+l.trade:""} · ${l.stage} · value ${l.value}/100 (${l.tier})`;
-  $("#dBtns").innerHTML=`<a class="btn call" href="tel:${tel(l.phone)}">${ICON.phone}Call</a>`+(l.demo?`<a class="btn ghost" href="${SITE}/${encodeURIComponent(l.demo)}/" target="_blank">${ICON.eye}Demo</a><button class="btn ghost" type="button" id="dCopy">Copy demo</button>`:`<button class="btn ghost" type="button" id="dBuild">Build demo</button><span></span>`);
+  $("#dBtns").innerHTML=`${canCall()?`<a class="btn call" href="tel:${tel(l.phone)}">${ICON.phone}Call</a>`:'<span class="btn ghost off">Calls not open yet</span>'}`+(l.demo?`<a class="btn ghost" href="${SITE}/${encodeURIComponent(l.demo)}/" target="_blank">${ICON.eye}Demo</a><button class="btn ghost" type="button" id="dCopy">Copy demo</button>`:`<button class="btn ghost" type="button" id="dBuild">Build demo</button><span></span>`);
   if(l.demo)$("#dCopy").onclick=()=>copy(`${SITE}/${l.demo}/`);else $("#dBuild").onclick=()=>{const f=$("#demoForm");f.business.value=l.name;f.business_phone.value=l.phone;f.town.value=l.city;close_();show("demo")};
+  $("#dPay").innerHTML=l.paid||l.paidAt?"":`<div class="card"><h2>Ready to buy?</h2><p class="sub">Text or email them one of these after they say yes. ${l.demo?"When they pay, their demo becomes their real site.":"When they pay, a short form collects their details and makes their site."}${ME.admin?"":" The sale is credited to you."}</p><div class="btnrow"><button class="btn ghost" type="button" data-pay="standard">Copy $900 link</button><button class="btn ghost" type="button" data-pay="premium">Copy $1,200 link</button></div></div>`;
+  $$("#dPay [data-pay]").forEach(b=>b.onclick=()=>copy(payLink(b.dataset.pay,l.demo)));
   const g=(k,v,full)=>v||v===0?`<div class="${full?"full":""}"><span>${k}</span>${v}</div>`:"";
-  $("#dGrid").innerHTML=g("Phone",`<a href="tel:${tel(l.phone)}"><b>${esc(l.phone)}</b></a>`)+g("Next follow-up",l.nextDate?`${fmtD(l.nextDate)}${l.nextAction?" · "+esc(l.nextAction):""}`:"")+g("Google rating",l.rating?`${l.rating} ★ (${l.reviews||0} reviews)`:"")+g("Calls",`${l.calls||0}${l.lastCall?" · last "+fmtT(l.lastCall):""}`)+g("Owner",esc(l.ownerName))+g("Owner email",esc(l.ownerEmail))+g("Website now",esc(l.web))+g("Address",esc(l.address))+(ME.admin?g("Rep",esc(l.rep||"Unassigned")):"")+g("Notes",esc(l.info),1);
+  $("#dGrid").innerHTML=g("Phone",canCall()?`<a href="tel:${tel(l.phone)}"><b>${esc(l.phone)}</b></a>`:`<b>${esc(l.phone)}</b>`)+g("Next follow-up",l.nextDate?`${fmtD(l.nextDate)}${l.nextAction?" · "+esc(l.nextAction):""}`:"")+g("Google rating",l.rating?`${l.rating} ★ (${l.reviews||0} reviews)`:"")+g("Calls",`${l.calls||0}${l.lastCall?" · last "+fmtT(l.lastCall):""}`)+g("Owner",esc(l.ownerName))+g("Owner email",esc(l.ownerEmail))+g("Website now",esc(l.web))+g("Address",esc(l.address))+(ME.admin?g("Rep",esc(l.rep||"Unassigned")):"")+g("Notes",esc(l.info),1);
   const e=$("#dEdit");e.stage.value=l.stage;e.nextDate.value=l.nextDate||"";e.nextAction.value=l.nextAction||"";e.ownerName.value=l.ownerName||"";e.ownerEmail.value=l.ownerEmail||"";e.note.value="";if(ME.admin)e.rep.value=l.rep||"";
   if(!keep){$("#dLog").reset();$$("#dLog .more").forEach(m=>m.classList.remove("on"))}
   $("#dHist").innerHTML=(l.history||[]).length?l.history.map(h=>`<div class="hi2"><b>${esc(h.type==="call"?h.outcome||"Call":h.type==="assigned"?"Assigned":h.type==="note"?"Note":"Updated")}</b>${h.note?" · "+esc(h.note):""}<small>${esc(h.by)} · ${fmtT(h.at)}</small></div>`).join(""):'<p class="empty">No history yet.</p>';
@@ -464,6 +473,6 @@ demoForm.onsubmit=async ev=>{ev.preventDefault();$("#demoErr").textContent="";co
 // start
 (async()=>{const h=new Date().getHours();$("#today").textContent=new Date().toLocaleDateString([], {weekday:"long",month:"long",day:"numeric"});
   try{await refresh();$("#hello").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+", "+ME.name.split(" ")[0]+".";
-    $("#status").textContent=ME.admin?"Command deck · all systems go":"Flight deck · cleared for calls";}
+    $("#status").textContent=ME.admin?"Command deck · all systems go":CALLS?"Flight deck · cleared for calls":"Calls not open yet";}
   catch(e){$("#todayList").innerHTML=`<p class="err">${esc(e.message)}</p>`}})();
 </script></body></html>

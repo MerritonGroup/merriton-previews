@@ -15,7 +15,10 @@ j = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
 
 # "care" (the Care Plus link) and "setup"/"seo" (Google Setup, Local SEO) are optional: the hub hides each one until a rep has a link for it.
 LINKS = {r["name"]: {k: r[k] for k in ("standard", "premium", "care", "setup", "seo") if r.get(k)} for r in reps}
-PLAYBOOK = "https://claude.ai/artifact/X6A1FBaxaFTzhqX5kw3oRZ"
+PLAYBOOK = "/starter/#playbook"  # reps can't open head office's claude.ai pages
+# House checkout links, used for any rep without their own. The home base tags each with the rep's name (netlify/lib/links.mjs).
+HOUSE = {"standard": "https://buy.stripe.com/00w3cu51e25pbNAfdY9MY02", "premium": "https://buy.stripe.com/eVqdR89hudO77xk4zk9MY03",
+         "care": "https://buy.stripe.com/5kQ4gy3Xa5hBdVI9TE9MY06", "setup": "https://buy.stripe.com/bJe9AS79mh0j9Fse9U9MY07", "seo": "https://buy.stripe.com/28E28q79m5hBbNA2rc9MY09"}
 
 SRC = ROOT / "tools/hub_src"
 FAV = '<link rel="icon" href="/brand/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/brand/merriton-mark.svg"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">'
@@ -42,7 +45,7 @@ STAGES = ["New", "Contacted", "Call back", "Appointment", "Demo sent", "Won", "L
 body = (SRC / "body.html").read_text()
 body = (body.replace("__OUTS__", outs).replace("__OUTS2__", outs).replace("__EYE__", ICON["eye"]).replace("__PLAYBOOK__", PLAYBOOK)
         .replace("__STAGES__", "".join(f"<option>{s}</option>" for s in STAGES)))
-js = (SRC / "app.js").read_text().replace("__LINKS__", j(LINKS)).replace("__PHONE__", ICON["phone"]).replace("__EYE__", ICON["eye"])
+js = (SRC / "app.js").read_text().replace("__LINKS__", j(LINKS)).replace("__HOUSE__", j(HOUSE)).replace("__PHONE__", ICON["phone"]).replace("__EYE__", ICON["eye"])
 PAGE = ("""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#060a13"><title>Home base | Merriton reps</title>
 """ + FAV + "<style>" + CSS + "</style></head><body>\n" + body + "<script>\n" + js + "</script></body></html>")

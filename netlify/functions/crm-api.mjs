@@ -6,6 +6,9 @@ import { makeDemo } from "../lib/demos.mjs";
 import { fixScores, previews } from "../lib/site.mjs";
 import { runFollowups } from "../lib/followups.mjs";
 import { saveSchool } from "../lib/school.mjs";
+import { CALLS_OPEN } from "../lib/calls.mjs";
+import { repRef } from "../lib/links.mjs";
+import { sendOne } from "../lib/outbox.mjs";
 
 const json = (d, s = 200) => Response.json(d, { status: s, headers: { "cache-control": "no-store" } });
 const store = () => getStore({ name: "crm", consistency: "strong" });
@@ -37,7 +40,7 @@ export default async (req) => {
         mySpiff = { month: C.monthKey(), paidCloses: n, tiers: spiffs.tiers, ...C.spiffFor(n, spiffs.tiers) };
       }
       const allReps = Object.entries(C.reps()).filter(([n, r]) => !C.isAdmin(n, r) && r.active !== false).map(([n]) => ({ name: n, quota: C.WEEKLY_QUOTA }));
-      return json({ me: who, leads: C.view(leads, who), team: who.admin ? C.teamStats(leads, allReps).map((t) => ({ ...t, paused: C.isPaused(t.rep) })) : undefined, requests, spiff: mySpiff,
+      return json({ me: who, callsOpen: CALLS_OPEN, payRef: who.admin ? "" : repRef(who.name), leads: C.view(leads, who), team: who.admin ? C.teamStats(leads, allReps).map((t) => ({ ...t, paused: C.isPaused(t.rep) })) : undefined, requests, spiff: mySpiff,
         reps: who.admin ? C.activeReps().map((r) => r.name) : undefined, assignedNow: out, week: C.weekKey() });
     }
     // Log a call or edit a lead.
@@ -172,6 +175,13 @@ export default async (req) => {
     }
     // Head office: make a demo for an owner who asked for one, e.g. by replying to an email. Nothing is sent to anyone.
     if (route === "demo") { const d = await makeDemo(body); return json(d, d.error ? 400 : 200); }
+    // Send one plain-text email from our own mailer. The Gmail connector rewrites links into google.com/url addresses; this doesn't.
+    if (route === "email") {
+      if (!keyOK) return json({ error: "Head office tools only." }, 403);
+      const { leads } = await C.load(st);
+      const d = await sendOne(body, leads);
+      return json(d, d.error ? 400 : 200);
+    }
     if (route === "export") {
       const { leads } = await C.load(st);
       return json({ week: C.weekKey(), leads, team: C.teamStats(leads, C.activeReps()) });

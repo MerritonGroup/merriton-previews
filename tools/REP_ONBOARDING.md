@@ -1,6 +1,8 @@
 # New rep onboarding (starter pack + contractor agreement)
 
 When Austin announces a new rep ("New rep: Name, email"), send this email from merritongroup@gmail.com.
+Send it with the home base email route (tools/HUB_SETUP.md, "Sending email"), never the Gmail connector, which rewrites the links.
+Drop the "don't make any sales calls yet" paragraph once CALLS_OPEN is true in netlify/lib/calls.mjs.
 Replace {FIRST}, {NAME_URL} (full name, spaces as %20) and {EMAIL}.
 
 Pages:
@@ -31,10 +33,12 @@ It has four parts:
 3. The opportunity and pay: 25% of every sale ($225 Standard, $300 Premium), paid once the client's payment clears
 4. Your contractor agreement
 
-Before your first call, please read and sign the contractor agreement. It takes about five minutes and you sign it online:
+Your first step: please read and sign the contractor agreement. It takes about five minutes and you sign it online (please type your full legal name, first and last):
 https://merriton-previews.netlify.app/agreement/?n={NAME_URL}&e={EMAIL}
 
-Once it's signed I'll send your home base PIN so you can log in, see your call list and start dialing.
+As soon as you sign, you'll get an email with your home base login and PIN so you can see your leads and start the sales school.
+
+Please don't make any sales calls yet. Merriton's telemarketer registration is still being processed, and we'll email you the day calls open.
 
 Any questions, text or call me at 587-366-0999.
 
