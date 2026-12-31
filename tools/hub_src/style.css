@@ -236,3 +236,5 @@ body:has(#school-p.on .sc-back) :is(.hero,.stats){display:none}
  main{padding-top:14px}
  .tierrow{grid-template-columns:1fr 1fr}
 }
+
+.btn.off{cursor:default;opacity:.7}

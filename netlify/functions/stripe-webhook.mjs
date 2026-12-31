@@ -5,6 +5,7 @@ import { getStore } from "@netlify/blobs";
 import * as C from "../lib/crm.mjs";
 import * as O from "../lib/orders.mjs";
 import * as S from "../lib/site.mjs";
+import { readRef } from "../lib/links.mjs";
 
 export function verified(raw, header, secret, now = Date.now()) {
   if (!secret || !header) return false;
@@ -27,13 +28,33 @@ export default async (req) => {
   const amount = (s.amount_total || 0) / 100, care = s.mode === "subscription";
   const seo = /seo|google setup/i.test(s.metadata?.package || ""), isSite = !care && !seo; // SEO payments never open a website order
   const pkg = seo ? (care ? "Local SEO" : "Google Setup") : care ? "Care Plus" : /premium/i.test(s.metadata?.package || "") ? "Premium" : "Standard";
-  const slug = S.SLUG.test(s.client_reference_id || "") ? s.client_reference_id : "";
+  const ref = readRef(s.client_reference_id), slug = ref.slug;
+  // Paid through a rep's own link: their name is in the link, or on the Stripe link itself.
+  let seller = "";
+  try {
+    const want = (ref.rep || s.metadata?.rep || "").toLowerCase();
+    await C.loadReps(getStore({ name: "hub-reps", consistency: "strong" }));
+    seller = Object.entries(C.reps()).find(([n, r]) => n.toLowerCase() === want && !C.isAdmin(n, r))?.[0] || "";
+  } catch (e) { console.error("seller lookup failed", e); }
 
-  let crm = "No matching lead in the home base. Add it there by hand.";
+  let clash = "", crm = `No matching lead in the home base. Add it there by hand.${seller ? ` Paid through ${seller}'s link, so credit ${seller}.` : ""}`;
   try {
     const { out } = await C.mutate(getStore({ name: "crm", consistency: "strong" }), (leads) => {
-      const l = (slug && leads.find((x) => x.demo === slug)) || (C.digits(c.phone).length === 10 && leads.find((x) => C.digits(x.phone) === C.digits(c.phone)));
+      clash = "";
+      const find = () => (slug && leads.find((x) => x.demo === slug)) || (C.digits(c.phone).length === 10 && leads.find((x) => C.digits(x.phone) === C.digits(c.phone)));
+      let l = find();
+      if (!l && seller && !care && C.digits(c.phone).length === 10) { // a business the rep found: add it, so the sale is credited
+        C.upsert(leads, [{ name: business, city: c.address?.city || "", phone: c.phone, demo: slug, rep: seller, source: "rep" }]);
+        l = find();
+      }
       if (!l) return { __skip: true };
+      // Agreement, section 4: a sale is credited to the rep whose link was used. Another rep's lead is flagged for head office below.
+      const before = l.rep;
+      if (seller && l.rep !== seller && !care && !(seo ? l.setup : l.paid)) {
+        l.rep = seller;
+        l.history.unshift({ at: new Date().toISOString(), by: "Stripe", type: "edit", note: `Paid through ${seller}'s link${before ? ` (was ${before}'s lead)` : ""}` });
+        if (before) clash = `\nACTION: this was ${before}'s lead, but it was paid through ${seller}'s link. Decide who is credited.`;
+      }
       const who = l.rep ? `rep ${l.rep} (25% commission)` : "house sale (no commission)";
       if (seo && care) return { __skip: true, text: `Lead: ${l.name}, ${who}. Record the Local SEO payment on it in the home base.` };
       if (seo) {
@@ -48,7 +69,7 @@ export default async (req) => {
       C.markPaid(l, { name: "Stripe" }, { amount, package: pkg });
       return { text };
     });
-    if (out?.text) crm = out.text;
+    if (out?.text) crm = out.text + clash;
   } catch (e) { console.error("crm mark paid failed", e); crm = "The home base could not be updated. Mark this payment by hand."; }
 
   if (slug && isSite) for (const key of await S.recordsFor(slug)) { const r = await S.previews().get(key, { type: "json" }); if (r) await S.previews().setJSON(key, { ...r, paidAt: new Date().toISOString() }); }

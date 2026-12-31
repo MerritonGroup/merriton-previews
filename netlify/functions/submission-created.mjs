@@ -10,6 +10,7 @@ import { getStore } from "@netlify/blobs";
 import nodemailer from "nodemailer";
 import { takeDetails } from "../lib/orders.mjs";
 import { tellOffice } from "../lib/site.mjs";
+import { CALLS_OPEN } from "../lib/calls.mjs";
 
 const HUB = "https://merriton-previews.netlify.app/hub/";
 const clean = (v, n) => String(v ?? "").replace(/[\u0000-\u001f<>]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
@@ -71,9 +72,16 @@ Log in here: ${HUB}
 Name: ${name}
 PIN: ${pin}
 
-Your home base has your call list, demo links, call log and your personal checkout links. Keep your PIN private; it's your login.
+Your home base has your leads, call log, demo builder, sales school and your personal checkout links. Keep your PIN private; it's your login.
 
-Keep the starter pack open while you call: https://merriton-previews.netlify.app/starter/
+${CALLS_OPEN ? `Calls are open. Keep the starter pack open while you call:` : `Please don't call any leads yet. Merriton's telemarketer registration is still being processed, and Canadian rules say it has to be done first. We'll email you the day calls open, and your home base will show it too.
+
+What to do until then:
+1. Open the School tab in your home base and work through the lessons.
+2. Practise the script and the objections out loud.
+3. Click around the sample site: https://merriton-previews.netlify.app/sample/
+
+Your starter pack, with the script:`} https://merriton-previews.netlify.app/starter/
 
 Any questions, text or call Austin at 587-366-0999.
 
