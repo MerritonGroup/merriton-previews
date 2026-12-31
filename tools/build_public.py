@@ -240,7 +240,7 @@ qs = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q,
     ("How long does it take?", "Profile fixes can show up quickly. Moving up for busy searches usually takes months, and some searches may not move at all."),
     ("Do you need my Google password?", "No, and please don't send it. You add us as a manager on your Business Profile. You stay the owner and can remove us any time."),
     ("Does Google charge for a Business Profile?", "No. The profile is free from Google. You pay us for the work on it."),
-    ("I already have a website. Can you work on it?", "Usually, if you can give us editor access. If not, we fix your Google profile and quote the website work separately."),
+    ("I already have a website. Can you work on it?", "Usually, if you or your web person can give us access to edit it. Ask us before you buy and we'll check. If we can't get in, we can still fix your Google profile, and we'll quote the website part before you pay."),
     ("Do I need the monthly plan?", "Not always. In a small town with a few competitors, the one-time setup may be all you need. We'll tell you if we think so."),
     ("Will you get me reviews?", "We give you a link and QR code so it's easy to ask, and we draft replies for you to approve. We never write reviews or offer rewards for them. Google doesn't allow it."),
 ])

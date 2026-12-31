@@ -484,7 +484,7 @@ Let them answer. Most will say "not really" or "pretty good, I think."
 # Then do these three things
 1. Get their OK and their email on the call.
 2. In the home base, open **Me** and press **Request a free Google check**. Fill in their details.
-3. Log the call as **Wants Google check**.
+3. Log the call as **Has a site, wants Google check**. Don't pick "Already has a website", because that marks the lead as lost.
 Head office emails the check to them within 2 business days. The home base sets your follow-up for three days later, so it comes back to the top of your list on its own.
 # If they say "my web guy handles that"
 > Good, then this is a free second opinion. If it all looks fine, you've lost nothing.
@@ -493,12 +493,18 @@ Head office emails the check to them within 2 business days. The home base sets 
 q: [["The owner says, \"I already have a website.\" What's your first word?", ["\"Good\"", "\"But\"", "\"Really?\""], "You're agreeing with them, and then you ask how they show up on Google."],
 ["When does the owner get the check?", ["By email within 2 business days", "On the call, from you", "After they pay $450"], "It's free, head office sends it, and you follow up."]] },
 { id: "9-2", t: "Sell Google Setup and Local SEO", m: 5, b: `
+# What it is, in plain words
+- **Google Setup** fixes what people see when they look a business up: the listing, the website details and the pages for their main services. Once, $450.
+- **Local SEO** keeps that work going every month, for $299. "SEO" just means making a business easier to find on Google.
+# The follow-up call
 The check is the sample site of this call. Get them looking at it, then ask.
 > Hi [name], it's [your name] from Merriton. Did the Google check come through? Do you have it handy?
 > What stood out to you?
 Let them name the problem. Then:
 > We can fix those for you. It's called Google Setup, $450 one time: your Google profile, the titles and details on your site, up to three service or town pages, and a review link with a QR code. Want me to get it started?
-Then silence, same as always.
+Then silence, same as always. If it's a yes, ask one thing before you send your link:
+> Who looks after your website, you or someone else? We'll need to be able to edit it.
+If nobody can get into the site, tell head office before they pay. We can still fix the Google profile, but the website part needs a separate quote.
 # Local SEO comes second
 Only after Google Setup or Premium, and only where it helps, like a busy area or several towns:
 > That's the foundation done. If you want us to keep working on it, it's $299 a month: a new page every month, your profile kept up, replies to reviews drafted for you, and a plain report. Cancel any time.
@@ -506,6 +512,7 @@ Only after Google Setup or Premium, and only where it helps, like a busy area or
 - **"Can you get me to number one?"** "Nobody can promise that, and Google says the same. We promise the work, and a plain report of what changed."
 - **"How long does it take?"** "Profile fixes can show up quickly. Busy searches usually take months, and some may not move at all."
 - **"Do you need my Google password?"** "No, and please don't send it. You add us as a manager and you stay the owner."
+- **"Who have you done this for?"** "We're new to this, so I won't make up a client. That's why the check is free: you see what we found before you pay for anything."
 - **"Can you get me reviews?"** "We make it easy to ask, with a link and a QR code. We never write them or pay for them."
 ! Never promise a ranking, a number of calls or a date. With Google, that's the line between us and the scammers.
 ~ Explain Google Setup to someone who doesn't own a business. If they get it in 20 seconds, you've got it.`,
