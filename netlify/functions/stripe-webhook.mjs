@@ -37,10 +37,10 @@ export default async (req) => {
     seller = Object.entries(C.reps()).find(([n, r]) => n.toLowerCase() === want && !C.isAdmin(n, r))?.[0] || "";
   } catch (e) { console.error("seller lookup failed", e); }
 
-  let clash = "", crm = `No matching lead in the home base. Add it there by hand.${seller ? ` Paid through ${seller}'s link, so credit ${seller}.` : ""}`;
+  let launch = false, clash = "", crm = `No matching lead in the home base. Add it there by hand.${seller ? ` Paid through ${seller}'s link, so credit ${seller}.` : ""}`;
   try {
     const { out } = await C.mutate(getStore({ name: "crm", consistency: "strong" }), (leads) => {
-      clash = "";
+      clash = ""; launch = false;
       const find = () => (slug && leads.find((x) => x.demo === slug)) || (C.digits(c.phone).length === 10 && leads.find((x) => C.digits(x.phone) === C.digits(c.phone)));
       let l = find();
       if (!l && seller && !care && C.digits(c.phone).length === 10) { // a business the rep found: add it, so the sale is credited
@@ -66,8 +66,9 @@ export default async (req) => {
       if (care) return { __skip: true, text: `Lead: ${l.name}. Record the Care Plus payment on it in the home base.` };
       const text = `Home base: ${l.name} marked paid${l.rep ? `, rep ${l.rep} (25% commission)` : ", house sale (no commission)"}.`;
       if (l.paid) return { __skip: true, text };
-      C.markPaid(l, { name: "Stripe" }, { amount, package: pkg });
-      return { text };
+      C.markPaid(l, { name: "Stripe" }, { amount, package: pkg }, new Date(), leads);
+      launch = !!l.launch;
+      return { text: text + (l.launch ? `\nLaunch customer ${l.launch.n} of ${C.LAUNCH.spots}: they get six months of free small edits (tracked on their lead).` : "") };
     });
     if (out?.text) crm = out.text + clash;
   } catch (e) { console.error("crm mark paid failed", e); crm = "The home base could not be updated. Mark this payment by hand."; }
@@ -99,7 +100,7 @@ ${site ? `Your site is up, without the preview banner:\n${site}\n\n` : ""}Next s
 ${next}
 
 Keep this email. You can use that link again to make more changes. Once your details are in, we connect your own domain, within about a week.
-
+${launch ? `\nYou're one of our first three customers, so you also get six months of free small edits, up to two a month, from the day your site goes live. Reply to this email any time to ask for one. In return, we may show your site as an example of our work. Rather we didn't? Just tell us, and you keep the free edits.\n` : ""}
 Questions? Reply to this email or call or text ${S.PHONE}.
 
 ${S.FOOT}` }).catch((e) => console.error("buyer email failed", e.message));

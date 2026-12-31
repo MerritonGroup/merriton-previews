@@ -29,7 +29,7 @@
   <li>“Hi, I'm <span id="vMe"></span>. I build websites for local shops. You've got great reviews, but I couldn't find a website for you. Do you have one?” If they do, thank them and leave.</li>
   <li>“Can I show you what yours could look like? It takes a minute.” Tap <b>Make their site</b>, then hand them the phone.</li>
   <li>“What would you change?” Let them talk, and write it in the notes.</li>
-  <li>“It's $900 one time, plus GST where it applies. Domain and the first year of hosting are included. Want me to get it live?”</li>
+  <li>“It's $900 one time, plus GST where it applies. Domain and the first year of hosting are included.<span id="vLaunch"></span> Want me to get it live?”</li>
   <li>If yes, tap <b>Take payment</b> and they pay by card. If not yet, ask when to drop back in.</li></ol>
   <p class="sub" style="margin:14px 0 0">Never promise more calls or a Google ranking. If a sign says no soliciting, skip that shop.</p></details>
  <div class="card"><h2>Already visited</h2><div id="vDone" style="margin-top:8px"></div></div></section>`);
@@ -105,7 +105,7 @@
   function drawAdd() {
     const box = $("#vAddBox"); $("#vAdd").textContent = adding ? "Cancel" : "Add a stop";
     if (!adding) { box.innerHTML = ""; return; }
-    const pick = H.state().LEADS.filter((l) => !l.rep && !l.paused && OPEN.has(l.stage) && (!l.visit || l.visit.done)), label = (l) => `${l.name}, ${l.city}`;
+    const pick = H.state().LEADS.filter((l) => !l.rep && (!l.paused || l.region === "AB") && OPEN.has(l.stage) && (!l.visit || l.visit.done)), label = (l) => `${l.name}, ${l.city}`;
     box.innerHTML = `<div class="card"><h2>Add a stop</h2><p class="sub">Pick an unassigned lead, or type a shop you spotted. Reps won't get it while it's on your visits.</p><form id="vNew">
       <label>Shop<input name="name" list="vNames" required autocomplete="off" placeholder="Start typing a name or town"></label><datalist id="vNames">${pick.map((l) => `<option value="${esc(label(l))}">`).join("")}</datalist>
       <div class="more" id="vMore"><div class="two"><label>Phone<input name="phone" type="tel" placeholder="403-555-0123"></label><label>Town<input name="city" placeholder="Calgary"></label></div>
@@ -119,7 +119,7 @@
   }
 
   window.VISITS = {
-    init(h) { H = h; shell(); render(); H.api("/visits").then((d) => { OFFICE = d.office || []; render(); }).catch((e) => H.toast(e.message)); },
+    init(h) { H = h; shell(); render(); H.api("/visits").then((d) => { OFFICE = d.office || []; if (d.launchLeft > 0) $("#vLaunch").textContent = " We're new, so our first three customers also get six months of small edits free, up to two a month, if we can show your site as an example."; render(); }).catch((e) => H.toast(e.message)); },
     render,
   };
 })();

@@ -11,6 +11,7 @@
 <section class="panel" id="team-p">
  <span class="own-badge">Owners only</span>
  <div class="kpis" id="tKpis"></div>
+ <div class="card" id="launchCard"></div>
  <div class="card"><h2>Rep leaderboard</h2><p class="sub">Ranked by revenue collected, then wins, appointments and calls. Close rate is wins out of leads they've reached.</p>
   <div class="wrap"><table class="tbl" id="lbTbl"></table></div></div>
  <div class="card"><h2>Bonus program</h2><p class="sub">Monthly spiffs for paid closes: each tier pays once a month, on top of the 25% commission. Only sales marked as paid count. Reps see their progress only when it's switched on.</p>
@@ -61,6 +62,10 @@
     if (!R) { $("#tKpis").innerHTML = $("#rKpis").innerHTML = '<p class="load">Loading…</p>'; return; }
     const cur = R.monthly[R.monthly.length - 1];
     const callsWk = R.reps.reduce((a, r) => a + r.callsWeek, 0), appts = R.reps.reduce((a, r) => a + r.appointments, 0);
+    const la = R.launch;
+    $("#launchCard").innerHTML = `<h2>Launch offer: ${la.used} of ${la.spots} taken</h2><p class="sub">The first three Standard buyers get six months of free small edits, up to two a month, and we may show their site. Spots are given out automatically when a Standard payment is marked.</p>` +
+      (la.clients.length ? la.clients.map((c) => `<div class="payrow"><div><b>${c.n}. ${esc2(c.name)}</b><span>${c.ended ? `Ended ${c.endsAt}` : c.liveAt ? `${c.leftThisMonth} of 2 edits left this month. Runs to ${c.endsAt}` : "Site not live yet, so the six months haven't started"}</span></div><button class="btn ghost" type="button" data-launch="${esc2(c.id)}">Open</button></div>`).join("") : '<p class="empty">No launch customers yet.</p>');
+    $$("[data-launch]").forEach((b) => (b.onclick = () => H.openLead(b.dataset.launch)));
     $("#tKpis").innerHTML = kpi("Paid closes", cur.sales, monLong(cur.month), 1) + kpi("Collected", money(cur.gross), "this month") + kpi("Calls", callsWk, "last 7 days") + kpi("Appointments", appts, "all time");
     // leaderboard
     $("#lbTbl").innerHTML = "<tr><th>#</th><th>Rep</th><th class='num'>Calls 7d</th><th class='num'>Appts</th><th class='num'>Won</th><th class='num'>Close rate</th><th class='num'>Paid</th><th class='num'>Revenue</th><th>Bonus this month</th></tr>" +
@@ -122,7 +127,10 @@
     box.innerHTML = (l.paid ? got(l.paid, esc2(l.paid.package), "unpay") : "") + (l.setup ? got(l.setup, "Google Setup", "unsetup") : "") +
       (packs.length ? `<div class="card"><span class="own-badge">Owners only</span><h2>Mark ${l.paid || l.setup ? "another" : "a"} payment received</h2><p class="sub">Do this once the payment shows in Stripe. It counts toward revenue and commission. Websites also count toward the rep's bonus.</p>
       <form id="payF"><div class="two"><label>Package<select name="package">${packs.map(([n, p]) => `<option value="${n}">${n} ${money(p)}</option>`).join("")}</select></label><label>Amount received<input name="amount" type="number" step="0.01" value="${packs[0][1]}"></label></div>
-      <label>Date paid<input name="date" type="date" value="${today()}"></label><button class="btn call" type="submit">Mark paid</button></form></div>` : "") + (l.paid || l.setup ? careCard(l) : "");
+      <label>Date paid<input name="date" type="date" value="${today()}"></label><button class="btn call" type="submit">Mark paid</button></form></div>` : "") + (l.launch ? launchCard(l) : "") + (l.paid || l.setup ? careCard(l) : "");
+    const lf = $("#launchF");
+    if (lf) lf.onsubmit = (e) => { e.preventDefault(); pay(l.id, lf.liveAt ? { liveAt: lf.liveAt.value } : { note: lf.note.value }, "launch", "Saved"); };
+    if ($("#launchUndo")) $("#launchUndo").onclick = () => pay(l.id, { undo: true }, "launch", "Last edit removed");
     if ($("#unpay")) $("#unpay").onclick = () => pay(l.id, { undo: true });
     if ($("#unsetup")) $("#unsetup").onclick = () => pay(l.id, { undo: true }, "setup");
     const f = $("#payF");
@@ -138,6 +146,11 @@
     if ($("#careUndo")) $("#careUndo").onclick = () => care(l.id, { undo: true });
   }
   const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Edmonton" });
+  function launchCard(l) {
+    const x = l.launch, month = today().slice(0, 7), n = x.edits.filter((e) => new Date(e.at).toLocaleDateString("en-CA", { timeZone: "America/Edmonton" }).slice(0, 7) === month).length;
+    return `<div class="card"><span class="own-badge">Owners only</span><h2>Launch customer ${x.n} of 3</h2><p class="sub">Six months of free small edits, up to two a month, from the day their site goes live. ${x.liveAt ? `Live since ${x.liveAt}. ${n} of 2 used this month, ${x.edits.length} in total.` : ""}</p>
+      <form id="launchF">${x.liveAt ? '<label>Free edit you did<input name="note" required placeholder="e.g. New hours for the holidays"></label><button class="btn call" type="submit">Log free edit</button>' : `<label>Day their site went live<input name="liveAt" type="date" required value="${today()}"></label><button class="btn call" type="submit">Start the six months</button>`}</form>${x.edits.length ? '<button class="btn ghost sm" id="launchUndo" type="button" style="margin-top:10px">Remove last edit</button>' : ""}</div>`;
+  }
   function careCard(l) {
     const ps = l.care ? l.care.payments : [], n = ps.length, seo = ps.filter((p) => p.plan === "Local SEO").length;
     const last = n && ps[n - 1].plan === "Local SEO" || !l.paid ? "Local SEO" : "Care Plus", got = [[n - seo, "Care Plus"], [seo, "Local SEO"]].filter((x) => x[0]).map(([k, t]) => `${k} ${t} received, ${Math.max(0, 12 - k)} more earn commission.`).join(" ");
@@ -151,8 +164,8 @@
     catch (e) { H.toast(e.message); }
   }
   const esc2 = (s) => H.esc(s || "");
-  async function pay(id, body, kind = "paid") {
-    try { await H.api(`/lead/${id}/${kind}`, body); H.toast(body.undo ? "Payment mark removed" : "Payment recorded 💰"); await H.refresh(); load(); }
+  async function pay(id, body, kind = "paid", msg = "") {
+    try { await H.api(`/lead/${id}/${kind}`, body); H.toast(msg || (body.undo ? "Payment mark removed" : "Payment recorded 💰")); await H.refresh(); load(); }
     catch (e) { H.toast(e.message); }
   }
 

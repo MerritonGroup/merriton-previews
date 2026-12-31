@@ -36,7 +36,7 @@ function add(leads, who, b, iso) {
     }
   }
   if (l.rep) return { error: `${l.name} belongs to ${l.rep}. Change the rep on the lead first.` };
-  if (l.paused) return { error: "That lead is paused." };
+  if (l.paused && l.region !== "AB") return { error: "That lead is outside Alberta and paused." }; // paused Alberta leads are head office's own
   if (!C.OPEN.has(l.stage)) return { error: `${l.name} is marked "${l.stage}".` };
   if (l.visit && !l.visit.done) return { error: `${l.name} is already on your visits.` };
   if (!l.address && b.address) l.address = C.clean(b.address, 160);
@@ -71,7 +71,7 @@ function log(leads, l, who, b, now, iso) {
 
 /** Routes under /hub/api/crm/visits. The caller has already checked this is head office. */
 export async function visits(store, path, who, body, method, now = new Date()) {
-  if (path === "" && method !== "POST") return { office: office() };
+  if (path === "" && method !== "POST") return { office: office(), launchLeft: C.launchStatus((await C.load(store)).leads).left };
   if (method !== "POST") return { error: "Not found." };
   const iso = now.toISOString(), m = path.match(/^([a-z0-9-]+)\/(plan|log|up|remove)$/);
   if (path !== "add" && !m) return { error: "Not found." };

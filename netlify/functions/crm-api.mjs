@@ -41,7 +41,7 @@ export default async (req) => {
         mySpiff = { month: C.monthKey(), paidCloses: n, tiers: spiffs.tiers, ...C.spiffFor(n, spiffs.tiers) };
       }
       const allReps = Object.entries(C.reps()).filter(([n, r]) => !C.isAdmin(n, r) && r.active !== false).map(([n]) => ({ name: n, quota: C.WEEKLY_QUOTA }));
-      return json({ me: who, callsOpen: CALLS_OPEN, payRef: who.admin ? "" : repRef(who.name), leads: C.view(leads, who), team: who.admin ? C.teamStats(leads, allReps).map((t) => ({ ...t, paused: C.isPaused(t.rep) })) : undefined, requests, spiff: mySpiff,
+      return json({ me: who, callsOpen: CALLS_OPEN, launchLeft: C.launchStatus(leads).left, payRef: who.admin ? "" : repRef(who.name), leads: C.view(leads, who), team: who.admin ? C.teamStats(leads, allReps).map((t) => ({ ...t, paused: C.isPaused(t.rep) })) : undefined, requests, spiff: mySpiff,
         reps: who.admin ? C.activeReps().map((r) => r.name) : undefined, assignedNow: out, week: C.weekKey() });
     }
     // Log a call or edit a lead.
@@ -104,15 +104,17 @@ export default async (req) => {
       const names = Object.entries(C.reps()).filter(([n, r]) => !C.isAdmin(n, r) && r.active !== false).map(([n]) => n);
       return json(C.ownerReport(leads, names, spiffs));
     }
-    if ((m = route.match(/^lead\/([a-z0-9-]+)\/(paid|care|setup)$/))) {
+    if ((m = route.match(/^lead\/([a-z0-9-]+)\/(paid|care|setup|launch)$/))) {
       const { out } = await C.mutate(st, (leads) => {
         const l = leads.find((x) => x.id === m[1]);
         if (!l) return { error: "Lead not found." };
-        try { ({ care: C.markCare, setup: C.markSetup, paid: C.markPaid })[m[2]](l, who, body); } catch (e) { return { error: e.message }; }
+        try { ({ care: C.markCare, setup: C.markSetup, launch: C.editLaunch, paid: C.markPaid })[m[2]](l, who, body, new Date(), leads); } catch (e) { return { error: e.message }; }
         return { lead: { ...l, history: l.history.slice(0, 30) } };
       });
       return json(out, out.error ? 400 : 200);
     }
+    // How many of the three launch customers are taken, and the free edits each is owed.
+    if (route === "launch") return json(C.launchStatus((await C.load(st)).leads));
     if (route === "spiffs") {
       const tiers = (Array.isArray(body.tiers) ? body.tiers : []).map((t) => ({ closes: Math.round(Number(t.closes)), bonus: Math.round(Number(t.bonus)) }))
         .filter((t) => t.closes > 0 && t.closes <= 500 && t.bonus >= 0 && t.bonus <= 10000).sort((a, b) => a.closes - b.closes).slice(0, 6);
