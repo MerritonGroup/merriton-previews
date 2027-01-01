@@ -79,6 +79,6 @@ addEventListener("message",(e)=>{const d=e.source===Q("site").contentWindow&&e.d
 Q("land").querySelector("button").onclick=()=>{who=TEAM[0];Q("as").value="m";boot();show(false)};
 for(const s of["biz","as","look"])Q(s).selectedIndex=0;
 boot();show(false)}
-</script></body></html>`;
+</script><script src="/assets/hit.js" defer></script></body></html>`;
 fs.writeFileSync(path.join(out, "index.html"), html);
 console.log(out, fs.readdirSync(out).length, "files");

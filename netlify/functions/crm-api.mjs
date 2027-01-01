@@ -10,6 +10,7 @@ import { CALLS_OPEN } from "../lib/calls.mjs";
 import { repRef } from "../lib/links.mjs";
 import { sendOne } from "../lib/outbox.mjs";
 import { visits } from "../lib/visits.mjs";
+import { marketing } from "../lib/marketing.mjs";
 
 const json = (d, s = 200) => Response.json(d, { status: s, headers: { "cache-control": "no-store" } });
 const store = () => getStore({ name: "crm", consistency: "strong" });
@@ -97,6 +98,8 @@ export default async (req) => {
     if (!who.admin) return json({ error: "Head office only." }, 403);
     // In-person visits (Austin and Cam only)
     if (route === "visits" || route.startsWith("visits/")) { const d = await visits(st, route.slice(7), who, body, req.method); return json(d, d.error ? 400 : 200); }
+    // Marketing department: the Marketing and Social tabs, and the agents that fill them
+    if (route === "marketing" || route.startsWith("marketing/")) { const d = await marketing(st, route.slice(10), who, body, req.method, !C.currentUser(req)); return json(d, d.error ? 400 : 200); }
     // ----- owner deck -----
     if (route === "owner") {
       const { leads } = await C.load(st);

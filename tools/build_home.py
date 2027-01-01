@@ -77,6 +77,7 @@ button{{border:0;border-radius:999px;padding:15px;font:inherit;font-weight:600;f
 (ROOT / "hub/login/index.html").write_text(LOGIN)
 (ROOT / "hub/owner.js").write_text((SRC / "owner.js").read_text())  # owners only: the edge gate 404s /hub/owner* for reps
 (ROOT / "hub/owner-visits.js").write_text((SRC / "visits.js").read_text())  # in-person visits tab, also owners only
+(ROOT / "hub/owner-marketing.js").write_text((SRC / "marketing.js").read_text())  # Marketing and Social tabs, also owners only
 # Sales school: course words (school_data.js) + the page that runs it (school.js), loaded when the School tab is opened.
 (ROOT / "hub/school.js").write_text((SRC / "school_data.js").read_text() + (SRC / "school.js").read_text())
 # Call script with the pushback side bar: words (script_data.js) + page (script.js), loaded when the Script tab is opened.

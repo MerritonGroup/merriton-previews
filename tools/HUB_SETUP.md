@@ -101,3 +101,12 @@ costs as a share of net, assuming Standard sales. Bonuses are not paid automatic
 - `industries` holds one true picture and one tip per industry. It shows in The hook for the picked lead, or as a list when no lead is picked.
 - Picking a lead fills in the name, trade, town and review count, and gives that lead's demo and payment links.
 - Keep it in line with the starter pack (/starter/) and the School tab. When a price, line or rule changes, change all three.
+
+## Marketing and Social tabs (Jan 1, 2027)
+Owners only. Page code is `tools/hub_src/marketing.js` (built to `hub/owner-marketing.js`), data and rules are in `netlify/lib/marketing.mjs`, stored in the Blobs store `marketing`, one list per key. No new environment variables.
+- `GET /hub/api/crm/marketing` returns everything. `POST /hub/api/crm/marketing/<list>` with `{items:[{id,...}]}` adds or updates rows; `/log` adds to the activity log; `/lead` sets where a lead came from; `/decide` is the Approve button.
+- A row sent with `needsOk: true` can't move on until an owner approves it from their own login. The admin key is refused. Changing the words after an approval clears it.
+- There is no delete route. Inbox and activity rows are never dropped.
+- `assets/hit.js` and `netlify/functions/hit.mjs` count visits to our public pages as daily totals by page and source (no cookies or addresses). Owners and reps who are logged in aren't counted.
+- Preview requests and Google checks save the page and link tag on the lead as `mkt`, and land in the Marketing inbox.
+- `google53af8e93feb48725.html` proves to Google Search Console that the site is ours. Keep it.

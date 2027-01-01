@@ -26,6 +26,7 @@ VIDEOS = [("what-we-do", "What Merriton does"), ("why-us", "Why one company beat
 has = lambda n: (ROOT / f"assets/video/{n}.mp4").exists() and (ROOT / f"assets/video/{n}.jpg").exists()
 vid = lambda n, t: f'<div class="vid"><video controls preload="none" playsinline width="720" height="1280" aria-label="{e(t)}" poster="/assets/video/{n}.jpg" src="/assets/video/{n}.mp4"></video></div>'
 PLAY = '<script src="/assets/play.js" defer></script>'
+HIT = '<script src="/assets/hit.js" defer></script>'  # counts visits and remembers which link or site brought them
 def watch(n, title, text):
     """An in-depth video beside the service it explains."""
     return f'<div class="watch">{vid(n, title)}<div><h3>{e(title)}</h3><p>{e(text)}</p></div></div>' if has(n) else ""
@@ -119,7 +120,8 @@ def page(path, title, desc, main, index=True, local_form=False, script=""):
 {main}
 </main>
 {abs_links(FOOTER)}
-{script}</body>
+{script}{HIT}
+</body>
 </html>
 """
     (ROOT / path).mkdir(exist_ok=True)
@@ -455,8 +457,46 @@ page("terms", "Terms and privacy | Merriton Digital Group", "What you get, what 
 <p><b>What's public:</b> your preview is a web page anyone with the link can open. It shows your business name, phone, town and services. Your own name and email are not on it.</p>
 <p><b>Who stores it:</b> Netlify (this website, its forms, your preview and your site), GitHub (some older previews), Google (our email) and Stripe (payments). Some of them store information outside Canada.</p>
 <p><b>If you use our CRM:</b> Netlify stores your CRM data and Google delivers the sign-in emails. Both may store or process information in the United States. Alberta's privacy law asks you to tell your own customers if their information is stored outside Canada. You can send them to this page, or contact us with questions.</p>
+<p><b>Visit counts:</b> we count visits to our pages and which link or website they came from, as daily totals. The count uses no cookies and stores no names or IP addresses. If you send us a form, we note which page and link it came from.</p>
 <p><b>Your choices:</b> ask us to show you, correct or delete your information at any time. Every follow-up email has a link to stop them. Austin Thornhill is responsible for privacy at Merriton: merritongroup@gmail.com.</p>
 </div></section>""")
+
+# ---------- what a website costs (people search for this; competitors' prices were read from their own public pages on the date shown) ----------
+COST_ROWS = [("A builder you run yourself, prepaid for the year", "about $75 a month", "You or their team sets it up. The bill never ends, and the site usually stays with them if you stop."),
+             ("A small web company, a few pages", "$500 to $1,500 once", "Check what's on top. One we read charges $49 a month for upkeep, another needs a care plan of about $160 a month."),
+             ("A design studio, built from scratch", "$4,500 to $10,000 once", "Makes sense for an online store, a large company or something unusual."),
+             ("Merriton", "$900 or $1,200 once", "Domain and the first year of hosting included. After that, hosting is $39 a month if you want us to keep doing it. You see your site before you pay.")]
+COST_FAQ = [("What's the cheapest way to get a website?", "Build it yourself with a website builder. It costs a monthly fee and your evenings. If you have the time and like that sort of thing, it's a fair choice."),
+            ("Why do prices differ so much?", "Mostly hours. A studio that designs every page from scratch spends weeks on it. A plumber's site with five sections doesn't need that."),
+            ("What does it cost after the first year?", "Ask for this number in writing. Every site needs a domain and hosting, and many companies add upkeep. With us, hosting is $39 a month after the first year, and Care Plus is $79 a month if you want us to make small changes for you. Both are optional."),
+            ("Who owns the web address?", "With us, you do. Your domain is registered in your name, and there's no contract. Ask anyone else the same question before you sign, especially on a monthly plan."),
+            ("Do you charge GST?", "Prices here are in Canadian dollars, plus GST where applicable.")]
+rows = "".join(f"<tr><th scope=\"row\">{e(a)}</th><td><b>{e(b)}</b></td><td>{e(c)}</td></tr>" for a, b, c in COST_ROWS)
+page("website-cost", "How Much Does a Website Cost in Alberta? (2027 prices)", "What Alberta web companies charge for a small business website in 2027, what to ask about monthly fees, and how to see yours before you pay.", f"""<section class="phero"><div class="wrap">
+  <h1>What a small business website costs in Alberta</h1>
+  <p class="lead">For a local service business, most one-time prices we found run from $500 to $1,500 for a few pages. Studios charge $4,500 and up. The part people miss is the monthly bill that comes after.</p>
+  <div class="cta"><a class="btn btn-amber" href="#preview">See my site before I pay</a><a class="btn btn-ghost" href="#ask">Questions to ask first</a></div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><h2>Real prices, side by side</h2><p class="lead">We read the public price pages of web companies serving Calgary on January 1, 2027. Prices change, so check before you decide.</p></div>
+  <div class="ptable"><table><thead><tr><th scope="col">Who builds it</th><th scope="col">Price</th><th scope="col">What to know</th></tr></thead><tbody>{rows}</tbody></table></div>
+</div></section>
+<section class="sec alt"><div class="wrap prose">
+  <h2 style="margin-top:0">Add up three years, not one</h2>
+  <p>A $75 monthly plan looks small. Over three years it comes to $2,700. A $900 site with our $39 hosting from year two comes to $1,836 over the same three years, with no contract.</p>
+  <p>An $800 site that needs a $160 monthly plan comes to about $6,560. That plan may well include more help than ours, so compare what you'd use.</p>
+  <h2 id="ask">Ask these before you pay anyone</h2>
+  <ul><li>What do I pay each month after it's live, and can I stop?</li><li>Who owns the domain name and the website if I leave?</li><li>Is the domain included, and for how long?</li><li>What does a small change cost, like new hours?</li><li>Can I see it before I pay?</li></ul>
+  <p>If someone promises you first place on Google, walk away. Nobody controls that, including us.</p>
+  <h2>When you don't need to spend anything yet</h2>
+  <p>If you're booked solid and happy with your customers, wait. A free Google Business Profile is a good first step, and you can set that up yourself.</p>
+</div></section>
+{form("website-cost")}
+<section class="sec"><div class="wrap">
+  <div class="sec-head center"><h2>Questions about price</h2></div>
+  <div class="faq">{"".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in COST_FAQ)}</div>
+  <p class="fine">Not sure a site is worth it? <a href="/no-website/">See what having none can cost</a>.</p>
+</div></section>""", local_form=True)
 
 # ---------- sample site (made-up business, so people can see the product) ----------
 import auto_demo  # noqa: E402
@@ -470,11 +510,11 @@ assert n == 1
 s = re.sub(r"Preview by Merriton Digital Group · 587-366-0999\. Not affiliated with or endorsed by [^.]*\.", "Sample by Merriton Digital Group · 587-366-0999. Not a real business.", s)
 s = s.replace("Your Business Plumbing | website preview", "Sample website by Merriton Digital Group").replace("A free website preview built for Your Business Plumbing by Merriton Digital Group.", "See what a Merriton website looks like.").replace(f"{SITE}/sample/og.png", f"{SITE}/brand/og-home.png?v=4")
 (ROOT / "sample").mkdir(exist_ok=True)
-(ROOT / "sample/index.html").write_text(s)
+(ROOT / "sample/index.html").write_text(s.replace("</body>", HIT + "</body>"))
 
 # ---------- search engines ----------
 today = datetime.date.today().isoformat()
-urls = [""] + [f"{p}/" for p in TRADES] + ["no-website/", "local-seo/", "terms/"] + (["more-leads/"] if NUGEN else [])
+urls = [""] + [f"{p}/" for p in TRADES] + ["no-website/", "website-cost/", "local-seo/", "terms/"] + (["more-leads/"] if NUGEN else [])
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 # Demos and private pages carry a noindex tag. Search engines must be able to read them to see it, so they are not blocked here.
 (ROOT / "robots.txt").write_text(f"User-agent: *\nDisallow: /hub/\nDisallow: /tools/\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n")

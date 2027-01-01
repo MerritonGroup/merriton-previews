@@ -5,6 +5,7 @@ import { getStore } from "@netlify/blobs";
 import * as C from "../lib/crm.mjs";
 import * as R from "../lib/render.mjs";
 import * as S from "../lib/site.mjs";
+import * as M from "../lib/marketing.mjs";
 
 const clean = (v, n) => String(v ?? "").replace(/[\u0000-\u001f<>]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 const go = (q) => new Response(null, { status: 303, headers: { location: `/preview/?${q}`, "cache-control": "no-store" } });
@@ -27,8 +28,8 @@ async function addToCrm(r) {
     if (!l) return;
     if (["New", "Contacted", "Call back", "Lost"].includes(l.stage)) l.stage = "Demo sent";
     l.demo = r.slug; l.ownerName = r.name; l.ownerEmail = r.email; l.updated = r.at;
-    l.history.unshift({ at: r.at, by: "website", type: "note", note: "Owner asked for a free preview on the website" });
-    r.rep = l.rep || "";
+    l.history.unshift({ at: r.at, by: "website", type: "note", note: `Owner asked for a free preview on the website. Came from: ${M.tag(l, r.from, r.at).src}, ${l.mkt.page || "home"} page` });
+    r.rep = l.rep || ""; r.leadId = l.id;
   });
 }
 
@@ -70,6 +71,7 @@ export default async (req, context) => {
     // The owner doesn't wait for any of this. The daily run sends the ready email if it fails here.
     const after = async () => {
       await addToCrm(r).catch((e) => console.error("crm add failed", e));
+      await M.inquiry({ ...r, subject: "Free website preview", text: `${r.trade || "Business"} in ${r.town}. Services: ${r.services || "not given"}. Their preview was made and emailed on the spot.` });
       const jobs = [S.markReady(key), S.tellOffice(`Preview request: ${r.business}, ${r.town}`,
         `${live ? "They already had a demo" : "Their preview was made on the spot"}, and they were sent straight to it. The link was emailed to them too.\n\nBusiness: ${r.business}\nName: ${r.name}\nEmail: ${r.email}\nPhone: ${r.phone}\nTown: ${r.town}\nTrade: ${r.trade || "-"}\nServices: ${r.services || "-"}\nPage: ${r.from || "-"}\nRep on this lead: ${r.rep || "none (house)"}\n\nPreview: ${S.SITE}/${slug}/`, r.email)];
       for (const j of await Promise.allSettled(jobs)) if (j.status === "rejected") console.error("email failed", j.reason?.message);
