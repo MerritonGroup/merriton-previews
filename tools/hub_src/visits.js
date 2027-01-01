@@ -27,12 +27,13 @@
  <div class="btnrow" style="margin-bottom:14px"><div class="chips" id="vWho" style="margin:0;padding:0;flex:1"></div><button class="btn ghost" id="vAdd" type="button">Add a stop</button></div>
  <div id="vAddBox"></div><div id="vList"></div>
  <details class="card"><summary class="vs-sum">What to say</summary><ol class="vs-say">
-  <li>“Hi, I'm <span id="vMe"></span>. I build websites for local shops. You've got great reviews, but I couldn't find a website for you. Do you have one?” If they do, thank them and leave.</li>
+  <li>“Hi, I'm <span id="vMe"></span>. I build websites for local businesses. You've got great reviews, but I couldn't find a website for you. Do you have one?” If they do, thank them and leave.</li>
   <li>“Can I show you what yours could look like? It takes a minute.” Tap <b>Make their site</b>, then hand them the phone.</li>
   <li>“What would you change?” Let them talk, and write it in the notes.</li>
   <li>“It's $900 one time, plus GST where it applies. Domain and the first year of hosting are included.<span id="vLaunch"></span> Want me to get it live?”</li>
+  <li>Do they quote or book jobs and keep them on paper? Open the <a href="/crm-sample/" target="_blank" rel="noopener">CRM sample</a>. “With a matching CRM it's $1,800, and your website requests land in it by themselves.”</li>
   <li>If yes, tap <b>Take payment</b> and they pay by card. If not yet, ask when to drop back in.</li></ol>
-  <p class="sub" style="margin:14px 0 0">Never promise more calls or a Google ranking. If a sign says no soliciting, skip that shop.</p></details>
+  <p class="sub" style="margin:14px 0 0">Never promise more calls or a Google ranking. If a sign says no soliciting, skip that one.</p></details>
  <div class="card"><h2>Already visited</h2><div id="vDone" style="margin-top:8px"></div></div></section>`);
     $("#vMe").textContent = H.state().ME.name.split(" ")[0];
     $("#vAdd").onclick = () => { adding = !adding; drawAdd(); };
@@ -58,7 +59,7 @@
     for (const l of mine.sort(by)) { const d = l.visit.date, k = !d ? "No date yet" : d < t ? "Missed, pick a new day" : d === t ? "Today" : d === day(1) ? "Tomorrow" : new Date(d + "T12:00:00").toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" }); groups.has(k) ? groups.get(k).push(l) : groups.set(k, [l]); }
     // Google Maps takes 10 stops in one route
     $("#vList").innerHTML = [...groups].map(([k, ls]) => `<div class="card"><div class="vs-day"><h2>${k} (${ls.length})</h2>${ls[0].visit.date && ls[0].visit.date >= t ? `<a class="btn call" target="_blank" rel="noopener" href="${esc(maps(ls.slice(0, 10)))}">${ls.length > 10 ? "Route, first 10" : "Open route"}</a>` : ""}</div>${ls.map(stop).join("")}</div>`).join("") ||
-      '<div class="card"><p class="empty">No visits planned. Tap Add a stop to pick a lead or add a shop you spotted.</p></div>';
+      '<div class="card"><p class="empty">No visits planned. Tap Add a stop to pick a lead or add a business you spotted.</p></div>';
     const done = all.filter((l) => !todo.includes(l)).sort((a, b) => (b.visit.last || "").localeCompare(a.visit.last || ""));
     $("#vDone").innerHTML = done.length ? done.slice(0, 40).map((l) => `<div class="row" data-id="${esc(l.id)}"><div class="grow"><h3>${esc(l.name)}</h3><div class="meta">${esc(l.visit.outcome || "")}${l.visit.last ? " · " + H.fmtT(l.visit.last) : ""}</div></div><span class="stg" data-s="${esc(l.stage)}">${esc(l.stage)}</span></div>`).join("") : '<p class="empty">Finished visits show up here.</p>';
     $$("#vDone .row").forEach((r) => r.onclick = () => H.openLead(r.dataset.id));
@@ -76,7 +77,7 @@
   function form(l) {
     return `<form data-f="log"><div class="outs">${OUT.map(([v, n, i]) => `<label><input type="radio" name="outcome" value="${esc(v)}" required><span><i>${i}</i>${esc(n)}</span></label>`).join("")}</div>
       <div class="more" data-m="back"><label>Go back on <small>optional</small><input type="date" name="backDate" min="${day()}"></label></div>
-      <div class="more" data-m="sold"><label>Package<select name="package"><option>Standard $900</option><option>Premium $1,200</option></select></label></div>
+      <div class="more" data-m="sold"><label>Package<select name="package"><option>Standard $900</option><option>Website + CRM $1,800</option><option>Everything $2,100</option><option>Premium $1,200</option></select></label></div>
       <div class="two"><label>Owner's name<input name="ownerName" autocomplete="off" value="${esc(l.ownerName)}"></label><label>Owner's email <small>only if they said yes</small><input name="ownerEmail" type="email" autocomplete="off" value="${esc(l.ownerEmail)}"></label></div>
       <label>Notes<textarea name="notes" rows="2" placeholder="Changes they want, best time to come back"></textarea></label><button class="btn big" type="submit">Save visit</button></form>
       <form data-f="plan"><div class="two"><label>Move to another day<input type="date" name="date" value="${esc(l.visit.date)}"></label><label>Who's going<select name="by"><option value="">Either of us</option>${OFFICE.map((n) => `<option${n === l.visit.by ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label></div>
@@ -107,10 +108,10 @@
     const box = $("#vAddBox"); $("#vAdd").textContent = adding ? "Cancel" : "Add a stop";
     if (!adding) { box.innerHTML = ""; return; }
     const pick = H.state().LEADS.filter((l) => !l.rep && (!l.paused || l.region === "AB") && OPEN.has(l.stage) && (!l.visit || l.visit.done)), label = (l) => `${l.name}, ${l.city}`;
-    box.innerHTML = `<div class="card"><h2>Add a stop</h2><p class="sub">Pick an unassigned lead, or type a shop you spotted. Reps won't get it while it's on your visits.</p><form id="vNew">
+    box.innerHTML = `<div class="card"><h2>Add a stop</h2><p class="sub">Pick an unassigned lead, or type a business you spotted. Reps won't get it while it's on your visits.</p><form id="vNew">
       <label>Shop<input name="name" list="vNames" required autocomplete="off" placeholder="Start typing a name or town"></label><datalist id="vNames">${pick.map((l) => `<option value="${esc(label(l))}">`).join("")}</datalist>
       <div class="more" id="vMore"><div class="two"><label>Phone<input name="phone" type="tel" placeholder="403-555-0123"></label><label>Town<input name="city" placeholder="Calgary"></label></div>
-      <label>Street address<input name="address"></label><label>Trade<select name="trade"><option>Auto repair</option><option>Plumbing / heating</option><option>Roofing / exteriors</option><option>HVAC</option><option>Electrical</option><option>Landscaping</option><option>Other</option></select></label></div>
+      <label>Street address<input name="address"></label><label>Industry<select name="trade"><option>Plumbing &amp; heating</option><option>HVAC</option><option>Electrical</option><option>Roofing &amp; exteriors</option><option>Landscaping &amp; snow</option><option>Auto repair</option><option>Mobile detailing</option><option>Cleaning</option><option>Painting</option><option>Moving &amp; junk removal</option><option>Hair &amp; beauty</option><option>Pet grooming</option><option>Fitness &amp; training</option><option>Photography</option><option>Real estate</option><option>Dental office</option><option>Health &amp; wellness</option><option>Professional services</option><option>Other</option></select></label></div>
       <div class="two"><label>Day <small>optional</small><input type="date" name="date" min="${day()}" value="${day()}"></label><label>Who's going<select name="by"><option value="">Either of us</option>${OFFICE.map((n) => `<option>${esc(n)}</option>`).join("")}</select></label></div>
       <button class="btn big" type="submit">Add stop</button></form></div>`;
     const f = $("#vNew"), found = () => pick.find((l) => label(l).toLowerCase() === f.elements.name.value.trim().toLowerCase());

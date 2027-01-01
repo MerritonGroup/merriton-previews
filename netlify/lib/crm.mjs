@@ -78,12 +78,19 @@ export function weekKey(d = new Date()) { // ISO week, e.g. 2026-W51, in Alberta
 }
 
 // ---------- value score: how worth calling a lead is (0-100) ----------
-const TRADE_W = { roofing: 30, hvac: 30, plumbing: 25, electrical: 22, auto: 18, landscaping: 15 };
+// Rough guesses at what one new customer is worth to them, until our own sales say otherwise.
+const TRADE_W = { roofing: 30, hvac: 30, plumbing: 25, dental: 25, realestate: 25, electrical: 22, painting: 20, auto: 18, cleaning: 18, moving: 18, detailing: 16, photo: 15, landscaping: 15, beauty: 14, pets: 14, fitness: 14, health: 14, professional: 20 };
 export function tradeKey(t) {
   t = String(t || "").toLowerCase();
+  if (/dental|dentist|denturist|orthodont/.test(t)) return "dental"; if (/real estate|realtor|realty/.test(t)) return "realestate";
+  if (/detailing|car wash/.test(t)) return "detailing"; if (/chimney/.test(t)) return "other"; if (/clean|janitor|maid|carpet/.test(t)) return "cleaning";
+  if (/paint/.test(t)) return "painting"; if (/moving|mover|junk/.test(t)) return "moving"; if (/photo|videograph/.test(t)) return "photo";
+  if (/\bpets?\b|groom|dog/.test(t)) return "pets"; if (/hair|beauty|salon|barber|nail|lash|esthetic|\bspa\b/.test(t)) return "beauty";
+  if (/fitness|gym|personal train|yoga/.test(t)) return "fitness"; if (/health|wellness|massage|physio|chiro|clinic|counsel/.test(t)) return "health";
+  if (/account|bookkeep|\blaw\b|lawyer|legal|insurance|mortgage|professional|consult/.test(t)) return "professional";
   if (/roof|exterior/.test(t)) return "roofing"; if (/hvac|furnace|heating & air|\bair\b/.test(t)) return "hvac";
   if (/plumb|gas/.test(t)) return "plumbing"; if (/electric/.test(t)) return "electrical";
-  if (/auto|mechanic|car/.test(t)) return "auto"; if (/landscap|yard|tree/.test(t)) return "landscaping";
+  if (/auto|mechanic|\bcars?\b/.test(t)) return "auto"; if (/landscap|lawn|yard|tree/.test(t)) return "landscaping";
   return "other";
 }
 export function score(l) {
@@ -99,20 +106,20 @@ export function score(l) {
 export const tier = (v) => (v >= 65 ? "A" : v >= 45 ? "B" : "C");
 
 /**
- * One-time fix (Dec 26, 2026): "Auto repair" used to score as HVAC because it contains "air". Saves the old scores under
- * "scores-backup-2026-12-26", then scores every lead again. Changes nothing else, so assignments stay as they are.
+ * Runs once after the scoring rules change (last: Jan 1, 2027, industries beyond the trades). Saves the old scores under
+ * "scores-backup-2027-01-01", then scores every lead again. Changes nothing else, so assignments stay as they are.
  */
 let rescored = false;
 export async function rescoreOnce(store) {
-  if (rescored || await store.get("rescored-2026-12-26")) { rescored = true; return null; }
+  if (rescored || await store.get("rescored-2027-01-01")) { rescored = true; return null; }
   const { leads } = await load(store);
-  await store.setJSON("scores-backup-2026-12-26", Object.fromEntries(leads.map((l) => [l.id, { value: l.value, tier: l.tier }])), { onlyIfNew: true });
+  await store.setJSON("scores-backup-2027-01-01", Object.fromEntries(leads.map((l) => [l.id, { value: l.value, tier: l.tier }])), { onlyIfNew: true });
   const { out } = await mutate(store, (all) => {
     const changed = [];
     for (const l of all) { const v = score(l); if (v !== l.value || tier(v) !== l.tier) { changed.push(`${l.name} (${l.trade}): ${l.value} to ${v}${l.rep ? `, stays with ${l.rep}` : ""}`); l.value = v; l.tier = tier(v); } }
     return { total: all.length, changed, ...(changed.length ? {} : { __skip: true }) };
   });
-  await store.set("rescored-2026-12-26", new Date().toISOString());
+  await store.set("rescored-2027-01-01", new Date().toISOString());
   rescored = true;
   return out;
 }
@@ -268,7 +275,7 @@ export function teamStats(leads, repsList, now = new Date()) {
 
 // ---------- money: payments received, commission, spiffs (head office only) ----------
 export const COMMISSION = 0.25;
-export const PRICES = { Standard: 900, Premium: 1200 };
+export const PRICES = { Standard: 900, Premium: 1200, "Website + CRM": 1800, Everything: 2100 };
 /** Care Plus: monthly plan. Reps earn commission on a client's first CARE_MONTHS payments only. */
 export const CARE = { price: 79, months: 12 };
 /** Google Setup (one time) and Local SEO (monthly). Local SEO payments live beside Care Plus ones, with their own 12-payment commission count. */
@@ -332,7 +339,7 @@ export function markPaid(l, who, b, now = new Date(), leads = []) {
   const amount = Math.round(Number(b.amount) * 100) / 100;
   if (!(amount > 0 && amount < 100000)) throw new Error("Enter the amount received.");
   const at = /^\d{4}-\d{2}-\d{2}$/.test(b.date || "") ? `${b.date}T12:00:00.000Z` : iso;
-  l.paid = { amount, at, by: who.name, package: clean(b.package, 30) || (amount >= 1200 ? "Premium" : "Standard"), rep: l.rep || "" };
+  l.paid = { amount, at, by: who.name, package: clean(b.package, 30) || (Object.keys(PRICES).find((k) => PRICES[k] === amount) || (amount >= 1200 ? "Premium" : "Standard")), rep: l.rep || "" };
   if (l.stage !== "Won") l.stage = "Won";
   l.nextDate = ""; l.nextAction = "";
   l.history.unshift({ at: iso, by: who.name, type: "paid", note: `Payment received: $${amount.toLocaleString("en-CA")}` });

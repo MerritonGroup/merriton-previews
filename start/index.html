@@ -5,25 +5,25 @@
 <title>Get your website live | Merriton Digital Group</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f5f5f4;color:#1f2937;line-height:1.55}
-.top{background:radial-gradient(70% 120% at 100% 0%,rgba(251,191,36,.16),transparent 60%),radial-gradient(120% 140% at 0% 0%,#1c2740 0%,#0b1220 60%);color:#fff;padding:36px 20px 40px;text-align:center}
+body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#e4eaff;color:#1f2937;line-height:1.55}
+.top{background:#2238e6;color:#fff;padding:36px 20px 40px;text-align:center}
 .top h1{font-size:clamp(26px,5vw,36px);letter-spacing:-.02em}
 .top p{opacity:.8;margin-top:6px}
 [hidden]{display:none!important}
 .steps{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px;font-size:13px}
 .steps span{background:rgba(255,255,255,.1);padding:5px 12px;border-radius:999px}
-.steps .on{background:#fbbf24;color:#0b1220;font-weight:700}
+.steps .on{background:#ffdd33;color:#0c1240;font-weight:700}
 form{max-width:680px;margin:-20px auto 40px;background:#fff;border-radius:18px;padding:28px;box-shadow:0 20px 50px -25px rgba(0,0,0,.3);display:grid;gap:18px}
 fieldset{border:0;display:grid;gap:14px}
 legend{font-weight:800;font-size:18px;margin-bottom:6px}
 label{display:grid;gap:6px;font-weight:600;font-size:14px}
 .hint{font-weight:400;color:#6b7280;font-size:13px}
 input,textarea,select{width:100%;padding:12px 14px;border:1px solid #d6d3d1;border-radius:10px;font:inherit}
-input:focus,textarea:focus,select:focus{outline:2px solid #f59e0b;border-color:transparent}
+input:focus,textarea:focus,select:focus{outline:2px solid #2238e6;border-color:transparent}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
 .check input{width:auto;margin-top:4px}
-button{background:#fbbf24;color:#0b1220;border:0;padding:16px;border-radius:12px;font-weight:800;font-size:17px;cursor:pointer}
+button{background:#ffdd33;color:#0c1240;border:0;padding:16px;border-radius:12px;font-weight:800;font-size:17px;cursor:pointer}
 hr{border:0;border-top:1px solid #e7e5e4}
 @media(max-width:600px){.two{grid-template-columns:1fr}form{padding:20px;border-radius:0;margin-top:0}}
 </style><link rel="icon" href="/brand/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/brand/merriton-mark.svg"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"></head><body>
@@ -42,10 +42,11 @@ hr{border:0;border-top:1px solid #e7e5e4}
 <label>Your email<input required type="email" name="contact_email" autocomplete="email"></label></div>
 <div class="two"><label>Phone number to show on the site<input required type="tel" name="site_phone"></label>
 <label>Email that gets customer requests<input type="email" name="leads_email"><span class="hint">Leave blank to use your email above</span></label></div>
+<label>Brokerage name<span class="hint">Realtors only. Exactly as it appears on your licence. We show it on every page.</span><input name="brokerage" maxlength="120"></label>
 <label>Address to show<span class="hint">Leave blank if you work from home or don't want it shown</span><input name="site_address"></label>
 </fieldset><hr>
 
-<div class="two new"><label>Your trade<select name="trade"><option value="">Choose one</option><option>Plumbing &amp; heating</option><option>HVAC</option><option>Electrical</option><option>Roofing &amp; exteriors</option><option>Auto repair</option><option>Landscaping</option><option>Other</option></select></label>
+<div class="two new"><label>Your industry<select name="trade"><option value="">Choose one</option><option>Plumbing &amp; heating</option><option>HVAC</option><option>Electrical</option><option>Roofing &amp; exteriors</option><option>Landscaping &amp; snow</option><option>Auto repair</option><option>Mobile detailing</option><option>Cleaning</option><option>Painting</option><option>Moving &amp; junk removal</option><option>Hair &amp; beauty</option><option>Pet grooming</option><option>Fitness &amp; training</option><option>Photography</option><option>Real estate</option><option>Dental office</option><option>Health &amp; wellness</option><option>Professional services</option><option>Other</option></select></label>
 <label>Your town<input name="town" maxlength="40"></label></div>
 
 <fieldset><legend>What your site says</legend>
@@ -87,7 +88,7 @@ if(sid){
     const o=await fetch('/api/order?session_id='+encodeURIComponent(sid)).then(r=>r.json()).catch(()=>({}));
     if(o.paid){
       st.textContent='Payment received, thank you. ';
-      if(o.url){const a=document.createElement('a');a.href=o.url;a.target='_blank';a.textContent='See your site';a.style.color='#fbbf24';st.append(a);fresh.remove()}
+      if(o.url){const a=document.createElement('a');a.href=o.url;a.target='_blank';a.textContent='See your site';a.style.color='#ffdd33';st.append(a);fresh.remove()}
       if(!touched){for(const[k,v]of Object.entries(o.now))if(f.elements[k])f.elements[k].value=v;if(o.url)document.getElementById('pf').value='1'}
       return}
     await new Promise(r=>setTimeout(r,2500))}})()

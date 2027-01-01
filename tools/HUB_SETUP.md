@@ -98,5 +98,6 @@ costs as a share of net, assuming Standard sales. Bonuses are not paid automatic
 ## Call script (Script tab, added Jan 1, 2027)
 - Everyone sees it. Words live in tools/hub_src/script_data.js, the page in tools/hub_src/script.js. build_home.py joins them into hub/script.js.
 - The side bar lists the pushbacks for the part of the call on screen, then all the others. Each one's `at` says which parts it belongs to.
+- `industries` holds one true picture and one tip per industry. It shows in The hook for the picked lead, or as a list when no lead is picked.
 - Picking a lead fills in the name, trade, town and review count, and gives that lead's demo and payment links.
 - Keep it in line with the starter pack (/starter/) and the School tab. When a price, line or rule changes, change all three.

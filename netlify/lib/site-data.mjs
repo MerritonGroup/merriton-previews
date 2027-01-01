@@ -25,6 +25,8 @@ export default {
 "label": "auto repair",
 "cta": "Book an appointment",
 "schema": "AutoRepair",
+"book": true,
+"s2": "You get a straight answer on what the job needs.",
 "opts": [
 "Repair or diagnosis",
 "Maintenance",
@@ -70,6 +72,239 @@ export default {
 "Quote for a project",
 "Something else"
 ]
+},
+"detailing": {
+"label": "detailing",
+"h3": "You pick it up clean",
+"cta": "Book a detail",
+"schema": "AutoWash",
+"book": true,
+"opts": [
+"Interior",
+"Exterior",
+"Full detail",
+"Something else"
+],
+"ph": "What do you drive, and what shape is it in?",
+"s1": "Call {ph} or use the form below. Tell us the vehicle and what you'd like done.",
+"s2": "You get a price and a time that works for you.",
+"s3": "You get your vehicle back clean, inside and out.",
+"why": "You want it done properly by someone who takes care with your vehicle.",
+"detail": "Tell us the vehicle and the shape it's in, and we'll tell you what it takes and what it costs."
+},
+"cleaning": {
+"label": "cleaning",
+"h3": "You come home to clean",
+"cta": "Get a quote",
+"schema": "LocalBusiness",
+"opts": [
+"Regular cleaning",
+"One-time or deep clean",
+"Move-in or move-out",
+"Business cleaning"
+],
+"ph": "Roughly how big is the place, and how often?",
+"s1": "Call {ph} or use the form below. Tell us about the place.",
+"s2": "You get a price and a day that works for you.",
+"s3": "You come back to a clean place, from a local team.",
+"why": "You want someone you're comfortable having in your home or business, who shows up when they said they would.",
+"detail": "Tell us the size of the place and how often you'd like it done, and we'll give you a clear price."
+},
+"painting": {
+"label": "painting",
+"cta": "Request an estimate",
+"schema": "HousePainter",
+"opts": [
+"Interior",
+"Exterior",
+"Commercial",
+"Something else"
+],
+"ph": "Which rooms or areas, and roughly how big?",
+"why": "You want clean lines, a tidy job site and a clear price before anyone opens a can.",
+"s1": "Call {ph} or use the form below. Tell us what needs painting.",
+"s2": "We have a look and give you a clear price.",
+"s3": "We prep, paint and clean up after ourselves.",
+"detail": "Tell us about the space and we'll give you a clear estimate before any work starts."
+},
+"moving": {
+"label": "moving & junk removal",
+"cta": "Get a quote",
+"schema": "MovingCompany",
+"opts": [
+"Moving",
+"Junk removal",
+"Delivery or hauling",
+"Something else"
+],
+"ph": "What needs to go, from where, and when?",
+"s1": "Call {ph} or use the form below. Tell us what needs to go and when.",
+"s2": "You get a clear price and a day.",
+"s3": "We load it, haul it and leave the place tidy.",
+"why": "You want a local crew that shows up on the day and handles your things with care.",
+"detail": "Tell us what needs to go, from where and when, and we'll give you a clear price."
+},
+"beauty": {
+"label": "hair & beauty",
+"h3": "You come in",
+"cta": "Request an appointment",
+"schema": "BeautySalon",
+"place": true,
+"book": true,
+"opts": [
+"New client",
+"Returning client",
+"Question about a service"
+],
+"ph": "What would you like done, and which days work?",
+"how": "Booking is easy",
+"s1": "Call {ph} or use the form below. Tell us what you'd like done.",
+"s2": "We find a time and tell you the price.",
+"s3": "Sit back. We take care of the rest.",
+"why": "You want to know what's offered, where to go and how to book, without digging for it.",
+"detail": "Not sure what to book? Tell us what you have in mind and we'll point you to the right appointment."
+},
+"pets": {
+"label": "pet grooming",
+"h3": "We take it from there",
+"cta": "Request an appointment",
+"schema": "LocalBusiness",
+"place": true,
+"book": true,
+"opts": [
+"Full groom",
+"Bath and brush",
+"Nails",
+"Something else"
+],
+"ph": "Your pet's breed, size and anything we should know",
+"how": "Booking is easy",
+"s1": "Call {ph} or use the form below. Tell us about your pet.",
+"s2": "You get a time and a price.",
+"s3": "We let you know when your pet is ready to go home.",
+"why": "You want your pet with someone patient who tells you exactly what's included.",
+"detail": "Tell us your pet's breed, size and coat, and we'll tell you what it takes and what it costs."
+},
+"fitness": {
+"label": "fitness & training",
+"h3": "You start",
+"cta": "Get started",
+"schema": "LocalBusiness",
+"place": true,
+"opts": [
+"Personal training",
+"Classes",
+"Just a question"
+],
+"ph": "What would you like to work on?",
+"how": "Starting is easy",
+"s1": "Call {ph} or use the form below. Tell us what you'd like to work on.",
+"s2": "We talk about where you're at and what would suit you.",
+"s3": "You come in for your first session.",
+"why": "You want to know what to expect before you walk in the door.",
+"detail": "New to this? That's fine. Tell us where you're starting from and we'll talk about what suits you."
+},
+"photo": {
+"label": "photography",
+"h3": "You get your photos",
+"cta": "Ask about a date",
+"schema": "LocalBusiness",
+"opts": [
+"Family or portrait",
+"Wedding or event",
+"Business",
+"Something else"
+],
+"ph": "What's the occasion, and do you have a date?",
+"how": "Booking is easy",
+"s1": "Call {ph} or use the form below. Tell us the occasion and the date.",
+"s2": "We check the date, go over what you'd like and give you a price.",
+"s3": "We take the photos and send you the finished set.",
+"work": "Recent work",
+"why": "You want to see the work, know the price and get an answer about your date.",
+"detail": "Tell us the date, the place and what you have in mind, and we'll tell you what's included and what it costs."
+},
+"realestate": {
+"label": "real estate",
+"h3": "You make your move",
+"cta": "Get in touch",
+"schema": "RealEstateAgent",
+"brokerage": true,
+"opts": [
+"Buying",
+"Selling",
+"Both",
+"Just a question"
+],
+"ph": "What are you looking for, and where?",
+"tag": "Real estate in {city}. Call with any question about buying or selling.",
+"how": "Getting started is easy",
+"s1": "Call {ph} or use the form below. Tell us what you're planning.",
+"s2": "We talk about your timing, your budget and what happens first.",
+"s3": "You get a plan, and someone to call at every step.",
+"why": "Buying or selling is a big decision. You want clear answers from someone who knows the area.",
+"talk": "Have a question about buying or selling? Ask, with no pressure.",
+"detail": "Tell us what you're planning and we'll walk you through what happens next."
+},
+"dental": {
+"label": "dental care",
+"h3": "You come in",
+"cta": "Request an appointment",
+"schema": "Dentist",
+"place": true,
+"book": true,
+"private": true,
+"opts": [
+"New patient",
+"Current patient",
+"General question"
+],
+"tag": "Dental care in {city}. Call to book or ask a question.",
+"how": "Booking is easy",
+"s1": "Call {ph} or use the form below. We only need your name and number.",
+"s2": "We call you back to find a time and answer your questions.",
+"s3": "Come in for your visit. We explain your options before anything starts.",
+"why": "You want a clinic that's easy to reach and explains things plainly.",
+"detail": "Call us with any questions. We'll explain your options and the cost before anything starts."
+},
+"health": {
+"label": "health & wellness",
+"h3": "You come in",
+"cta": "Request an appointment",
+"schema": "LocalBusiness",
+"place": true,
+"book": true,
+"private": true,
+"opts": [
+"New client",
+"Current client",
+"General question"
+],
+"tag": "Health and wellness in {city}. Call to book or ask a question.",
+"how": "Booking is easy",
+"s1": "Call {ph} or use the form below. We only need your name and number.",
+"s2": "We call you back to find a time and answer your questions.",
+"s3": "Come in for your visit. We explain what to expect before we start.",
+"why": "You want a practice that's easy to reach and explains things plainly.",
+"detail": "Call us with any questions, and we'll explain what to expect."
+},
+"professional": {
+"label": "professional services",
+"cta": "Get in touch",
+"schema": "ProfessionalService",
+"opts": [
+"New client",
+"Current client",
+"Just a question"
+],
+"ph": "What can we help with? Leave out anything private.",
+"tag": "Professional services in {city}. Call with your question.",
+"how": "Getting started is easy",
+"s1": "Call {ph} or use the form below. Tell us what you need help with.",
+"s2": "We talk about your situation, what's involved and what it costs.",
+"s3": "We get to work and keep you posted.",
+"why": "You want clear answers, a clear price and someone who calls you back.",
+"detail": "Tell us what you need help with and we'll explain what's involved and what it costs."
 }
 },
 "HEADLINES": {
@@ -103,6 +338,66 @@ export default {
 "Lawns, beds and patios, *done right*.",
 "More time to *enjoy your yard*."
 ],
+"detailing": [
+"Your vehicle, *properly clean*.",
+"Detailing in *{city}*, inside and out.",
+"Get that *new car feeling* back."
+],
+"cleaning": [
+"Come home to *clean*.",
+"Cleaning in *{city}* you can count on.",
+"Your weekend, *back*."
+],
+"painting": [
+"Fresh paint, *clean lines*.",
+"Painting in *{city}*, done with care.",
+"A new look for *your place*."
+],
+"moving": [
+"Moving day, *made easier*.",
+"We do the *heavy lifting*.",
+"Get it *gone* in {city}."
+],
+"beauty": [
+"Look good, *feel like you*.",
+"Your next appointment in *{city}*.",
+"Time for *something new*."
+],
+"pets": [
+"Happy pets, *fresh coats*.",
+"Pet grooming in *{city}*.",
+"A good groom, *gently done*."
+],
+"fitness": [
+"Get stronger in *{city}*.",
+"Start where *you are*.",
+"Training that fits *your week*."
+],
+"photo": [
+"Photos you'll *keep*.",
+"Photography in *{city}*.",
+"The day, *the way it felt*."
+],
+"realestate": [
+"Your next move in *{city}*.",
+"Buying or selling? *Start here*.",
+"Real estate, *explained plainly*."
+],
+"dental": [
+"Dental care in *{city}*.",
+"A clinic that's *easy to reach*.",
+"Your next visit, *made simple*."
+],
+"health": [
+"Care in *{city}*, close to home.",
+"Feel looked after, *from the first call*.",
+"Your next visit, *made simple*."
+],
+"professional": [
+"Clear answers in *{city}*.",
+"Good advice, *close to home*.",
+"One call, and *you'll know where you stand*."
+],
 "general": [
 "Local help in *{city}*, when you need it.",
 "Done right, *right here*.",
@@ -121,6 +416,18 @@ export default {
 "roofing": "Repairs, replacements and storm damage, for roofs that take Alberta wind, hail and snow.",
 "electrical": "Electrical work for homes and businesses, done safely and cleaned up after.",
 "landscaping": "Yard care, new landscaping and hardscaping.",
+"detailing": "From a quick clean-up to a full detail, here's what we do.",
+"cleaning": "Homes, rentals and businesses, on a schedule or just once.",
+"painting": "Inside, outside, and the prep that makes it last.",
+"moving": "Big moves, small moves, and the stuff you just want gone.",
+"beauty": "Have a look at what we offer, then call or send a request to book.",
+"pets": "Here's what we do for your pet, and how to book.",
+"fitness": "One-on-one or in a group, here's how you can train with us.",
+"photo": "Families, events and businesses. Tell us what you have in mind.",
+"realestate": "Whether you're buying, selling or just thinking about it, here's how we can help.",
+"dental": "Here's what we offer. Call if you don't see what you need.",
+"health": "Here's what we offer. Call if you don't see what you need.",
+"professional": "Here's what we help with. Not sure if it's us you need? Call and ask.",
 "general": "Straightforward work from a local team your neighbours already trust."
 },
 "TRADE_FAQ": {
@@ -206,6 +513,106 @@ export default {
 [
 "How early should I book a spring project?",
 "Spring fills up fast. Getting a quote over the winter gives you the best pick of dates."
+]
+],
+"detailing": [
+[
+"How should I get my vehicle ready?",
+"Take out your valuables, car seats and anything you don't want moved. Leave the rest to us."
+],
+[
+"How long does a full detail take?",
+"It depends on the size of the vehicle and the shape it's in. Tell us what you drive and we'll give you a time."
+]
+],
+"cleaning": [
+[
+"Do I need to be home?",
+"That's up to you. We'll sort out how to get in when you book."
+],
+[
+"What should I do before you come?",
+"Put away anything private or fragile, and tell us about pets. The more we know, the better we can plan."
+]
+],
+"painting": [
+[
+"How do I get ready for painters?",
+"Move small and breakable things out of the room and take down pictures. We'll talk through the bigger furniture with you."
+],
+[
+"When can you paint outside in Alberta?",
+"Usually late spring to early fall. Most exterior paint needs dry weather and mild temperatures, overnight too."
+]
+],
+"moving": [
+[
+"How early should I book?",
+"As early as you can, especially for the end of the month and the summer. Call about short notice too."
+],
+[
+"What can't you take?",
+"Things like propane tanks, paint and chemicals often need special disposal. Tell us what you have and we'll let you know."
+]
+],
+"beauty": [
+[
+"What if I need to change my appointment?",
+"Call us at {phone} as early as you can and we'll find another time."
+]
+],
+"pets": [
+[
+"What should I tell you about my pet?",
+"Breed, age, any health problems, and how they've done at the groomer before. It helps us keep the visit calm."
+],
+[
+"What if my pet is nervous?",
+"Tell us when you book, and we'll talk about how to make it easier."
+]
+],
+"fitness": [
+[
+"I'm a beginner. Is that okay?",
+"Yes. Tell us where you're starting from and if you have any injuries, and we'll talk about what suits you."
+]
+],
+"photo": [
+[
+"How do I book a date?",
+"Call {phone} or send the form with your date and the occasion. We'll tell you if it's open."
+]
+],
+"realestate": [
+[
+"What should I do first if I want to buy?",
+"Talk to a lender or mortgage broker about what you can borrow. It tells you which homes to look at."
+],
+[
+"What should I do first if I want to sell?",
+"Call us. We'll talk about your timing and what similar homes near you have sold for."
+]
+],
+"dental": [
+[
+"Can I send my health information through this site?",
+"Please don't. Use the form for your name and number only, and we'll go over the rest by phone or at the clinic."
+],
+[
+"What if it's an emergency?",
+"Call us at {phone}. If you have trouble breathing or swallowing, heavy bleeding or a serious injury, call 911 or go to the nearest emergency department."
+]
+],
+"health": [
+[
+"Can I send my health information through this site?",
+"Please don't. Use the form for your name and number only, and we'll go over the rest by phone or in person."
+]
+],
+"professional": [
+[
+"What should I have ready when I call?",
+"A short summary of what you need and any dates that matter. Please don't send private documents through the website."
 ]
 ],
 "general": []
@@ -421,6 +828,64 @@ export default {
 "CSS": "\n:root{--a:%(acc)s;--btn:%(btn)s;--on:%(on)s;--ink-a:%(ink)s;--glow:%(glow)s;--d:%(dark)s;--ink:#1f2937;--mut:#57606a;--line:#e7e5e4}\n*{box-sizing:border-box;margin:0;padding:0}\nhtml{scroll-behavior:smooth}\nbody{font-family:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);line-height:1.6;background:#fafaf9;-webkit-font-smoothing:antialiased}\na{color:inherit} img{display:block;max-width:100%%}\n.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;border-radius:8px;z-index:99} .skip:focus{left:8px}\n.i{width:28px;height:28px;stroke:var(--ink-a);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}\n.demo{background:#111827;color:#e5e7eb;font-size:13px;padding:8px 16px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;text-align:center}\n.demo a{color:#fcd34d;font-weight:700;text-decoration:none}\nheader{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}\n.nav{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;gap:16px}\n.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em;color:var(--d);text-decoration:none}\n.mark{width:34px;height:34px;border-radius:9px;background:var(--btn);color:var(--on);display:grid;place-items:center;font-size:17px;flex:none}\n.links{display:flex;gap:22px;font-size:15px;color:var(--mut)} .links a{text-decoration:none} .links a:hover{color:var(--ink)}\n.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid transparent;transition:transform .15s}\n.btn:hover{transform:translateY(-1px)}\n.btn.p{background:var(--btn);color:var(--on)} .btn.g{border-color:rgba(255,255,255,.5);color:#fff;background:rgba(0,0,0,.15)}\n.btn .i{width:20px;height:20px;stroke:currentColor}\n.hero{position:relative;overflow:hidden;background:var(--d);color:#fff}\n.hbg{position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover}\n.hero:after{content:\"\";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--d) 94%%,transparent) 0%%,color-mix(in srgb,var(--d) 82%%,transparent) 45%%,color-mix(in srgb,var(--d) 40%%,transparent) 100%%)}\n.hwrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:84px 20px 92px;display:grid;grid-template-columns:1.3fr .9fr;gap:48px;align-items:center}\n.rate{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;font-size:14px;margin-bottom:18px;text-decoration:none}\n.st{width:16px;height:16px;fill:#fbbf24;stroke:none}\nh1{font-size:clamp(34px,5.4vw,60px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.35)}\nh1 em{font-style:normal;color:var(--glow)}\n.lede{font-size:19px;opacity:.92;max-width:560px;margin:18px 0 30px}\n.cta{display:flex;gap:12px;flex-wrap:wrap}\n.panel{background:#fff;color:var(--ink);border-radius:18px;padding:26px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}\n.panel h2{font-size:20px;margin-bottom:4px} .panel .sub{color:var(--mut);font-size:14px;margin-bottom:16px}\n.row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);font-size:15px}\n.row .i{width:22px;height:22px;flex:none;margin-top:2px}\n.row a{font-weight:700;text-decoration:none;color:var(--d)}\n/* layout 1: centred over the photo */\n.L1 .hero:after{background:color-mix(in srgb,var(--d) 72%%,transparent)}\n.L1 .hwrap{grid-template-columns:1fr;text-align:center;justify-items:center;padding:110px 20px 120px}\n.L1 .lede{margin-left:auto;margin-right:auto} .L1 .cta{justify-content:center}\n.strip{position:relative;z-index:2;max-width:1000px;margin:-44px auto 0;background:#fff;border-radius:16px;box-shadow:0 20px 50px -20px rgba(0,0,0,.35);display:grid;grid-template-columns:repeat(3,1fr)}\n.strip div{padding:20px 22px;display:flex;gap:12px;align-items:center;font-size:15px} .strip div+div{border-left:1px solid var(--line)}\n.strip b{display:block;font-size:16px} .strip a{text-decoration:none}\n/* layout 2: text left, framed photo right */\n.L2 .hero:after{display:none}\n.L2 .hero{background:radial-gradient(900px 420px at 90%% 0%%,color-mix(in srgb,var(--a) 40%%,transparent),transparent 70%%),var(--d)}\n.L2 .hbg{display:none}\n.frame{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);aspect-ratio:4/3}\n.frame img{width:100%%;height:100%%;object-fit:cover}\n.frame .tag{position:absolute;left:14px;bottom:14px;background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px;display:flex;gap:8px;align-items:center;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}\nsection{padding:80px 20px} .wrap{max-width:1120px;margin:0 auto}\n.eyebrow{color:var(--ink-a);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}\nh2.t{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.02em;line-height:1.15;margin:6px 0 10px;text-wrap:balance}\n.sub2{color:var(--mut);max-width:620px;margin-bottom:36px;font-size:17px}\n.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}\n.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;transition:box-shadow .2s,transform .2s;text-decoration:none;display:block}\n.card:hover{box-shadow:0 12px 30px -12px rgba(0,0,0,.15);transform:translateY(-2px)}\n.card h3{font-size:18px;margin:14px 0 6px} .card p{color:#4b5563;font-size:15px}\n.card .more{display:inline-flex;gap:6px;align-items:center;color:var(--ink-a);font-weight:700;font-size:14px;margin-top:10px}\n.card .more .i{width:16px;height:16px;stroke:currentColor}\n.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}\n.why{list-style:none;display:grid;gap:14px} .why li{display:flex;gap:12px;align-items:center;font-size:17px;font-weight:600}\n.ck{width:26px;height:26px;flex:none;background:color-mix(in srgb,var(--a) 14%%,#fff);border-radius:50%%;padding:4px;stroke:var(--ink-a);fill:none;stroke-width:2.5}\n.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px} .badges span{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px}\n.badges .i{width:18px;height:18px}\n.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}\n.steps li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;counter-increment:s}\n.steps li:before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%%;background:var(--btn);color:var(--on);font-weight:800;margin-bottom:12px}\n.steps b{display:block;font-size:17px;margin-bottom:4px} .steps p{color:#4b5563;font-size:15px}\n.reviews{background:var(--d);color:#fff}\n.reviews .eyebrow{color:var(--glow)} .reviews .sub2{color:rgba(255,255,255,.8)}\n.big{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0 26px} .big .n{font-size:56px;font-weight:800;line-height:1;letter-spacing:-.03em}\n.stars{display:flex;gap:2px} .stars .st{width:22px;height:22px}\n.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:26px}\nblockquote{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:22px;font-size:16px}\nblockquote cite{display:block;margin-top:10px;font-style:normal;font-weight:700;opacity:.85;font-size:14px}\n.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px} .gallery img{width:100%%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}\n.areas{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}\n.chips{list-style:none;display:flex;flex-wrap:wrap;gap:10px} .chips li{background:#f5f5f4;border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px}\nform{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;display:grid;gap:12px}\nlabel{font-size:14px;font-weight:600;display:grid;gap:6px}\ninput,textarea,select{width:100%%;padding:12px 14px;border:1px solid #a8a29e;border-radius:10px;font:inherit;background:#fff}\ninput:focus,textarea:focus,select:focus{outline:2px solid var(--btn);border-color:transparent}\nbutton{background:var(--btn);color:var(--on);border:0;padding:15px;border-radius:10px;font-weight:700;font-size:16px;cursor:pointer}\n.ok{padding:20px 0;font-size:17px}\n.hours{display:flex;gap:10px;align-items:center;margin:-18px 0 20px;color:var(--mut)} .hours .i{width:20px;height:20px}\niframe{width:100%%;height:320px;border:0;border-radius:16px;background:#e7e5e4}\ndetails{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}\nsummary{font-weight:700;cursor:pointer} details p{margin-top:8px;color:#4b5563}\n.band{background:var(--btn);color:var(--on);text-align:center} .band h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em;margin-bottom:16px}\n.band .btn{background:var(--on);color:var(--btn)} .band .btn .i{stroke:currentColor}\nfooter{background:var(--d);color:#d6d3d1;padding:40px 20px 90px;font-size:14px}\nfooter .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap} footer small{opacity:.8}\n.crumb{font-size:14px;color:var(--mut);margin-bottom:12px} .crumb a{color:var(--ink-a);font-weight:700;text-decoration:none}\n.prose p{font-size:17px;margin-bottom:14px;max-width:680px}\n.callbar{display:none}\n@media(max-width:860px){\n .hwrap,.split{grid-template-columns:1fr} .nav .btn{display:none} .demo{font-size:12px;padding:6px 10px} .hwrap{padding:52px 20px 60px;gap:32px} .links{display:none}\n .hero:after{background:color-mix(in srgb,var(--d) 80%%,transparent)}\n .L1 .hwrap{padding:72px 20px 84px}\n .strip{grid-template-columns:1fr;margin:-36px 16px 0} .strip div+div{border-left:0;border-top:1px solid var(--line)}\n .steps{grid-template-columns:1fr}\n section{padding:56px 20px}\n .callbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:var(--btn);color:var(--on);justify-content:center;align-items:center;gap:10px;padding:16px;border-radius:14px;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}\n .callbar .i{stroke:currentColor;width:22px;height:22px}\n}\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card{transition:none}}\n",
 "THANKS": "<!DOCTYPE html><html lang=\"en-CA\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex\"><title>Thanks</title>\n<style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:20px}a{color:{acc}}</style></head>\n<body><div><h1>Thanks, we got your request.</h1><p>We'll get back to you soon. Need us now? Call <a href=\"tel:{tel}\">{ph}</a>.</p><p><a href=\"../\">Back to the site</a></p></div></body></html>",
 "KEYWORDS": {
+"dental": "dental",
+"dentist": "dental",
+"denturist": "dental",
+"orthodont": "dental",
+"detailing": "detailing",
+"car wash": "detailing",
+"real estate": "realestate",
+"realtor": "realestate",
+"realty": "realestate",
+"pet\\b": "pets",
+"pets\\b": "pets",
+"groom": "pets",
+"dog": "pets",
+"chimney": "general",
+"clean": "cleaning",
+"janitor": "cleaning",
+"maid": "cleaning",
+"carpet": "cleaning",
+"paint": "painting",
+"moving": "moving",
+"mover": "moving",
+"junk": "moving",
+"hair": "beauty",
+"beauty": "beauty",
+"salon": "beauty",
+"barber": "beauty",
+"nail": "beauty",
+"lash": "beauty",
+"esthetic": "beauty",
+"spa\\b": "beauty",
+"fitness": "fitness",
+"gym": "fitness",
+"personal train": "fitness",
+"yoga": "fitness",
+"photo": "photo",
+"videograph": "photo",
+"health": "health",
+"wellness": "health",
+"massage": "health",
+"physio": "health",
+"chiro": "health",
+"clinic": "health",
+"counsel": "health",
+"psycholog": "health",
+"optometr": "health",
+"professional": "professional",
+"account": "professional",
+"bookkeep": "professional",
+"lawn": "landscaping",
+"law\\b": "professional",
+"lawyer": "professional",
+"legal": "professional",
+"insurance": "professional",
+"mortgage": "professional",
+"consult": "professional",
+"notary": "professional",
+"care\\b": "general",
+"carpent": "general",
 "plumb": "plumbing",
 "heat": "plumbing",
 "gas": "plumbing",
@@ -570,6 +1035,270 @@ export default {
 "snow"
 ]
 ],
+"detailing": [
+[
+"Interior detail",
+"Seats, carpets, mats and dash.",
+"car"
+],
+[
+"Exterior detail",
+"Wash, decontaminate and protect.",
+"drop"
+],
+[
+"Full detail",
+"Inside and out, in one visit.",
+"star"
+],
+[
+"Trucks and SUVs",
+"Work trucks and family haulers.",
+"gauge"
+]
+],
+"cleaning": [
+[
+"Regular cleaning",
+"Weekly, every two weeks or monthly.",
+"home"
+],
+[
+"Deep cleaning",
+"The corners that get missed.",
+"star"
+],
+[
+"Move-in and move-out",
+"Ready for the next people.",
+"check"
+],
+[
+"Offices and shops",
+"After hours or on your schedule.",
+"clock"
+]
+],
+"painting": [
+[
+"Interior painting",
+"Walls, ceilings, trim and doors.",
+"home"
+],
+[
+"Exterior painting",
+"Siding, trim, decks and fences.",
+"shield"
+],
+[
+"Prep and repairs",
+"Patching, sanding and priming.",
+"wrench"
+],
+[
+"Commercial",
+"Shops, offices and rentals.",
+"check"
+]
+],
+"moving": [
+[
+"Local moves",
+"Homes, apartments and storage units.",
+"home"
+],
+[
+"Junk removal",
+"We load it and haul it away.",
+"check"
+],
+[
+"Single items",
+"Couches, appliances and deliveries.",
+"pin"
+],
+[
+"Clean-outs",
+"Garages, basements and estates.",
+"star"
+]
+],
+"beauty": [
+[
+"Cuts and styling",
+"For any length and style.",
+"star"
+],
+[
+"Colour",
+"Ask about what suits you.",
+"drop"
+],
+[
+"Special occasions",
+"Weddings, grads and events.",
+"clock"
+],
+[
+"Something else?",
+"Call and ask. We're happy to help.",
+"phone"
+]
+],
+"pets": [
+[
+"Full groom",
+"Bath, cut and tidy-up.",
+"star"
+],
+[
+"Bath and brush",
+"A clean coat without the cut.",
+"drop"
+],
+[
+"Nail trims",
+"Quick and gentle.",
+"check"
+],
+[
+"First visits",
+"New here? Tell us about your pet.",
+"home"
+]
+],
+"fitness": [
+[
+"Personal training",
+"One-on-one, at your pace.",
+"star"
+],
+[
+"Small groups",
+"Train with a few others.",
+"check"
+],
+[
+"Getting started",
+"Never done this before? Good place to begin.",
+"pin"
+],
+[
+"Questions",
+"Call and ask before you commit.",
+"phone"
+]
+],
+"photo": [
+[
+"Families and portraits",
+"Relaxed photos of your people.",
+"home"
+],
+[
+"Weddings and events",
+"The moments and the details.",
+"star"
+],
+[
+"Business photos",
+"Your team, your space, your products.",
+"check"
+],
+[
+"Questions",
+"Ask about dates and pricing.",
+"phone"
+]
+],
+"realestate": [
+[
+"Buying a home",
+"From first questions to getting the keys.",
+"home"
+],
+[
+"Selling a home",
+"Pricing, preparing and listing.",
+"check"
+],
+[
+"New to the area",
+"Get to know the neighbourhoods.",
+"pin"
+],
+[
+"Just a question",
+"Ask. It costs nothing.",
+"phone"
+]
+],
+"dental": [
+[
+"Check-ups and cleanings",
+"Regular care for your teeth and gums.",
+"check"
+],
+[
+"Fillings and repairs",
+"Chips, cavities and worn teeth.",
+"shield"
+],
+[
+"Children and families",
+"Visits for every age.",
+"home"
+],
+[
+"New patients",
+"Call to ask about a first visit.",
+"phone"
+]
+],
+"health": [
+[
+"First visits",
+"What to expect and how to book.",
+"check"
+],
+[
+"Follow-up visits",
+"Call to find a time.",
+"clock"
+],
+[
+"Questions",
+"Ask before you book.",
+"phone"
+],
+[
+"Close to home",
+"Care right here in town.",
+"pin"
+]
+],
+"professional": [
+[
+"First conversation",
+"Tell us what you need help with.",
+"phone"
+],
+[
+"Individuals",
+"Help for you and your family.",
+"home"
+],
+[
+"Businesses",
+"Help for owners and their teams.",
+"check"
+],
+[
+"Clear pricing",
+"Know the cost before we start.",
+"shield"
+]
+],
 "general": [
 [
 "Service calls",
@@ -618,11 +1347,73 @@ export default {
 "#16a34a",
 "#0f1a12"
 ],
+"detailing": [
+"#0891b2",
+"#0b1518"
+],
+"cleaning": [
+"#0d9488",
+"#0b1918"
+],
+"painting": [
+"#7c3aed",
+"#15111f"
+],
+"moving": [
+"#ea580c",
+"#17130f"
+],
+"beauty": [
+"#be185d",
+"#1d0f17"
+],
+"pets": [
+"#0f766e",
+"#0d1a18"
+],
+"fitness": [
+"#dc2626",
+"#131316"
+],
+"photo": [
+"#b45309",
+"#16130f"
+],
+"realestate": [
+"#1d4ed8",
+"#0d1526"
+],
+"dental": [
+"#0284c7",
+"#0a1a26"
+],
+"health": [
+"#15803d",
+"#0e1a14"
+],
+"professional": [
+"#334155",
+"#0f172a"
+],
 "general": [
 "#2563eb",
 "#0f172a"
 ]
 },
+"COPY": {
+"tag": "Local {label} in {city}. Call for a straight answer.",
+"why": "When something needs fixing, you want a straight answer from people who live here too.",
+"how": "Getting help is easy",
+"s1": "Call {ph} or use the form below. Tell us what's going on.",
+"s2": "You get a straight answer on what the job needs and when we can get there.",
+"s3": "Good work, cleaned up after, from a local {label} team.",
+"h3": "We get it done",
+"ph": "Tell us a bit about the job",
+"work": "Recent jobs",
+"talk": "Call for the fastest answer."
+},
+"PRIVATE_NOTE": "Please don't send health details here. We'll ask when we call.",
+"BROKERAGE_TODO": "Your brokerage name goes here, exactly as it's licensed",
 "NEARBY": {
 "medicine hat": [
 "Redcliff",

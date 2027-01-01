@@ -12,7 +12,7 @@ Forget the movie version. The loud guy who bulldozes people gets hung up on, ref
 - **Listens harder than they talk.** The owner tells you how to sell them, if you let them.
 - **Asks for the money without flinching.** Price, then silence.
 - **Takes a no cleanly.** No sulking, no arguing. Next dial.
-- **Tells the truth.** A trade owner can smell a line from across the shop.
+- **Tells the truth.** Owners can smell a line from across the room.
 # Your unfair advantage
 Most people who call a plumber are asking for something. You're offering to show them something: their own business, on a real website, free, before they spend a dollar. You aren't begging for time. You're the best call they'll get today.
 ! You are not trying to talk anyone into a website. You're trying to get them to look at theirs.
@@ -63,16 +63,20 @@ If you hesitate on the price, they hesitate on the purchase. Know this table the
 # For owners with no website
 - **Standard, $900 one time.** You earn **$225**. Their sample finished properly: their photos and logo, click-to-call, a quote form to their email, a service-area map, their own domain and hosting for year one, and two rounds of changes before launch. Live in about a week.
 - **Premium, $1,200 one time.** You earn **$300**. Everything in Standard, plus up to 5 extra service pages, Google Business Profile setup and 6 months of free edits, up to 2 small ones a month.
+- **Website + CRM, $1,800 one time.** You earn **$450**. Standard, plus a CRM that matches their website. Website requests land in it by themselves, the owner sees everything, and staff see their own jobs. First year included.
+- **Everything, $2,100 one time.** You earn **$525**. Premium and the CRM together.
 # For owners who already have a website
 - **Google Setup, $450 one time.** You earn **$112.50**. Google Business Profile fixed, website titles and details corrected, up to 3 service or town pages, and a review link with a QR code.
 - **Local SEO, $299 a month.** You earn **$74.75 a month for the first 12 payments**. Only after Google Setup or Premium. Cancel any time.
 # After the sale
+- **Website + CRM plan, $59 a month from year two.** Keeps the website and the CRM running. Optional, no commission.
 - **Care Plus, $79 a month.** You earn **$19.75 a month for the first 12 payments**. Up to 4 small edits a month, and their Google profile kept current. Offer it only after they've paid.
 - **Care plan, $39 a month from year two.** Hosting, domain renewal and one small edit a month. Optional, no commission.
 ! Everything is in Canadian dollars, plus GST where applicable. Commission is always 25% of what the client actually pays, once the payment clears.
 ~ Cover the screen. Say the price and what you earn for Standard, Premium, Google Setup and Local SEO. Repeat until there's no pause.`,
 q: [["What does Premium add on top of Standard?", ["Up to 5 service pages, Google Business Profile setup and 6 months of small edits", "A guaranteed first-page spot on Google", "Unlimited changes forever"], "Never promise a ranking or unlimited anything. Premium is pages, Google profile and six months of edits."],
 ["What do you earn on one Standard sale?", ["$225", "$90", "$450"], "25% of $900 is $225."],
+["Who should not be offered the CRM?", ["A dental office", "A mobile detailer", "A realtor"], "Patient records have their own law in Alberta. Dental and health offices get the website only."],
 ["When can you offer Local SEO at $299 a month?", ["After Google Setup or Premium", "To anyone, on the first call", "Only after a full year with us"], "It builds on work done in Google Setup or Premium."]] },
 { id: "2-2", t: "Sell the job, not the website", m: 4, b: `
 No plumber wakes up wanting a website. They want the phone to ring with good jobs, and they want to look legit when somebody checks them out. A website is just the tool.
@@ -85,10 +89,10 @@ For every feature, ask "so what?" until you land on something an owner cares abo
 - **Service pages.** So what? The person who needs a furnace sees furnaces, not a generic list.
 x It's a responsive, mobile-optimized site with a contact form integration.
 v Somebody's furnace dies at night. They tap your name, tap call, and it's ringing in your pocket.
-# Use their trade
-Roofers think about hail season. Auto shops think about empty bays. HVAC thinks about the first cold snap. Paint the picture in their world, not ours.
+# Use their world
+Roofers think about hail season. Auto shops think about empty bays. HVAC thinks about the first cold snap. Detailers think about before-and-after photos, groomers about the next open slot, realtors about being looked up by name. The Script tab has a line for each industry. Paint the picture in their world, not ours.
 ! Describe what the site does. Don't promise how many jobs it brings. Nobody can know that, and we never claim to.
-~ Pick a trade from your lead list. Write one "somebody's ___ just broke" picture for it and say it out loud.`,
+~ Pick an industry from your lead list. Write one "someone needs ___ today" picture for it and say it out loud.`,
 q: [["Which line would land best with a plumber?", ["\"Someone with a burst pipe taps once and it rings you.\"", "\"It's fully responsive with modern design standards.\"", "\"You'll get 20 more jobs a month.\""], "The first is a picture from their world. The second is jargon. The third is a promise we never make."],
 ["What does the \"so what\" test do?", ["Turns a feature into something the owner cares about", "Makes the owner feel they're missing out", "Helps you talk for longer"], "Keep asking \"so what?\" until you hit the owner's real life."]] },
 { id: "2-3", t: "Match the offer to the owner", m: 3, b: `
@@ -96,9 +100,10 @@ Pitching the wrong thing wastes a good call. Sort every owner in about ten secon
 # The quick sort
 1. **No website?** Pitch the free sample, then Standard.
 2. **No website, and several services, several towns, or they ask about Google?** Same call, then step up to Premium.
-3. **Already has a website?** Don't pitch another one. Offer the free Google check, then Google Setup.
-4. **Already bought a website from you?** Offer Care Plus right after they pay. For Premium buyers, skip it, because six months of edits are included.
-5. **Finished Google Setup, or on Premium, and in a busy area?** That's when Local SEO makes sense.
+3. **No website, and they quote or book jobs on paper?** Show them the CRM sample and offer Website + CRM. Not for dental or health offices.
+4. **Already has a website?** Don't pitch another one. Offer the free Google check, then Google Setup.
+5. **Already bought a website from you?** Offer Care Plus right after they pay. For Premium and Everything buyers, skip it, because six months of edits are included.
+6. **Finished Google Setup, or on Premium, and in a busy area?** That's when Local SEO makes sense.
 # One offer at a time
 Three prices on one call gives them homework. One price gives them a decision. Lead with the one that fits, and keep the other in your pocket.
 ! In a small town with few competitors, a one-time Google Setup may be all they need. Say so. That honesty is why they'll trust you next time.
@@ -136,7 +141,7 @@ Momentum is everything. The tenth call is easier than the first, so don't keep r
 # Work in blocks
 Try 45 minutes on, 10 off. During the block you only do two things: dial and log. No research rabbit holes, no reorganizing your list.
 # When to call
-Mid-morning, about 9:30 to 11:30, and after 3 p.m. are good starting points for trades. Your own call log will tell you what works for your list, so check it after a week.
+Mid-morning, about 9:30 to 11:30, and after 3 p.m. are good starting points. Your own call log will tell you what works for your list, so check it after a week.
 ! Never end a block on a bad call. Do one more.
 ~ Put two 45 minute blocks in your calendar for your next working day.`,
 q: [["You open the home base. Who do you call first?", ["Follow-ups that are due", "The newest lead on the list", "Whoever has the shortest name"], "They already know you and you said you'd call. Those are your warmest leads."],
@@ -167,7 +172,7 @@ In small shops the owner often answers. When they don't, the person who does is 
 Calm, short, a bit familiar. Then stop talking.
 # If they ask what it's about
 Tell the truth in plain words.
-> We make free sample websites for local trades, and I wanted to show them one for the shop. When's the best time to catch them?
+> We make free sample websites for local businesses, and I wanted to show them one. When's the best time to catch them?
 # If the owner's out
 > No problem. When's the best time to catch them? And who should I ask for?
 Now you have a name and a time. Log both. Your next call opens with "Is Dave there?", which sounds completely different.
@@ -176,7 +181,7 @@ x They're expecting my call.
 Never use lines like those unless they're true. The owner finds out in five seconds and you're done.
 ! Get the gatekeeper's name too, and use it next time. Hardly anyone does.
 ~ Practise the honest answer to "what's this about?" until it takes less than ten seconds.`,
-q: [["The receptionist asks what it's about. Best answer?", ["\"We make free sample websites for local trades, and I'd like to show them one.\"", "\"It's personal.\"", "\"They're expecting my call.\""], "Honest, short, and it sounds useful. The other two blow up the moment the owner picks up."],
+q: [["The receptionist asks what it's about. Best answer?", ["\"We make free sample websites for local businesses, and I'd like to show them one.\"", "\"It's personal.\"", "\"They're expecting my call.\""], "Honest, short, and it sounds useful. The other two blow up the moment the owner picks up."],
 ["The owner's out. What do you need before you hang up?", ["Their name and a good time to call", "Their home number", "Nothing, just try again some day"], "A name and a time turn your next dial into a warm one."]] },
 { id: "4-2", t: "The opener", m: 4, b: `
 You have about ten seconds before they decide whether you're worth it. The opener has one job: buy the next 20.
@@ -275,7 +280,7 @@ That's their consent. It's also a choice between two yeses.
 Send it now, while you're on the line.
 > Just sent it. Open it up while I've got you, takes 20 seconds.
 # If there isn't
-Open **New demo** in the home base and fill in the name, phone, town and trade. It's usually ready in seconds.
+Open **New demo** in the home base and fill in the name, phone, town and industry. It's usually ready in seconds.
 > I'm making yours right now. While that loads, what kind of work do you want more of?
 Use only what they list publicly or tell you. If it's taking too long, agree on a time today:
 > I'll have it ready in a few minutes. Can I call you back at 2:30 so we can look at it together?
@@ -343,7 +348,7 @@ q: [["They love the sample and you've answered their question about timing. What
 ["Which urgency is fair?", ["\"It takes about a week, so starting now gets you ahead of your busy season.\"", "\"This price ends at midnight.\"", "\"I've got another plumber in town about to take your spot.\""], "It's true, and it's about them. The others are made up."]] },
 { id: "7-3", t: "Get it paid on the call", m: 4, b: `
 A yes isn't a sale until the payment clears. Kindly close the distance between "sure" and "done".
-1. Go to **Me** in the home base and copy your **Standard** or **Premium** link. Your own link is how the sale gets credited to you.
+1. Go to **Me** in the home base and copy the link for the package they chose. Your own link is how the sale gets credited to you.
 2. Text or email it while you're on the phone.
 3. Stay on until it's open.
 > Just sent it. It's a secure Stripe checkout page. I'll hang on in case anything looks odd.
@@ -463,7 +468,7 @@ Owners get scammed on the phone all the time. A suspicious owner is a smart owne
 This one matters. We're new, so **never invent a client or a result**. Honest is stronger:
 > We're a new Alberta company, so I'm not going to throw names at you. That's why we do it this way round: you see your own site first, and you only pay if you want to keep it.
 # "How did you get my number?"
-> It's the number on your Google listing. We look for local trades with great reviews and no website.
+> It's the number on your Google listing. We look for local businesses with great reviews and no website.
 # "I had a web guy and it went badly."
 > Sorry to hear that, it's common. That's why you see yours first. No contract, no lock-in, and the domain is yours. What went wrong last time?
 Then listen. Whatever they say is what they need to hear you won't do.
@@ -472,7 +477,7 @@ Then listen. Whatever they say is what they need to hear you won't do.
 Saying no to that question wins more trust than any yes could.
 ! When you don't know, say so: "Good question. Let me check with the office and call you back today." Then do it.
 ~ Say the "who else have you done" answer until you're proud of it, not embarrassed by it.`,
-q: [["\"Who else have you built sites for?\" You say:", ["\"We're new, which is why you see yours before you pay.\"", "\"Hundreds of trades across Canada.\"", "\"I'm not allowed to say.\""], "True, and it turns a weakness into your best selling point."],
+q: [["\"Who else have you built sites for?\" You say:", ["\"We're new, which is why you see yours before you pay.\"", "\"Hundreds of businesses across Canada.\"", "\"I'm not allowed to say.\""], "True, and it turns a weakness into your best selling point."],
 ["\"Will this put me at the top of Google?\"", ["\"Nobody honest can promise that. Here's what it does do.\"", "\"Yes, within a month.\"", "\"Probably, most of our clients are.\""], "Never promise a ranking. The straight answer earns more trust anyway."]] }
 ]},
 { t: "The Google call", d: "For owners who already have a website.", lessons: [
@@ -607,7 +612,7 @@ gym: [
 ["Not interested.", "No problem. Is it because you've already got something in the works, or just not a priority right now?"],
 ["Is this a scam?", "Fair question. You see the site before paying anything. You pay by card through Stripe, and you can call our office at 587-366-0999 any time."],
 ["Who else have you done?", "We're a new Alberta company, so I'm not going to throw names at you. That's why you see your own site first, and only pay if you want to keep it."],
-["How did you get my number?", "It's the number on your Google listing. We look for local trades with great reviews and no website."],
+["How did you get my number?", "It's the number on your Google listing. We look for local businesses with great reviews and no website."],
 ["I had a web guy before. It went badly.", "Sorry to hear that. That's why you see yours first. No contract, no lock-in, and the domain is yours. What went wrong last time?"],
 ["My nephew's building me one.", "Nice. How long has that been in the works? No pressure, keep the link and compare."],
 ["I need to talk to my wife.", "Makes sense. The link's on your phone, so show her tonight. When's a good time tomorrow for me to call you both back?"],
@@ -628,7 +633,7 @@ sims: [
 ["(4 p.m.) Okay, I've got it open. That's... actually my name on there.", [["It is. (pause) See the call button? On a phone that rings you straight away. What do you think?", 2, "You let him enjoy it, showed one thing, and asked."], ["Yep! And here's the menu, and the footer, and the fonts are...", -1, "Too much tour. Show what his customer does, then ask."], ["So are you ready to buy?", -1, "Too soon. Let him look, then ask what he thinks."]]],
 ["Looks good. So it's $900?", [["$900, one time, and it's live in about a week. Want me to text you the checkout link?", 2, "Confirm the number, ask for the sale. That's the job."], ["Yeah, but I could probably do $800.", -2, "He didn't ask for a discount, and we don't give them. He was already buying."], ["Yes, and it also comes with a map and hosting and a form and...", -1, "He's sold. Stop selling and ask."]]] ] },
 { id: "sim-2", t: "The suspicious roofer", d: "Lorraine, Medicine Hat. Does roofs, siding and eavestroughs. Been burned before.", lvl: "Tough", s: [
-["Who's this? How did you get my number?", [["It's [your name] with Merriton Digital Group. It's the number on your Google listing. We look for local trades with great reviews and no website.", 2, "Direct and true. Suspicion drops when you don't squirm."], ["Your number is public, ma'am.", -1, "True, but it sounds defensive. Tell her why you called."], ["A friend of yours gave it to me.", -3, "A lie. She'll ask which friend, and you're finished."]]],
+["Who's this? How did you get my number?", [["It's [your name] with Merriton Digital Group. It's the number on your Google listing. We look for local businesses with great reviews and no website.", 2, "Direct and true. Suspicion drops when you don't squirm."], ["Your number is public, ma'am.", -1, "True, but it sounds defensive. Tell her why you called."], ["A friend of yours gave it to me.", -3, "A lie. She'll ask which friend, and you're finished."]]],
 ["I paid a web guy two grand and he disappeared.", [["Disappeared on you? What happened?", 2, "Let her tell it. Now you know what she's afraid of."], ["We'd never do that. We're the best in Alberta.", -1, "That's what the last guy said too."], ["That's too bad. Anyway, about our website...", -2, "You skipped right past the most important thing she'll say."]]],
 ["He took the money, then wouldn't return my calls.", [["That's awful. That's why we do it the other way round. You see your site first, and you only pay if you want to keep it. Can I text you one?", 2, "You answered her exact fear, then made the small ask."], ["Well, not everyone is like that.", -1, "It sounds like you're defending him."], ["If you sign up today I'll personally guarantee results.", -3, "We never guarantee results, and it's just what a scammer would say."]]],
 ["Who else have you done around here?", [["We're a new Alberta company, so I won't throw names at you. That's why you see yours before you pay a cent.", 2, "Honest, and it makes your point for you."], ["Tons of roofers. I can't share names though.", -3, "Made up. Never invent clients."], ["Does that matter?", -2, "It does to her. Never brush off a trust question."]]],
