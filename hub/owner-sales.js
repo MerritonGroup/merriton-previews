@@ -72,7 +72,7 @@
     overview() {
       const N = D.numbers, w = waiting(), t = openTasks(), r = [...D.reports].filter((x) => x.dept !== "growth").sort(byDate)[0];
       return `<div class="kpis">${kpi("Collected", money(N.collected), `${money(N.month)} this month`, "hl")}${kpi("Every month", money(N.mrr), `${N.plans.length} monthly plan${N.plans.length === 1 ? "" : "s"}`)}${kpi("Customers", n(N.customers), `${N.customersMonth} this month`)}${kpi("In conversation", n(N.active), `every open lead: about ${money(N.expected)}, our guess`)}</div>
- ${w.length ? card("Needs your OK", "Nothing below happens until you or Cam approve it.", w.map(ask).join("")) : ""}
+ ${w.length ? card("Needs your OK", "Nothing below happens until you approve it.", w.map(ask).join("")) : ""}
  ${r ? card(esc(r.title), `From the sales chief, ${dm(r.date)}`, text(r.text)) : ""}
  ${card("Targets", "Goals, not forecasts. Only money that has arrived counts.", targets())}
  ${card("Do next", "", t.length ? more("tasks", t, 6, task) : empty("Nothing waiting."))}
@@ -80,7 +80,7 @@
     },
     approvals() {
       const a = D.authority, old = D.approvals.filter((x) => x.ok).sort(byDate);
-      return (waiting().length ? card("Needs your OK", "Nothing below happens until you or Cam approve it.", waiting().map(ask).join("")) : card("Needs your OK", "", empty("Nothing waiting."))) +
+      return (waiting().length ? card("Needs your OK", "Nothing below happens until you approve it.", waiting().map(ask).join("")) : card("Needs your OK", "", empty("Nothing waiting."))) +
         card("What the department may do alone", "It can already research, plan, answer people who wrote to us and record what happened. These two need your say. Set the first to 0 to stop new emails at once.", `<form id="saLimit"><div class="sa-set"><label>New owners emailed a weekday<input name="cold" type="number" min="0" max="${D.ceiling}" value="${a.coldEmail}"></label><button class="btn call" type="submit">Save</button></div><label class="switch" style="margin-top:12px"><input type="checkbox" name="ai"${a.aiCallbacks ? " checked" : ""}> AI may call back people who agreed to an AI call</label></form><p class="meta" style="margin-top:10px">${n(D.coldToday)} used today. Never more than ${D.ceiling} a day, three contacts per business, or one every three days. Prices other than the listed ones are refused.</p>`) +
         card("Decided", "", old.length ? more("old", old, 10, (x) => `<div class="mk-i"><div class="mk-h"><h3 class="grow">${esc(x.title)}</h3>${pill(x.status)}</div><p class="meta">${esc(x.ok.by)}, ${dm(x.ok.at)}${x.ok.note ? ": " + esc(x.ok.note) : ""}</p></div>`) : empty("Nothing yet."));
     },

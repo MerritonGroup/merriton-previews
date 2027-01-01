@@ -118,7 +118,7 @@ export async function marketing(crm, sub, who, b, method, byKey) {
   const by = byKey ? C.clean(b.agent, 40) || "Claude" : who.name, rows = (Array.isArray(b.items) ? b.items : []).slice(0, 300);
   if (sub === "log") return rows.length ? log(st, rows, by) : { error: "Nothing to log." };
   if (sub === "decide") {
-    if (byKey) return { error: "Only Austin or Cam can approve this, from their own login." };
+    if (byKey) return { error: "Only Austin can approve this, from their own login." };
     if (!["calendar", "campaigns", "inbox", "ideas"].includes(b.list)) return { error: "Unknown list." };
     const yes = b.yes === true;
     const out = await change(st, b.list, (list) => {

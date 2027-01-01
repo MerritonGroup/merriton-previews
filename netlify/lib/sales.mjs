@@ -234,7 +234,7 @@ export async function sales(crm, sub, who, b, method, byKey, query = new URLSear
   if (sub === "log") return rows.length ? M.log(st, rows, by) : { error: "Nothing to log." };
   // Only an owner, logged in as themselves, can approve something or change what the department may do alone.
   if (sub === "decide" || sub === "authority") {
-    if (byKey) return { error: "Only Austin or Cam can decide this, from their own login." };
+    if (byKey) return { error: "Only Austin can decide this, from their own login." };
     let grant = sub === "authority" ? b : null, item;
     if (sub === "decide") {
       const r = await M.change(st, "approvals", (list) => { const x = list.find((y) => y.id === b.id); if (!x) return { error: "Not found." }; x.ok = { yes: b.yes === true, by: who.name, at: iso, note: C.clean(b.note, 500) }; x.status = x.ok.yes ? "approved" : "declined"; x.updated = iso; return { item: structuredClone(x) }; });
