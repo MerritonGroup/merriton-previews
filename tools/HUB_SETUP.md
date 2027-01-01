@@ -124,3 +124,9 @@ Owners only. Page code is `tools/hub_src/sales.js` (built to `hub/owner-sales.js
 - New cold emails are off (0 a day) until an owner sets a number on the Approvals page. The admin key can't change it.
 - Stripe: besides checkouts, the webhook endpoint needs `invoice.paid`, `invoice.payment_failed`, `customer.subscription.deleted` and `charge.refunded` (`netlify/lib/after-sale.mjs`).
 - AI calls: `netlify/functions/voice.mjs`. Set `ELEVENLABS_WEBHOOK_SECRET` (from the post-call webhook pointing at `/api/voice/ended`) and calls file themselves. `VOICE_KEY` is only needed once the agent has a phone number. Transcripts are deleted after 90 days.
+
+## Nu/Gen tab (added Jan 1, 2027)
+- Reps send owners who want ads to Nu/Gen: tools/hub_src/nugen.js, netlify/lib/nugen.mjs. Records are in Blobs "nugen-intros", the open switch and Shay's code in "nugen".
+- It stays closed until head office presses "We've both signed. Open it". A business name starting with TEST only emails us, and works while closed.
+- /nu-gen/ (functions/nugen-partner.mjs) is Nu/Gen's page: they send us owners (?i=code, copied from the tab) and update how an introduction is going (link in each email).
+- Pay: Nu/Gen pays Merriton 25% of one-time payments and the first 12 monthly ones. The rep gets 25% of that fee (Austin, Jan 1, 2027).
