@@ -48,8 +48,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .stat.bl b{color:var(--cy)}.stat.bl:before{background:var(--cy)}
 /* tab bar */
 .tabs{position:sticky;top:0;z-index:20;background:rgba(6,10,19,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:12px 14px;margin-top:8px}
-.tabs div{max-width:920px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px}
-.tabs div.six{grid-template-columns:repeat(6,1fr)}.tabs div.eight{grid-template-columns:repeat(8,1fr)}
+.tabs div{max-width:920px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px}
 .tabs button{border:0;background:none;padding:10px 6px;border-radius:10px;font-weight:700;font-size:13.5px;color:var(--mut);cursor:pointer;white-space:nowrap}
 .tabs button:hover{color:var(--ink)}
 .tabs button.on{background:var(--amb-soft);color:var(--amb);box-shadow:inset 0 0 0 1px rgba(251,191,36,.35)}
@@ -140,7 +139,7 @@ input[type=date],input[type=time]{color-scheme:dark}
 .sheet .body{padding:14px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;font-size:14px}.grid span{display:block;font-size:11px;color:var(--mut);font-weight:700;letter-spacing:.8px;text-transform:uppercase}
 .grid .full{grid-column:1/-1}
-.bar3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.bar3{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.bar3>*{flex:1 1 40%}
 .hist{display:grid}.hi2{padding:10px 0;border-top:1px solid var(--line);font-size:14px}.hi2:first-child{border-top:0}.hi2 small{display:block;color:var(--mut);font-size:12px}
 /* tables */
 .tbl{width:100%;border-collapse:collapse;font-size:13px}
@@ -226,7 +225,43 @@ body:has(#school-p.on .sc-back) :is(.hero,.stats){display:none}
 .sc-card{min-height:150px;display:grid;place-items:center;text-align:center;font-size:23px;line-height:1.3;font-weight:800;padding:20px 10px}
 .sc-foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.sc-foot .btn{flex:1;padding:14px;white-space:normal}
 #school-p button:focus-visible,.sc-sec summary:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+/* call script: script on the left, pushbacks for the part you're on in a side bar (a slide-in panel on small screens) */
+body:has(#script-p.on) :is(.hero,.stats){display:none}
+body:has(#script-p.on) main{max-width:1180px}
+.cs-pick{display:flex;gap:8px;margin-bottom:12px}.cs-pick input{flex:1;min-width:0}
+.cs-jump{position:sticky;top:76px;z-index:10;display:flex;gap:6px;overflow-x:auto;padding:8px 0;background:var(--bg);margin-bottom:8px;scrollbar-width:none}.cs-jump::-webkit-scrollbar{display:none}
+.cs-jump button{flex:none;border:1px solid var(--line2);background:var(--bg2);color:var(--ink2);border-radius:999px;padding:9px 13px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.cs-jump button.on{background:var(--amb-soft);color:var(--amb);border-color:rgba(251,191,36,.5)}
+.cs-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;align-items:start}
+.cs-part{scroll-margin-top:140px}.cs-part.on{border-color:rgba(251,191,36,.45)}
+.cs-part h2{font-size:20px;margin-bottom:12px}.cs-part h2 small{font-weight:500;font-size:14px;color:var(--mut);margin-left:6px}
+.cs-say{font-size:18px;line-height:1.5;color:var(--ink);margin:0 0 12px}
+.cs-do{font-size:14.5px;color:var(--mut);margin:0 0 12px}.cs-do b{color:var(--ink2)}
+.cs-if{font-size:14px;font-weight:800;color:var(--cy);margin:20px 0 6px;padding-top:14px;border-top:1px solid var(--line)}
+.cs-fill{color:var(--amb);font-weight:700}
+.cs-part .btnrow{margin:0 0 14px}.cs-part>:last-child{margin-bottom:0}
+.cs-side{position:sticky;top:140px;max-height:calc(100vh - 156px);display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line2);border-radius:var(--r);overflow:hidden}
+.cs-hd{padding:16px 16px 12px;border-bottom:1px solid var(--line);display:grid;gap:10px}.cs-hd div{display:flex;align-items:center;gap:10px}.cs-hd h2{flex:1;font-size:17px}
+.cs-x{display:none;background:var(--card2);border:1px solid var(--line2);border-radius:10px;padding:9px 14px;font-weight:800;cursor:pointer}
+.cs-list{overflow-y:auto;overscroll-behavior:contain;padding:4px 16px 16px}
+.cs-list .sec{margin:18px 0 2px;letter-spacing:.4px;text-transform:none;font-family:inherit;font-size:13px}
+.cs-ob{border-top:1px solid var(--line)}.cs-ob:first-child,.sec+.cs-ob{border-top:0}
+.cs-ob summary{cursor:pointer;list-style:none;padding:13px 0;font-weight:700;font-size:15.5px;line-height:1.35;color:var(--ink);display:flex;gap:10px}.cs-ob summary::-webkit-details-marker{display:none}
+.cs-ob summary:before{content:"+";color:var(--amb);font-family:var(--mono);width:12px;flex:none}.cs-ob[open] summary:before{content:"–"}.cs-ob[open] summary{color:var(--amb)}
+.cs-ans{padding:0 0 14px 22px}.cs-ans .cs-say{font-size:17px;margin-bottom:10px}.cs-ans .cs-do{margin-bottom:8px}.cs-ans .cs-ask b{display:block;font-size:12.5px;color:var(--cy)}
+.cs-fab,.cs-bg{display:none}
+#script-p :is(button,summary):focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+@media(max-width:960px){
+ .cs-grid{display:block}
+ .cs-side{position:fixed;z-index:45;right:0;top:0;bottom:0;width:min(430px,92vw);max-height:none;border-radius:0;border-width:0 0 0 1px;visibility:hidden;transform:translateX(100%);transition:transform .2s ease,visibility .2s}
+ .cs-open .cs-side{visibility:visible;transform:none}.cs-open .cs-bg{display:block;position:fixed;inset:0;z-index:44;background:rgba(2,4,9,.7)}
+ .cs-x{display:block}.cs-list{padding-bottom:calc(24px + env(safe-area-inset-bottom));flex:1}
+ .cs-fab{display:flex;position:fixed;z-index:30;right:14px;bottom:18px;border:0;border-radius:999px;padding:15px 20px;font-weight:800;font-size:15px;background:var(--amb);color:var(--amb-ink);cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.55)}
+ #script-p{padding-bottom:70px}
+}
+@media(prefers-reduced-motion:reduce){.cs-side{transition:none}}
 @media(max-width:700px){
+ .cs-jump{top:0}.cs-part{scroll-margin-top:62px}.cs-fab{bottom:calc(66px + env(safe-area-inset-bottom))}
  .sc-gym{grid-template-columns:1fr}.sc-list{padding-left:0}
  .stats,.kpis{grid-template-columns:repeat(2,1fr)}
  .two{grid-template-columns:1fr}
@@ -248,8 +283,8 @@ body:has(#school-p.on .sc-back) :is(.hero,.stats){display:none}
 <div class="stat bl"><b id="sAppts">0</b><span>Appointments</span></div>
 <div class="stat g"><b id="sClosed">0</b><span>Closed</span></div>
 <div class="stat y"><b id="sOpen">0</b><span>Leads to call</span></div></section>
-<nav class="tabs"><div role="tablist" class="six" id="tabbar">
-<button class="on" data-tab="today">Today</button><button data-tab="leads">My leads</button><button data-tab="log">Log call</button><button data-tab="demo">New demo</button><button data-tab="school">School</button><button data-tab="me">Me</button></div></nav>
+<nav class="tabs"><div role="tablist" id="tabbar">
+<button class="on" data-tab="today">Today</button><button data-tab="script">Script</button><button data-tab="leads">My leads</button><button data-tab="log">Log call</button><button data-tab="demo">New demo</button><button data-tab="school">School</button><button data-tab="me">Me</button></div></nav>
 <main>
 <div class="card" id="callGate" hidden style="border-color:var(--amb)"><h2>Don't call yet</h2><p class="sub" style="margin:0">Sales calls open once Merriton's telemarketer registration is confirmed. We'll email you that day. Until then, work through <b>School</b>, practise the script out loud and get to know your leads.</p></div>
 <section class="panel on" id="today-p"><div id="spiffBanner"></div><div class="card"><h2>Your call list</h2><p class="sub">Follow-ups that are due come first, then your best new leads. Tap a lead for details.</p><div id="todayList"><p class="load">Loading your leads…</p></div></div></section>
@@ -286,12 +321,14 @@ body:has(#school-p.on .sc-back) :is(.hero,.stats){display:none}
 <div class="step" id="st1"><span class="dot"></span>Request received</div><div class="step" id="st2"><span class="dot"></span>Building the site</div><div class="step" id="st3"><span class="dot"></span>Going live</div></div>
 <div class="linkbox" id="bLink"></div><div class="ready" id="bReady"><a class="btn call" id="bOpen" target="_blank"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Open</a><button class="btn ghost" id="bCopy" type="button">Copy</button><a class="btn ghost" id="bText">Text it</a><button class="btn ghost" id="bPay" type="button">Take payment</button></div></div></div></section>
 
+<section class="panel" id="script-p"><div id="scriptRoot"><p class="load">Opening the script…</p></div></section>
+
 <section class="panel" id="school-p"><div id="schoolRoot"><p class="load">Opening the school…</p></div></section>
 
 <section class="panel" id="me-p"><div id="spiffCard"></div><div class="card"><h2>Need more leads?</h2><p class="sub" id="quotaTxt">You get 100 fresh leads every Monday. Call through them and you can ask for more any time.</p><button class="btn big" id="moreBtn" type="button">Send me more leads</button><p class="err" id="moreMsg"></p></div>
 <div class="card"><h2>Your payment links</h2><p class="sub">Every sale through your links is credited to you automatically. 25% commission once the payment clears.</p><div class="pay" id="pay"></div></div>
 <div class="card"><h2>They already have a website?</h2><p class="sub">Offer a free Google check: up to three real problems with their site or listing, and how to fix each one. Get their OK and email on the call, then send it in here. Head office emails it to them within 2 business days, and you follow up.</p><a class="btn big" id="seoCheck" href="/local-seo/#check" target="_blank" rel="noopener">Request a free Google check</a></div>
-<div class="card"><h2>Help</h2><p class="sub" style="margin:0">Scripts and objections: <a href="/starter/#playbook" target="_blank"><b>Sales playbook</b></a>. Questions: call or text <a href="tel:+15873660999"><b>587-366-0999</b></a>.</p></div></section>
+<div class="card"><h2>Help</h2><p class="sub" style="margin:0">Scripts and objections are in the <b>Script</b> tab. Everything else: <a href="/starter/#playbook" target="_blank"><b>Sales playbook</b></a>. Questions: call or text <a href="tel:+15873660999"><b>587-366-0999</b></a>.</p></div></section>
 
 <div id="ownerPanels"></div>
 </main>
@@ -326,7 +363,7 @@ let CALLS=false, LAUNCH=0, REF="", ME={name:""}, LEADS=[], TEAM=null, REPS=[], R
 const todayISO=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/Edmonton"});
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2600)}
 function show(tab){$$(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));$$(".panel").forEach(p=>p.classList.toggle("on",p.id===tab+"-p"));scrollTo({top:0,behavior:"smooth"})}
-$("#tabbar").addEventListener("click",e=>{const b=e.target.closest("button");if(b){show(b.dataset.tab);if(b.dataset.tab==="school")loadSchool()}});
+$("#tabbar").addEventListener("click",e=>{const b=e.target.closest("button");if(b){show(b.dataset.tab);if(b.dataset.tab==="school")loadSchool();if(b.dataset.tab==="script")loadScript()}});
 async function api(path,body){const r=await fetch("/hub/api/crm"+path,body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{cache:"no-store"});
   if(r.status===401){location.href="/hub/login/";throw new Error("Please log in again.")}const d=await r.json().catch(()=>({}));if(!r.ok||d.error)throw new Error(d.error||"Something went wrong. Try again.");return d}
 async function post(form,extra){const fd=new FormData(form);if(extra)for(const[k,v]of Object.entries(extra))fd.set(k,v);
@@ -376,7 +413,7 @@ function renderMe(){
   $("#seoCheck").href="/local-seo/?src="+encodeURIComponent("rep-"+ME.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,12))+"#check";
   $$("[data-copy]").forEach(b=>b.onclick=()=>copy(b.dataset.copy));
 }
-function renderAll(){renderStats();renderToday();renderLeads();renderMe();renderSpiff();window.OWNER?.render?.()}
+function renderAll(){renderStats();renderToday();renderLeads();renderMe();renderSpiff();window.CALLSCRIPT?.sync();window.OWNER?.render?.()}
 function money(n){return "$"+Number(n||0).toLocaleString("en-CA",{maximumFractionDigits:0})}
 function renderSpiff(){
   const S=SPIFF;if(!S||ME.admin){$("#spiffCard").innerHTML="";$("#spiffBanner").innerHTML="";return}
@@ -397,12 +434,16 @@ function loadOwner(){if(ownerLoading)return;ownerLoading=true;const s=document.c
 let schoolState="";
 function loadSchool(){if(schoolState==="ready")return window.SCHOOL.open();if(schoolState)return;schoolState="loading";const s=document.createElement("script");s.src="/hub/school.js";
   s.onload=()=>{schoolState="ready";window.SCHOOL.init(HUB)};s.onerror=()=>{schoolState="";s.remove();$("#schoolRoot").innerHTML='<p class="err">The school didn\'t load. Check your connection and tap School again.</p>'};document.body.appendChild(s)}
-const HUB={api,toast,esc,fmtT,fmtD,money,show,refresh:()=>refresh(),openLead:(id)=>openLead(id),state:()=>({ME,LEADS,TEAM,REPS,REQS})};
+// The call script loads the same way. Opened from a lead, it fills in that lead's details.
+let scriptState="",scriptLead="";
+function loadScript(id){if(id)scriptLead=id;if(scriptState==="ready")return window.CALLSCRIPT.open(id);if(scriptState)return;scriptState="loading";const s=document.createElement("script");s.src="/hub/script.js";
+  s.onload=()=>{scriptState="ready";window.CALLSCRIPT.init(HUB,scriptLead)};s.onerror=()=>{scriptState="";s.remove();$("#scriptRoot").innerHTML='<p class="err">The script didn\'t load. Check your connection and tap Script again.</p>'};document.body.appendChild(s)}
+const HUB={mine,copy,payLink,site:SITE,launch:()=>LAUNCH,api,toast,esc,fmtT,fmtD,money,show,refresh:()=>refresh(),openLead:(id)=>openLead(id),state:()=>({ME,LEADS,TEAM,REPS,REQS})};
 function copy(u){navigator.clipboard?.writeText(u).then(()=>toast("Link copied"),()=>prompt("Copy this link",u))}
 async function refresh(){const d=await api("/me");ME=d.me;CALLS=d.callsOpen===true;REF=d.payRef||"";LAUNCH=d.launchLeft||0;$("#callGate").hidden=CALLS;LEADS=d.leads;TEAM=d.team||null;REPS=d.reps||[];REQS=d.requests||[];
   $$(".repf").forEach(i=>i.value=ME.name);
   SPIFF=d.spiff||null;
-  if(ME.admin&&!$("[data-tab=team]")){$("#tabbar").insertAdjacentHTML("beforeend",'<button data-tab="team" class="own">Team</button><button data-tab="revenue" class="own">Revenue</button>');$("#tabbar").className="eight";
+  if(ME.admin&&!$("[data-tab=team]")){$("#tabbar").insertAdjacentHTML("beforeend",'<button data-tab="team" class="own">Team</button><button data-tab="revenue" class="own">Revenue</button>');
     $("#deckName").textContent="Command deck";loadOwner();
     $("#leadsTitle").textContent="All leads";$("#repF").style.display="";$("#repF").innerHTML='<option value="">All reps</option><option value="-">Unassigned</option>'+REPS.map(r=>`<option>${esc(r)}</option>`).join("");
     $("#dRep").innerHTML='<option value="">Unassigned</option>'+REPS.map(r=>`<option>${esc(r)}</option>`).join("");$("#dRepL").style.display=""}
@@ -413,7 +454,8 @@ $("#q").oninput=renderLeads;$("#sort").onchange=renderLeads;$("#repF").onchange=
 // lead detail
 function openLead(id,keep){const l=LEADS.find(x=>x.id===id);if(!l)return;cur=id;
   $("#dName").textContent=l.name;$("#dSub").textContent=`${l.city}${l.trade?" · "+l.trade:""} · ${l.stage} · value ${l.value}/100 (${l.tier})`;
-  $("#dBtns").innerHTML=`${canCall()?`<a class="btn call" href="tel:${tel(l.phone)}">${ICON.phone}Call</a>`:'<span class="btn ghost off">Calls not open yet</span>'}`+(l.demo?`<a class="btn ghost" href="${SITE}/${encodeURIComponent(l.demo)}/" target="_blank">${ICON.eye}Demo</a><button class="btn ghost" type="button" id="dCopy">Copy demo</button>`:`<button class="btn ghost" type="button" id="dBuild">Build demo</button><span></span>`);
+  $("#dBtns").innerHTML=`${canCall()?`<a class="btn call" href="tel:${tel(l.phone)}">${ICON.phone}Call</a>`:'<span class="btn ghost off">Calls not open yet</span>'}`+(l.demo?`<a class="btn ghost" href="${SITE}/${encodeURIComponent(l.demo)}/" target="_blank">${ICON.eye}Demo</a><button class="btn ghost" type="button" id="dCopy">Copy demo</button>`:`<button class="btn ghost" type="button" id="dBuild">Build demo</button>`)+'<button class="btn ghost" type="button" id="dScript">Script</button>';
+  $("#dScript").onclick=()=>{close_();show("script");loadScript(id)};
   if(l.demo)$("#dCopy").onclick=()=>copy(`${SITE}/${l.demo}/`);else $("#dBuild").onclick=()=>{const f=$("#demoForm");f.business.value=l.name;f.business_phone.value=l.phone;f.town.value=l.city;close_();show("demo")};
   $("#dPay").innerHTML=l.paid||l.paidAt?"":`<div class="card"><h2>Ready to buy?</h2><p class="sub">${l.demo?"When they pay, their demo becomes their real site.":"When they pay, a short form collects their details and makes their site."}${ME.admin?"":" The sale is credited to you."}${LAUNCH>0?` <b>Launch offer, ${LAUNCH} of 3 left:</b> with Standard, they also get six months of free small edits, up to two a month, and we may show their site as our example.`:""}</p>${[["standard","Standard $900"],["premium","Premium $1,200"]].map(([k,n])=>`<div class="payrow"><b>${n}</b><div class="btnrow"><a class="btn ghost" href="sms:?&body=${encodeURIComponent(`Here's the secure checkout for ${l.name}: ${payLink(k,l.demo)}`)}">Text</a><button class="btn ghost" type="button" data-pay="${k}">Copy</button><a class="btn ghost" href="${esc(payLink(k,l.demo))}" target="_blank" rel="noopener">Open</a></div></div>`).join("")}</div>`;
   $$("#dPay [data-pay]").forEach(b=>b.onclick=()=>copy(payLink(b.dataset.pay,l.demo)));

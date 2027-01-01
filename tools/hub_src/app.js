@@ -8,7 +8,7 @@ let CALLS=false, LAUNCH=0, REF="", ME={name:""}, LEADS=[], TEAM=null, REPS=[], R
 const todayISO=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/Edmonton"});
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2600)}
 function show(tab){$$(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));$$(".panel").forEach(p=>p.classList.toggle("on",p.id===tab+"-p"));scrollTo({top:0,behavior:"smooth"})}
-$("#tabbar").addEventListener("click",e=>{const b=e.target.closest("button");if(b){show(b.dataset.tab);if(b.dataset.tab==="school")loadSchool()}});
+$("#tabbar").addEventListener("click",e=>{const b=e.target.closest("button");if(b){show(b.dataset.tab);if(b.dataset.tab==="school")loadSchool();if(b.dataset.tab==="script")loadScript()}});
 async function api(path,body){const r=await fetch("/hub/api/crm"+path,body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{cache:"no-store"});
   if(r.status===401){location.href="/hub/login/";throw new Error("Please log in again.")}const d=await r.json().catch(()=>({}));if(!r.ok||d.error)throw new Error(d.error||"Something went wrong. Try again.");return d}
 async function post(form,extra){const fd=new FormData(form);if(extra)for(const[k,v]of Object.entries(extra))fd.set(k,v);
@@ -58,7 +58,7 @@ function renderMe(){
   $("#seoCheck").href="/local-seo/?src="+encodeURIComponent("rep-"+ME.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,12))+"#check";
   $$("[data-copy]").forEach(b=>b.onclick=()=>copy(b.dataset.copy));
 }
-function renderAll(){renderStats();renderToday();renderLeads();renderMe();renderSpiff();window.OWNER?.render?.()}
+function renderAll(){renderStats();renderToday();renderLeads();renderMe();renderSpiff();window.CALLSCRIPT?.sync();window.OWNER?.render?.()}
 function money(n){return "$"+Number(n||0).toLocaleString("en-CA",{maximumFractionDigits:0})}
 function renderSpiff(){
   const S=SPIFF;if(!S||ME.admin){$("#spiffCard").innerHTML="";$("#spiffBanner").innerHTML="";return}
@@ -79,12 +79,16 @@ function loadOwner(){if(ownerLoading)return;ownerLoading=true;const s=document.c
 let schoolState="";
 function loadSchool(){if(schoolState==="ready")return window.SCHOOL.open();if(schoolState)return;schoolState="loading";const s=document.createElement("script");s.src="/hub/school.js";
   s.onload=()=>{schoolState="ready";window.SCHOOL.init(HUB)};s.onerror=()=>{schoolState="";s.remove();$("#schoolRoot").innerHTML='<p class="err">The school didn\'t load. Check your connection and tap School again.</p>'};document.body.appendChild(s)}
-const HUB={api,toast,esc,fmtT,fmtD,money,show,refresh:()=>refresh(),openLead:(id)=>openLead(id),state:()=>({ME,LEADS,TEAM,REPS,REQS})};
+// The call script loads the same way. Opened from a lead, it fills in that lead's details.
+let scriptState="",scriptLead="";
+function loadScript(id){if(id)scriptLead=id;if(scriptState==="ready")return window.CALLSCRIPT.open(id);if(scriptState)return;scriptState="loading";const s=document.createElement("script");s.src="/hub/script.js";
+  s.onload=()=>{scriptState="ready";window.CALLSCRIPT.init(HUB,scriptLead)};s.onerror=()=>{scriptState="";s.remove();$("#scriptRoot").innerHTML='<p class="err">The script didn\'t load. Check your connection and tap Script again.</p>'};document.body.appendChild(s)}
+const HUB={mine,copy,payLink,site:SITE,launch:()=>LAUNCH,api,toast,esc,fmtT,fmtD,money,show,refresh:()=>refresh(),openLead:(id)=>openLead(id),state:()=>({ME,LEADS,TEAM,REPS,REQS})};
 function copy(u){navigator.clipboard?.writeText(u).then(()=>toast("Link copied"),()=>prompt("Copy this link",u))}
 async function refresh(){const d=await api("/me");ME=d.me;CALLS=d.callsOpen===true;REF=d.payRef||"";LAUNCH=d.launchLeft||0;$("#callGate").hidden=CALLS;LEADS=d.leads;TEAM=d.team||null;REPS=d.reps||[];REQS=d.requests||[];
   $$(".repf").forEach(i=>i.value=ME.name);
   SPIFF=d.spiff||null;
-  if(ME.admin&&!$("[data-tab=team]")){$("#tabbar").insertAdjacentHTML("beforeend",'<button data-tab="team" class="own">Team</button><button data-tab="revenue" class="own">Revenue</button>');$("#tabbar").className="eight";
+  if(ME.admin&&!$("[data-tab=team]")){$("#tabbar").insertAdjacentHTML("beforeend",'<button data-tab="team" class="own">Team</button><button data-tab="revenue" class="own">Revenue</button>');
     $("#deckName").textContent="Command deck";loadOwner();
     $("#leadsTitle").textContent="All leads";$("#repF").style.display="";$("#repF").innerHTML='<option value="">All reps</option><option value="-">Unassigned</option>'+REPS.map(r=>`<option>${esc(r)}</option>`).join("");
     $("#dRep").innerHTML='<option value="">Unassigned</option>'+REPS.map(r=>`<option>${esc(r)}</option>`).join("");$("#dRepL").style.display=""}
@@ -95,7 +99,8 @@ $("#q").oninput=renderLeads;$("#sort").onchange=renderLeads;$("#repF").onchange=
 // lead detail
 function openLead(id,keep){const l=LEADS.find(x=>x.id===id);if(!l)return;cur=id;
   $("#dName").textContent=l.name;$("#dSub").textContent=`${l.city}${l.trade?" · "+l.trade:""} · ${l.stage} · value ${l.value}/100 (${l.tier})`;
-  $("#dBtns").innerHTML=`${canCall()?`<a class="btn call" href="tel:${tel(l.phone)}">${ICON.phone}Call</a>`:'<span class="btn ghost off">Calls not open yet</span>'}`+(l.demo?`<a class="btn ghost" href="${SITE}/${encodeURIComponent(l.demo)}/" target="_blank">${ICON.eye}Demo</a><button class="btn ghost" type="button" id="dCopy">Copy demo</button>`:`<button class="btn ghost" type="button" id="dBuild">Build demo</button><span></span>`);
+  $("#dBtns").innerHTML=`${canCall()?`<a class="btn call" href="tel:${tel(l.phone)}">${ICON.phone}Call</a>`:'<span class="btn ghost off">Calls not open yet</span>'}`+(l.demo?`<a class="btn ghost" href="${SITE}/${encodeURIComponent(l.demo)}/" target="_blank">${ICON.eye}Demo</a><button class="btn ghost" type="button" id="dCopy">Copy demo</button>`:`<button class="btn ghost" type="button" id="dBuild">Build demo</button>`)+'<button class="btn ghost" type="button" id="dScript">Script</button>';
+  $("#dScript").onclick=()=>{close_();show("script");loadScript(id)};
   if(l.demo)$("#dCopy").onclick=()=>copy(`${SITE}/${l.demo}/`);else $("#dBuild").onclick=()=>{const f=$("#demoForm");f.business.value=l.name;f.business_phone.value=l.phone;f.town.value=l.city;close_();show("demo")};
   $("#dPay").innerHTML=l.paid||l.paidAt?"":`<div class="card"><h2>Ready to buy?</h2><p class="sub">${l.demo?"When they pay, their demo becomes their real site.":"When they pay, a short form collects their details and makes their site."}${ME.admin?"":" The sale is credited to you."}${LAUNCH>0?` <b>Launch offer, ${LAUNCH} of 3 left:</b> with Standard, they also get six months of free small edits, up to two a month, and we may show their site as our example.`:""}</p>${[["standard","Standard $900"],["premium","Premium $1,200"]].map(([k,n])=>`<div class="payrow"><b>${n}</b><div class="btnrow"><a class="btn ghost" href="sms:?&body=${encodeURIComponent(`Here's the secure checkout for ${l.name}: ${payLink(k,l.demo)}`)}">Text</a><button class="btn ghost" type="button" data-pay="${k}">Copy</button><a class="btn ghost" href="${esc(payLink(k,l.demo))}" target="_blank" rel="noopener">Open</a></div></div>`).join("")}</div>`;
   $$("#dPay [data-pay]").forEach(b=>b.onclick=()=>copy(payLink(b.dataset.pay,l.demo)));
