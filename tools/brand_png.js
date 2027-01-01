@@ -7,9 +7,9 @@ const duo = (k) => home.match(new RegExp(`<div class="duo" data-k="${k}"[\\s\\S]
 const line = "Websites and CRMs for local service businesses";
 const pages = {
   tile: (w, img) => `<style>body{margin:0;background:transparent}img{display:block;width:${w}px}</style><img src="/brand/${img}">`,
-  profile: `<body style="margin:0;background:#2238e6"><img src="/brand/merriton-mark-white.svg" style="display:block;width:760px;margin:132px">`,
-  og: `<style>body{background:#2238e6;width:1200px;height:630px;overflow:hidden;color:#fff}h1{font-size:74px;line-height:1;letter-spacing:-.035em;margin:30px 0 0 56px;width:1000px}.l{position:absolute;top:44px;right:56px;height:50px}.duo{position:absolute;left:56px;top:216px;width:1230px;color:#0c1240}.crm .new{animation:none}</style><img class="l" src="/brand/merriton-logo-white.svg"><h1 style="padding-top:8px">See your website<br>before you pay.</h1>${duo("detailing")}`,
-  cover: `<style>body{background:#2238e6;width:1640px;height:624px;overflow:hidden;color:#fff}.l{position:absolute;left:240px;top:150px;height:120px}p{position:absolute;left:246px;top:318px;width:520px;font:600 46px/1.1 var(--disp);letter-spacing:-.02em}.duo{position:absolute;left:850px;top:112px;width:1180px;color:#0c1240}.crm .new{animation:none}</style><img class="l" src="/brand/merriton-logo-white.svg"><p>${line}</p>${duo("plumbing")}`,
+  profile: `<body style="margin:0;background:#0a0a0a"><img src="/brand/merriton-mark-white.svg" style="display:block;width:760px;margin:132px">`,
+  og: `<style>body{background:#f5f5f5;width:1200px;height:630px;overflow:hidden}h1{font-size:74px;line-height:1;letter-spacing:-.05em;margin:30px 0 0 56px;width:1000px}.l{position:absolute;top:44px;right:56px;height:50px}.duo{position:absolute;left:56px;top:216px;width:1230px;color:#0a0a0a}.crm .new{animation:none}</style><img class="l" src="/brand/merriton-logo.svg"><h1 style="padding-top:8px">See your website<br>before you pay.</h1>${duo("detailing")}`,
+  cover: `<style>body{background:#f5f5f5;width:1640px;height:624px;overflow:hidden}.l{position:absolute;left:240px;top:150px;height:120px}p{position:absolute;left:246px;top:318px;width:520px;font:500 44px/1.1 var(--disp);letter-spacing:-.04em}.duo{position:absolute;left:850px;top:112px;width:1180px;color:#0a0a0a}.crm .new{animation:none}</style><img class="l" src="/brand/merriton-logo.svg"><p>${line}</p>${duo("plumbing")}`,
 };
 const server = http.createServer((q, r) => {
   const u = q.url.split("?")[0];
@@ -31,7 +31,7 @@ const server = http.createServer((q, r) => {
   await shot(pages.tile(1560, "merriton-logo.svg"), 1560, 400, `${brand}/merriton-logo-1548x400.png`, false);
   await shot(pages.tile(1560, "merriton-logo-white.svg"), 1560, 400, `${brand}/merriton-logo-white-1548x400.png`, false);
   await shot(pages.tile(512, "merriton-mark.svg"), 512, 512, `${brand}/merriton-mark-512.png`, false);
-  await shot(`<body style="background:#2238e6">${pages.tile(180, "merriton-mark.svg")}`, 180, 180, `${brand}/apple-touch-icon.png`, false);
+  await shot(`<body style="background:#0a0a0a">${pages.tile(180, "merriton-mark.svg")}`, 180, 180, `${brand}/apple-touch-icon.png`, false);
   for (const s of [16, 32, 48]) await shot(pages.tile(s, "merriton-mark.svg"), s, s, `/tmp/favicon-${s}.png`, false);
   fs.copyFileSync("/tmp/favicon-32.png", `${brand}/favicon-32.png`);
   const ico = [16, 32, 48].map((s) => [s, fs.readFileSync(`/tmp/favicon-${s}.png`)]), head = Buffer.alloc(6 + 16 * ico.length);

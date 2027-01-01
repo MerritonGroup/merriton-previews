@@ -49,21 +49,20 @@ body = (body.replace("__OUTS__", outs).replace("__OUTS2__", outs).replace("__EYE
         .replace("__STAGES__", "".join(f"<option>{s}</option>" for s in STAGES)))
 js = (SRC / "app.js").read_text().replace("__LINKS__", j(LINKS)).replace("__HOUSE__", j(HOUSE)).replace("__PHONE__", ICON["phone"]).replace("__EYE__", ICON["eye"])
 PAGE = ("""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#060a13"><title>Home base | Merriton reps</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#000000"><title>Home base | Merriton reps</title>
 """ + FAV + "<style>" + CSS + "</style></head><body>\n" + body + "<script>\n" + js + "</script></body></html>")
 
 opts = "".join(f"<option>{e(r['name'])}</option>" for r in reps)
 LOGIN = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#060a13"><title>Log in | Merriton reps</title>{FAV}
-<style>*{{box-sizing:border-box;margin:0;padding:0}}body{{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:grid;place-items:center;padding:20px;color:#e6ebf5;
-background:radial-gradient(90% 70% at 50% -10%,#16213a 0%,#060a13 65%)}}
-body:before{{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent),radial-gradient(1px 1px at 78% 22%,#fff6 50%,transparent),radial-gradient(1px 1px at 40% 70%,#fff5 50%,transparent),radial-gradient(1px 1px at 88% 80%,#fff6 50%,transparent),radial-gradient(1px 1px at 22% 88%,#fff4 50%,transparent)}}
-.box{{position:relative;width:100%;max-width:380px;background:#0d1422;border:1px solid #1e2a40;border-radius:20px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 #ffffff0d}}
-.box:after{{content:"";position:absolute;left:28px;right:28px;top:0;height:1px;background:linear-gradient(90deg,transparent,#ffdd33,transparent)}}
-.logo{{width:44px;height:44px;border-radius:12px;display:block;margin-bottom:16px}}.k{{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#ffdd33;margin-bottom:8px}}
-h1{{font-size:22px;letter-spacing:-.01em}}p{{color:#8b97ad;font-size:14px;margin:6px 0 22px}}form{{display:grid;gap:14px}}label{{display:grid;gap:6px;font-weight:600;font-size:13px;color:#aab4c8}}
-input{{width:100%;padding:13px 14px;border:1px solid #243250;border-radius:12px;font:inherit;font-size:16px;background:#0a101c;color:#e6ebf5}}input:focus{{outline:none;border-color:#ffdd33;box-shadow:0 0 0 3px #ffdd3326}}input[name=pin]{{letter-spacing:4px}}
-button{{border:0;border-radius:12px;padding:15px;font:inherit;font-weight:800;font-size:16px;color:#1a1204;background:linear-gradient(180deg,#fcd34d,#f59e0b);cursor:pointer;margin-top:4px}}
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#000000"><title>Log in | Merriton reps</title>{FAV}
+<style>@font-face{{font-family:"Geist";src:url(/assets/fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}}*{{box-sizing:border-box;margin:0;padding:0}}body{{font-family:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:grid;place-items:center;padding:20px;color:#f5f5f5;
+background:#000}}
+.box{{position:relative;width:100%;max-width:380px;background:#111;border:1px solid #2a2a2a;border-radius:20px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 #ffffff0d}}
+.box:after{{content:"";position:absolute;left:28px;right:28px;top:0;height:1px;background:none}}
+.logo{{width:44px;height:44px;border-radius:12px;display:block;margin-bottom:16px}}.k{{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#929292;margin-bottom:8px}}
+h1{{font-size:22px;letter-spacing:-.01em}}p{{color:#929292;font-size:14px;margin:6px 0 22px}}form{{display:grid;gap:14px}}label{{display:grid;gap:6px;font-weight:600;font-size:13px;color:#c2c2c2}}
+input{{width:100%;padding:13px 14px;border:1px solid #383838;border-radius:12px;font:inherit;font-size:16px;background:#0a0a0a;color:#f5f5f5}}input:focus{{outline:none;border-color:#ffffff;box-shadow:0 0 0 3px #ffffff26}}input[name=pin]{{letter-spacing:4px}}
+button{{border:0;border-radius:999px;padding:15px;font:inherit;font-weight:600;font-size:16px;color:#0a0a0a;background:#fff;cursor:pointer;margin-top:4px}}
 .err{{display:none;background:#3b1212;border:1px solid #7f1d1d;color:#fecaca;font-size:14px;font-weight:600;padding:10px 12px;border-radius:10px}}</style></head><body>
 <div class="box"><img class="logo" src="/brand/merriton-mark.svg" alt="Merriton"><div class="k">Merriton · home base</div><h1>Welcome aboard</h1><p>Log in with your name and the PIN head office gave you.</p>
 <form method="POST" action="/hub/login/"><div class="err" id="err">That name and PIN don't match. Try again, or text 587-366-0999.</div>
