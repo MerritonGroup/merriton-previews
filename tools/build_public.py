@@ -21,8 +21,14 @@ e = lambda s: html.escape(str(s), quote=True)
 # The Nu/Gen section, menu link and /more-leads/ page. Austin confirmed on Dec 31, 2026 that Owen agreed to be named. No Nu/Gen price: none is settled.
 NUGEN = True
 NUGEN_LOGO = '<img src="/assets/nugen-logo.svg" alt="Nu/Gen" width="99" height="32">'  # their artwork, shared by Shay
-# Explainer videos for the home page, in order: (title, "/assets/video/x.mp4", "/assets/video/x.jpg"). Empty means no video section.
-VIDEOS = []
+# Videos live in assets/video as name.mp4 and name.jpg, made by tools/web_video.sh. A video that isn't there yet is simply left out.
+VIDEOS = [("what-we-do", "What Merriton does"), ("why-us", "Why one company beats three"), ("four-questions", "Four questions to ask before you pay")]
+has = lambda n: (ROOT / f"assets/video/{n}.mp4").exists() and (ROOT / f"assets/video/{n}.jpg").exists()
+vid = lambda n, t: f'<div class="vid"><video controls preload="none" playsinline width="720" height="1280" aria-label="{e(t)}" poster="/assets/video/{n}.jpg" src="/assets/video/{n}.mp4"></video></div>'
+PLAY = '<script src="/assets/play.js" defer></script>'
+def watch(n, title, text):
+    """An in-depth video beside the service it explains."""
+    return f'<div class="watch">{vid(n, title)}<div><h3>{e(title)}</h3><p>{e(text)}</p></div></div>' if has(n) else ""
 
 def form(src, trade=""):
     opts = "".join(f"<option{' selected' if o == trade else ''}>{e(o)}</option>" for o in OPTIONS)
@@ -66,7 +72,10 @@ def fill(name, markup):
 fill("STAGE", "\n" + stage.stage() + "\n")
 # The clickable CRM sample comes from tools/build_crm_sample.mjs. The button shows up once that page is in the repo.
 fill("SAMPLE", '<a class="btn btn-ghost" href="/crm-sample/">Try the sample</a>' if (ROOT / "crm-sample/index.html").exists() else "")
-fill("VIDEOS", "" if not VIDEOS else '\n<section class="sec vids"><div class="wrap"><div class="sec-head"><h2>See how it works</h2></div><div class="row">' + "".join(f'<figure><video controls preload="none" playsinline poster="{j}" src="{v}"></video><figcaption>{e(t)}</figcaption></figure>' for t, v, j in VIDEOS) + "</div></div></section>\n")
+shown = [(n, t) for n, t in VIDEOS if has(n)]
+fill("VIDEOS", '\n<section class="sec vids"><div class="wrap"><div class="sec-head"><h2>See how it works</h2><p class="lead">Three short videos, under a minute each.</p></div><div class="row">' + "".join(f"<figure>{vid(n, t)}<figcaption>{e(t)}</figcaption></figure>" for n, t in shown) + "</div></div>" + PLAY + "</section>\n" if shown else "")
+fill("WATCH-CRM", watch("crm-in-depth", "See the CRM up close", "Follow a request from your website to the person doing the job."))
+fill("WATCH-SITE", watch("website-in-depth", "A closer look at your website", "What's on it, what each part does, and how it gets you called."))
 fill("NUGEN-NAV", '<a href="/more-leads/">More leads</a>' if NUGEN else "")
 fill("NUGEN-ROW", '<div><dt>More people contacting you</dt><dd>Facebook and Instagram ads, run by our partner Nu/Gen. Month to month, no lock-in.</dd><dd class="p"><b>Free growth plan</b> to start</dd><dd><a href="/more-leads/">How that works</a></dd></div>' if NUGEN else "")
 fill("NUGEN", """
@@ -273,7 +282,7 @@ page("local-seo", "Local SEO for Alberta Businesses | $450 Setup, $299 a Month",
   <p class="lead">Already have a website? We fix your Google profile and the pages behind it, then show you what changed. No ranking promises.</p>
   <div class="cta"><a class="btn btn-amber" href="#check">Get my free Google check<svg><use href="#i-arrow"/></svg></a><a class="btn btn-ghost" href="#prices">See prices</a></div>
 </div></section>
-<section class="sec" id="prices"><div class="wrap">
+{'<section class="sec"><div class="wrap">' + watch("local-seo-in-depth", "How local SEO works", "What we fix on your Google profile and your website, and what we can't promise.") + "</div>" + PLAY + "</section>" if has("local-seo-in-depth") else ""}<section class="sec" id="prices"><div class="wrap">
   <div class="sec-head center"><span class="eyebrow">Pricing</span><h2>Set it up once. Keep going only if it helps.</h2><p class="lead">Canadian dollars, plus GST where applicable.</p></div>
   <div class="plans">
     <div class="plan"><h3>Google Setup</h3><p class="for">For any local business with a website.</p><div class="price"><b>$450</b><span>one time</span></div>
