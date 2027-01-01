@@ -9,14 +9,19 @@ import datetime, html, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-import build_site, export_data  # noqa: E402
+import build_site, export_data, stage  # noqa: E402
 
 export_data.main()
 
 SITE = "https://merriton-previews.netlify.app"
-PAY = {"Standard": "https://buy.stripe.com/00w3cu51e25pbNAfdY9MY02", "Premium": "https://buy.stripe.com/eVqdR89hudO77xk4zk9MY03"}  # house links
-OPTIONS = ["Plumbing & heating", "HVAC", "Electrical", "Roofing & exteriors", "Auto repair", "Landscaping", "Other"]
+PAY = {"Website": "https://buy.stripe.com/00w3cu51e25pbNAfdY9MY02", "Website + CRM": "", "Everything": "",  # no link yet: the button opens an email
+       "Premium": "https://buy.stripe.com/eVqdR89hudO77xk4zk9MY03"}  # house links
+OPTIONS = ["Plumbing & heating", "HVAC", "Electrical", "Roofing & exteriors", "Landscaping & snow", "Auto repair", "Mobile detailing", "Cleaning", "Painting", "Moving & junk removal", "Hair & beauty", "Pet grooming", "Fitness & training", "Photography", "Real estate", "Dental office", "Health & wellness", "Professional services", "Other"]
 e = lambda s: html.escape(str(s), quote=True)
+# The Nu Gen section, menu link and /more-leads/ page. Austin confirmed on Dec 31, 2026 that Owen agreed to be named. No Nu Gen price: none is settled.
+NUGEN = True
+# Explainer videos for the home page, in order: (title, "/assets/video/x.mp4", "/assets/video/x.jpg"). Empty means no video section.
+VIDEOS = []
 
 def form(src, trade=""):
     opts = "".join(f"<option{' selected' if o == trade else ''}>{e(o)}</option>" for o in OPTIONS)
@@ -24,7 +29,6 @@ def form(src, trade=""):
     return f"""<section class="sec ask" id="preview">
   <div class="wrap">
     <div>
-      <span class="eyebrow">Free preview</span>
       <h2>See your site first. It takes about a minute.</h2>
       <p class="lead" style="margin-top:16px">No card, no call, no obligation.</p>
       <ol>
@@ -38,7 +42,7 @@ def form(src, trade=""):
       <input type="hidden" name="started">
       <p hidden><label>Leave this empty<input name="website_url" tabindex="-1" autocomplete="off"></label></p>
       <label>Business name<input required name="business" minlength="2" maxlength="80" autocomplete="organization"></label>
-      <div class="two"><label>Your trade<select required name="trade">{first}{opts}</select></label>
+      <div class="two"><label>Your industry<select required name="trade">{first}{opts}</select></label>
       <label>Town<input required name="town" minlength="2" maxlength="40" autocomplete="address-level2"></label></div>
       <label>Main services <small>Optional, separated by commas</small><input name="services" maxlength="300"></label>
       <div class="two"><label>Your name<input required name="name" maxlength="60" autocomplete="name"></label>
@@ -54,9 +58,24 @@ def form(src, trade=""):
 
 home = (ROOT / "index.html").read_text()
 home = re.sub(r"<!--FORM home-->(?:.*?<!--/FORM-->)?", lambda m: "<!--FORM home-->\n" + form("home") + "\n<!--/FORM-->", home, count=1, flags=re.S)
+def fill(name, markup):
+    global home
+    home, n = re.subn(f"<!--{name}-->.*?<!--/{name}-->", lambda m: f"<!--{name}-->{markup}<!--/{name}-->", home, flags=re.S)
+    assert n == 1, name
+fill("STAGE", "\n" + stage.stage() + "\n")
+fill("VIDEOS", "" if not VIDEOS else '\n<section class="sec vids"><div class="wrap"><div class="sec-head"><h2>See how it works</h2></div><div class="row">' + "".join(f'<figure><video controls preload="none" playsinline poster="{j}" src="{v}"></video><figcaption>{e(t)}</figcaption></figure>' for t, v, j in VIDEOS) + "</div></div></section>\n")
+fill("NUGEN-NAV", '<a href="/more-leads/">More leads</a>' if NUGEN else "")
+fill("NUGEN-ROW", '<div><dt>More people contacting you</dt><dd>Lead generation from our partner company, Nu Gen, once your site is ready for the traffic.</dd><dd class="p"><b>Quoted</b> by Nu Gen</dd><dd><a href="/more-leads/">How that works</a></dd></div>' if NUGEN else "")
+fill("NUGEN", """
+<section class="sec partner"><div class="wrap">
+  <div><p class="with">Merriton <i></i> Nu Gen</p><h2>Site sorted? Now fill the calendar.</h2></div>
+  <div><p class="lead">A good website is wasted if nobody visits it. Our partner Nu Gen does lead generation: getting more people to contact you. We build the place they land.</p>
+  <div class="cta"><a class="btn btn-navy" href="/more-leads/">See how we work together</a></div></div>
+</div></section>
+""" if NUGEN else "")
 (ROOT / "index.html").write_text(home)
 
-abs_links = lambda s: s.replace('href="#preview"', 'href="/#preview"').replace('href="#how"', 'href="/#how"').replace('href="#pricing"', 'href="/#pricing"').replace('href="#faq"', 'href="/#faq"')
+abs_links = lambda s: s.replace('href="#preview"', 'href="/#preview"').replace('href="#how"', 'href="/#how"').replace('href="#pricing"', 'href="/#pricing"').replace('href="#faq"', 'href="/#faq"').replace('href="#everything"', 'href="/#everything"')
 grab = lambda pat: re.search(pat, home, re.S).group(0)
 ICONS = grab(r'<svg width="0" height="0".*?</symbol>\n</svg>')
 HEADER = grab(r'<header class="top">.*?</header>')
@@ -72,12 +91,12 @@ def page(path, title, desc, main, index=True, local_form=False, script=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-{robots}<meta name="theme-color" content="#0b1220">
+{robots}<meta name="theme-color" content="#2238e6">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/brand/og-home.png?v=2"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/brand/og-home.png?v=3"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/brand/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/brand/merriton-mark.svg"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
@@ -141,7 +160,7 @@ TRADES = {
         faq=[("What should an auto repair website have?", "Your address, hours, phone number, the makes and jobs you take on, and a way to ask for an appointment. Reviews help people trust a new shop."),
              ("I only have a Facebook page. Is that enough?", "It's a good start, but not everyone uses Facebook, and hours and services can be hard to find there. A site gives you one address to put on your sign, invoices and Google profile."),
              ("Can you link to my Facebook page?", "Yes. Send us the link and we'll add it.")]),
-    "landscaping-websites": dict(opt="Landscaping", who="landscapers", title="Landscaping Website Design in Alberta | From $900",
+    "landscaping-websites": dict(opt="Landscaping & snow", who="landscapers", title="Landscaping Website Design in Alberta | From $900",
         h1="Websites for Alberta landscapers", lead="Alberta's season is short. A site that shows your work and takes quote requests over the winter helps you fill spring early.",
         points=[("eye", "Photos do the selling", "Send your best before-and-after shots and we'll build the page around them."),
                 ("form", "Quote requests all winter", "Homeowners plan patios and yards in the cold months. The form takes requests any time."),
@@ -169,6 +188,7 @@ for path, t in TRADES.items():
 <section class="sec"><div class="wrap">
   <div class="sec-head center"><span class="eyebrow">Pricing</span><h2>One flat price</h2><p class="lead">Domain and first year of hosting included. Canadian dollars, plus GST where applicable.</p></div>
   {PLANS}
+  <p class="fine">Want the extra pages without the CRM? <b>Premium is $1,200</b>.</p>
 </div></section>
 <section class="sec alt"><div class="wrap">
   <div class="sec-head center"><h2>Questions {e(t["who"])} ask</h2></div>
@@ -189,7 +209,7 @@ FACTS = [("59%", "of Albertans surveyed said they're more likely to do business 
          ("70%", "of the smallest Canadian businesses surveyed, with fewer than five people, already use a website. You're being compared with them.", "CFIB, 2025")]
 facts = "".join(f'<div class="fact"><b>{n}</b><p>{e(t)}</p><small>{e(s)}</small></div>' for n, t, s in FACTS)
 refs = "".join(f'<li>{e(t)} <a href="{u}" rel="noopener">Read it</a></li>' for t, u in SOURCES.values())
-page("no-website", "What having no website costs an Alberta trades business", "Sourced numbers on how customers treat a business with no website, and a quick way to work out what missed jobs cost yours.", f"""<section class="phero"><div class="wrap">
+page("no-website", "What having no website costs an Alberta business", "Sourced numbers on how customers treat a business with no website, and a quick way to work out what missed jobs cost yours.", f"""<section class="phero"><div class="wrap">
   <h1>You don't hear from the customers who couldn't find you</h1>
   <p class="lead">Nobody phones to say they went with someone else because you had no website. So here's what people say when a survey asks them, and a way to work out what it could mean for your shop.</p>
   <div class="cta"><a class="btn btn-amber" href="#math">Work out my number</a><a class="btn btn-ghost" href="#preview">Get a free preview</a></div>
@@ -244,8 +264,8 @@ qs = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q,
     ("Do I need the monthly plan?", "Not always. In a small town with a few competitors, the one-time setup may be all you need. We'll tell you if we think so."),
     ("Will you get me reviews?", "We give you a link and QR code so it's easy to ask, and we draft replies for you to approve. We never write reviews or offer rewards for them. Google doesn't allow it."),
 ])
-page("local-seo", "Local SEO for Alberta Trades | $450 Setup, $299 a Month", "Get your Google profile and website set up so local customers can find you. $450 one time, optional $299 a month. Start with a free Google check.", f"""<section class="phero"><div class="wrap">
-  <span class="eyebrow">Local SEO for Alberta trades</span>
+page("local-seo", "Local SEO for Alberta Businesses | $450 Setup, $299 a Month", "Get your Google profile and website set up so local customers can find you. $450 one time, optional $299 a month. Start with a free Google check.", f"""<section class="phero"><div class="wrap">
+  <span class="eyebrow">Local SEO for Alberta businesses</span>
   <h1>Make it easier for local customers to find you on Google</h1>
   <p class="lead">Already have a website? We fix your Google profile and the pages behind it, then show you what changed. No ranking promises.</p>
   <div class="cta"><a class="btn btn-amber" href="#check">Get my free Google check<svg><use href="#i-arrow"/></svg></a><a class="btn btn-ghost" href="#prices">See prices</a></div>
@@ -297,18 +317,43 @@ if(new URLSearchParams(location.search).get("e")){document.getElementById("ok").
 </script>
 """)
 
+# ---------- Nu Gen (partner, lead generation) ----------
+if NUGEN:
+    page("more-leads", "More leads for your business | Merriton and Nu Gen", "Merriton builds your website. Our partner Nu Gen brings more people to it.", """<section class="phero"><div class="wrap">
+  <p class="with">Merriton <i></i> Nu Gen</p>
+  <h1>We build the website. Nu Gen brings people to it.</h1>
+  <p class="lead">Nu Gen is a separate company that does lead generation. If you have room for more work, we'll introduce you.</p>
+  <div class="cta"><a class="btn btn-amber" href="mailto:merritongroup@gmail.com?subject=Introduce%20me%20to%20Nu%20Gen&body=Business%20name%3A%0AWhat%20we%20do%3A%0ATown%3A%0APhone%3A%0AIt%27s%20OK%20to%20share%20these%20details%20with%20Nu%20Gen.">Ask for an introduction</a><a class="btn btn-ghost" href="/#preview">I need a website first</a></div>
+</div></section>
+<section class="sec"><div class="wrap"><div class="sec-head"><h2>Website first, then leads</h2><p class="lead">Paying for attention before your site is ready wastes money, so we do it in this order.</p></div>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><h3>Your site goes live</h3><p>We build it, connect your domain and test that quote requests reach you.</p></div>
+    <div class="step"><span class="n">2</span><h3>We introduce you</h3><p>With your okay, we pass Nu Gen your name, business, town and what you need.</p></div>
+    <div class="step"><span class="n">3</span><h3>Nu Gen takes it from there</h3><p>They explain what they'd do and quote their own price. You deal with them directly.</p></div>
+  </div></div></section>
+<section class="sec alt"><div class="wrap"><div class="sec-head"><h2>What to know before you ask</h2></div>
+  <div class="faq"><details open><summary>Is Nu Gen part of Merriton?</summary><p>No. They're a separate company and our partner. Each company does its own work and sends its own bill. We may be paid a fee when we introduce a client.</p></details>
+  <details><summary>How many leads will I get?</summary><p>Neither of us promises a number of leads or an income. Ask Nu Gen what they'd expect for your business, and what it depends on.</p></details>
+  <details><summary>Is it right for me?</summary><p>It suits owners who can take on more work, and whose extra jobs would cover the monthly cost. If you're already full, skip it.</p></details>
+  <details><summary>Do I need a Merriton website?</summary><p>You need a good website. If yours already does the job, keep it.</p></details></div>
+</div></section>""")
+elif (ROOT / "more-leads/index.html").exists():
+    (ROOT / "more-leads/index.html").unlink()
+
 # ---------- buy ----------
 buy_plans = PLANS
-for name, url in PAY.items():
-    buy_plans = re.sub(r'<a class="btn btn-(line|amber)" href="#preview">Get my free preview</a>', lambda m: f'<a class="btn btn-{m.group(1)} pay" href="{url}">Choose {name}<svg><use href="#i-arrow"/></svg></a>', buy_plans, count=1)
-page("buy", "Choose your website package | Merriton Digital Group", "Standard $900 or Premium $1,200, one time. Pay online and your preview becomes your own site right away.", f"""<section class="sec" style="padding-top:64px"><div class="wrap">
+for name in ("Website", "Website + CRM", "Everything"):
+    url = PAY[name] or f"mailto:merritongroup@gmail.com?subject={name.replace(' ', '%20').replace('+', '%2B')}%20package"
+    buy_plans = re.sub(r'<a class="btn btn-(line|amber)" href="#preview">Get my free preview</a>', lambda m: f'<a class="btn btn-{m.group(1)}{" pay" if PAY[name] else ""}" href="{url}">{"Choose " + name if PAY[name] else "Email us to order"}<svg><use href="#i-arrow"/></svg></a>', buy_plans, count=1)
+page("buy", "Choose your website package | Merriton Digital Group", "Website $900, Website + CRM $1,800 or Everything $2,100, one time. Your preview becomes your own site.", f"""<section class="sec" style="padding-top:64px"><div class="wrap">
   <div class="sec-head center"><h1 style="font-size:clamp(32px,4.4vw,48px)">Take your site live</h1>
   <p class="lead" id="for">Pick a package and pay online. Your preview becomes your own site as soon as the payment goes through.</p>
   <p id="nopv" style="margin-top:12px">Haven't seen a preview yet? <a href="/#preview">Get yours free first</a>.</p></div>
   {buy_plans}
+  <p class="fine">Extra pages without the CRM? <a class="pay" href="{PAY["Premium"]}"><b>Choose Premium, $1,200</b></a>. Dental and health offices: please pick Website or Premium. The CRM isn't offered to you yet.</p>
   <p class="fine">Secure card checkout by Stripe. One payment, in Canadian dollars. By paying you agree to our <a href="/terms/">terms</a>.</p>
-  <p class="fine"><b>After year one,</b> we can keep hosting your site for $39 a month, with domain renewal and one small edit a month. It's optional, and the domain is yours either way.</p>
-  <p class="fine"><b>Want us to handle regular updates?</b> Care Plus is $79 a month, also optional. Premium already includes edits for the first 6 months, so there's no need for Care Plus before month 7.</p>
+  <p class="fine"><b>After year one,</b> we can keep your website going for $39 a month, or your website and CRM for $59 a month. It's optional, and the domain is yours either way.</p>
+  <p class="fine"><b>Want us to handle regular updates?</b> Care Plus is $79 a month, also optional. Premium and Everything already include edits for the first 6 months, so there's no need for Care Plus before month 7.</p>
 </div></section>
 <section class="sec alt"><div class="wrap"><div class="sec-head"><h2>What happens after you pay</h2></div>
   <div class="steps">
@@ -380,13 +425,13 @@ s = build_site.build(sample)
 s, n = re.subn(r'<div class="demo">.*?</a></div>', '<div class="demo"><span><b>Sample site</b> by Merriton Digital Group. Not a real business.</span><a href="/#preview">Get yours free</a></div>', s, count=1, flags=re.S)
 assert n == 1
 s = re.sub(r"Preview by Merriton Digital Group · 587-366-0999\. Not affiliated with or endorsed by [^.]*\.", "Sample by Merriton Digital Group · 587-366-0999. Not a real business.", s)
-s = s.replace("Your Business Plumbing | website preview", "Sample website by Merriton Digital Group").replace("A free website preview built for Your Business Plumbing by Merriton Digital Group.", "See what a Merriton website looks like.").replace(f"{SITE}/sample/og.png", f"{SITE}/brand/og-home.png?v=2")
+s = s.replace("Your Business Plumbing | website preview", "Sample website by Merriton Digital Group").replace("A free website preview built for Your Business Plumbing by Merriton Digital Group.", "See what a Merriton website looks like.").replace(f"{SITE}/sample/og.png", f"{SITE}/brand/og-home.png?v=3")
 (ROOT / "sample").mkdir(exist_ok=True)
 (ROOT / "sample/index.html").write_text(s)
 
 # ---------- search engines ----------
 today = datetime.date.today().isoformat()
-urls = [""] + [f"{p}/" for p in TRADES] + ["no-website/", "local-seo/", "terms/"]
+urls = [""] + [f"{p}/" for p in TRADES] + ["no-website/", "local-seo/", "terms/"] + (["more-leads/"] if NUGEN else [])
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 # Demos and private pages carry a noindex tag. Search engines must be able to read them to see it, so they are not blocked here.
 (ROOT / "robots.txt").write_text(f"User-agent: *\nDisallow: /hub/\nDisallow: /tools/\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n")
