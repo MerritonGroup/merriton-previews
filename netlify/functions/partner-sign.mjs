@@ -1,5 +1,5 @@
-// The Nu Gen referral agreement at /nu-gen-agreement/. Separate from the rep agreement: nothing here touches reps or the hub.
-//   ?i=<invite code>      Nu Gen reads and signs. Saved in Blobs store "partner-agreements"; both sides are emailed.
+// The Nu/Gen referral agreement at /nu-gen-agreement/. Separate from the rep agreement: nothing here touches reps or the hub.
+//   ?i=<invite code>      Nu/Gen reads and signs. Saved in Blobs store "partner-agreements"; both sides are emailed.
 //   ?k=<record>&c=<key>   Merriton signs (this link is emailed only to head office). Both sides are then emailed the full copy.
 //   ?k=<record>           The copy, to read or print.
 import crypto from "node:crypto";
@@ -28,7 +28,7 @@ input:focus,button:focus-visible,canvas:focus{outline:2px solid #0a0a0a;outline-
 .err{color:#b91c1c;font-weight:600;margin-top:12px}table{width:100%;border-collapse:collapse}td{padding:5px 0;vertical-align:top;font-size:14px;overflow-wrap:anywhere}td:first-child{color:#5c5c5c;width:34%;padding-right:10px}td img{max-width:260px;width:100%;border-bottom:1px solid #e4e4e4}
 [hidden]{display:none!important}@media print{.np{display:none!important}body{background:#fff}.card{border:0;padding:0}.sig{break-inside:avoid}}`;
 
-const html = (body, status = 200) => new Response(`<!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Referral agreement | Merriton and Nu Gen</title><link rel="icon" href="/brand/favicon.ico"><style>${CSS}</style></head><body><main>
+const html = (body, status = 200) => new Response(`<!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Referral agreement | Merriton and Nu/Gen</title><link rel="icon" href="/brand/favicon.ico"><style>${CSS}</style></head><body><main>
 <div class="brand"><img src="/brand/merriton-mark.svg" alt="">Merriton Digital Group</div>${body}</main></body></html>`, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
 
 const field = (id, label, auto = "off", type = "text", max = 120) => `<label for="${id}">${label}</label><input type="${type}" id="${id}" name="${id}" autocomplete="${auto}" maxlength="${max}" required>`;
@@ -83,30 +83,30 @@ export default async (req) => {
       r.merriton = { business: "Merriton Digital Group", address: "52 Vista Rd SE, Medicine Hat, Alberta T1B 4S9", ...s };
       const w = await store.setJSON(k, r, { onlyIfMatch: got.etag });
       if (w?.modified === false) return Response.json({ next: `${PATH}?k=${k}` });
-      const text = `The referral agreement between Merriton and Nu Gen is now signed by both sides.\n\nTo view, print or save it as a PDF, open:\n${link}\n\nThe full text is below for your records.\n\n----------\n\nReferral agreement (version ${r.version})\n\n${plain(r.terms)}\n\n${sigText("SIGNED FOR NU GEN", r.partner)}\n\n${sigText("SIGNED FOR MERRITON", r.merriton)}\n\nText fingerprint (SHA-256): ${r.sha256}\n\n${S.FOOT}`;
-      const subject = "Signed by both: Merriton and Nu Gen referral agreement";
+      const text = `The referral agreement between Merriton and Nu/Gen is now signed by both sides.\n\nTo view, print or save it as a PDF, open:\n${link}\n\nThe full text is below for your records.\n\n----------\n\nReferral agreement (version ${r.version})\n\n${plain(r.terms)}\n\n${sigText("SIGNED FOR NU GEN", r.partner)}\n\n${sigText("SIGNED FOR MERRITON", r.merriton)}\n\nText fingerprint (SHA-256): ${r.sha256}\n\n${S.FOOT}`;
+      const subject = "Signed by both: Merriton and Nu/Gen referral agreement";
       await Promise.all([mail({ to: r.partner.email, subject, text }), mail({ subject, text, replyTo: r.partner.email })]);
       return Response.json({ next: `${PATH}?k=${k}` });
     }
     const both = !!r.merriton;
-    return html(`<h1>${both ? "Signed by both sides." : office ? "Nu Gen has signed. Your turn." : "Signed. Thank you."}</h1>
+    return html(`<h1>${both ? "Signed by both sides." : office ? "Nu/Gen has signed. Your turn." : "Signed. Thank you."}</h1>
 <p class="sub">${both ? "This is the finished agreement. Both sides were emailed a copy." : office ? "Check their details, then sign at the bottom." : `Austin signs next. You'll get the finished copy at ${e(r.partner.email)}. Look in spam too, or call ${S.PHONE} if it doesn't come.`}</p>
-${both ? `<button class="btn np" onclick="print()">Print or save as PDF</button>` : ""}${termsCard(r.terms, r.version, r.sha256)}${sigCard("Signed for Nu Gen", r.partner)}${both ? sigCard("Signed for Merriton", r.merriton) : office ? signForm("Merriton Digital Group", field("name", "Full legal name", "name") + field("title", "Role", "organization-title")) : ""}
+${both ? `<button class="btn np" onclick="print()">Print or save as PDF</button>` : ""}${termsCard(r.terms, r.version, r.sha256)}${sigCard("Signed for Nu/Gen", r.partner)}${both ? sigCard("Signed for Merriton", r.merriton) : office ? signForm("Merriton Digital Group", field("name", "Full legal name", "name") + field("title", "Role", "organization-title")) : ""}
 <p class="meta" style="margin-top:16px;overflow-wrap:anywhere">Text fingerprint (SHA-256): ${r.sha256}</p>`);
   }
 
   if (!same(sha(q.get("i") || ""), INVITE_SHA256)) return post ? bad("That link didn't work.", 403) : html(`<h1>Please use the link Austin sent you.</h1><p>If it doesn't open, call ${S.PHONE}.</p>`, 403);
   const hash = sha(TERMS);
-  if (!post) return html(`<h1>Referral agreement</h1><p class="sub">Between Merriton and Nu Gen. Read it, then sign at the bottom. Austin signs after you, and you both get a copy.</p>${termsCard(TERMS, VERSION, hash)}
-${signForm("Nu Gen", field("business", "Nu Gen's legal business name", "organization") + field("address", "Business address", "street-address", "text", 200) + field("name", "Your full legal name", "name") + field("title", "Your role", "organization-title") + field("email", "Your email", "email", "email"))}`);
+  if (!post) return html(`<h1>Referral agreement</h1><p class="sub">Between Merriton and Nu/Gen. Read it, then sign at the bottom. Austin signs after you, and you both get a copy.</p>${termsCard(TERMS, VERSION, hash)}
+${signForm("Nu/Gen", field("business", "Nu/Gen's legal business name", "organization") + field("address", "Business address", "street-address", "text", 200) + field("name", "Your full legal name", "name") + field("title", "Your role", "organization-title") + field("email", "Your email", "email", "email"))}`);
   if (b.sha256 !== hash) return bad("The agreement was updated while you had it open. Please reload the page and read it again.", 409);
   const { s, error } = readSigner(b, { business: 120, address: 200, name: 100, title: 80, email: 120 });
   if (error) return bad(error);
   const key = crypto.randomBytes(18).toString("hex"), officeKey = crypto.randomBytes(18).toString("hex");
   await store.setJSON(key, { version: VERSION, sha256: hash, terms: TERMS, partner: s, officeKey, userAgent: one(req.headers.get("user-agent"), 300) });
   await Promise.all([
-    mail({ subject: "ACTION: Nu Gen signed. Sign for Merriton", replyTo: s.email, text: `${s.name} (${s.title}) signed the referral agreement for ${s.business}.\n\nOpen this to check their details and sign for Merriton:\n${S.SITE}${PATH}?k=${key}&c=${officeKey}\n\nKeep this link private. Anyone who has it can sign for Merriton. Once you sign, you both get the finished copy by email.` }),
-    mail({ to: s.email, subject: "You signed the Merriton and Nu Gen referral agreement", text: `Hi ${s.name.split(" ")[0]},\n\nThanks for signing. Austin signs next, and then you'll get the finished copy by email.\n\nYour copy so far:\n${S.SITE}${PATH}?k=${key}\n\n${S.FOOT}` }),
+    mail({ subject: "ACTION: Nu/Gen signed. Sign for Merriton", replyTo: s.email, text: `${s.name} (${s.title}) signed the referral agreement for ${s.business}.\n\nOpen this to check their details and sign for Merriton:\n${S.SITE}${PATH}?k=${key}&c=${officeKey}\n\nKeep this link private. Anyone who has it can sign for Merriton. Once you sign, you both get the finished copy by email.` }),
+    mail({ to: s.email, subject: "You signed the Merriton and Nu/Gen referral agreement", text: `Hi ${s.name.split(" ")[0]},\n\nThanks for signing. Austin signs next, and then you'll get the finished copy by email.\n\nYour copy so far:\n${S.SITE}${PATH}?k=${key}\n\n${S.FOOT}` }),
   ]);
   return Response.json({ next: `${PATH}?k=${key}` });
 };
