@@ -78,4 +78,6 @@ button{{border:0;border-radius:12px;padding:15px;font:inherit;font-weight:800;fo
 (ROOT / "hub/owner-visits.js").write_text((SRC / "visits.js").read_text())  # in-person visits tab, also owners only
 # Sales school: course words (school_data.js) + the page that runs it (school.js), loaded when the School tab is opened.
 (ROOT / "hub/school.js").write_text((SRC / "school_data.js").read_text() + (SRC / "school.js").read_text())
+# Call script with the pushback side bar: words (script_data.js) + page (script.js), loaded when the Script tab is opened.
+(ROOT / "hub/script.js").write_text((SRC / "script_data.js").read_text() + (SRC / "script.js").read_text())
 print("built hub/ for", len(reps), "reps")
