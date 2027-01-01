@@ -83,4 +83,6 @@ button{{border:0;border-radius:999px;padding:15px;font:inherit;font-weight:600;f
 (ROOT / "hub/school.js").write_text((SRC / "school_data.js").read_text() + (SRC / "school.js").read_text())
 # Call script with the pushback side bar: words (script_data.js) + page (script.js), loaded when the Script tab is opened.
 (ROOT / "hub/script.js").write_text((SRC / "script_data.js").read_text() + (SRC / "script.js").read_text())
+# Nu/Gen tab: loaded when it is opened.
+(ROOT / "hub/nugen.js").write_text((SRC / "nugen.js").read_text())
 print("built hub/ for", len(reps), "reps")

@@ -12,11 +12,12 @@ import { sendOne } from "../lib/outbox.mjs";
 import { visits } from "../lib/visits.mjs";
 import { marketing } from "../lib/marketing.mjs";
 import { sales } from "../lib/sales.mjs";
+import { nugen } from "../lib/nugen.mjs";
 
 const json = (d, s = 200) => Response.json(d, { status: s, headers: { "cache-control": "no-store" } });
 const store = () => getStore({ name: "crm", consistency: "strong" });
 
-export default async (req) => {
+export default async (req, context) => {
   const url = new URL(req.url);
   const route = url.pathname.replace(/^\/hub\/api\/crm\/?/, "").replace(/\/$/, "");
   await C.loadReps(getStore({ name: "hub-reps", consistency: "strong" }));
@@ -96,6 +97,8 @@ export default async (req) => {
       const team = await Promise.all(names.map(async (n) => ({ name: n, ...(await get(encodeURIComponent(n))) })));
       return json({ me: await get(key), team: who.admin ? team : undefined });
     }
+    // Nu/Gen tab: reps send owners who want ads, and see their own. Head office also sees leads coming from Nu/Gen.
+    if (route === "nugen" || route.startsWith("nugen/")) { const d = await nugen(st, route.slice(6), who, body, req.method, context?.deploy?.context === "production"); return json(d, d.error ? 400 : 200); }
     if (!who.admin) return json({ error: "Head office only." }, 403);
     // In-person visits (Austin and Cam only)
     if (route === "visits" || route.startsWith("visits/")) { const d = await visits(st, route.slice(7), who, body, req.method); return json(d, d.error ? 400 : 200); }
