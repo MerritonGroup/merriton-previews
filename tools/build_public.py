@@ -63,6 +63,8 @@ def fill(name, markup):
     home, n = re.subn(f"<!--{name}-->.*?<!--/{name}-->", lambda m: f"<!--{name}-->{markup}<!--/{name}-->", home, flags=re.S)
     assert n == 1, name
 fill("STAGE", "\n" + stage.stage() + "\n")
+# The clickable CRM sample comes from tools/build_crm_sample.mjs. The button shows up once that page is in the repo.
+fill("SAMPLE", '<a class="btn btn-ghost" href="/crm-sample/">Try the sample</a>' if (ROOT / "crm-sample/index.html").exists() else "")
 fill("VIDEOS", "" if not VIDEOS else '\n<section class="sec vids"><div class="wrap"><div class="sec-head"><h2>See how it works</h2></div><div class="row">' + "".join(f'<figure><video controls preload="none" playsinline poster="{j}" src="{v}"></video><figcaption>{e(t)}</figcaption></figure>' for t, v, j in VIDEOS) + "</div></div></section>\n")
 fill("NUGEN-NAV", '<a href="/more-leads/">More leads</a>' if NUGEN else "")
 fill("NUGEN-ROW", '<div><dt>More people contacting you</dt><dd>Lead generation from our partner company, Nu Gen, once your site is ready for the traffic.</dd><dd class="p"><b>Quoted</b> by Nu Gen</dd><dd><a href="/more-leads/">How that works</a></dd></div>' if NUGEN else "")
@@ -391,8 +393,11 @@ page("terms", "Terms and privacy | Merriton Digital Group", "What you get, what 
 <h2>Previews</h2>
 <p>Previews are free, with no obligation. A preview is marked as unofficial, and we ask search engines not to list it. The email with your preview link also has a link to take it down, or you can ask us to.</p>
 <h2>What you're buying</h2>
-<ul><li><b>Standard, $900 one time:</b> your preview finished with your photos and logo, click-to-call, a quote form to your email, your Google reviews and service-area map, and your own domain and hosting for the first year.</li>
+<ul><li><b>Website (Standard), $900 one time:</b> your preview finished with your photos and logo, click-to-call, a quote form to your email, your Google reviews and service-area map, and your own domain and hosting for the first year.</li>
 <li><b>Premium, $1,200 one time:</b> everything in Standard, plus up to 5 extra service pages, Google Business Profile setup, and 6 months of free edits, up to 2 small edits a month.</li>
+<li><b>Website + CRM, $1,800 one time:</b> everything in Website, plus a CRM made to match your website, where requests from your website show up by themselves. Includes sign-ins for managers and team members, and the first year of the CRM.</li>
+<li><b>Everything, $2,100 one time:</b> everything in Premium, plus the CRM and its first year.</li>
+<li><b>Website + CRM plan, $59 a month, optional:</b> hosting, domain renewal, one small edit a month and your CRM after year one. It takes the place of the $39 Care plan. Cancel any time.</li>
 <li><b>Care plan, $39 a month, optional:</b> hosting, domain renewal and one small edit a month after year one.</li>
 <li><b>Care Plus, $79 a month, optional:</b> up to 4 small edits a month (1 hour in total), your Google Business Profile kept current, and hosting and domain renewal after year one. Cancel any time.</li>
 <li><b>Google Setup, $450 one time:</b> your Google Business Profile set up or corrected, website titles and business details fixed, up to 3 service or town pages, Google Search Console, and a review link with a QR code.</li>
@@ -406,6 +411,12 @@ page("terms", "Terms and privacy | Merriton Digital Group", "What you get, what 
 <p>Accurate details, and photos and a logo you own or have permission to use.</p>
 <h2>Ownership</h2>
 <p>Your domain is registered in your name and stays yours. There's no long-term contract.</p>
+<h2 id="crm">Your CRM</h2>
+<p>The CRM keeps your customers, jobs and requests in one place. It doesn't send invoices, take payments or send texts by itself, and it isn't available to dental or health offices or for patient records.</p>
+<p><b>Your customers' information is yours.</b> You decide what goes in, and you're responsible for having permission to collect it and for using it properly. We store it for you and only look at it to run the CRM, fix a problem or help you when you ask. We never sell it or contact your customers. Please don't put health details, card numbers or government ID numbers in it.</p>
+<p><b>How we protect it:</b> each business's data is stored separately. Everyone has their own sign-in with a code sent to their email, team members see only the jobs given to them, and removing someone locks them out right away. We make a copy every night and keep copies for 30 days.</p>
+<p><b>If you leave:</b> a manager can download your customers and jobs at any time, so please do that before your plan ends. Ask us to delete your data and we'll delete it, copies included, within 30 days.</p>
+<p><b>If something goes wrong:</b> if we learn that someone got into your data who shouldn't have, we'll tell you without delay, with what we know and what we're doing, so you can tell your customers if you need to.</p>
 <h2>If something goes wrong</h2>
 <p>Contact us and we'll work it out with you directly.</p>
 <h2 id="privacy">Privacy</h2>
@@ -413,6 +424,7 @@ page("terms", "Terms and privacy | Merriton Digital Group", "What you get, what 
 <p><b>What we use it for:</b> building your preview and website, answering you, and following up about your request. We note when you open the preview link we email you, and we use a scrambled form of your internet address to limit spam. We don't sell it.</p>
 <p><b>What's public:</b> your preview is a web page anyone with the link can open. It shows your business name, phone, town and services. Your own name and email are not on it.</p>
 <p><b>Who stores it:</b> Netlify (this website, its forms, your preview and your site), GitHub (some older previews), Google (our email) and Stripe (payments). Some of them store information outside Canada.</p>
+<p><b>If you use our CRM:</b> Netlify stores your CRM data and Google delivers the sign-in emails. Both may store or process information in the United States. Alberta's privacy law asks you to tell your own customers if their information is stored outside Canada. You can send them to this page, or contact us with questions.</p>
 <p><b>Your choices:</b> ask us to show you, correct or delete your information at any time. Every follow-up email has a link to stop them. Austin Thornhill is responsible for privacy at Merriton: merritongroup@gmail.com.</p>
 </div></section>""")
 
