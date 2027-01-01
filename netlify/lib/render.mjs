@@ -27,7 +27,7 @@ function push(c, toward, against, need = 4.5) {
   for (let i = 0; i <= 20; i++) { const x = hex(a.map((v, k) => v + (b[k] - v) * (i / 20))); if (contrast(x, against) >= need) return x; }
   return toward;
 }
-function palette(acc, dark) {
+export function palette(acc, dark) {
   const ink = "#0f172a";
   const [btn, on] = contrast("#ffffff", acc) >= 4.5 ? [acc, "#ffffff"] : contrast(ink, acc) >= 4.5 ? [acc, ink] : [push(acc, "#000000", "#ffffff"), "#ffffff"];
   return { btn, on, ink: push(acc, "#000000", "#fafaf9"), glow: push(acc, "#ffffff", dark) };
@@ -68,8 +68,8 @@ function ctx(L, o, depth) {
   return { t: D.TRADE[L.trade], pal: palette(L.accent, L.dark), up: "../".repeat(depth), assets: o.paid ? "/assets/hero/" : "../".repeat(depth) + "../assets/hero/", paid: !!o.paid, fresh: !!o.fresh,
     n: e(L.name), ph: e(L.phone), city: e(L.city), reg: e(L.region || "AB"), telh: tel(L.phone), url: `${BASE}/${L.slug}/` };
 }
-const letterOf = (L) => (L.name.replace(/[^A-Za-z0-9]/g, "")[0] || "M").toUpperCase();
-const favicon = (L, pal) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${pal.btn}"/><text x="32" y="44" font-family="Arial,sans-serif" font-size="36" font-weight="700" text-anchor="middle" fill="${pal.on}">${e(letterOf(L))}</text></svg>`;
+export const letterOf = (L) => (L.name.replace(/[^A-Za-z0-9]/g, "")[0] || "M").toUpperCase();
+export const favicon = (L, pal) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${pal.btn}"/><text x="32" y="44" font-family="Arial,sans-serif" font-size="36" font-weight="700" text-anchor="middle" fill="${pal.on}">${e(letterOf(L))}</text></svg>`;
 
 function head(L, c, ttl, desc, sub = false) {
   const v = { acc: L.accent, btn: c.pal.btn, on: c.pal.on, ink: c.pal.ink, glow: c.pal.glow, dark: L.dark };
