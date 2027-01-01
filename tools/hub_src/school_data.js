@@ -63,16 +63,20 @@ If you hesitate on the price, they hesitate on the purchase. Know this table the
 # For owners with no website
 - **Standard, $900 one time.** You earn **$225**. Their sample finished properly: their photos and logo, click-to-call, a quote form to their email, a service-area map, their own domain and hosting for year one, and two rounds of changes before launch. Live in about a week.
 - **Premium, $1,200 one time.** You earn **$300**. Everything in Standard, plus up to 5 extra service pages, Google Business Profile setup and 6 months of free edits, up to 2 small ones a month.
+- **Website + CRM, $1,800 one time.** You earn **$450**. Standard, plus a CRM that matches their website. Website requests land in it by themselves, the owner sees everything, and staff see their own jobs. First year included.
+- **Everything, $2,100 one time.** You earn **$525**. Premium and the CRM together.
 # For owners who already have a website
 - **Google Setup, $450 one time.** You earn **$112.50**. Google Business Profile fixed, website titles and details corrected, up to 3 service or town pages, and a review link with a QR code.
 - **Local SEO, $299 a month.** You earn **$74.75 a month for the first 12 payments**. Only after Google Setup or Premium. Cancel any time.
 # After the sale
+- **Website + CRM plan, $59 a month from year two.** Keeps the website and the CRM running. Optional, no commission.
 - **Care Plus, $79 a month.** You earn **$19.75 a month for the first 12 payments**. Up to 4 small edits a month, and their Google profile kept current. Offer it only after they've paid.
 - **Care plan, $39 a month from year two.** Hosting, domain renewal and one small edit a month. Optional, no commission.
 ! Everything is in Canadian dollars, plus GST where applicable. Commission is always 25% of what the client actually pays, once the payment clears.
 ~ Cover the screen. Say the price and what you earn for Standard, Premium, Google Setup and Local SEO. Repeat until there's no pause.`,
 q: [["What does Premium add on top of Standard?", ["Up to 5 service pages, Google Business Profile setup and 6 months of small edits", "A guaranteed first-page spot on Google", "Unlimited changes forever"], "Never promise a ranking or unlimited anything. Premium is pages, Google profile and six months of edits."],
 ["What do you earn on one Standard sale?", ["$225", "$90", "$450"], "25% of $900 is $225."],
+["Who should not be offered the CRM?", ["A dental office", "A mobile detailer", "A realtor"], "Patient records have their own law in Alberta. Dental and health offices get the website only."],
 ["When can you offer Local SEO at $299 a month?", ["After Google Setup or Premium", "To anyone, on the first call", "Only after a full year with us"], "It builds on work done in Google Setup or Premium."]] },
 { id: "2-2", t: "Sell the job, not the website", m: 4, b: `
 No plumber wakes up wanting a website. They want the phone to ring with good jobs, and they want to look legit when somebody checks them out. A website is just the tool.
@@ -96,9 +100,10 @@ Pitching the wrong thing wastes a good call. Sort every owner in about ten secon
 # The quick sort
 1. **No website?** Pitch the free sample, then Standard.
 2. **No website, and several services, several towns, or they ask about Google?** Same call, then step up to Premium.
-3. **Already has a website?** Don't pitch another one. Offer the free Google check, then Google Setup.
-4. **Already bought a website from you?** Offer Care Plus right after they pay. For Premium buyers, skip it, because six months of edits are included.
-5. **Finished Google Setup, or on Premium, and in a busy area?** That's when Local SEO makes sense.
+3. **No website, and they quote or book jobs on paper?** Show them the CRM sample and offer Website + CRM. Not for dental or health offices.
+4. **Already has a website?** Don't pitch another one. Offer the free Google check, then Google Setup.
+5. **Already bought a website from you?** Offer Care Plus right after they pay. For Premium and Everything buyers, skip it, because six months of edits are included.
+6. **Finished Google Setup, or on Premium, and in a busy area?** That's when Local SEO makes sense.
 # One offer at a time
 Three prices on one call gives them homework. One price gives them a decision. Lead with the one that fits, and keep the other in your pocket.
 ! In a small town with few competitors, a one-time Google Setup may be all they need. Say so. That honesty is why they'll trust you next time.
@@ -343,7 +348,7 @@ q: [["They love the sample and you've answered their question about timing. What
 ["Which urgency is fair?", ["\"It takes about a week, so starting now gets you ahead of your busy season.\"", "\"This price ends at midnight.\"", "\"I've got another plumber in town about to take your spot.\""], "It's true, and it's about them. The others are made up."]] },
 { id: "7-3", t: "Get it paid on the call", m: 4, b: `
 A yes isn't a sale until the payment clears. Kindly close the distance between "sure" and "done".
-1. Go to **Me** in the home base and copy your **Standard** or **Premium** link. Your own link is how the sale gets credited to you.
+1. Go to **Me** in the home base and copy the link for the package they chose. Your own link is how the sale gets credited to you.
 2. Text or email it while you're on the phone.
 3. Stay on until it's open.
 > Just sent it. It's a secure Stripe checkout page. I'll hang on in case anything looks odd.

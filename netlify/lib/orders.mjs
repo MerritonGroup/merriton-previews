@@ -6,6 +6,7 @@ import { getStore } from "@netlify/blobs";
 import * as C from "./crm.mjs";
 import * as R from "./render.mjs";
 import * as S from "./site.mjs";
+import { turnOnForOrder } from "./client-crm.mjs";
 
 const orders = () => getStore({ name: "orders", consistency: "strong" });
 export const files = () => getStore({ name: "site-files", consistency: "strong" });
@@ -93,13 +94,15 @@ async function apply(order, d) {
   if (order.pkg === "Premium" && !order.domainAsked) todo.push("Premium: set up their Google Business Profile.");
   await orders().setJSON(order.id, { ...order, slug, domainAsked: true, detailsAt: at });
 
+  const crm = order.crm ? await turnOnForOrder({ ...order, slug }) : {};
+  if (crm.error) todo.push(`Their CRM isn't on: ${crm.error}`);
   const url = siteLink(slug), to = EMAIL.test(text(d.contact_email, 120)) ? text(d.contact_email, 120) : order.email;
   if (to) await S.sendMail({ to, subject: `Your website is updated: ${site.lead.name}`, text: `Hi,
 
 Your details are on your website. Take a look:
 ${url}
 
-Check your phone number, hours and services first. Requests from the form on your site go to ${site.leadsEmail}.
+Check your phone number, hours and services first. Requests from the form on your site go to ${site.leadsEmail}.${crm.url ? `\n\nThey land in your CRM too. Sign in with ${order.email}:\n${crm.url}` : ""}
 
 Want to change something? Use the same form again:
 ${formLink(order.id)}

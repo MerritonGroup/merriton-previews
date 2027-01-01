@@ -14,11 +14,13 @@ e = lambda s: html.escape(str(s), quote=True)
 j = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
 
 # "care" (the Care Plus link) and "setup"/"seo" (Google Setup, Local SEO) are optional: the hub hides each one until a rep has a link for it.
-LINKS = {r["name"]: {k: r[k] for k in ("standard", "premium", "care", "setup", "seo") if r.get(k)} for r in reps}
+LINKS = {r["name"]: {k: r[k] for k in ("standard", "premium", "care", "setup", "seo", "crm", "crmpro") if r.get(k)} for r in reps}
 PLAYBOOK = "/starter/#playbook"  # reps can't open head office's claude.ai pages
 # House checkout links, used for any rep without their own. The home base tags each with the rep's name (netlify/lib/links.mjs).
 HOUSE = {"standard": "https://buy.stripe.com/00w3cu51e25pbNAfdY9MY02", "premium": "https://buy.stripe.com/eVqdR89hudO77xk4zk9MY03",
-         "care": "https://buy.stripe.com/5kQ4gy3Xa5hBdVI9TE9MY06", "setup": "https://buy.stripe.com/bJe9AS79mh0j9Fse9U9MY07", "seo": "https://buy.stripe.com/28E28q79m5hBbNA2rc9MY09"}
+         "care": "https://buy.stripe.com/5kQ4gy3Xa5hBdVI9TE9MY06", "setup": "https://buy.stripe.com/bJe9AS79mh0j9Fse9U9MY07", "seo": "https://buy.stripe.com/28E28q79m5hBbNA2rc9MY09",
+         # "crm" is Website + CRM ($1,800), "crmpro" is Everything ($2,100). One house link for everyone, tagged with the rep.
+         "crm": "https://buy.stripe.com/aFa8wOdxKfWf18W1n89MY0b", "crmpro": "https://buy.stripe.com/eVq3cu9hu25p18W8PA9MY0c"}
 
 SRC = ROOT / "tools/hub_src"
 FAV = '<link rel="icon" href="/brand/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/brand/merriton-mark.svg"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">'

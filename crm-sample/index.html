@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Website and CRM sample</title><meta name="robots" content="noindex">
+<meta name="claude:search" content="A clickable sample of a small business website and its matching customer tracker (CRM), side by side. Send a request on the website and it lands in the CRM as a new job. Switch between four made-up businesses (plumbing, mobile detailing, real estate and home cleaning), a manager side and a team member side, and three looks.">
+<style>/* Client CRM. Colours come from the client's website as --a --d --btn --on --ink-a --glow on <html>. data-look: site (dark side panel), light, night. */
+:root{--bg:#f7f6f4;--card:#fff;--ink:#1c2430;--mut:#5b6470;--line:#e6e3df;--soft:#f1efec;--side:var(--d);--side-ink:#fff;--side-mut:rgba(255,255,255,.74);--side-on:rgba(255,255,255,.12);--link:var(--ink-a);
+--ok:#15803d;--ok-bg:#e7f6ec;--warn:#9a5b00;--warn-bg:#fdf1dc;--tint:color-mix(in srgb,var(--a) 11%,#fff);--shadow:0 1px 2px rgba(20,25,35,.05),0 6px 20px -12px rgba(20,25,35,.18);color-scheme:light}
+:root[data-look=light]{--bg:#fff;--side:#fff;--side-ink:#1c2430;--side-mut:#5b6470;--side-on:var(--tint)}
+:root[data-look=night]{--bg:color-mix(in srgb,var(--d) 92%,#fff);--card:color-mix(in srgb,var(--d) 85%,#fff);--ink:#f3f4f6;--mut:#b3b9c3;--line:color-mix(in srgb,var(--d) 72%,#fff);--soft:color-mix(in srgb,var(--d) 78%,#fff);--link:var(--night-link,#fff);--ok:#86efac;--ok-bg:rgba(34,197,94,.16);--warn:#fcd34d;--warn-bg:rgba(245,158,11,.16);--tint:color-mix(in srgb,var(--a) 22%,var(--d));--shadow:none;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--a) 55%,transparent);outline-offset:2px}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.crm{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh;min-height:var(--h,100vh)}
+/* side panel */
+.side{background:var(--side);color:var(--side-ink);padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:var(--top,0);height:var(--h,100vh);border-right:1px solid var(--line)}
+:root:not([data-look=light]) .side{border-right-color:transparent}
+.brand{display:flex;gap:11px;align-items:center;font-weight:800;font-size:16px;line-height:1.2;letter-spacing:-.01em;padding:0 8px 22px}
+.brand img{max-width:170px;max-height:44px;object-fit:contain}
+.mark{width:36px;height:36px;border-radius:10px;background:var(--btn);color:var(--on);display:grid;place-items:center;font-size:18px;font-weight:800;flex:none}
+.side button{border:0;background:none;display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;font-weight:600;color:var(--side-mut);text-align:left;min-height:44px}
+.side button:hover{color:var(--side-ink)}.side button.on{background:var(--side-on);color:var(--side-ink)}
+:root[data-look=light] .side button.on{color:var(--ink-a)}
+.count{margin-left:auto;background:var(--btn);color:var(--on);border-radius:99px;font-size:12.5px;font-weight:800;min-width:22px;padding:1px 7px;text-align:center}
+.side .foot{margin-top:auto}
+/* page */
+main{padding:28px clamp(18px,3vw,40px) 60px;max-width:1380px;width:100%}
+.top{display:flex;align-items:flex-start;gap:16px;margin-bottom:24px}.top>div:first-child{flex:1}
+h1{font-size:28px;line-height:1.15;letter-spacing:-.025em;font-weight:800;text-wrap:balance}.top p{color:var(--mut);margin-top:5px;font-size:16px}
+h2{font-size:17px;letter-spacing:-.01em;font-weight:750}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;min-height:44px;white-space:nowrap}
+.btn:hover{border-color:var(--mut)}.btn.p{background:var(--btn);color:var(--on);border-color:transparent}.btn.p:hover{filter:brightness(1.06)}.btn.q{border-color:transparent;background:none;color:var(--mut)}.btn.q:hover{color:var(--ink)}.btn.bad{color:#c02626}:root[data-look=night] .btn.bad{color:#fca5a5}
+.btn:disabled{opacity:.55;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.head{display:flex;align-items:center;gap:10px;padding:18px 20px 12px}.head small{color:var(--mut);font-size:14px;margin-left:auto}
+.empty{color:var(--mut);padding:6px 20px 24px}
+/* money strip */
+.nums{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-bottom:20px;overflow:hidden}
+.nums button{border:0;background:none;text-align:left;padding:18px 20px;border-right:1px solid var(--line)}.nums button:last-child{border:0}.nums button:hover{background:var(--soft)}
+.nums b{display:block;font-size:27px;line-height:1.15;letter-spacing:-.03em;font-weight:800;font-variant-numeric:tabular-nums}.nums span{color:var(--mut);font-size:14px}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}.col{display:grid;gap:20px}
+/* rows */
+.row{display:flex;align-items:center;gap:14px;padding:14px 20px;border-top:1px solid var(--line)}.row:hover{background:color-mix(in srgb,var(--soft) 55%,transparent)}
+.row .go{flex:1;border:0;background:none;text-align:left;padding:0;display:block}.row b{display:block;font-weight:700}.row .go span{color:var(--mut);font-size:14px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .amt{font-weight:750;font-variant-numeric:tabular-nums}
+.ava{width:40px;height:40px;border-radius:50%;background:var(--tint);color:var(--link);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}:root[data-look=night] .ava{color:#fff}
+.time{width:72px;font-weight:750;flex:none;font-variant-numeric:tabular-nums}.time small{display:block;color:var(--mut);font-weight:500}
+.icb{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none;color:var(--link)}.icb:hover{border-color:var(--link)}.icb.p{background:var(--btn);color:var(--on);border-color:transparent}
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700;background:var(--soft);color:var(--mut);white-space:nowrap}
+.tag.new{background:var(--btn);color:var(--on)}.tag.quoted{background:var(--warn-bg);color:var(--warn)}.tag.booked{background:var(--tint);color:var(--link)}:root[data-look=night] .tag.booked{color:#fff}.tag.paid{background:var(--ok-bg);color:var(--ok)}.tag.done{background:var(--ink);color:var(--card)}
+/* board */
+.board{display:grid;grid-template-columns:repeat(var(--n,5),minmax(190px,1fr));gap:14px;align-items:start;overflow-x:auto;padding-bottom:14px}
+.lane{background:var(--soft);border-radius:16px;padding:12px;min-height:280px}:root[data-look=light] .lane{background:#f6f5f3}.lane.over{outline:2px dashed var(--a);outline-offset:-2px}
+.lane h2{display:flex;align-items:center;justify-content:space-between;font-size:15px;padding:2px 4px 12px}.lane h2 small{font-size:13.5px;color:var(--mut);font-weight:600;font-variant-numeric:tabular-nums}
+.job{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(20,25,35,.05)}.job:hover{border-color:var(--mut)}.job[draggable=true]{cursor:grab}
+.job b{display:block;line-height:1.3}.job span{display:block;color:var(--mut);font-size:14px;margin-top:2px}.job .ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:10px;font-size:14px;color:var(--mut);align-items:center}.job .ft strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.chips{display:none;gap:8px;overflow-x:auto;margin:0 -18px 16px;padding:2px 18px;scrollbar-width:none}.chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 15px;font-weight:700;white-space:nowrap;min-height:44px}.chips button.on{background:var(--btn);color:var(--on);border-color:transparent}
+.more{border:0;background:none;color:var(--mut);font-weight:600;padding:12px 4px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+/* calendar */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));overflow:hidden}.day{border-right:1px solid var(--line);min-height:420px;padding:12px 9px}.day:last-child{border:0}.day.we{background:color-mix(in srgb,var(--soft) 50%,transparent)}
+.day h3{font-size:14px;font-weight:600;color:var(--mut);padding:0 3px 12px;display:flex;justify-content:space-between;align-items:center}.day h3 b{font-size:17px;color:var(--ink)}.day.now h3 b{background:var(--btn);color:var(--on);border-radius:99px;min-width:32px;height:32px;display:grid;place-items:center}
+.ev{display:block;width:100%;border:0;text-align:left;border-radius:10px;padding:9px 10px;margin-bottom:8px;background:var(--tint);color:var(--ink);font-size:14px;line-height:1.35}.ev:hover{filter:brightness(.97)}.ev b{display:block;overflow-wrap:anywhere}.ev small{display:block;font-size:13px;color:var(--mut);overflow-wrap:anywhere}.ev.old{background:var(--soft)}:root[data-look=night] .ev small{color:#d6dae1}
+.day .none{display:none}.wk{display:flex;gap:8px}
+/* customers */
+.search{position:relative;margin-bottom:16px;max-width:460px}.search .ic{position:absolute;left:14px;top:13px;color:var(--mut)}.search input{padding-left:44px}
+input,select,textarea{font-weight:500;width:100%;border:1px solid color-mix(in srgb,var(--line) 70%,var(--mut));background:var(--card);border-radius:10px;padding:11px 13px;font-size:16px;min-height:46px}textarea{min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--a) 30%,transparent);border-color:var(--a)}
+.cust{display:grid;grid-template-columns:40px minmax(0,1.5fr) minmax(0,1.1fr) minmax(0,1.3fr) 110px;gap:14px;align-items:center;width:100%;border:0;border-top:1px solid var(--line);background:none;text-align:left;padding:13px 20px}.cust:first-child{border-top:0}.cust:hover{background:var(--soft)}.cust span{color:var(--mut);font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cust b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cust .amt{text-align:right;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+/* side sheet */
+.shade{position:fixed;inset:0;background:rgba(10,14,22,.45);z-index:50;display:flex;justify-content:flex-end;animation:f .15s}.sheet{background:var(--card);width:min(520px,100%);height:100%;overflow-y:auto;overscroll-behavior:contain;padding:22px 24px 40px;animation:s .2s cubic-bezier(.2,.8,.2,1)}
+@keyframes f{from{opacity:0}}@keyframes s{from{transform:translateX(40px);opacity:.4}}
+.sh{display:flex;gap:12px;align-items:flex-start;margin-bottom:6px}.sh>div{flex:1}.sh h2{font-size:23px;line-height:1.2;letter-spacing:-.02em;font-weight:800}.sh p{color:var(--mut);margin-top:3px}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.acts .btn{flex-direction:column;gap:5px;padding:12px 6px;font-size:14px}.acts .ic{color:var(--link)}
+.link{border:0;background:none;padding:0;font-weight:700;color:var(--link);text-decoration:underline;text-underline-offset:3px;text-align:left}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:18px 0 20px}.steps button{border:0;background:none;padding:10px 0 4px;font-size:13px;line-height:1.25;color:var(--mut);font-weight:650;text-align:left;border-top:5px solid var(--line);min-height:48px;vertical-align:top;align-self:stretch}.steps .hit{border-top-color:var(--btn)}.steps .at{color:var(--ink);font-weight:800}
+.next{background:var(--tint);border-radius:14px;padding:16px;margin-bottom:20px;display:grid;gap:12px}.next h3{font-size:16px}
+.f{display:grid;gap:12px}.f label{display:grid;gap:5px;font-weight:650;font-size:14px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sec{border-top:1px solid var(--line);padding-top:18px;margin-top:20px;display:grid;gap:12px}.sec h3{font-size:16px}.req{background:var(--soft);border-radius:12px;padding:13px 15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.log li{padding:10px 0;border-top:1px solid var(--line)}.log li:first-child{border:0;padding-top:0}.log small{display:block;color:var(--mut);font-size:13.5px}.log .n{font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg{background:var(--soft);border-radius:14px 14px 14px 4px;padding:13px 15px;white-space:pre-wrap}.btns{display:flex;gap:8px;flex-wrap:wrap}.btns .btn{flex:1}.err{color:#c02626;font-weight:650}:root[data-look=night] .err{color:#fca5a5}.err:empty{display:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#111827;color:#fff;border-radius:12px;padding:12px 18px;font-weight:650;z-index:80;box-shadow:0 14px 40px -12px rgba(0,0,0,.5);max-width:calc(100vw - 32px);animation:f .2s}
+.set{display:grid;gap:20px;max-width:720px}
+/* sign in */
+.in{min-height:100vh;display:grid;place-items:center;background:var(--d);padding:20px}.in form{background:var(--card);border-radius:20px;padding:32px 28px;width:min(400px,100%);display:grid;gap:16px}.in .brand{padding:0;font-size:18px}.in h1{font-size:25px}.in p{color:var(--mut)}.in .code{font-size:26px;letter-spacing:.3em;text-align:center;font-weight:800}
+.fab,.gear.icb{display:none}.pad{padding:20px}.pad>p{color:var(--mut);margin:4px 0 14px}
+/* team */
+.tm{display:grid;grid-template-columns:40px minmax(0,1.6fr) repeat(4,minmax(0,1fr)) 92px;gap:14px;align-items:center;padding:13px 20px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}.tm.th{border:0;color:var(--mut);font-size:14px;padding-bottom:10px}.tm small{display:block;color:var(--mut);font-size:14px}
+.sees{margin:12px 0 0}.sees dt{font-weight:750}.sees dd{margin:2px 0 14px;color:var(--mut)}.give{padding:8px 12px}.onit{display:flex;gap:10px;justify-content:space-between;background:var(--soft);border-radius:12px;padding:11px 15px}
+.give-l{display:grid;gap:8px;margin:18px 0 10px}.give-l .btn{width:100%;justify-content:flex-start;gap:12px;padding:10px 14px;text-align:left}.give-l small{display:block;color:var(--mut);font-weight:500}.give-l .tag{margin-left:auto}.job .ft span{margin:0;white-space:nowrap}.job .own{font-size:13.5px}
+@media(max-width:1180px){.nums{grid-auto-flow:row;grid-template-columns:1fr 1fr}.nums button:nth-child(2){border-right:0}.nums button:nth-child(-n+2){border-bottom:1px solid var(--line)}.nums button:nth-child(3):last-child{grid-column:1/3}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){
+.crm{display:block;padding-bottom:calc(74px + env(safe-area-inset-bottom))}.side{position:fixed;inset:auto 0 0 0;height:auto;z-index:30;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:2px;border-right:0;border-top:1px solid var(--line)}
+.side .brand{display:none}.side button{flex:1;flex-direction:column;gap:3px;font-size:12.5px;padding:7px 2px;position:relative;text-align:center;min-height:52px}.side .foot{margin:0}.count{position:absolute;top:2px;left:calc(50% + 6px);margin:0;font-size:12px;min-width:20px;padding:0 5px}
+main{padding:20px 18px 84px}h1{font-size:25px}.nums b{font-size:23px}.nums button{padding:14px 16px}.row,.head{padding-left:16px;padding-right:16px}.time{width:62px}
+.top .add{display:none}.side .foot{display:none}.gear.icb{display:grid}.give{display:none}.g2.date{grid-template-columns:1fr}
+.tm.th{display:none}.tm{grid-template-columns:40px repeat(4,minmax(0,1fr));gap:8px 10px;padding:14px 16px}.tm .ava{grid-row:1}.tm .nm{grid-column:2/5}.tm .btn{grid-column:5;grid-row:1;padding:8px 0}.tm>[data-l]::before{content:attr(data-l);display:block;color:var(--mut);font-size:13px}.tm>[data-l]{grid-row:2}.tm>[data-l="To call"]{grid-column:1/3}.fab{display:grid;place-items:center;position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:29;width:58px;height:58px;border-radius:50%;border:0;background:var(--btn);color:var(--on);box-shadow:0 10px 26px -8px rgba(0,0,0,.5)}.fab .ic{width:26px;height:26px}
+.chips{display:flex}.board{display:block;overflow:visible}.lane{display:none;background:none!important;padding:0;min-height:0}.lane.on{display:block}.lane h2{display:none}
+.week{display:block}.day{border-right:0;border-bottom:1px solid var(--line);min-height:0;display:grid;grid-template-columns:62px minmax(0,1fr);gap:0 10px;padding:13px 14px}.day h3{grid-row:1/99;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:0}.ev{grid-column:2}.ev:last-child{margin-bottom:0}.day .none{display:block;color:var(--mut);grid-column:2;padding:4px 0}
+.top:has(.wk){flex-wrap:wrap}.cust{grid-template-columns:40px minmax(0,1fr) auto;padding:12px 16px}.cust .h{display:none}
+.shade{align-items:flex-end}.sheet{height:auto;max-height:93%;border-radius:20px 20px 0 0;padding:20px 18px calc(30px + env(safe-area-inset-bottom));animation-name:u}@keyframes u{from{transform:translateY(50px);opacity:.4}}.toast{bottom:calc(92px + env(safe-area-inset-bottom));width:max-content}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+:root{--top:calc(60px + env(safe-area-inset-top));--h:calc(100dvh - var(--top))}body{padding-top:var(--top)}
+#bar{position:fixed;inset:0 0 auto;height:var(--top);padding:env(safe-area-inset-top) 16px 0;background:#fff;color:#1c2430;border-bottom:1px solid #d9d6d1;z-index:60;display:flex;align-items:center;gap:14px;color-scheme:light}
+#bar .sw{display:flex;background:#eeece8;border-radius:11px;padding:3px;flex:none}#bar .sw button{border:0;background:none;border-radius:9px;padding:0 16px;height:44px;font-weight:750;color:#5b6470}#bar .sw .on{background:#1c2430;color:#fff}
+#bar label{display:flex;align-items:center;gap:7px;font-size:14px;color:#5b6470;white-space:nowrap}#bar select{width:auto;min-height:44px;padding:0 10px;font-size:15px;font-weight:650;background:#fff;color:#1c2430;border-color:#cfcbc5}#bar p{margin-left:auto;font-size:13.5px;color:#5b6470;white-space:nowrap}
+#site{border:0;width:100%;height:var(--h);display:block;background:#fff}[hidden]{display:none!important}.sheet{max-height:100%}.shade{top:var(--top)}
+#land{position:fixed;left:50%;transform:translateX(-50%);bottom:26px;z-index:70;background:#111827;color:#fff;border-radius:16px;padding:14px 14px 14px 20px;display:flex;gap:16px;align-items:center;box-shadow:0 20px 50px -14px rgba(0,0,0,.6);width:max-content;max-width:calc(100vw - 28px);font-weight:650}#land button{border:0;border-radius:10px;background:#fff;color:#111827;font-weight:800;padding:0 16px;min-height:44px;white-space:nowrap}
+@media(max-width:1240px){#bar p{display:none}}@media(max-width:860px){:root{--top:calc(108px + env(safe-area-inset-top))}#bar{flex-wrap:wrap;gap:0 8px;padding:env(safe-area-inset-top) 10px 6px;align-content:center}#bar .sw{width:100%}#bar .sw button{flex:1;height:40px}#bar label{flex:1;font-size:0;gap:0}#bar select{width:100%;padding:0 6px;font-size:14px;min-height:42px}.fab{z-index:28}}
+</style></head><body>
+<header id="bar"><div class="sw" role="group" aria-label="Show"><button id="bSite">Their website</button><button id="bCrm">Their CRM</button></div>
+<label>Business<select id="biz"><option value="plumbing">Plumbing</option><option value="detailing">Mobile detailing</option><option value="realestate">Real estate</option><option value="cleaning">Home cleaning</option></select></label>
+<label>Signed in as<select id="as"><option value="m">Manager</option><option value="t">Team member</option></select></label>
+<label>Look<select id="look"><option value="site">Matches website</option><option value="light">All light</option><option value="night">All dark</option></select></label><p>Sample. Everyone in it is made up.</p></header>
+<iframe id="site" title="The sample website" hidden></iframe><div id="app"></div><div id="land" role="status" hidden><span>That request is in the CRM already.</span><button>See it</button></div>
+<script>{
+// The client CRM's rules, shared by the server (netlify/lib/client-crm.mjs), the app in the browser and the sales sample.
+// One client = one document: { v, rev, kind, customers: [], jobs: [], users: [] }. Every change is one "op" passed to apply().
+// Two sides: managers (the owner is one) see and run everything. Team members see only the jobs given to them, and the server sends them nothing else (viewFor).
+// The six steps are the same for every business, so the data never changes shape. Each kind of business only changes the words, and may skip a step.
+// need: what must be filled in before a step. log: what the history says ($ = price, @ = day and time). num: its label on the Today page. text: the message offered at that step.
+const service = {
+  job: "job", jobs: "jobs", customer: "customer", customers: "customers", price: "Price ($)", titleHint: "What's the job?", noteHint: "Gate code, parts to bring, what they said",
+  steps: {
+    new: { name: "New", act: "", log: "Moved back to New", text: "Thanks for getting in touch. When's a good time to call you?" },
+    quoted: { name: "Quoted", act: "Add a quote", ask: "Talked to them? What's the price?", need: "value", log: "Quoted $", num: "Waiting on a yes", chase: "Quotes to follow up", done: "Quote saved", text: "Just checking in on your quote for {job}, {price}. Would you like me to book it in?" },
+    booked: { name: "Booked", act: "Book it in", ask: "Did they say yes? Pick a day.", need: "date", log: "Booked for @", num: "Booked in", skip: "Book it without a quote", done: "Booked in", text: "See you {when} for {job}. Text me if anything changes." },
+    done: { name: "To be paid", act: "Mark as done", log: "Job done", num: "To be paid", list: "Waiting to be paid", quick: "Done", done: "Marked as done", text: "{Job} is all done. The total is {price}. Thanks for your business!" },
+    paid: { name: "Paid", act: "Mark as paid", log: "Paid $", num: "Paid this month", quick: "Paid", done: "Paid. Nice work.", text: "Thanks again for your business. If you have a minute, a Google review would really help us." },
+    lost: { name: "Didn't go ahead", log: "Didn't go ahead", done: "Moved to didn't go ahead", text: "" },
+  },
+};
+const vary = (o, steps = {}) => ({ ...service, ...o, steps: Object.fromEntries(Object.entries(service.steps).map(([k, v]) => [k, steps[k] === null ? null : { ...v, ...steps[k] }])) });
+const KINDS = {
+  service, // trades, auto repair, mobile detailing, landscaping, moving, cleaning quotes
+  appointments: vary({ job: "booking", jobs: "bookings", customer: "client", customers: "clients", titleHint: "What are they booking?", noteHint: "What they like, what to bring, how to get in" }, { // salons, regular cleaning, photographers, trainers
+    quoted: null, booked: { ask: "Talked to them? Pick a day.", skip: "" }, done: { log: "Visit done", text: "All done for today. The total is {price}." } }),
+  realestate: vary({ job: "deal", jobs: "deals", customer: "client", customers: "clients", price: "Home price ($)", titleHint: "What are they looking for?", noteHint: "Must-haves, pre-approval, what they said" }, { // realtors. Money shown is the value of the homes, not commission
+    new: { name: "New lead", log: "Moved back to New lead", text: "Thanks for reaching out. When's a good time for a quick call?" }, quoted: { name: "Working with", act: "Start working with them", ask: "Talked to them? What price range?", log: "Working with them, around $", num: "Working with", chase: "Check in with these clients", done: "You're working with them", text: "Just checking in on your home search. Anything change since we last talked?" },
+    booked: { name: "Viewing booked", act: "Book a viewing", ask: "Ready to see one? Pick a day.", log: "Viewing booked for @", num: "Viewings booked", skip: "Book a viewing now", done: "Viewing booked", text: "See you {when} for the viewing. Text me if anything changes." },
+    done: { name: "Offer in", act: "Offer is in", log: "Offer in", num: "Offers in", list: "Offers in", quick: "Offer in", done: "Offer is in", text: "The offer is in. I'll message you as soon as I hear back." }, paid: { name: "Closed", act: "Mark as closed", log: "Closed at $", num: "Closed this month", quick: "Closed", done: "Closed. Congratulations.", text: "Congratulations again! If you have a minute, a Google review would really help me." } }),
+  projects: vary({ job: "project", jobs: "projects", customer: "client", customers: "clients", titleHint: "What's the project?", noteHint: "Scope, deadlines, what they said" }, { // bookkeepers, designers, consultants, agencies
+    quoted: { name: "Proposal sent", act: "Add a proposal", ask: "Talked to them? What's your price?", log: "Proposal sent, $", num: "Proposals out", chase: "Proposals to follow up", done: "Proposal saved", text: "Just checking in on the proposal for {job}, {price}. Any questions I can answer?" },
+    booked: { name: "Under way", act: "Start it", ask: "Did they say yes? Pick a start day.", log: "Starts @", num: "Under way", skip: "Start without a proposal", done: "Start day set", text: "We're set to start {when} on {job}. I'll keep you posted." }, done: { log: "Project finished", text: "{Job} is finished. The total is {price}. Thanks for working with us!" } }),
+};
+/** Which words to use, from the website's industry. null = we don't offer the CRM to them yet: patient details fall under Alberta's Health Information Act. */
+const INDUSTRY = { beauty: "appointments", pets: "appointments", fitness: "appointments", photo: "appointments", cleaning: "appointments", realestate: "realestate", professional: "projects", dental: null, health: null };
+const kindFor = (industry) => (Object.hasOwn(INDUSTRY, industry) ? INDUSTRY[industry] : "service");
+const kindOf = (doc) => KINDS[doc?.kind] || service;
+const stepOf = (doc, id) => (Object.hasOwn(service.steps, String(id)) ? kindOf(doc).steps[id] : null);
+const ORDER = ["new", "quoted", "booked", "done", "paid", "lost"];
+/** This business's steps in order: [{ id, name, act, ... }]. */
+const stagesOf = (doc) => ORDER.filter((id) => kindOf(doc).steps[id]).map((id) => ({ id, ...kindOf(doc).steps[id] }));
+const empty = (kind = "service") => ({ v: 1, rev: 0, kind, customers: [], jobs: [], users: [] });
+const isManager = (u) => !!u && (u.owner === true || u.role === "manager");
+const digits = (p) => String(p || "").replace(/\D/g, "").slice(-10);
+const niceDate = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-CA", { weekday: "short", month: "short", day: "numeric" });
+const niceTime = (t) => { if (!t) return ""; const [h, m] = t.split(":").map(Number); return `${h % 12 || 12}${m ? ":" + String(m).padStart(2, "0") : ""} ${h < 12 ? "AM" : "PM"}`; };
+const money = (n) => "$" + Number(n || 0).toLocaleString("en-CA", { maximumFractionDigits: 2 });
+const LIMIT = { customers: 20000, jobs: 20000, users: 10 };
+const EMAIL = /^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+$/;
+const line = (v, n) => String(v ?? "").replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+const para = (v, n) => String(v ?? "").replace(/[\u0000-\u0008\u000b-\u001f\u007f]+/g, " ").trim().slice(0, n);
+const day = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v || "") && !Number.isNaN(Date.parse(v)) ? v : "");
+const clock = (v) => (/^([01]\d|2[0-3]):[0-5]\d$/.test(v || "") ? v : "");
+const price = (v) => { const n = Number(String(v ?? "").replace(/[$,\s]/g, "")); return Number.isFinite(n) && n >= 0 && n < 1e7 ? Math.round(n * 100) / 100 : 0; };
+const fail = (m) => { throw Object.assign(new Error(m), { user: true }); };
+const newId = () => globalThis.crypto.randomUUID().replace(/-/g, "").slice(0, 12);
+
+function customerFields(c, o) {
+  if ("name" in o) c.name = line(o.name, 80) || fail("Add their name.");
+  if ("phone" in o) c.phone = line(o.phone, 30);
+  if ("email" in o) { c.email = line(o.email, 120).toLowerCase(); if (c.email && !EMAIL.test(c.email)) fail("That email address doesn't look right."); }
+  if ("address" in o) c.address = line(o.address, 160);
+  if ("notes" in o) c.notes = para(o.notes, 3000);
+}
+function jobFields(j, o, doc, ctx) {
+  if ("title" in o) j.title = line(o.title, 100) || fail("Say what it's for.");
+  if ("details" in o) j.details = para(o.details, 3000);
+  if ("value" in o) j.value = price(o.value);
+  if ("date" in o) j.date = day(o.date);
+  if ("time" in o) j.time = clock(o.time);
+  if ("who" in o && ctx.manager) { const u = o.who && (doc.users.find((x) => x.id === o.who) || fail("That person isn't on the team any more.")), was = j.who; j.who = u ? u.id : ""; if (was !== j.who && j.log) note(j, ctx, u ? `Given to ${u.name}` : "Not given to anyone"); }
+}
+/** The customer with this phone number (or email), or a new one. A repeat customer never appears twice. */
+function findOrAdd(doc, o, now) {
+  const p = digits(o.phone), m = line(o.email, 120).toLowerCase();
+  const had = doc.customers.find((c) => (p.length === 10 && digits(c.phone) === p) || (m && c.email === m));
+  if (had) return had;
+  if (doc.customers.length >= LIMIT.customers) fail("The customer list is full. Contact Merriton.");
+  const c = { id: newId(), name: "", phone: "", email: "", address: "", notes: "", created: now };
+  customerFields(c, { name: o.name, phone: o.phone, email: EMAIL.test(m) ? m : "", address: o.address });
+  doc.customers.push(c);
+  return c;
+}
+function addJob(doc, customer, o, ctx) {
+  if (doc.jobs.length >= LIMIT.jobs) fail("The job list is full. Contact Merriton.");
+  const j = { id: newId(), customer: customer.id, title: "", details: "", value: 0, date: "", time: "", who: "", stage: "new", source: ctx.source || "added", created: ctx.now, moved: ctx.now, log: [] };
+  if (!ctx.manager && ctx.user) j.who = ctx.user; // a team member's own find is theirs
+  const log = j.log; delete j.log; jobFields(j, o, doc, ctx); j.log = log;
+  if (stepOf(doc, o.stage)) j.stage = o.stage;
+  note(j, ctx, j.source === "website" ? "Request sent from the website" : "Added here");
+  doc.jobs.push(j);
+  return j;
+}
+function note(j, ctx, text, kind = "auto") { j.log = [{ at: ctx.now, by: ctx.by || "", text, kind }, ...(j.log || [])].slice(0, 200); }
+
+/** Make one change. ctx: { by, user, manager, owner, now } from the signed-in person, or just { now } for the website. Changes doc in place and returns the id it touched. Throws an error with .user = true for anything to show the person. */
+function apply(doc, op, ctx) {
+  const o = op || {}, mine = (j) => ctx.manager || j.who === ctx.user, boss = () => ctx.manager || fail("Only a manager can do that.");
+  const job = () => doc.jobs.find((x) => x.id === o.id && mine(x)) || fail("That isn't there any more.");
+  const customer = (id) => doc.customers.find((x) => x.id === id && (ctx.manager || doc.jobs.some((j) => j.customer === id && mine(j)))) || fail("They aren't there any more.");
+  if (!ctx.user && o.type !== "request.add") fail("Please sign in.");
+  let id;
+  switch (o.type) {
+    case "request.add": { const c = findOrAdd(doc, o, ctx.now), typed = line(o.name, 80), other = typed.toLowerCase() !== c.name.toLowerCase();
+      id = addJob(doc, c, { title: o.service || "Website request", details: (other ? `Name on the form: ${typed}\n` : "") + (o.details || "") }, { ...ctx, by: c.name, source: "website" }).id; break; }
+    case "job.add": { const c = o.customer ? customer(o.customer) : findOrAdd(doc, o, ctx.now); id = addJob(doc, c, o, ctx).id; break; }
+    case "job.edit": { const j = job(), was = j.date + j.time; jobFields(j, o, doc, ctx); if (j.date && j.date + j.time !== was) note(j, ctx, `Set for ${niceDate(j.date)}${j.time ? " at " + niceTime(j.time) : ""}`); id = j.id; break; }
+    case "job.stage": {
+      const j = job(), s = stepOf(doc, o.stage) || fail("Unknown step.");
+      jobFields(j, o, doc, ctx);
+      if (s.need === "value" && !j.value) fail("Add a price first.");
+      if (s.need === "date" && !j.date) fail("Pick a day first.");
+      if (j.stage !== o.stage) { j.stage = o.stage; j.moved = ctx.now; note(j, ctx, s.log.replace("$", () => money(j.value)).replace("@", () => (j.date ? niceDate(j.date) : "") + (j.time ? " at " + niceTime(j.time) : ""))); }
+      id = j.id; break;
+    }
+    case "job.note": { const j = job(), t = para(o.text, 2000) || fail("Write a note first."); note(j, ctx, t, "note"); id = j.id; break; }
+    case "job.delete": { boss(); const j = job(); doc.jobs = doc.jobs.filter((x) => x !== j); break; }
+    case "customer.edit": { const c = customer(o.id), next = { ...c }; customerFields(next, o); Object.assign(c, next); id = c.id; break; }
+    case "customer.delete": { boss(); const c = customer(o.id); doc.customers = doc.customers.filter((x) => x !== c); doc.jobs = doc.jobs.filter((x) => x.customer !== c.id); break; }
+    case "user.add": {
+      boss();
+      const email = line(o.email, 120).toLowerCase(), name = line(o.name, 40) || fail("Add their name."), role = o.role === "manager" ? "manager" : "team";
+      if (role === "manager" && !ctx.owner) fail("Only the owner can add a manager.");
+      if (!EMAIL.test(email)) fail("That email address doesn't look right.");
+      if (doc.users.some((u) => u.email === email)) fail("They already have a login.");
+      if (doc.users.length >= LIMIT.users) fail("You can have up to 10 people. Contact Merriton if you need more.");
+      doc.users.push({ id: newId(), email, name, role }); break;
+    }
+    case "user.role": {
+      if (!ctx.owner) fail("Only the owner can change this.");
+      const u = doc.users.find((x) => x.id === o.id && !x.owner) || fail("They don't have a login."); u.role = o.role === "manager" ? "manager" : "team"; break;
+    }
+    case "user.remove": {
+      boss();
+      const u = doc.users.find((x) => x.id === o.id) || fail("They don't have a login.");
+      if (u.owner) fail("The owner's login can't be removed here. Contact Merriton.");
+      if (isManager(u) && !ctx.owner) fail("Only the owner can remove a manager.");
+      doc.users = doc.users.filter((x) => x !== u);
+      for (const j of doc.jobs) if (j.who === u.id && !["paid", "lost"].includes(j.stage)) { j.who = ""; note(j, ctx, `${u.name} left, so this needs someone`); }
+      break;
+    }
+    default: fail("Unknown change.");
+  }
+  doc.rev = (doc.rev || 0) + 1;
+  return id;
+}
+
+/** What one person may see. Team members get their own jobs and those jobs' customers, and nobody else's details. */
+function viewFor(doc, u) {
+  if (isManager(u)) return doc;
+  const jobs = doc.jobs.filter((j) => j.who === u.id), ids = new Set(jobs.map((j) => j.customer));
+  return { v: doc.v, rev: doc.rev, kind: doc.kind, jobs, customers: doc.customers.filter((c) => ids.has(c.id)), users: [{ id: u.id, name: u.name }] };
+}
+/** How each person is doing this month, for the Team page. */
+function teamStats(doc, today) {
+  const month = (iso) => new Date(iso).toLocaleDateString("en-CA").slice(0, 7) === today.slice(0, 7);
+  return doc.users.map((u) => { const l = doc.jobs.filter((j) => j.who === u.id), paid = l.filter((j) => j.stage === "paid" && month(j.moved)); return { u, call: l.filter((j) => j.stage === "new").length, open: l.filter((j) => ["quoted", "booked"].includes(j.stage)).length, done: l.filter((j) => ["done", "paid"].includes(j.stage) && month(j.moved)).length, paid: paid.reduce((n, j) => n + j.value, 0) }; });
+}
+/** The numbers on the Today page. today = "YYYY-MM-DD" where the business is. */
+function numbers(doc, today) {
+  const sum = (f) => doc.jobs.filter(f).reduce((n, j) => n + (j.value || 0), 0), local = (iso) => new Date(iso).toLocaleDateString("en-CA");
+  return { quotes: sum((j) => j.stage === "quoted"), booked: sum((j) => j.stage === "booked"), owed: sum((j) => j.stage === "done"), paid: sum((j) => j.stage === "paid" && local(j.moved).slice(0, 7) === today.slice(0, 7)) };
+}
+/** A spreadsheet file. Cells that a spreadsheet would run as a formula get a leading apostrophe. */
+function csv(rows) { return "\ufeff" + rows.map((r) => r.map((v) => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; }).join(",")).join("\r\n"); }
+
+const startApp=(()=>{// The client CRM's screens. start() needs the business details and an api: { load(), op(change), logout?(), download(name, text) }.
+// It never talks to the network itself, so the same file runs the live app (live.mjs) and the sales sample (tools/build_crm_sample.mjs).
+
+
+const P = { today: "M3 12l9-8 9 8M5 10v10h5v-6h4v6h5V10", jobs: "M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z", cal: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4", people: "M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 3.5a4 4 0 010 7M18 15.5c2.5 .8 4 2.7 4 5.5",
+  team: "M8 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2 20c0-3.500 2.500-5.500 6-5.500s6 2 6 5.500M15 6h6M15 10h6M17 14h4",
+  gear: "M4 7h10M18 7h2M4 17h2M10 17h10M14 7a2 2 0 104 0 2 2 0 10-4 0M6 17a2 2 0 104 0 2 2 0 10-4 0", phone: "M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z", text: "M4 5h16v11H9l-5 4z", mail: "M3 6h18v12H3zM3 7l9 7 9-7",
+  plus: "M12 5v14M5 12h14", x: "M6 6l12 12M18 6L6 18", find: "M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4", left: "M15 5l-7 7 7 7", right: "M9 5l7 7-7 7", pin: "M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 12.500a2.500 2.500 0 100-5 2.500 2.500 0 000 5z", down: "M12 4v12M7 11l5 5 5-5M5 20h14" };
+const ic = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const ymd = (d = new Date()) => d.toLocaleDateString("en-CA");
+const plus = (day, n) => { const d = new Date(day + "T12:00:00"); d.setDate(d.getDate() + n); return ymd(d); };
+const initials = (n) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("") || "?";
+const ago = (iso) => { const m = Math.max(0, (Date.now() - new Date(iso)) / 6e4); return m < 1 ? "just now" : m < 60 ? `${Math.floor(m)} min ago` : m < 1440 ? `${Math.floor(m / 60)} hr ago` : m < 2880 ? "yesterday" : `${Math.floor(m / 1440)} days ago`; };
+const short = (n) => (n >= 1e5 ? "$" + new Intl.NumberFormat("en-CA", { notation: "compact", maximumFractionDigits: 2 }).format(n) : money(n));
+const count = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+
+function start(root, biz, api) {
+  let doc, me, view = "today", lane = "new", week = 0, query = "", sheet = null, lost = false, toastTimer;
+  const cust = (j) => doc.customers.find((c) => c.id === j.customer) || { name: "Unknown", phone: "", email: "", address: "" };
+  const by = (s) => doc.jobs.filter((j) => j.stage === s), when = (j) => (j.date || "9999") + (j.time || "99");
+  const W = () => kindOf(doc), stageOf = (id) => stagesOf(doc).find((s) => s.id === id), cap = (t) => t[0].toUpperCase() + t.slice(1), nextOf = (id) => { const l = stagesOf(doc).filter((s) => s.id !== "lost"); return l[l.findIndex((s) => s.id === id) + 1]; };
+  const boss = () => isManager(me), name = (id) => doc.users.find((u) => u.id === id)?.name || "", who = (j) => (boss() ? name(j.who) : "");
+  const $ = (s) => root.querySelector(s);
+  function toast(t) { root.querySelector(".toast")?.remove(); root.insertAdjacentHTML("beforeend", `<div class="toast" role="status">${esc(t)}</div>`); clearTimeout(toastTimer); toastTimer = setTimeout(() => $(".toast")?.remove(), 3200); }
+
+  // ---------- screens ----------
+  const row = (j, right, left) => { const c = cust(j); return `<li class="row">${left ?? `<span class="ava">${esc(initials(c.name))}</span>`}<button class="go" data-job="${j.id}"><b>${esc(c.name)}</b><span>${esc(j.title)}${j.details && j.stage === "new" ? ": " + esc(j.details) : ""}</span></button>${right}</li>`; };
+  const callBtns = (c) => c.phone ? `<a class="icb p" href="tel:${esc(digits(c.phone))}" aria-label="Call ${esc(c.name)}">${ic("phone")}</a>` : "";
+  const screens = {
+    today() {
+      const t = ymd(), n = numbers(doc, t), fresh = by("new").sort((a, b) => b.created.localeCompare(a.created)), jobs = doc.jobs.filter((j) => j.date === t && j.stage === "booked").sort((a, b) => when(a).localeCompare(when(b)));
+      const late = doc.jobs.filter((j) => j.stage === "booked" && j.date < t), stale = by("quoted").filter((j) => Date.now() - new Date(j.moved) > 2 * 864e5).sort((a, b) => a.moved.localeCompare(b.moved)), owed = by("done"), h = new Date().getHours();
+      const bits = [fresh.length && count(fresh.length, "new request"), jobs.length && `${jobs.length} ${jobs.length === 1 ? W().job : W().jobs} today`].filter(Boolean).join(" and ");
+      return head(`Good ${h < 12 ? "morning" : h < 17 ? "afternoon" : "evening"}, ${esc(me.name.split(" ")[0])}`, bits ? `You have ${bits}.` : "You're all caught up.")
+        + (!boss() ? "" : `<div class="card nums">${[["quotes", "quoted"], ["booked", "booked"], ["owed", "done"], ["paid", "paid"]].filter(([, s]) => W().steps[s]).map(([k, s]) => `<button data-lane="${s}"><b>${money(n[k])}</b><span>${W().steps[s].num}</span></button>`).join("")}</div>`) + `<div class="two"><div class="col"><section class="card"><div class="head"><h2>Call these first</h2><small>${fresh.length ? "Newest at the top" : ""}</small></div>${fresh.length ? `<ul>${fresh.map((j) => row(j, `${boss() && !j.who && doc.users.length > 1 ? `<button class="btn give" data-give="${j.id}">Give to</button>` : ""}<span class="tag ${Date.now() - new Date(j.created) < 36e5 ? "new" : ""}">${ago(j.created)}</span>${callBtns(cust(j))}`)).join("")}</ul>` : `<p class="empty">${boss() ? "No requests waiting. New ones from your website show up here." : "No calls waiting. Requests your manager gives you show up here."}</p>`}</section>
+      ${!W().steps.quoted ? "" : `<section class="card"><div class="head"><h2>${W().steps.quoted.chase}</h2></div>${stale.length ? `<ul>${stale.map((j) => row(j, `<span class="amt">${money(j.value)}</span><button class="icb" data-text="${j.id}" aria-label="Write a message to ${esc(cust(j).name)}">${ic("text")}</button>`)).join("")}</ul>` : `<p class="empty">Nothing to chase. They show up here after two quiet days.</p>`}</section>`}</div>
+      <div class="col"><section class="card"><div class="head"><h2>Today's ${W().jobs}</h2><small>${niceDate(t)}</small></div>${jobs.length ? `<ul>${jobs.map((j) => row(j, "", `<span class="time">${niceTime(j.time) || "Any time"}${who(j) ? `<small>${esc(who(j).split(" ")[0])}</small>` : ""}</span>`)).join("")}</ul>` : `<p class="empty">Nothing booked today.</p>`}</section>
+      ${late.length ? `<section class="card"><div class="head"><h2>How did these go?</h2></div><ul>${late.map((j) => row(j, `<button class="btn" data-quick="done" data-id="${j.id}">${W().steps.done.quick}</button>`)).join("")}</ul></section>` : ""}
+      <section class="card"><div class="head"><h2>${W().steps.done.list}</h2></div>${owed.length ? `<ul>${owed.map((j) => row(j, `<span class="amt">${money(j.value)}</span><button class="btn" data-quick="paid" data-id="${j.id}">${W().steps.paid.quick}</button>`)).join("")}</ul>` : `<p class="empty">Nothing waiting.</p>`}</section></div></div>`;
+    },
+    jobs() {
+      const lanes = stagesOf(doc).filter((s) => s.id !== "lost"), sort = (s, l) => l.sort((a, b) => s === "booked" ? when(a).localeCompare(when(b)) : b.moved.localeCompare(a.moved));
+      const card = (j) => `<button class="job" draggable="true" data-job="${j.id}"><b>${esc(j.title)}</b><span>${esc(cust(j).name)}</span>${who(j) ? `<span class="own">${esc(who(j))}</span>` : ""}<div class="ft"><strong>${j.value ? money(j.value) : ""}</strong><span>${j.stage === "booked" ? `${niceDate(j.date)}${j.time ? ", " + niceTime(j.time) : ""}` : ago(j.moved)}</span></div></button>`;
+      const gone = by("lost"); if (!lanes.some((s) => s.id === lane)) lane = "new";
+      return head(boss() ? cap(W().jobs) : `My ${W().jobs}`, `Every ${W().job} moves left to right, from first call to ${W().steps.paid.name.toLowerCase()}.`)
+        + `<div class="chips" role="group" aria-label="Show">${lanes.map((s) => `<button data-show="${s.id}" class="${s.id === lane ? "on" : ""}">${s.name} ${by(s.id).length}</button>`).join("")}</div>
+      <div class="board" style="--n:${lanes.length}">${lanes.map((s) => { const l = sort(s.id, by(s.id)), v = l.reduce((n, j) => n + j.value, 0); return `<section class="lane ${s.id === lane ? "on" : ""}" data-drop="${s.id}"><h2>${s.name}<small>${v ? short(v) : l.length || ""}</small></h2>${l.slice(0, 100).map(card).join("") || `<p class="empty" style="padding:4px">Nothing here.</p>`}</section>`; }).join("")}</div>
+      ${gone.length ? `<button class="more" data-do="lost">${lost ? "Hide" : "Show"} ${gone.length} ${gone.length === 1 ? W().job : W().jobs} that didn't go ahead</button>${lost ? `<ul class="card">${gone.map((j) => row(j, `<span class="amt">${j.value ? money(j.value) : ""}</span>`)).join("")}</ul>` : ""}` : ""}`;
+    },
+    cal() {
+      const t = ymd(), dow = (new Date(t + "T12:00:00").getDay() + 6) % 7, first = plus(t, week * 7 - dow), days = [...Array(7)].map((_, i) => plus(first, i)), f = (d, o) => new Date(d + "T12:00:00").toLocaleDateString("en-CA", o);
+      return head(week === 0 ? "This week" : week === 1 ? "Next week" : week === -1 ? "Last week" : `Week of ${f(first, { month: "long", day: "numeric" })}`, `${f(days[0], { month: "long", day: "numeric" })} to ${f(days[6], { month: "long", day: "numeric" })}`, `<div class="wk"><button class="btn" data-week="-1" aria-label="Week before">${ic("left")}</button><button class="btn" data-week="0">Today</button><button class="btn" data-week="1" aria-label="Week after">${ic("right")}</button></div>`)
+        + `<div class="card week">${days.map((d, i) => { const l = doc.jobs.filter((j) => j.date === d && ["booked", "done", "paid"].includes(j.stage)).sort((a, b) => when(a).localeCompare(when(b))); return `<section class="day ${d === t ? "now" : ""} ${i > 4 ? "we" : ""}"><h3>${f(d, { weekday: "short" })}<b>${f(d, { day: "numeric" })}</b></h3>${l.map((j) => `<button class="ev ${j.stage !== "booked" ? "old" : ""}" data-job="${j.id}"><small>${niceTime(j.time) || "Any time"}${who(j) ? " · " + esc(who(j).split(" ")[0]) : ""}</small><b>${esc(j.title)}</b><small>${esc(cust(j).name)}</small></button>`).join("") || `<span class="none">Free</span>`}</section>`; }).join("")}</div>`;
+    },
+    people() { return head(boss() ? cap(W().customers) : `My ${W().customers}`, boss() ? `${doc.customers.length} ${doc.customers.length === 1 ? W().customer : W().customers}, each with their full history.` : `The people you have ${W().jobs} for.`) + `<div class="search">${ic("find")}<input id="q" type="search" placeholder="Name, phone or address" aria-label="Search ${W().customers}" value="${esc(query)}"></div><div class="card" id="list">${people()}</div>`; },
+    team() {
+      const t = ymd(), loose = doc.jobs.filter((j) => !j.who && ["new", "quoted", "booked"].includes(j.stage)).length, role = (u) => (u.owner ? "Owner" : isManager(u) ? "Manager" : "Team member");
+      return head("Team", loose ? `${loose} open ${loose === 1 ? W().job : W().jobs} not given to anyone yet.` : `Every open ${W().job} has someone on it.`, "<span></span>") + `<div class="card"><div class="tm th"><span></span><span>Person</span><span>To call</span><span>Open ${W().jobs}</span><span>Done this month</span><span>${W().steps.paid.num}</span><span></span></div>${teamStats(doc, t).map(({ u, call, open, done, paid }) => `<div class="tm"><span class="ava">${esc(initials(u.name))}</span><span class="nm"><b>${esc(u.name)}</b><small>${role(u)}</small></span><span data-l="To call">${call}</span><span data-l="Open">${open}</span><span data-l="Done">${done}</span><span data-l="${W().steps.paid.name}"><b>${money(paid)}</b></span>${u.owner || !me.owner && isManager(u) ? "<span></span>" : `<button class="btn q" data-person="${u.id}">Change</button>`}</div>`).join("")}</div>
+      <div class="two" style="margin-top:20px"><section class="card pad"><h2>Add someone</h2><p>They sign in with a code sent to their own email. There are no passwords.</p><form class="f" data-form="user"><div class="g2"><label>Name<input name="name" required autocomplete="off"></label><label>Email<input name="email" type="email" required autocomplete="off"></label></div><label>What can they do?<select name="role"><option value="team">Team member: only the ${W().jobs} given to them</option>${me.owner ? `<option value="manager">Manager: everything</option>` : ""}</select></label><p class="err"></p><button class="btn p">Add person</button></form></section>
+      <section class="card pad"><h2>Who sees what</h2><dl class="sees"><dt>Managers</dt><dd>Every ${W().job} and ${W().customer}, all the money, this page, downloads and deleting.</dd><dt>Team members</dt><dd>Their own calls, ${W().jobs}, calendar and ${W().customers}. They can move ${W().jobs} along and add notes. No totals and no one else's work.</dd></dl></section></div>`;
+    },
+    gear() {
+      return head("Settings", boss() ? "Your data and help." : `Signed in as ${esc(me.name)}.`, "<span></span>") + `<div class="set">${boss() ? `<section class="card pad"><h2>Your data is yours</h2><p>Download everything as spreadsheets any time. A copy is also saved every night and kept for 30 days.</p><div class="btns"><button class="btn" data-do="csvc">${ic("down")}${cap(W().customers)}</button><button class="btn" data-do="csvj">${ic("down")}${cap(W().jobs)}</button></div></section>` : ""}
+      <section class="card pad"><h2>Need a hand?</h2><p>${boss() ? "Call or text Merriton at 587-366-0999, or email merritongroup@gmail.com." : "For trouble signing in, call or text Merriton at 587-366-0999."}</p>${api.logout ? `<button class="btn" data-do="out">Sign out</button>` : ""}</section></div>`;
+    },
+  };
+  const spent = (c) => doc.jobs.filter((j) => j.customer === c.id && j.stage === "paid").reduce((n, j) => n + j.value, 0);
+  function people() {
+    const q = query.trim().toLowerCase(), d = q.replace(/\D/g, ""), l = doc.customers.filter((c) => !q || `${c.name} ${c.address} ${c.email}`.toLowerCase().includes(q) || (d.length > 2 && digits(c.phone).includes(d))).sort((a, b) => a.name.localeCompare(b.name));
+    return l.slice(0, 200).map((c) => `<button class="cust" data-customer="${c.id}"><span class="ava">${esc(initials(c.name))}</span><b>${esc(c.name)}</b><span class="h">${esc(c.phone)}</span><span class="h">${esc(c.address)}</span><span class="amt">${spent(c) ? money(spent(c)) : ""}</span></button>`).join("") + (l.length > 200 ? `<p class="empty" style="padding-top:14px">Showing the first 200. Search to find anyone else.</p>` : "") || `<p class="empty" style="padding-top:20px">${q ? "Nobody matches that." : "Nobody here yet. They're added with their first request."}</p>`;
+  }
+  const head = (t, s, right) => `<div class="top"><div><h1>${t}</h1><p>${s}</p></div>${view === "today" ? `<button class="icb gear" data-view="gear" aria-label="Settings">${ic("gear")}</button>` : ""}${right ?? `<button class="btn p add" data-do="add">${ic("plus")}Add a ${W().job}</button>`}</div>`;
+
+  function draw() {
+    const fresh = by("new").length, nav = [["today", boss() ? "Today" : "My day"], ["jobs", boss() ? cap(W().jobs) : `My ${W().jobs}`], ["cal", "Calendar"], ["people", cap(W().customers)], ...(boss() ? [["team", "Team"]] : []), ["gear", "Settings"]];
+    if (view === "team" && !boss()) view = "today";
+    root.innerHTML = `<div class="crm"><nav class="side" aria-label="Main"><div class="brand">${biz.logo ? `<img src="${esc(biz.logo)}" alt="${esc(biz.name)}">` : `<span class="mark">${esc(biz.letter)}</span>${esc(biz.name)}`}</div>${nav.map(([k, n]) => `<button data-view="${k}" class="${k === view ? "on" : ""} ${k === "gear" ? "foot" : ""}" ${k === view ? 'aria-current="page"' : ""}>${ic(k)}${n}${k === "today" && fresh ? `<span class="count" aria-label="${count(fresh, "new request")}">${fresh}</span>` : ""}</button>`).join("")}</nav>
+    <main>${screens[view]()}</main></div>${["gear", "team"].includes(view) ? "" : `<button class="fab" data-do="add" aria-label="Add a ${W().job}">${ic("plus")}</button>`}<div id="sheet"></div>`;
+    drawSheet();
+  }
+
+  // ---------- side sheet ----------
+  const shell = (title, sub, body) => `<div class="shade"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}" tabindex="-1"><div class="sh"><div><h2>${esc(title)}</h2>${sub ? `<p>${sub}</p>` : ""}</div><button class="icb" data-do="close" aria-label="Close">${ic("x")}</button></div>${body}</div></div>`;
+  const field = (l, n, v = "", a = "") => `<label>${l}<input name="${n}" value="${esc(v)}" ${a}></label>`;
+  const whenFields = (j) => `<div class="g2">${field("Day", "date", j.date, 'type="date"')}${field("Time", "time", j.time, 'type="time"')}</div>${pick(j)}`;
+  const pick = (j) => (boss() && doc.users.length > 1 ? `<label>Who's on it<select name="who"><option value="">Nobody yet</option>${doc.users.map((u) => `<option value="${u.id}" ${j.who === u.id ? "selected" : ""}>${esc(u.name)}</option>`).join("")}</select></label>` : "");
+  const contact = (c, j) => `<div class="acts">${c.phone ? `<a class="btn" href="tel:${esc(digits(c.phone))}">${ic("phone")}Call</a>` : ""}<button class="btn" data-${j ? `text="${j.id}"` : `textc="${c.id}"`}>${ic("text")}Message</button>${c.address ? `<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.address)}">${ic("pin")}Map</a>` : ""}</div>`;
+  const sheets = {
+    job(id) {
+      const j = doc.jobs.find((x) => x.id === id); if (!j) return "";
+      const c = cust(j), s = stageOf(j.stage), line = stagesOf(doc).filter((x) => x.id !== "lost"), at = line.indexOf(line.find((x) => x.id === j.stage)), n = s.id !== "lost" && nextOf(s.id), on = j.date ? niceDate(j.date) + (j.time ? " at " + niceTime(j.time) : "") : "";
+      const ask = n && (n.ask || (s.id === "booked" ? (on ? `${s.name}: ${on}` : s.name) : `${s.name}${j.value ? ": " + money(j.value) : ""}`));
+      const next = n ? `<form class="next f" data-form="next" data-id="${j.id}" data-stage="${n.id}"><h3>${esc(ask)}</h3>${n.need === "value" ? field(W().price, "value", j.value || "", 'inputmode="decimal" required') : n.need === "date" ? whenFields(j) : ""}<p class="err"></p><button class="btn p">${n.act}</button>${n.id === "quoted" && W().steps.booked.skip ? `<button class="link" type="button" data-skip="${j.id}">${W().steps.booked.skip}</button>` : ""}</form>` : "";
+      return shell(j.title, `<button class="link" data-customer="${c.id}">${esc(c.name)}</button>${c.phone ? " · " + esc(c.phone) : ""}`, `${contact(c, j)}${boss() && doc.users.length > 1 ? `<p class="onit"><span>${j.who ? `<b>${esc(name(j.who))}</b> is on it` : "Nobody is on this yet"}</span><button class="link" data-give="${j.id}">${j.who ? "Change" : "Give it to someone"}</button></p>` : ""}<div class="steps" style="grid-template-columns:repeat(${line.length},1fr)" role="group" aria-label="Where this ${W().job} is">${line.map((x, i) => `<button data-move="${x.id}" data-id="${j.id}" class="${i <= at ? "hit" : ""} ${i === at ? "at" : ""}" ${i === at ? 'aria-current="step"' : ""}>${x.name}</button>`).join("")}</div>${s.id === "lost" ? `<p class="req">This one didn't go ahead. Tap a step above to bring it back.</p>` : next}
+      ${j.details ? `<div class="req">${esc(j.details)}</div>` : ""}
+      <form class="sec f" data-form="note" data-id="${j.id}"><h3>Notes and history</h3><label>Add a note<textarea name="text" placeholder="${W().noteHint}"></textarea></label><p class="err"></p><button class="btn">Save note</button></form>
+      <ul class="log" style="margin-top:16px">${(j.log || []).map((l) => `<li><span class="${l.kind === "note" ? "n" : ""}">${esc(l.text)}</span><small>${esc(l.by)}${l.by ? " · " : ""}${ago(l.at)}</small></li>`).join("")}</ul>
+      <details class="sec" style="display:block"><summary style="cursor:pointer;font-weight:700;padding:6px 0">Edit ${W().job}</summary><form class="f" data-form="job" data-id="${j.id}" style="margin-top:12px">${field(W().titleHint, "title", j.title, "required")}<label>Details<textarea name="details">${esc(j.details)}</textarea></label>${field(W().price, "value", j.value || "", 'inputmode="decimal"')}${whenFields(j)}<p class="err"></p><button class="btn p">Save</button><div class="btns">${s.id !== "lost" && s.id !== "paid" ? `<button class="btn q" type="button" data-move="lost" data-id="${j.id}">Didn't go ahead</button>` : ""}${boss() ? `<button class="btn q bad" type="button" data-del="job" data-id="${j.id}">Delete ${W().job}</button>` : ""}</div></form></details>`);
+    },
+    customer(id) {
+      const c = doc.customers.find((x) => x.id === id); if (!c) return "";
+      const jobs = doc.jobs.filter((j) => j.customer === id).sort((a, b) => b.created.localeCompare(a.created));
+      return shell(c.name, [c.phone, c.email].filter(Boolean).map(esc).join(" · "), `${contact(c)}${c.notes ? `<div class="req">${esc(c.notes)}</div>` : ""}<div class="sec"><h3>${cap(W().jobs)}${spent(c) ? `, ${money(spent(c))} ${W().steps.paid.name.toLowerCase()} so far` : ""}</h3><ul class="card">${jobs.map((j, i) => `<li class="row" ${i ? "" : 'style="border:0"'}><button class="go" data-job="${j.id}"><b>${esc(j.title)}</b><span>${new Date(j.created).toLocaleDateString("en-CA", { month: "short", day: "numeric", year: "numeric" })}${j.value ? " · " + money(j.value) : ""}</span></button><span class="tag ${j.stage}">${stageOf(j.stage).name}</span></li>`).join("") || `<li class="empty" style="padding-top:18px">None yet.</li>`}</ul><button class="btn" data-addfor="${c.id}">${ic("plus")}Add a ${W().job} for them</button></div>
+      <details class="sec" style="display:block"><summary style="cursor:pointer;font-weight:700;padding:6px 0">Edit ${W().customer}</summary><form class="f" data-form="customer" data-id="${c.id}" style="margin-top:12px">${field("Name", "name", c.name, "required")}<div class="g2">${field("Phone", "phone", c.phone, 'type="tel"')}${field("Email", "email", c.email, 'type="email"')}</div>${field("Address", "address", c.address)}<label>Notes<textarea name="notes">${esc(c.notes)}</textarea></label><p class="err"></p><button class="btn p">Save</button>${boss() ? `<button class="btn q bad" type="button" data-del="customer" data-id="${c.id}">Delete ${W().customer} and their ${W().jobs}</button>` : ""}</form></details>`);
+    },
+    add(id) {
+      const c = doc.customers.find((x) => x.id === id);
+      return shell(`Add a ${W().job}`, c ? `For ${esc(c.name)}` : "For a call or a walk-in. Website requests add themselves.", `<form class="f" data-form="add" data-id="${id || ""}" style="margin-top:16px">${c ? "" : `<div class="g2">${field("Name", "name", "", 'required autocomplete="off"')}${field("Phone", "phone", "", 'type="tel" required')}</div>${field("Address", "address")}`}${field(W().titleHint, "title", "", "required")}<label>Details<textarea name="details"></textarea></label>${field(`${W().price}, if you know it`, "value", "", 'inputmode="decimal"')}<div class="g2">${field("Day, if it's booked", "date", "", 'type="date"')}${field("Time", "time", "", 'type="time"')}</div>${pick({})}<p class="err"></p><button class="btn p">Add ${W().job}</button></form>`);
+    },
+    text(id, customer) {
+      const j = doc.jobs.find((x) => x.id === id), c = customer ? doc.customers.find((x) => x.id === customer) : j && cust(j); if (!c) return "";
+      const hi = `Hi ${c.name.split(" ")[0]}, it's ${me.name.split(" ")[0]} from ${biz.name}.`, put = { job: j && (/^[A-Z][a-z]/.test(j.title) ? j.title[0].toLowerCase() + j.title.slice(1) : j.title), Job: j?.title, price: j && money(j.value), when: j?.date ? niceDate(j.date) + (j.time ? " around " + niceTime(j.time) : "") : "soon" };
+      const msg = (hi + " " + (j ? stageOf(j.stage).text.replace(/\{(\w+)\}/g, (_, k) => put[k]) : "")).trim();
+      return shell("Message " + c.name.split(" ")[0], "Written for you. Change anything, then send it from your own phone.", `<div class="f" style="margin-top:16px"><textarea id="msg" aria-label="Message" style="min-height:130px">${esc(msg)}</textarea><div class="btns">${c.phone ? `<button class="btn p" data-send="sms" data-to="${esc(digits(c.phone))}">${ic("text")}Text it</button>` : ""}${c.email ? `<button class="btn" data-send="mail" data-to="${esc(c.email)}">${ic("mail")}Email it</button>` : ""}<button class="btn" data-do="copy">Copy</button></div></div>`);
+    },
+    give(id) {
+      const j = doc.jobs.find((x) => x.id === id); if (!j) return "";
+      return shell("Who should take this?", esc(`${j.title} for ${cust(j).name}`), `<ul class="give-l">${doc.users.map((u) => `<li><button class="btn" data-to="${u.id}" data-id="${id}"><span class="ava">${esc(initials(u.name))}</span><span>${esc(u.name)}${u.id === me.id ? " (you)" : ""}<small>${count(doc.jobs.filter((x) => x.who === u.id && ["new", "quoted", "booked"].includes(x.stage)).length, "open " + W().job)}</small></span>${u.id === j.who ? `<span class="tag">On it now</span>` : ""}</button></li>`).join("")}</ul>${j.who ? `<button class="btn q" data-to="" data-id="${id}">Take it back</button>` : ""}<p class="err"></p>`);
+    },
+    person(id) {
+      const u = doc.users.find((x) => x.id === id); if (!u) return "";
+      return shell(u.name, esc(u.email), `<div class="sec"><h3>${isManager(u) ? "Manager: sees everything" : `Team member: sees only their own ${W().jobs}`}</h3><p class="err"></p>${me.owner ? `<button class="btn" data-role="${isManager(u) ? "team" : "manager"}" data-id="${id}">Make them a ${isManager(u) ? "team member" : "manager"}</button>` : ""}<button class="btn bad" data-unuser="${id}">Remove from the team</button></div>`);
+    },
+    sure(o) { return shell(o.title, "", `<p style="margin:14px 0 18px">${esc(o.text)}</p><p class="err"></p><div class="btns"><button class="btn" data-do="back">Keep it</button><button class="btn bad" data-do="sure">${esc(o.yes)}</button></div>`); },
+  };
+  const drawSheet = () => { $("#sheet").innerHTML = sheet ? sheets[sheet.kind](...sheet.args) : ""; root.ownerDocument.body.style.overflow = sheet ? "hidden" : ""; };
+  let opener;
+  const open = (kind, ...args) => { if (!sheet) opener = root.ownerDocument.activeElement?.dataset; sheet = { kind, args, prev: sheet }; drawSheet(); $(".sheet")?.focus({ preventScroll: true }); };
+  const close = () => { sheet = null; drawSheet(); const d = opener; if (d?.job) $(`main [data-job="${d.job}"]`)?.focus({ preventScroll: true }); };
+
+  // ---------- changes ----------
+  async function change(op, done) {
+    const r = await api.op(op); doc = r.doc; if (r.me) me = r.me;
+    const y = scrollY; draw(); scrollTo(0, y); if (done) toast(done);
+    return r.id;
+  }
+  const tell = async (fn, box) => { try { await fn(); } catch (e) { box ? (box.textContent = e.message) : toast(e.message); } };
+  const said = (id) => stageOf(id).done || "Moved back";
+  function move(id, stage) {
+    const j = doc.jobs.find((x) => x.id === id); if (!j || j.stage === stage) return;
+    const need = stageOf(stage)?.need; if ((need === "value" && !j.value) || (need === "date" && !j.date)) return open("need", id, stage);
+    return tell(() => change({ type: "job.stage", id, stage }, said(stage)));
+  }
+  sheets.need = (id, stage) => { const j = doc.jobs.find((x) => x.id === id); return !j ? "" : shell(stageOf(stage).need === "value" ? "What's the price?" : "Which day?", esc(`${j.title} for ${cust(j).name}`), `<form class="f" data-form="next" data-id="${id}" data-stage="${stage}" style="margin-top:16px">${stageOf(stage).need === "value" ? field(W().price, "value", "", 'inputmode="decimal" required') : whenFields(j)}<p class="err"></p><button class="btn p">${stageOf(stage).act}</button></form>`); };
+  root.onclick = (ev) => {
+    const b = ev.target.closest("button,a"), d = b?.dataset || {};
+    if (ev.target.classList.contains("shade")) return close();
+    if (!b) return;
+    if (d.view) { view = d.view; sheet = null; draw(); scrollTo(0, 0); }
+    else if (d.lane) { view = "jobs"; lane = d.lane; draw(); scrollTo(0, 0); }
+    else if (d.show) { lane = d.show; draw(); }
+    else if (d.week) { week = d.week === "0" ? 0 : week + Number(d.week); draw(); }
+    else if (d.quick) move(d.id, d.quick); else if (d.skip) open("need", d.skip, "booked"); else if (d.move) move(d.id, d.move);
+    else if (d.job) open("job", d.job); else if (d.customer) open("customer", d.customer); else if (d.text) open("text", d.text); else if (d.textc) open("text", "", d.textc); else if (d.addfor) open("add", d.addfor);
+    else if (d.del) open("sure", d.del === "job" ? { title: `Delete this ${W().job}?`, text: "Its notes and history go too. This can't be undone.", yes: "Delete it", op: { type: "job.delete", id: d.id } } : { title: `Delete this ${W().customer}?`, text: `All their ${W().jobs}, notes and history go too. This can't be undone.`, yes: "Delete them", op: { type: "customer.delete", id: d.id } });
+    else if (d.unuser) open("sure", { title: `Remove ${name(d.unuser)}?`, text: "They won't be able to sign in any more. Their open jobs stay here for you to give to someone else.", yes: "Remove", op: { type: "user.remove", id: d.unuser } });
+    else if (d.give) open("give", d.give); else if (d.person) open("person", d.person);
+    else if ("to" in d && !d.send) { const back = sheet.prev; tell(async () => { await change({ type: "job.edit", id: d.id, who: d.to }, d.to ? `Given to ${name(d.to)}` : "Taken back"); sheet = back; drawSheet(); }, $(".sheet .err")); }
+    else if (d.role) tell(() => change({ type: "user.role", id: d.id, role: d.role }, "Saved"), $(".sheet .err"));
+    else if (d.send) { const t = encodeURIComponent($("#msg").value); location.href = d.send === "sms" ? `sms:+1${d.to}?&body=${t}` : `mailto:${d.to}?subject=${encodeURIComponent(biz.name)}&body=${t}`; }
+    else if (d.do === "add") open("add"); else if (d.do === "close") close(); else if (d.do === "back") { sheet = sheet.prev; drawSheet(); } else if (d.do === "lost") { lost = !lost; draw(); }
+    else if (d.do === "sure") { const op = sheet.args[0].op; tell(async () => { sheet = null; await change(op, "Done"); }, $(".sheet .err")); }
+    else if (d.do === "copy") { const m = $("#msg"), ok = () => toast("Copied"); navigator.clipboard?.writeText(m.value).then(ok, () => m.select()); }
+    else if (d.do === "out") api.logout();
+    else if (d.do === "csvc") api.download("customers.csv", csv([["Name", "Phone", "Email", "Address", "Notes", "Added", "Paid so far"], ...doc.customers.map((c) => [c.name, c.phone, c.email, c.address, c.notes, c.created.slice(0, 10), spent(c)])]), toast);
+    else if (d.do === "csvj") api.download("jobs.csv", csv([["Job", "Customer", "Phone", "Step", "Price", "Day", "Time", "Who", "Details", "Added", "Notes"], ...doc.jobs.map((j) => [j.title, cust(j).name, cust(j).phone, stageOf(j.stage).name, j.value, j.date, j.time, name(j.who), j.details, j.created.slice(0, 10), (j.log || []).filter((l) => l.kind === "note").map((l) => l.text).join(" | ")])]), toast);
+  };
+  root.onsubmit = (ev) => {
+    const f = ev.target, d = f.dataset; if (!d.form) return; ev.preventDefault();
+    const v = Object.fromEntries(new FormData(f)), b = f.querySelector(".btn"), box = f.querySelector(".err"); box.textContent = ""; b.disabled = true;
+    tell(async () => {
+      if (d.form === "next") { if (sheet.kind === "need") { const back = sheet.prev; await change({ type: "job.stage", id: d.id, stage: d.stage, ...v }, said(d.stage)); sheet = back; drawSheet(); } else await change({ type: "job.stage", id: d.id, stage: d.stage, ...v }, said(d.stage)); }
+      else if (d.form === "note") await change({ type: "job.note", id: d.id, text: v.text }, "Note saved");
+      else if (d.form === "job") await change({ type: "job.edit", id: d.id, ...v }, "Saved");
+      else if (d.form === "customer") await change({ type: "customer.edit", id: d.id, ...v }, "Saved");
+      else if (d.form === "user") await change({ type: "user.add", ...v }, `${v.name} can sign in now`);
+      else if (d.form === "add") { const stage = v.date ? "booked" : W().steps.quoted && Number(v.value.replace(/[$,\s]/g, "")) > 0 ? "quoted" : "new", id = await change({ type: "job.add", customer: d.id || undefined, ...v, stage }, `${cap(W().job)} added`); sheet = null; open("job", id); }
+    }, box).finally(() => { b.disabled = false; });
+  };
+  root.oninput = (ev) => { if (ev.target.id === "q") { query = ev.target.value; $("#list").innerHTML = people(); } };
+  root.onkeydown = (ev) => {
+    if (!sheet) return;
+    if (ev.key === "Escape") return close();
+    if (ev.key === "Tab") { const l = [...$(".sheet").querySelectorAll("a,button,input,textarea,select,summary")].filter((x) => !x.disabled && x.offsetParent), a = root.ownerDocument.activeElement; if (ev.shiftKey && (a === l[0] || a === $(".sheet"))) { ev.preventDefault(); l.at(-1).focus(); } else if (!ev.shiftKey && a === l.at(-1)) { ev.preventDefault(); l[0].focus(); } }
+  };
+  let drag;
+  root.ondragstart = (ev) => { drag = ev.target.dataset?.job; ev.dataTransfer.effectAllowed = "move"; ev.dataTransfer.setData("text/plain", "job"); };
+  root.ondragover = (ev) => { const l = drag && ev.target.closest("[data-drop]"); root.querySelectorAll(".over").forEach((x) => x !== l && x.classList.remove("over")); if (l) { ev.preventDefault(); l.classList.add("over"); } };
+  root.ondrop = (ev) => { const l = ev.target.closest("[data-drop]"); if (l && drag) { ev.preventDefault(); move(drag, l.dataset.drop); } };
+  root.ondragend = () => { drag = null; root.querySelectorAll(".over").forEach((x) => x.classList.remove("over")); };
+
+  return {
+    /** Show new data. Leaves the screen alone while someone is typing in a sheet or the search box. */
+    set(d, m) { const was = doc ? new Set(doc.jobs.map((j) => j.id)) : null; doc = d; me = m || me; if (!sheet && root.ownerDocument.activeElement?.id !== "q") draw(); const n = was && doc.jobs.filter((j) => !was.has(j.id) && j.source === "website").length; if (n) toast(n === 1 ? "New request from your website" : `${n} new requests from your website`); },
+    go(v) { view = v; sheet = null; draw(); }, rev: () => doc?.rev,
+  };
+}
+
+return start})();
+const BIZ=[{"slug":"plumbing","label":"Plumbing","kind":"service","business":"Prairie Peak Plumbing","trade":"plumbing","town":"Medicine Hat","hero":"wheat","jobs":["Water heater replacement","Kitchen sink leak","Basement bathroom rough-in","Furnace not heating","Main drain backing up","Toilet install","Outdoor tap repair","Gas line for range","Sump pump replacement","Shower valve swap"],"ask":"Tank is leaking from the bottom. Can someone come by this week?","accent":"#0284c7","dark":"#0b1724","pal":{"btn":"#0277b3","on":"#ffffff","ink":"#0277b3","glow":"#0f8aca"},"letter":"P"},{"slug":"detailing","label":"Mobile detailing","kind":"service","business":"Coulee Shine Detailing","trade":"","town":"Brooks","hero":"prairie-road","look":["#0f766e","#0d1b1e",2],"head":"A spotless vehicle, *in your driveway*.","line":"Mobile detailing in Brooks. We bring the water, the power and the elbow grease.","services":[["Full interior","Seats, carpets, vents and glass.","car"],["Exterior wash and wax","Hand washed, dried and protected.","drop"],["Pet hair and stains","The stuff a vacuum won't get.","check"],["Paint protection","Polish and a coating that lasts.","shield"]],"jobs":["Full interior, SUV","Wash and wax","Ceramic coating, pickup","Pet hair removal","Two-vehicle detail","Seat stain removal","Headlight restoration","Fleet wash, 4 vans","Pre-sale detail","Engine bay clean"],"ask":"2019 Highlander, two kids and a dog. How soon could you come by?","prices":[0,0,0,1350,720,180,240,190,420,260,175,130,330,210,95,480,160],"accent":"#0f766e","dark":"#0d1b1e","pal":{"btn":"#0f766e","on":"#ffffff","ink":"#0f766e","glow":"#3f918b"},"letter":"C"},{"slug":"realestate","label":"Real estate","kind":"realestate","business":"Wildrose Home Realty","trade":"","town":"Lethbridge","hero":"farmhouse-mist","look":["#9f1239","#1d1216",1],"head":"Find the home that *fits your life*.","line":"Local real estate help in Lethbridge, from the first viewing to the keys.","services":[["Buying a home","Viewings, offers and straight advice.","home"],["Selling your home","Pricing, photos and showings.","star"],["What's it worth?","A free look at recent sales near you.","gauge"],["Acreages","Wells, septic and land, explained.","pin"]],"jobs":["3-bedroom, south side","Selling a bungalow","Acreage near Coaldale","First home, townhouse","Downsizing to a condo","Duplex as a rental","Family home with a yard","New build, west side","Condo near the university","Selling an acreage"],"ask":"We're pre-approved and would like to see something this weekend.","prices":[0,0,0,685000,320000,265000,289000,349000,415000,455000,238000,372000,298000,305000,342000,410000,260000],"accent":"#9f1239","dark":"#1d1216","pal":{"btn":"#9f1239","on":"#ffffff","ink":"#9f1239","glow":"#c1657e"},"letter":"W"},{"slug":"cleaning","label":"Home cleaning","kind":"appointments","business":"Sage and Linen Cleaning","trade":"","town":"Red Deer","hero":"blue-sky-barn","look":["#4d7c0f","#151c12",2],"head":"Come home to a *clean house*.","line":"Regular and one-time home cleaning in Red Deer. Same friendly faces every visit.","services":[["Regular cleaning","Every week, two weeks or month.","home"],["Deep clean","Baseboards, inside the oven, all of it.","check"],["Move-out clean","Ready for the walkthrough.","wrench"],["Small offices","Evenings and weekends.","clock"]],"jobs":["Regular clean, 3 bedrooms","Deep clean","Move-out clean","Regular clean, condo","Office clean","Inside fridge and oven","Windows and blinds","Post-renovation clean","Regular clean, 2 storeys","Spring clean"],"ask":"Every two weeks if possible. We have one cat.","prices":[0,0,0,340,420,260,165,140,310,180,190,275,120,240,150,380,200],"accent":"#4d7c0f","dark":"#151c12","pal":{"btn":"#4d7c0f","on":"#ffffff","ink":"#4d7c0f","glow":"#689033"},"letter":"S"}];
+const PEOPLE=[["Dana Whitlock","14 Sample Cres"],["Priya Nair","208 Example Ave"],["Cole Bergstrom","77 Sample Cres"],["Marta Ruiz","5 Placeholder Rd"],["Evan Tremblay","1190 Example Ave"],["Shauna Peel","42 Testing Way"],["Noah Kim","316 Sample Cres"],["Gord Hollis","9 Testing Way"],["Amina Yusuf","63 Placeholder Rd"],["Lindsay Frost","820 Example Ave"],["Ray Cardinal","27 Testing Way"],["Beth Olsen","150 Sample Cres"]];
+const TEAM=[{id:"u1",name:"Mike Harlan",email:"mike@example.com",owner:true,role:"manager"},{id:"u2",name:"Jess Doyle",email:"jess@example.com",role:"team"},{id:"u3",name:"Tyler Roy",email:"tyler@example.com",role:"team"}];
+const DAYKEY=(n)=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString("en-CA")},AGO=(h)=>new Date(Date.now()-h*36e5).toISOString();
+function seed(b){const J=b.jobs,doc=empty(b.kind),F=[0,0,0,6400,890,420,380,260,2150,740,195,310,525,1480,240,960,300],V=b.prices||F;doc.users=structuredClone(TEAM);
+ PEOPLE.forEach(([name,a],i)=>doc.customers.push({id:"c"+i,name,phone:"403-555-01"+(11+i*6),email:i%3?"":name.split(" ")[0].toLowerCase()+"@example.com",address:a+", "+b.town,notes:i===3?"Dog in the yard. Call when you're ten minutes out.":"",created:AGO(900+i*50)}));
+ const wd=(new Date().getDay()+6)%7,mon=(i)=>i-wd; // days of this week
+ const add=(c,t,stage,value,o={})=>{value=V[doc.jobs.length];if(b.kind==="appointments"&&stage==="quoted"){stage="booked";o.date=DAYKEY(3+doc.jobs.length%3);o.time="09:00"}const j={id:"j"+doc.jobs.length,customer:"c"+c,title:J[t],details:"",value,date:"",time:"",who:"",stage,source:"website",created:AGO(o.h??60),moved:AGO(o.m??o.h??60),log:[],...o};delete j.h;delete j.m;j.log=[{at:j.created,by:PEOPLE[c][0],text:"Request sent from the website",kind:"auto"}];
+  const n=j.who?TEAM.find(u=>u.id===j.who).name:"Mike Harlan";if(value)j.log.unshift({at:j.moved,by:n,text:"Price set at "+money(value),kind:"auto"});if(o.say)j.log.unshift({at:j.moved,by:n,text:o.say,kind:"note"});delete j.say;doc.jobs.push(j)};
+ add(0,0,"new",0,{h:.2,details:b.ask});add(1,1,"new",0,{h:3,details:"After 4 works best for a call."});add(2,2,"new",0,{h:20,who:"u2",details:"Just getting prices for now."});
+ add(3,2,"quoted",6400,{h:140,m:96,who:"u2",say:"Wants to talk it over at home. Said to check back this week."});add(4,7,"quoted",890,{h:90,m:70,who:"u3"});add(5,9,"quoted",420,{h:30,m:5,who:"u2"});
+ add(6,4,"booked",380,{h:50,m:20,date:DAYKEY(0),time:"09:00",who:"u3"});add(7,3,"booked",260,{h:44,m:22,date:DAYKEY(0),time:"13:30",who:"u2",say:"Side door. Key is with the neighbour."});add(8,0,"booked",2150,{h:80,m:30,date:DAYKEY(1),time:"08:30",who:"u3"});add(9,8,"booked",740,{h:70,m:40,date:DAYKEY(2),time:"10:00",who:"u2"});add(1,6,"booked",195,{h:60,m:28,date:DAYKEY(5),time:"11:00",who:"u3"});
+ add(10,1,"done",310,{h:120,m:18,date:DAYKEY(-1),time:"14:00",who:"u3"});add(11,5,"done",525,{h:160,m:42,date:DAYKEY(-2),time:"09:30",who:"u2"});
+ add(4,9,"paid",1480,{h:300,m:2,date:DAYKEY(-3),who:"u3"});add(0,6,"paid",240,{h:400,m:1,date:DAYKEY(-4),who:"u2"});add(7,8,"paid",960,{h:900,m:760,who:"u3"});add(6,5,"lost",300,{h:500,m:400,who:"u2"});
+ doc.customers[0].notes="Repeat customer.";return doc}
+const Q=(s)=>document.getElementById(s),docs={};let cur=BIZ[0],who=TEAM[0],ui;
+const view=()=>structuredClone(viewFor(docs[cur.slug],who));
+const wire={op:async(o)=>{const d=structuredClone(docs[cur.slug]),id=apply(d,o,{by:who.name,user:who.id,manager:isManager(who),owner:!!who.owner,now:new Date().toISOString()});docs[cur.slug]=d;return{doc:view(),id,me:who}},
+ download:(n,t,toast)=>toast("In the live CRM this downloads "+n)};
+function dress(){const r=document.documentElement,p=cur.pal;r.dataset.look=Q("look").value;for(const[k,v]of Object.entries({"--a":cur.accent,"--d":cur.dark,"--btn":p.btn,"--on":p.on,"--ink-a":p.ink,"--glow":p.glow}))r.style.setProperty(k,v)}
+function boot(){docs[cur.slug]??=seed(cur);dress();ui=startApp(Q("app"),{name:cur.business,letter:cur.letter,logo:""},wire);ui.set(view(),who)}
+function show(site){Q("site").hidden=!site;Q("app").hidden=site;Q("bSite").className=site?"on":"";Q("bCrm").className=site?"":"on";Q("bSite").ariaPressed=site;Q("bCrm").ariaPressed=!site;Q("land").hidden=true;document.body.style.overflow=site?"hidden":"";if(site&&Q("site").dataset.s!==cur.slug){Q("site").dataset.s=cur.slug;Q("site").src="site-"+cur.slug+".html"}scrollTo(0,0)}
+Q("bSite").onclick=()=>show(true);Q("bCrm").onclick=()=>show(false);
+Q("biz").onchange=(e)=>{cur=BIZ.find(b=>b.slug===e.target.value);boot();show(!Q("site").hidden)};Q("look").onchange=dress;
+Q("as").onchange=(e)=>{who=e.target.value==="m"?TEAM[0]:TEAM[1];boot();show(false)};
+addEventListener("message",(e)=>{const d=e.source===Q("site").contentWindow&&e.data?.crmSample;if(!d)return;try{const c=structuredClone(docs[cur.slug]);apply(c,{type:"request.add",name:d.name,phone:d.phone,service:d.type,details:d.message},{now:new Date().toISOString()});docs[cur.slug]=c;ui.set(view());Q("land").hidden=false}catch(x){console.error(x)}});
+Q("land").querySelector("button").onclick=()=>{who=TEAM[0];Q("as").value="m";boot();show(false)};
+for(const s of["biz","as","look"])Q(s).selectedIndex=0;
+boot();show(false)}
+</script></body></html>
