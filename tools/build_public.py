@@ -74,8 +74,8 @@ fill("STAGE", "\n" + stage.stage() + "\n")
 fill("SAMPLE", '<a class="btn btn-ghost" href="/crm-sample/">Try the sample</a>' if (ROOT / "crm-sample/index.html").exists() else "")
 shown = [(n, t) for n, t in VIDEOS if has(n)]
 fill("VIDEOS", '\n<section class="sec vids"><div class="wrap"><div class="sec-head"><h2>See how it works</h2><p class="lead">Three short videos, under a minute each.</p></div><div class="row">' + "".join(f"<figure>{vid(n, t)}<figcaption>{e(t)}</figcaption></figure>" for n, t in shown) + "</div></div>" + PLAY + "</section>\n" if shown else "")
-fill("WATCH-CRM", watch("crm-in-depth", "See the CRM up close", "Follow a request from your website to the person doing the job."))
-fill("WATCH-SITE", watch("website-in-depth", "A closer look at your website", "What's on it, what each part does, and how it gets you called."))
+fill("WATCH-CRM", watch("crm-in-depth", "See the CRM up close", "Follow one request from your website, to the person doing the job, to paid."))
+fill("WATCH-SITE", watch("website-in-depth", "A closer look at your website", "Follow a customer from a late-night search to a request in your inbox."))
 fill("NUGEN-NAV", '<a href="/more-leads/">More leads</a>' if NUGEN else "")
 fill("NUGEN-ROW", '<div><dt>More people contacting you</dt><dd>Facebook and Instagram ads, run by our partner Nu/Gen. Month to month, no lock-in.</dd><dd class="p"><b>Free growth plan</b> to start</dd><dd><a href="/more-leads/">How that works</a></dd></div>' if NUGEN else "")
 fill("NUGEN", """
