@@ -170,9 +170,9 @@
   }
 
   window.OWNER = {
-    init(h) { H = h; shell(); render(); load(); const s = document.createElement("script"); s.src = "/hub/owner-visits.js"; s.onload = () => window.VISITS.init(H); document.body.appendChild(s); const m = document.createElement("script"); m.src = "/hub/owner-marketing.js"; m.onload = () => window.MARKETING.init(H); document.body.appendChild(m); },
+    init(h) { H = h; shell(); render(); load(); const s = document.createElement("script"); s.src = "/hub/owner-visits.js"; s.onload = () => window.VISITS.init(H); document.body.appendChild(s); const m = document.createElement("script"); m.src = "/hub/owner-marketing.js"; m.onload = () => window.MARKETING.init(H); document.body.appendChild(m); const x = document.createElement("script"); x.src = "/hub/owner-sales.js"; x.onload = () => window.SALES.init(H); document.body.appendChild(x); },
     render() { if (H) render(); window.VISITS?.render(); },
-    lead(l) { if (H) lead(l); },
+    lead(l) { if (H) { lead(l); window.SALES?.lead(l); } },
   };
   // the deck may already be built when this loads
 })();

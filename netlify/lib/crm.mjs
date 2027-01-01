@@ -358,8 +358,8 @@ export function markCare(l, who, b, now = new Date()) {
   const amount = Math.round(Number(b.amount) * 100) / 100;
   if (!(amount > 0 && amount < 10000)) throw new Error("Enter the amount received, before GST.");
   const at = /^\d{4}-\d{2}-\d{2}$/.test(b.date || "") ? `${b.date}T12:00:00.000Z` : iso;
-  if (list.some((p) => p.at.slice(0, 10) === at.slice(0, 10))) throw new Error("A monthly payment is already recorded for that date.");
   const plan = b.plan === "Local SEO" ? "Local SEO" : "Care Plus";
+  if (list.some((p) => planOf(p) === plan && p.at.slice(0, 10) === at.slice(0, 10))) throw new Error("A monthly payment is already recorded for that date.");
   if (!l.care) l.care = { rep: (l.paid || l.setup).rep || l.rep || "", payments: list };
   list.push({ at, amount, by: who.name, ...(plan === "Local SEO" ? { plan } : {}) });
   list.sort((x, y) => x.at.localeCompare(y.at));
@@ -393,8 +393,8 @@ export function carePayments(leads) {
 }
 /** What reps may see of a lead: no money amounts, nothing about head office's in-person visits. */
 export function forRep(l) {
-  const { paid, care, setup, launch, visit, ...rest } = l;
-  return { ...rest, history: (l.history || []).filter((h) => h.type !== "visit"), paidAt: paid ? paid.at : setup ? setup.at : "" };
+  const { paid, care, setup, launch, visit, sales, subs, ...rest } = l;
+  return { ...rest, ...(sales?.brief ? { sales: { brief: sales.brief } } : {}), history: (l.history || []).filter((h) => h.type !== "visit"), paidAt: paid ? paid.at : setup ? setup.at : "" };
 }
 /** Paid closes per rep for a month (credited to the rep on the lead when payment was marked). */
 export function paidCloses(leads, month = monthKey()) {

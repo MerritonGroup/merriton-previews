@@ -7,7 +7,8 @@ import * as C from "./crm.mjs";
 
 const CAP = { agents: 30, platforms: 40, ideas: 400, calendar: 600, campaigns: 100, inbox: 1500, reports: 400, metrics: 3000, posts: 800, competitors: 100, activity: 3000 };
 const LISTS = Object.keys(CAP);
-const KEEP = new Set(["inbox", "activity"]); // never drop old rows to make room
+const MORE = { tasks: 3000, approvals: 500, calls: 3000, coaching: 300, intel: 500, handoffs: 1000, targets: 60, tests: 200, costs: 1000, payments: 3000 }; // the sales store uses the same rules (sales.mjs)
+const KEEP = new Set(["inbox", "activity", "approvals", "calls", "payments", "costs", "handoffs"]); // never drop old rows to make room
 export const INBOX = ["lead", "client", "partner", "sales rep", "vendor", "recruitment", "general", "spam", "urgent"];
 export const store = () => getStore({ name: "marketing", consistency: "strong" });
 const day = (d = new Date()) => new Date(d).toLocaleDateString("en-CA", { timeZone: "America/Edmonton" });
@@ -22,7 +23,7 @@ const tidy = (v, depth = 0) => {
   return null;
 };
 
-async function change(st, key, fn, empty = []) {
+export async function change(st, key, fn, empty = []) {
   for (let i = 0; i < 6; i++) {
     const r = await st.getWithMetadata(key, { type: "json", consistency: "strong" });
     const data = r?.data || structuredClone(empty), out = await fn(data);
@@ -41,7 +42,7 @@ function merge(list, rows, name, by) {
     const x = tidy(raw), hit = list.find((y) => x.id && y.id === x.id);
     delete x.ok;
     // The OK covers what the owner saw: change the words or who it goes to, and it needs a new one.
-    if (hit?.ok && ["title", "text", "caption", "draft", "to", "budget", "link"].some((k) => k in x && JSON.stringify(x[k]) !== JSON.stringify(hit[k]))) { delete hit.ok; hit.status = "needs ok"; }
+    if (hit?.ok && ["title", "text", "caption", "draft", "to", "budget", "link", "grant"].some((k) => k in x && JSON.stringify(x[k]) !== JSON.stringify(hit[k]))) { delete hit.ok; hit.status = "needs ok"; }
     if (hit?.needsOk && !hit.ok?.yes) { delete x.needsOk; if (["approved", "scheduled", "published", "sent", "active"].includes(x.status)) { refused.push(hit.id); delete x.status; } }
     if (!hit && x.needsOk) x.status = "needs ok";
     if (name === "inbox" && x.category && !INBOX.includes(x.category)) x.category = "general";
@@ -49,7 +50,8 @@ function merge(list, rows, name, by) {
     else { const row = { ...x, id: x.id || uid(), created: now, updated: now, by: x.by || by }; list.push(row); ids.push(row.id); continue; }
     ids.push(hit.id);
   }
-  if (list.length > CAP[name]) { if (KEEP.has(name)) return { error: `The ${name} list is full. Move old rows to project files first.` }; list.splice(0, list.length - CAP[name]); }
+  const cap = CAP[name] ?? MORE[name];
+  if (list.length > cap) { if (KEEP.has(name)) return { error: `The ${name} list is full. Move old rows to project files first.` }; list.splice(0, list.length - cap); }
   return { ids, refused };
 }
 export const put = (st, name, rows, by) => change(st, name, (list) => merge(list, rows, name, by));

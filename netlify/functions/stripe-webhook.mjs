@@ -7,6 +7,8 @@ import * as O from "../lib/orders.mjs";
 import * as S from "../lib/site.mjs";
 import { readRef } from "../lib/links.mjs";
 import { turnOnForOrder } from "../lib/client-crm.mjs";
+import { moneyEvent } from "../lib/sales.mjs";
+import { afterSale, EVENTS } from "../lib/after-sale.mjs";
 
 export function verified(raw, header, secret, now = Date.now()) {
   if (!secret || !header) return false;
@@ -20,6 +22,7 @@ export default async (req) => {
   const raw = await req.text();
   if (!verified(raw, req.headers.get("stripe-signature"), process.env.STRIPE_WEBHOOK_SECRET)) return new Response("bad signature", { status: 400 });
   const ev = JSON.parse(raw), s = ev.data?.object || {};
+  if (EVENTS.has(ev.type)) return new Response(await afterSale(ev));
   if (!["checkout.session.completed", "checkout.session.async_payment_succeeded"].includes(ev.type) || s.payment_status !== "paid") return new Response("ignored");
 
   const done = getStore({ name: "stripe-sessions", consistency: "strong" });
@@ -39,7 +42,7 @@ export default async (req) => {
     seller = Object.entries(C.reps()).find(([n, r]) => n.toLowerCase() === want && !C.isAdmin(n, r))?.[0] || "";
   } catch (e) { console.error("seller lookup failed", e); }
 
-  let launch = false, clash = "", crm = `No matching lead in the home base. Add it there by hand.${seller ? ` Paid through ${seller}'s link, so credit ${seller}.` : ""}`;
+  let leadId = "", launch = false, clash = "", crm = `No matching lead in the home base. Add it there by hand.${seller ? ` Paid through ${seller}'s link, so credit ${seller}.` : ""}`;
   try {
     const { out } = await C.mutate(getStore({ name: "crm", consistency: "strong" }), (leads) => {
       clash = ""; launch = false;
@@ -58,14 +61,19 @@ export default async (req) => {
         if (before) clash = `\nACTION: this was ${before}'s lead, but it was paid through ${seller}'s link. Decide who is credited.`;
       }
       const who = l.rep ? `rep ${l.rep} (25% commission)` : "house sale (no commission)";
-      if (seo && care) return { __skip: true, text: `Lead: ${l.name}, ${who}. Record the Local SEO payment on it in the home base.` };
+      if (care) { // remember the plan, so each later month is recorded on the same lead (lib/after-sale.mjs)
+        const sub = typeof s.subscription === "string" ? s.subscription : s.subscription?.id || "";
+        if (sub && !(l.subs || []).some((x) => x.id === sub)) (l.subs ||= []).push({ id: sub, plan: pkg, at: new Date().toISOString() });
+        leadId = l.id;
+        try { C.markCare(l, { name: "Stripe" }, { amount, plan: pkg }); return { text: `Home base: first ${pkg} payment recorded on ${l.name}, ${who}. Later months are recorded by themselves.` }; }
+        catch (e) { if (/already recorded/.test(e.message)) return { text: `Home base: ${pkg} payment recorded on ${l.name}, ${who}.` }; return { text: `ACTION: ${l.name}, ${who}. The ${pkg} payment wasn't recorded: ${e.message}` }; }
+      }
       if (seo) {
         const text = `Home base: ${l.name} marked paid for Google Setup, ${who}.`;
         if (l.setup) return { __skip: true, text };
         C.markSetup(l, { name: "Stripe" }, { amount });
         return { text };
       }
-      if (care) return { __skip: true, text: `Lead: ${l.name}. Record the Care Plus payment on it in the home base.` };
       const text = `Home base: ${l.name} marked paid${l.rep ? `, rep ${l.rep} (25% commission)` : ", house sale (no commission)"}.`;
       if (l.paid) return { __skip: true, text };
       C.markPaid(l, { name: "Stripe" }, { amount, package: label }, new Date(), leads);
@@ -73,6 +81,7 @@ export default async (req) => {
       return { text: text + (l.launch ? `\nLaunch customer ${l.launch.n} of ${C.LAUNCH.spots}: they get six months of free small edits (tracked on their lead).` : "") };
     });
     if (out?.text) crm = out.text + clash;
+    if (care) await moneyEvent({ id: s.id, type: "paid", leadId, business, plan: pkg, amount, what: `${business} started ${pkg} at $${amount} a month${leadId ? "" : ". Not matched to a lead yet"}` });
   } catch (e) { console.error("crm mark paid failed", e); crm = "The home base could not be updated. Mark this payment by hand."; }
 
   if (slug && isSite) for (const key of await S.recordsFor(slug)) { const r = await S.previews().get(key, { type: "json" }); if (r) await S.previews().setJSON(key, { ...r, paidAt: new Date().toISOString() }); }

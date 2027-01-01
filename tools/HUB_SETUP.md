@@ -110,3 +110,12 @@ Owners only. Page code is `tools/hub_src/marketing.js` (built to `hub/owner-mark
 - `assets/hit.js` and `netlify/functions/hit.mjs` count visits to our public pages as daily totals by page and source (no cookies or addresses). Owners and reps who are logged in aren't counted.
 - Preview requests and Google checks save the page and link tag on the lead as `mkt`, and land in the Marketing inbox.
 - `google53af8e93feb48725.html` proves to Google Search Console that the site is ours. Keep it.
+
+## Sales and Growth tabs (Jan 1, 2027)
+Owners only. Page code is `tools/hub_src/sales.js` (built to `hub/owner-sales.js`). Rules and numbers are in `netlify/lib/sales.mjs`. Lists are in the Blobs store `sales`; what the department knows about one business sits on its CRM lead as `sales`, so there is one record per business. Reps see only the sales brief on their own leads.
+- `GET /hub/api/crm/sales` returns everything. `GET .../sales/customer/<id>` (or `customer?phone=&email=`) returns one business's whole history and whether we may email or call it now.
+- `POST .../sales/claim` before contacting anyone. It refuses if another agent holds the lead, a rep owns it, they said stop, it is too soon, or the day's limit is used. `email` does the same checks, refuses prices we don't list, and sends.
+- `mark` records a step (contact, interested, discovery, booked, proposal, negotiation, verbal, signed, invoiced, pending, onboarding, live). There is no mark for paid: only Stripe or an owner's Mark paid does that.
+- New cold emails are off (0 a day) until an owner sets a number on the Approvals page. The admin key can't change it.
+- Stripe: besides checkouts, the webhook endpoint needs `invoice.paid`, `invoice.payment_failed`, `customer.subscription.deleted` and `charge.refunded` (`netlify/lib/after-sale.mjs`).
+- AI calls: `netlify/functions/voice.mjs`. Set `ELEVENLABS_WEBHOOK_SECRET` (from the post-call webhook pointing at `/api/voice/ended`) and calls file themselves. `VOICE_KEY` is only needed once the agent has a phone number. Transcripts are deleted after 90 days.
