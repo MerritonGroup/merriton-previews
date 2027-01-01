@@ -1,9 +1,11 @@
 // Builds the clickable CRM sample: a made-up client's website and their matching CRM, joined up, from the same files the live CRM uses.
-// node tools/build_crm_sample.mjs <output folder>   Every business, person and number in it is made up.
+// node tools/build_crm_sample.mjs <output folder>          a folder that works on its own
+// node tools/build_crm_sample.mjs crm-sample --site       the copy on our site (/crm-sample/), using the photos already there
+// Every business, person and number in it is made up.
 import fs from "node:fs";
 import path from "node:path";
 import * as R from "../netlify/lib/render.mjs";
-const out = process.argv[2], root = new URL("..", import.meta.url).pathname, read = (f) => fs.readFileSync(path.join(root, f), "utf8");
+const out = process.argv[2], onSite = process.argv.includes("--site"), root = new URL("..", import.meta.url).pathname, read = (f) => fs.readFileSync(path.join(root, f), "utf8");
 fs.mkdirSync(out, { recursive: true });
 const BIZ = [
   { slug: "plumbing", label: "Plumbing", kind: "service", business: "Prairie Peak Plumbing", trade: "plumbing", town: "Medicine Hat", hero: "wheat", jobs: ["Water heater replacement", "Kitchen sink leak", "Basement bathroom rough-in", "Furnace not heating", "Main drain backing up", "Toilet install", "Outdoor tap repair", "Gas line for range", "Sump pump replacement", "Shower valve swap"], ask: "Tank is leaking from the bottom. Can someone come by this week?" },
@@ -17,8 +19,8 @@ const BIZ = [
 const meta = BIZ.map((b) => {
   const L = R.newLead({ slug: b.slug, business: b.business, phone: "403-555-0100", town: b.town, trade: b.trade }); L.hero = b.hero;
   if (b.look) Object.assign(L, { accent: b.look[0], dark: b.look[1], layout: b.look[2], headline: b.head, tagline: b.line, services: b.services, services_intro: "Here's how we can help. Not sure what you need? Just ask." });
-  for (const w of [800, 1600]) fs.copyFileSync(path.join(root, `assets/hero/${b.hero}-${w}.webp`), path.join(out, `${b.hero}-${w}.webp`));
-  const html = R.homePage(L, { paid: true }).replaceAll("/assets/hero/", "").replace(/<iframe[\s\S]*?<\/iframe>/g, "").replace(/<meta property="og:[^>]*>/g, "")
+  if (!onSite) for (const w of [800, 1600]) fs.copyFileSync(path.join(root, `assets/hero/${b.hero}-${w}.webp`), path.join(out, `${b.hero}-${w}.webp`));
+  const html = R.homePage(L, { paid: true }).replaceAll("/assets/hero/", onSite ? "/assets/hero/" : "").replace(/<iframe[\s\S]*?<\/iframe>/g, "").replace(/<meta property="og:[^>]*>/g, "")
     .replace(/href="tel:[^"]*"/g, 'href="#contact"').replace(/method="POST" action="[^"]*"/, 'id="req"').replace("</body>", `<script>
 document.getElementById("req").addEventListener("submit",function(ev){ev.preventDefault();var d=Object.fromEntries(new FormData(this));parent.postMessage({crmSample:d},"*");this.innerHTML='<p class="ok"><b>Thanks!</b> Your request was sent. We will call you back.</p>'});
 document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener("click",function(ev){var t=document.querySelector(a.getAttribute("href").length>1?a.getAttribute("href"):"body");if(t){ev.preventDefault();t.scrollIntoView({behavior:"smooth"})}})});
@@ -28,7 +30,7 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener
 });
 const strip = (s) => s.replace(/^import .*$/gm, "").replace(/^export (const|function|async function)/gm, "$1");
 const html = `<!DOCTYPE html>
-<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Website and CRM sample</title>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Website and CRM sample</title>${onSite ? '<meta name="robots" content="noindex">' : ""}
 <meta name="claude:search" content="A clickable sample of a small business website and its matching customer tracker (CRM), side by side. Send a request on the website and it lands in the CRM as a new job. Switch between four made-up businesses (plumbing, mobile detailing, real estate and home cleaning), a manager side and a team member side, and three looks.">
 <style>${read("assets/crm/app.css")}
 :root{--top:calc(60px + env(safe-area-inset-top));--h:calc(100dvh - var(--top))}body{padding-top:var(--top)}

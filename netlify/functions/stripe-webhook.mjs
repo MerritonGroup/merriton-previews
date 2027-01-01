@@ -29,6 +29,7 @@ export default async (req) => {
   const amount = (s.amount_total || 0) / 100, care = s.mode === "subscription";
   const seo = /seo|google setup/i.test(s.metadata?.package || ""), isSite = !care && !seo; // SEO payments never open a website order
   const pkg = seo ? (care ? "Local SEO" : "Google Setup") : care ? "Care Plus" : /premium/i.test(s.metadata?.package || "") ? "Premium" : "Standard";
+  const hasCrm = isSite && /crm/i.test(s.metadata?.package || ""), label = hasCrm ? (pkg === "Premium" ? "Everything" : "Website + CRM") : pkg; // label is what people see; the site itself is still Standard or Premium
   const ref = readRef(s.client_reference_id), slug = ref.slug;
   // Paid through a rep's own link: their name is in the link, or on the Stripe link itself.
   let seller = "";
@@ -67,7 +68,7 @@ export default async (req) => {
       if (care) return { __skip: true, text: `Lead: ${l.name}. Record the Care Plus payment on it in the home base.` };
       const text = `Home base: ${l.name} marked paid${l.rep ? `, rep ${l.rep} (25% commission)` : ", house sale (no commission)"}.`;
       if (l.paid) return { __skip: true, text };
-      C.markPaid(l, { name: "Stripe" }, { amount, package: pkg }, new Date(), leads);
+      C.markPaid(l, { name: "Stripe" }, { amount, package: label }, new Date(), leads);
       launch = !!l.launch;
       return { text: text + (l.launch ? `\nLaunch customer ${l.launch.n} of ${C.LAUNCH.spots}: they get six months of free small edits (tracked on their lead).` : "") };
     });
@@ -77,11 +78,11 @@ export default async (req) => {
   if (slug && isSite) for (const key of await S.recordsFor(slug)) { const r = await S.previews().get(key, { type: "json" }); if (r) await S.previews().setJSON(key, { ...r, paidAt: new Date().toISOString() }); }
 
   let order = null;
-  if (isSite) order = await O.openOrder({ id: s.id, slug, pkg, amount, email: (c.email || "").toLowerCase(), business, phone: c.phone || "", at: new Date().toISOString(), ...(/crm/i.test(s.metadata?.package || "") ? { crm: true, buyer: (c.name || "").slice(0, 40) } : {}) }); // if this fails, Stripe retries the event
+  if (isSite) order = await O.openOrder({ id: s.id, slug, pkg, amount, email: (c.email || "").toLowerCase(), business, phone: c.phone || "", at: new Date().toISOString(), ...(hasCrm ? { crm: true, buyer: (c.name || "").slice(0, 40) } : {}) }); // if this fails, Stripe retries the event
   const ours = await turnOnForOrder(order); // website and CRM arrive together, joined up
   const next = O.formLink(s.id), site = order?.slug ? O.siteLink(order.slug) : "";
   // If this one fails, Stripe retries the whole event.
-  await S.tellOffice(`PAID $${amount}: ${business} (${pkg})`, `${business} paid $${amount} CAD for ${pkg}.\n\nEmail: ${c.email || "-"}\nPhone: ${c.phone || "-"}\n${order?.crm ? `CRM: ${ours.url || `ACTION: ${ours.error || "it switches on when their details form arrives"}`}\n` : ""}Preview: ${slug ? `${S.SITE}/${slug}/` : "not given"}\n${crm}\n\n${!isSite ? (seo ? "ACTION: email them to get manager access to their Google Business Profile, then start the work." : "") : `${site ? `Their own site is up: ${site}` : "Their site will be made from their details form."}\nThey've been emailed the form. Their answers go onto the site automatically, and you'll get a copy.${order?.clash ? "\n\nACTION: that preview was already paid for by an earlier checkout. Check whether this is a double payment." : ""}\n`}`, c.email);
+  await S.tellOffice(`PAID $${amount}: ${business} (${label})`, `${business} paid $${amount} CAD for ${label}.\n\nEmail: ${c.email || "-"}\nPhone: ${c.phone || "-"}\n${order?.crm ? `CRM: ${ours.url || `ACTION: ${ours.error || "it switches on when their details form arrives"}`}\n` : ""}Preview: ${slug ? `${S.SITE}/${slug}/` : "not given"}\n${crm}\n\n${!isSite ? (seo ? "ACTION: email them to get manager access to their Google Business Profile, then start the work." : "") : `${site ? `Their own site is up: ${site}` : "Their site will be made from their details form."}\nThey've been emailed the form. Their answers go onto the site automatically, and you'll get a copy.${order?.clash ? "\n\nACTION: that preview was already paid for by an earlier checkout. Check whether this is a double payment." : ""}\n`}`, c.email);
   await done.set(s.id, new Date().toISOString());
   if (seo && c.email) await S.sendMail({ to: c.email, subject: `Payment received: ${pkg} for ${business}`, text: `Hi,
 

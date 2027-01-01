@@ -275,7 +275,7 @@ export function teamStats(leads, repsList, now = new Date()) {
 
 // ---------- money: payments received, commission, spiffs (head office only) ----------
 export const COMMISSION = 0.25;
-export const PRICES = { Standard: 900, Premium: 1200 };
+export const PRICES = { Standard: 900, Premium: 1200, "Website + CRM": 1800, Everything: 2100 };
 /** Care Plus: monthly plan. Reps earn commission on a client's first CARE_MONTHS payments only. */
 export const CARE = { price: 79, months: 12 };
 /** Google Setup (one time) and Local SEO (monthly). Local SEO payments live beside Care Plus ones, with their own 12-payment commission count. */
@@ -339,7 +339,7 @@ export function markPaid(l, who, b, now = new Date(), leads = []) {
   const amount = Math.round(Number(b.amount) * 100) / 100;
   if (!(amount > 0 && amount < 100000)) throw new Error("Enter the amount received.");
   const at = /^\d{4}-\d{2}-\d{2}$/.test(b.date || "") ? `${b.date}T12:00:00.000Z` : iso;
-  l.paid = { amount, at, by: who.name, package: clean(b.package, 30) || (amount >= 1200 ? "Premium" : "Standard"), rep: l.rep || "" };
+  l.paid = { amount, at, by: who.name, package: clean(b.package, 30) || (Object.keys(PRICES).find((k) => PRICES[k] === amount) || (amount >= 1200 ? "Premium" : "Standard")), rep: l.rep || "" };
   if (l.stage !== "Won") l.stage = "Won";
   l.nextDate = ""; l.nextAction = "";
   l.history.unshift({ at: iso, by: who.name, type: "paid", note: `Payment received: $${amount.toLocaleString("en-CA")}` });

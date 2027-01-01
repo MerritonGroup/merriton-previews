@@ -123,7 +123,7 @@
     const got = (p, name, id) => `<div class="card" style="border-color:rgba(74,222,128,.35)"><span class="own-badge">Owners only</span><h2>${name} payment received</h2>
         <p class="sub" style="margin:6px 0 12px"><b style="color:var(--grn);font-family:var(--mono);font-size:20px">${money(p.amount)}</b> · ${day(p.at)} · credited to ${esc2(p.rep || "House")}</p>
         <button class="btn ghost sm" id="${id}" type="button">Remove payment mark</button></div>`;
-    const packs = [!l.paid && ["Standard", 900], !l.paid && ["Premium", 1200], !l.setup && ["Google Setup", 450]].filter(Boolean);
+    const packs = [!l.paid && ["Standard", 900], !l.paid && ["Website + CRM", 1800], !l.paid && ["Everything", 2100], !l.paid && ["Premium", 1200], !l.setup && ["Google Setup", 450]].filter(Boolean);
     box.innerHTML = (l.paid ? got(l.paid, esc2(l.paid.package), "unpay") : "") + (l.setup ? got(l.setup, "Google Setup", "unsetup") : "") +
       (packs.length ? `<div class="card"><span class="own-badge">Owners only</span><h2>Mark ${l.paid || l.setup ? "another" : "a"} payment received</h2><p class="sub">Do this once the payment shows in Stripe. It counts toward revenue and commission. Websites also count toward the rep's bonus.</p>
       <form id="payF"><div class="two"><label>Package<select name="package">${packs.map(([n, p]) => `<option value="${n}">${n} ${money(p)}</option>`).join("")}</select></label><label>Amount received<input name="amount" type="number" step="0.01" value="${packs[0][1]}"></label></div>
