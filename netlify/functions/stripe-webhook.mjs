@@ -29,10 +29,20 @@ export default async (req) => {
   if (await done.get(s.id)) return new Response("already handled");
 
   const c = s.customer_details || {}, business = c.business_name || s.collected_information?.business_name || c.name || "Unknown business";
-  const amount = (s.amount_total || 0) / 100, care = s.mode === "subscription";
+  const amount = (s.amount_total || 0) / 100, withCrm = /crm/i.test(s.metadata?.package || "");
+  const care = s.mode === "subscription" && !withCrm; // a plan bought on its own. Website + CRM is also a subscription, but it's a website sale first
   const seo = /seo|google setup/i.test(s.metadata?.package || ""), isSite = !care && !seo; // SEO payments never open a website order
   const pkg = seo ? (care ? "Local SEO" : "Google Setup") : care ? "Care Plus" : /premium/i.test(s.metadata?.package || "") ? "Premium" : "Standard";
-  const hasCrm = isSite && /crm/i.test(s.metadata?.package || ""), label = hasCrm ? (pkg === "Premium" ? "Everything" : "Website + CRM") : pkg; // label is what people see; the site itself is still Standard or Premium
+  const hasCrm = isSite && withCrm, label = hasCrm ? (pkg === "Premium" ? "Everything" : "Website + CRM") : pkg; // label is what people see; the site itself is still Standard or Premium
+  // Website + CRM and Everything: the first payment is the website plus the first month of the CRM plan. They're recorded apart, before GST.
+  const first = hasCrm && s.mode === "subscription" ? C.CRM_PLAN.price : 0, oneTime = first ? Math.round((amount - (s.total_details?.amount_tax || 0) / 100 - first) * 100) / 100 : amount;
+  const subId = typeof s.subscription === "string" ? s.subscription : s.subscription?.id || "";
+  // Remember the plan on the lead, so each later month is recorded there (lib/after-sale.mjs). Safe when Stripe sends the event again.
+  const startPlan = (l, plan, amt) => {
+    if (subId && (l.subs || []).some((x) => x.id === subId)) return "";
+    if (subId) (l.subs ||= []).push({ id: subId, plan, at: new Date().toISOString() });
+    try { C.markCare(l, { name: "Stripe" }, { amount: amt, plan }); return ""; } catch (e) { return /already recorded/.test(e.message) ? "" : e.message; }
+  };
   const ref = readRef(s.client_reference_id), slug = ref.slug;
   // Paid through a rep's own link: their name is in the link, or on the Stripe link itself.
   let seller = "";
@@ -61,12 +71,10 @@ export default async (req) => {
         if (before) clash = `\nACTION: this was ${before}'s lead, but it was paid through ${seller}'s link. Decide who is credited.`;
       }
       const who = l.rep ? `rep ${l.rep} (25% commission)` : "house sale (no commission)";
-      if (care) { // remember the plan, so each later month is recorded on the same lead (lib/after-sale.mjs)
-        const sub = typeof s.subscription === "string" ? s.subscription : s.subscription?.id || "";
-        if (sub && !(l.subs || []).some((x) => x.id === sub)) (l.subs ||= []).push({ id: sub, plan: pkg, at: new Date().toISOString() });
-        leadId = l.id;
-        try { C.markCare(l, { name: "Stripe" }, { amount, plan: pkg }); return { text: `Home base: first ${pkg} payment recorded on ${l.name}, ${who}. Later months are recorded by themselves.` }; }
-        catch (e) { if (/already recorded/.test(e.message)) return { text: `Home base: ${pkg} payment recorded on ${l.name}, ${who}.` }; return { text: `ACTION: ${l.name}, ${who}. The ${pkg} payment wasn't recorded: ${e.message}` }; }
+      leadId = l.id;
+      if (care) {
+        const bad = startPlan(l, pkg, amount);
+        return { text: bad ? `ACTION: ${l.name}, ${who}. The ${pkg} payment wasn't recorded: ${bad}` : `Home base: first ${pkg} payment recorded on ${l.name}, ${who}. Later months are recorded by themselves.` };
       }
       if (seo) {
         const text = `Home base: ${l.name} marked paid for Google Setup, ${who}.`;
@@ -75,13 +83,15 @@ export default async (req) => {
         return { text };
       }
       const text = `Home base: ${l.name} marked paid${l.rep ? `, rep ${l.rep} (25% commission)` : ", house sale (no commission)"}.`;
-      if (l.paid) return { __skip: true, text };
-      C.markPaid(l, { name: "Stripe" }, { amount, package: label }, new Date(), leads);
+      if (l.paid && !first) return { __skip: true, text };
+      if (!l.paid) C.markPaid(l, { name: "Stripe" }, { amount: oneTime, package: label }, new Date(), leads);
+      const bad = first ? startPlan(l, C.CRM_PLAN.name, first) : "";
       launch = !!l.launch;
-      return { text: text + (l.launch ? `\nLaunch customer ${l.launch.n} of ${C.LAUNCH.spots}: they get six months of free small edits (tracked on their lead).` : "") };
+      return { text: text + (bad ? `\nACTION: the first $${first} of the CRM plan wasn't recorded: ${bad}` : first ? `\nThe first $${first} of the CRM plan is recorded too. Later months are recorded by themselves.` : "") + (l.launch ? `\nLaunch customer ${l.launch.n} of ${C.LAUNCH.spots}: they get six months of free small edits (tracked on their lead).` : "") };
     });
     if (out?.text) crm = out.text + clash;
-    if (care) await moneyEvent({ id: s.id, type: "paid", leadId, business, plan: pkg, amount, what: `${business} started ${pkg} at $${amount} a month${leadId ? "" : ". Not matched to a lead yet"}` });
+    const plan = care ? pkg : C.CRM_PLAN.name, monthly = care ? amount : first;
+    if (monthly) await moneyEvent({ id: s.id, type: "paid", leadId, business, plan, amount: monthly, what: `${business} started ${plan} at $${monthly} a month${leadId ? "" : ". Not matched to a lead yet"}` });
   } catch (e) { console.error("crm mark paid failed", e); crm = "The home base could not be updated. Mark this payment by hand."; }
 
   if (slug && isSite) for (const key of await S.recordsFor(slug)) { const r = await S.previews().get(key, { type: "json" }); if (r) await S.previews().setJSON(key, { ...r, paidAt: new Date().toISOString() }); }
@@ -91,7 +101,7 @@ export default async (req) => {
   const ours = await turnOnForOrder(order); // website and CRM arrive together, joined up
   const next = O.formLink(s.id), site = order?.slug ? O.siteLink(order.slug) : "";
   // If this one fails, Stripe retries the whole event.
-  await S.tellOffice(`PAID $${amount}: ${business} (${label})`, `${business} paid $${amount} CAD for ${label}.\n\nEmail: ${c.email || "-"}\nPhone: ${c.phone || "-"}\n${order?.crm ? `CRM: ${ours.url || `ACTION: ${ours.error || "it switches on when their details form arrives"}`}\n` : ""}Preview: ${slug ? `${S.SITE}/${slug}/` : "not given"}\n${crm}\n\n${!isSite ? (seo ? "ACTION: email them to get manager access to their Google Business Profile, then start the work." : "") : `${site ? `Their own site is up: ${site}` : "Their site will be made from their details form."}\nThey've been emailed the form. Their answers go onto the site automatically, and you'll get a copy.${order?.clash ? "\n\nACTION: that preview was already paid for by an earlier checkout. Check whether this is a double payment." : ""}\n`}`, c.email);
+  await S.tellOffice(`PAID $${amount}: ${business} (${label})`, `${business} paid $${amount} CAD for ${label}.${first ? ` That's $${oneTime} once and the first $${first} month of the CRM plan${s.total_details?.amount_tax ? ", plus tax" : ""}.` : ""}\n\nEmail: ${c.email || "-"}\nPhone: ${c.phone || "-"}\n${order?.crm ? `CRM: ${ours.url || `ACTION: ${ours.error || "it switches on when their details form arrives"}`}\n` : ""}Preview: ${slug ? `${S.SITE}/${slug}/` : "not given"}\n${crm}\n\n${!isSite ? (seo ? "ACTION: email them to get manager access to their Google Business Profile, then start the work." : "") : `${site ? `Their own site is up: ${site}` : "Their site will be made from their details form."}\nThey've been emailed the form. Their answers go onto the site automatically, and you'll get a copy.${order?.clash ? "\n\nACTION: that preview was already paid for by an earlier checkout. Check whether this is a double payment." : ""}\n`}`, c.email);
   await done.set(s.id, new Date().toISOString());
   if (seo && c.email) await S.sendMail({ to: c.email, subject: `Payment received: ${pkg} for ${business}`, text: `Hi,
 
@@ -106,7 +116,7 @@ Questions? Reply to this email or call or text ${S.PHONE}.
 ${S.FOOT}` }).catch((e) => console.error("buyer email failed", e.message));
   if (isSite && c.email) await S.sendMail({ to: c.email, subject: "Payment received. Here's the next step for your website", text: `Hi,
 
-Thanks, we've received your $${amount} payment for ${business} (${pkg}).
+Thanks, we've received your $${amount} payment for ${business} (${label}).${first ? ` That's $${oneTime} once for the website, and $${first} for the first month of your CRM plan${s.total_details?.amount_tax ? ", plus tax" : ""}.\n\nYour CRM plan is $${first} a month${s.total_details?.amount_tax ? " plus tax" : ""}, charged to the same card on this date each month. It covers your CRM, hosting, domain renewal and up to 4 small edits a month. Want to cancel? Just reply to this email, any time.` : ""}
 
 ${site ? `Your site is up, without the preview banner:\n${site}\n\n` : ""}${ours.url ? `Your CRM is ready too. Sign in with this email address and we'll send you a code:\n${ours.url}\nRequests from your website land in it by themselves.\n\n` : ""}Next step: add your details, logo and photos. It takes about 5 minutes, you can skip anything you're unsure of, and your site updates as soon as you send it:
 ${next}

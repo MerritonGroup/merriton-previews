@@ -19,8 +19,8 @@ PLAYBOOK = "/starter/#playbook"  # reps can't open head office's claude.ai pages
 # House checkout links, used for any rep without their own. The home base tags each with the rep's name (netlify/lib/links.mjs).
 HOUSE = {"standard": "https://buy.stripe.com/00w3cu51e25pbNAfdY9MY02", "premium": "https://buy.stripe.com/eVqdR89hudO77xk4zk9MY03",
          "care": "https://buy.stripe.com/5kQ4gy3Xa5hBdVI9TE9MY06", "setup": "https://buy.stripe.com/bJe9AS79mh0j9Fse9U9MY07", "seo": "https://buy.stripe.com/28E28q79m5hBbNA2rc9MY09",
-         # "crm" is Website + CRM ($1,800), "crmpro" is Everything ($2,100). One house link for everyone, tagged with the rep.
-         "crm": "https://buy.stripe.com/aFa8wOdxKfWf18W1n89MY0b", "crmpro": "https://buy.stripe.com/eVq3cu9hu25p18W8PA9MY0c"}
+         # "crm" is Website + CRM ($900, then $99 a month), "crmpro" is Everything ($1,200, then $99 a month). One house link for everyone, tagged with the rep.
+         "crm": "https://buy.stripe.com/8x2eVc3XaeSbbNA1n89MY0d", "crmpro": "https://buy.stripe.com/fZu5kCbpCaBVg3Q9TE9MY0e"}
 
 SRC = ROOT / "tools/hub_src"
 FAV = '<link rel="icon" href="/brand/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/brand/merriton-mark.svg"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">'

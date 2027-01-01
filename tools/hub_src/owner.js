@@ -27,7 +27,7 @@
 <section class="panel" id="revenue-p">
  <span class="own-badge">Owners only</span>
  <div class="kpis" id="rKpis"></div>
- <div class="card"><h2>Collected by month</h2><p class="sub">Payments marked as received, Care Plus and Local SEO included. Net is after rep commission, Stripe fees and bonuses.</p><div class="bars" id="rBars"></div>
+ <div class="card"><h2>Collected by month</h2><p class="sub">Payments marked as received, monthly plans included. Net is after rep commission, Stripe fees and bonuses.</p><div class="bars" id="rBars"></div>
   <div class="wrap" style="margin-top:16px"><table class="tbl" id="rMonths"></table></div></div>
  <div class="card"><h2>Waiting on payment</h2><p class="sub">Closed, but no payment marked yet. Open one to mark it paid once it shows in Stripe.</p><div id="rWait"></div></div>
  <div class="card"><h2>Payments received</h2><div class="wrap"><table class="tbl" id="rPaid"></table></div></div>
@@ -123,9 +123,9 @@
     const got = (p, name, id) => `<div class="card" style="border-color:rgba(74,222,128,.35)"><span class="own-badge">Owners only</span><h2>${name} payment received</h2>
         <p class="sub" style="margin:6px 0 12px"><b style="color:var(--grn);font-family:var(--mono);font-size:20px">${money(p.amount)}</b> · ${day(p.at)} · credited to ${esc2(p.rep || "House")}</p>
         <button class="btn ghost sm" id="${id}" type="button">Remove payment mark</button></div>`;
-    const packs = [!l.paid && ["Standard", 900], !l.paid && ["Website + CRM", 1800], !l.paid && ["Everything", 2100], !l.paid && ["Premium", 1200], !l.setup && ["Google Setup", 450]].filter(Boolean);
+    const packs = [!l.paid && ["Standard", 900], !l.paid && ["Website + CRM", 900], !l.paid && ["Everything", 1200], !l.paid && ["Premium", 1200], !l.setup && ["Google Setup", 450]].filter(Boolean);
     box.innerHTML = (l.paid ? got(l.paid, esc2(l.paid.package), "unpay") : "") + (l.setup ? got(l.setup, "Google Setup", "unsetup") : "") +
-      (packs.length ? `<div class="card"><span class="own-badge">Owners only</span><h2>Mark ${l.paid || l.setup ? "another" : "a"} payment received</h2><p class="sub">Do this once the payment shows in Stripe. It counts toward revenue and commission. Websites also count toward the rep's bonus.</p>
+      (packs.length ? `<div class="card"><span class="own-badge">Owners only</span><h2>Mark ${l.paid || l.setup ? "another" : "a"} payment received</h2><p class="sub">Do this once the payment shows in Stripe. It counts toward revenue and commission. Websites also count toward the rep's bonus. Sold with a CRM? Enter the one-time part here, then record each $99 under Monthly plan payments.</p>
       <form id="payF"><div class="two"><label>Package<select name="package">${packs.map(([n, p]) => `<option value="${n}">${n} ${money(p)}</option>`).join("")}</select></label><label>Amount received<input name="amount" type="number" step="0.01" value="${packs[0][1]}"></label></div>
       <label>Date paid<input name="date" type="date" value="${today()}"></label><button class="btn call" type="submit">Mark paid</button></form></div>` : "") + (l.launch ? launchCard(l) : "") + (l.paid || l.setup ? careCard(l) : "");
     const lf = $("#launchF");
@@ -152,11 +152,11 @@
       <form id="launchF">${x.liveAt ? '<label>Free edit you did<input name="note" required placeholder="e.g. New hours for the holidays"></label><button class="btn call" type="submit">Log free edit</button>' : `<label>Day their site went live<input name="liveAt" type="date" required value="${today()}"></label><button class="btn call" type="submit">Start the six months</button>`}</form>${x.edits.length ? '<button class="btn ghost sm" id="launchUndo" type="button" style="margin-top:10px">Remove last edit</button>' : ""}</div>`;
   }
   function careCard(l) {
-    const ps = l.care ? l.care.payments : [], n = ps.length, seo = ps.filter((p) => p.plan === "Local SEO").length;
-    const last = n && ps[n - 1].plan === "Local SEO" || !l.paid ? "Local SEO" : "Care Plus", got = [[n - seo, "Care Plus"], [seo, "Local SEO"]].filter((x) => x[0]).map(([k, t]) => `${k} ${t} received, ${Math.max(0, 12 - k)} more earn commission.`).join(" ");
+    const ps = l.care ? l.care.payments : [], n = ps.length, PLAN = [["Care Plus", 79], ["CRM plan", 99], ["Local SEO", 299]], of = (p) => p.plan || "Care Plus";
+    const last = n ? of(ps[n - 1]) : !l.paid ? "Local SEO" : /CRM|Everything/.test(l.paid.package) ? "CRM plan" : "Care Plus", got = PLAN.map(([t]) => [ps.filter((p) => of(p) === t).length, t]).filter((x) => x[0]).map(([k, t]) => `${k} ${t} received, ${Math.max(0, 12 - k)} more earn commission.`).join(" ");
     return `<div class="card"><span class="own-badge">Owners only</span><h2>Monthly plan payments</h2>
       <p class="sub">${n ? got : "None yet. Record each monthly payment once it shows in Stripe. The first 12 earn the rep 25%."}</p>
-      <form id="careF"><label>Plan<select name="plan"><option value="79"${last === "Care Plus" ? " selected" : ""}>Care Plus</option><option value="299"${last === "Local SEO" ? " selected" : ""}>Local SEO</option></select></label><div class="two"><label>Amount before GST<input name="amount" type="number" step="0.01" value="${last === "Local SEO" ? 299 : 79}"></label><label>Date paid<input name="date" type="date" value="${today()}"></label></div>
+      <form id="careF"><label>Plan<select name="plan">${PLAN.map(([t, p]) => `<option value="${p}"${last === t ? " selected" : ""}>${t}</option>`).join("")}</select></label><div class="two"><label>Amount before GST<input name="amount" type="number" step="0.01" value="${PLAN.find((x) => x[0] === last)[1]}"></label><label>Date paid<input name="date" type="date" value="${today()}"></label></div>
       <button class="btn call" type="submit">Record payment</button></form>${n ? '<button class="btn ghost sm" id="careUndo" type="button" style="margin-top:10px">Remove last payment</button>' : ""}</div>`;
   }
   async function care(id, body) {

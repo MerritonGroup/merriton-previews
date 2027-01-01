@@ -63,13 +63,12 @@ If you hesitate on the price, they hesitate on the purchase. Know this table the
 # For owners with no website
 - **Standard, $900 one time.** You earn **$225**. Their sample finished properly: their photos and logo, click-to-call, a quote form to their email, a service-area map, their own domain and hosting for year one, and two rounds of changes before launch. Live in about a week.
 - **Premium, $1,200 one time.** You earn **$300**. Everything in Standard, plus up to 5 extra service pages, Google Business Profile setup and 6 months of free edits, up to 2 small ones a month.
-- **Website + CRM, $1,800 one time.** You earn **$450**. Standard, plus a CRM that matches their website. Website requests land in it by themselves, the owner sees everything, and staff see their own jobs. First year included.
-- **Everything, $2,100 one time.** You earn **$525**. Premium and the CRM together.
+- **Website + CRM, $900 once, then $99 a month.** You earn **$225, then $24.75 a month for the first 12 payments**. Standard, plus a CRM that matches their website. Website requests land in it by themselves, the owner sees everything, and staff see their own jobs. The $99 covers the CRM, hosting, domain renewal, backups and up to 4 small edits a month. Cancel any time. Always say both numbers together.
+- **Everything, $1,200 once, then $99 a month.** You earn **$300, then $24.75 a month for the first 12 payments**. Premium and the CRM together.
 # For owners who already have a website
 - **Google Setup, $450 one time.** You earn **$112.50**. Google Business Profile fixed, website titles and details corrected, up to 3 service or town pages, and a review link with a QR code.
 - **Local SEO, $299 a month.** You earn **$74.75 a month for the first 12 payments**. Only after Google Setup or Premium. Cancel any time.
 # After the sale
-- **Website + CRM plan, $59 a month from year two.** Keeps the website and the CRM running. Optional, no commission.
 - **Care Plus, $79 a month.** You earn **$19.75 a month for the first 12 payments**. Up to 4 small edits a month, and their Google profile kept current. Offer it only after they've paid.
 - **Care plan, $39 a month from year two.** Hosting, domain renewal and one small edit a month. Optional, no commission.
 ! Everything is in Canadian dollars, plus GST where applicable. Commission is always 25% of what the client actually pays, once the payment clears.
@@ -102,7 +101,7 @@ Pitching the wrong thing wastes a good call. Sort every owner in about ten secon
 2. **No website, and several services, several towns, or they ask about Google?** Same call, then step up to Premium.
 3. **No website, and they quote or book jobs on paper?** Show them the CRM sample and offer Website + CRM. Not for dental or health offices.
 4. **Already has a website?** Don't pitch another one. Offer the free Google check, then Google Setup.
-5. **Already bought a website from you?** Offer Care Plus right after they pay. For Premium and Everything buyers, skip it, because six months of edits are included.
+5. **Already bought a website from you?** Offer Care Plus right after they pay. For Premium buyers, skip it, because six months of edits are included. For Website + CRM and Everything buyers, skip it too, because their $99 already covers it.
 6. **Finished Google Setup, or on Premium, and in a busy area?** That's when Local SEO makes sense.
 # One offer at a time
 Three prices on one call gives them homework. One price gives them a decision. Lead with the one that fits, and keep the other in your pocket.
@@ -412,7 +411,7 @@ q: [["What are the three steps, in order?", ["Agree, answer in one line, ask a q
 > I hear you. It's $900 once, with your domain and hosting included for the year. What's an average job worth for you?
 Then let them do the math. If their average job is $600, they'll get there before you do.
 # "Are there monthly fees?"
-> None you have to pay in the first year, it's one payment. After that it's $39 a month for hosting and one small edit a month, and only if you want it.
+> For the website, none you have to pay in the first year, it's one payment. After that it's $39 a month for hosting and one small edit a month, and only if you want it. If you add the CRM, it's $99 a month from launch, and you can cancel any time.
 # "Can I pay after it's live?" or "Can I pay half?"
 > Payment's up front through a secure Stripe link, that's how we keep the price at $900. You've already seen your site, so you know exactly what you're getting.
 If they really push, say you'll check with the office. Don't promise terms we don't offer.
@@ -618,7 +617,7 @@ gym: [
 ["I need to talk to my wife.", "Makes sense. The link's on your phone, so show her tonight. When's a good time tomorrow for me to call you both back?"],
 ["Can I pay half now?", "Payment's up front through a secure Stripe link, that's how we keep the price at $900. You've already seen your site, so you know exactly what you're getting."],
 ["Will this get me to the top of Google?", "Nobody honest can promise rankings. What it does is give people who search your name a proper site with your number, services and a quote form."],
-["Are there monthly fees?", "None you have to pay in the first year. After that it's $39 a month for hosting and one small edit a month, and only if you want it."],
+["Are there monthly fees?", "For a website, none you have to pay in the first year. After that it's $39 a month for hosting and one small edit a month, and only if you want it. With the CRM it's $99 a month from launch."],
 ["I already have a website.", "Good, then you don't need one from us. Do you know how you show up when someone in town searches for what you do? We do a free Google check. We look at your site and your listing and email you up to three things to fix first, with what we saw. Want me to have one sent over?"],
 ["Can you knock a couple hundred off?", "I can't, the price is the same for everyone. What I can do is make sure it's exactly how you want it before it goes live. What would you change on it?"],
 ["Take me off your list.", "Of course, sorry to bother you. I'll do that right now. Have a good day. (Then log Do not call, straight away.)"]

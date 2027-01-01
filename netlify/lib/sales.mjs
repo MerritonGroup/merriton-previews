@@ -104,7 +104,7 @@ export function gate(l, { channel = "email", agent = "", kind = "cold", auth = d
   return { ok: !why.length, why };
 }
 /** Prices in a message must be ones we list. */
-export const LISTED = new Set([0, ...Object.values(C.PRICES), C.CARE.price, C.SEO.setup, C.SEO.price, 39, 59, 75]);
+export const LISTED = new Set([0, ...Object.values(C.PRICES), C.CARE.price, C.SEO.setup, C.SEO.price, C.CRM_PLAN.price, C.PRICES.Standard + C.CRM_PLAN.price, C.PRICES.Premium + C.CRM_PLAN.price, 39, 75]);
 export function checkWords(text, kind) {
   const bad = [...String(text).matchAll(/\$\s?([\d,]+(?:\.\d+)?)/g)].map((m) => Number(m[1].replace(/,/g, ""))).filter((n) => !LISTED.has(n));
   if (bad.length) return `$${bad[0]} isn't a listed price.`;

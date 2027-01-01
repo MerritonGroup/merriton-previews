@@ -276,7 +276,10 @@ export function teamStats(leads, repsList, now = new Date()) {
 
 // ---------- money: payments received, commission, spiffs (head office only) ----------
 export const COMMISSION = 0.25;
-export const PRICES = { Standard: 900, Premium: 1200, "Website + CRM": 1800, Everything: 2100 };
+export const PRICES = { Standard: 900, Premium: 1200, "Website + CRM": 900, Everything: 1200 }; // one time. The two with a CRM also pay CRM_PLAN every month from launch
+/** The CRM plan: what Website + CRM and Everything pay each month. Covers the CRM, hosting, the domain and everything in Care Plus. */
+export const CRM_PLAN = { name: "CRM plan", price: 99 };
+export const PLANS = ["Care Plus", "Local SEO", CRM_PLAN.name];
 /** Care Plus: monthly plan. Reps earn commission on a client's first CARE_MONTHS payments only. */
 export const CARE = { price: 79, months: 12 };
 /** Google Setup (one time) and Local SEO (monthly). Local SEO payments live beside Care Plus ones, with their own 12-payment commission count. */
@@ -335,7 +338,7 @@ export function editLaunch(l, who, b, now = new Date()) {
 /** Mark a Won lead as paid (or undo). Only head office calls this. Pass all leads so the launch offer can be counted. */
 export function markPaid(l, who, b, now = new Date(), leads = []) {
   const iso = now.toISOString();
-  if (b.undo && l.care && !l.setup) throw new Error("Remove the Care Plus payments first.");
+  if (b.undo && l.care && !l.setup) throw new Error("Remove the monthly payments first.");
   if (b.undo) { if (l.paid) l.history.unshift({ at: iso, by: who.name, type: "edit", note: "Payment mark removed" }); delete l.paid; delete l.launch; l.updated = iso; return; }
   const amount = Math.round(Number(b.amount) * 100) / 100;
   if (!(amount > 0 && amount < 100000)) throw new Error("Enter the amount received.");
@@ -347,7 +350,7 @@ export function markPaid(l, who, b, now = new Date(), leads = []) {
   if (leads.length) giveLaunchSpot(l, leads, iso);
   l.updated = iso;
 }
-/** Record one Care Plus monthly payment on a paid client (or undo the last one). Only head office calls this. */
+/** Record one monthly payment (any of PLANS) on a paid client (or undo the last one). Only head office calls this. */
 export function markCare(l, who, b, now = new Date()) {
   const iso = now.toISOString(), list = l.care ? l.care.payments : [];
   if (b.undo) {
@@ -359,10 +362,10 @@ export function markCare(l, who, b, now = new Date()) {
   const amount = Math.round(Number(b.amount) * 100) / 100;
   if (!(amount > 0 && amount < 10000)) throw new Error("Enter the amount received, before GST.");
   const at = /^\d{4}-\d{2}-\d{2}$/.test(b.date || "") ? `${b.date}T12:00:00.000Z` : iso;
-  const plan = b.plan === "Local SEO" ? "Local SEO" : "Care Plus";
+  const plan = PLANS.includes(b.plan) ? b.plan : "Care Plus";
   if (list.some((p) => planOf(p) === plan && p.at.slice(0, 10) === at.slice(0, 10))) throw new Error("A monthly payment is already recorded for that date.");
   if (!l.care) l.care = { rep: (l.paid || l.setup).rep || l.rep || "", payments: list };
-  list.push({ at, amount, by: who.name, ...(plan === "Local SEO" ? { plan } : {}) });
+  list.push({ at, amount, by: who.name, ...(plan !== "Care Plus" ? { plan } : {}) });
   list.sort((x, y) => x.at.localeCompare(y.at));
   l.history.unshift({ at: iso, by: who.name, type: "paid", note: `${plan} payment ${list.filter((p) => planOf(p) === plan).length} received` });
   l.updated = iso;
@@ -383,7 +386,7 @@ export function markSetup(l, who, b, now = new Date()) {
   l.history.unshift({ at: iso, by: who.name, type: "paid", note: "Google Setup payment received" });
   l.updated = iso;
 }
-/** Every monthly payment (Care Plus and Local SEO), with the commission owed on it. */
+/** Every monthly payment (any of PLANS), with the commission owed on it. */
 export function carePayments(leads) {
   return leads.filter((l) => l.care).flatMap((l) => {
     const rep = l.care.rep || "House";

@@ -18,7 +18,7 @@ export async function afterSale(ev) {
 
   const bill = o.billing_details || {}, email = (o.customer_email || bill.email || o.receipt_email || "").toLowerCase(), phone = o.customer_phone || bill.phone || "", name = o.customer_name || bill.name || "";
   const amount = (ev.type === "invoice.paid" ? o.total_excluding_tax ?? o.subtotal ?? o.amount_paid ?? 0 : ev.type === "charge.refunded" ? o.amount_refunded || 0 : o.amount_due || 0) / 100;
-  const plan = /seo/i.test(meta.package || "") ? "Local SEO" : /care/i.test(meta.package || "") ? "Care Plus" : "", at = new Date((o.status_transitions?.paid_at || ev.created || Date.now() / 1000) * 1000);
+  const plan = /seo/i.test(meta.package || "") ? "Local SEO" : /crm/i.test(meta.package || "") ? C.CRM_PLAN.name : /care/i.test(meta.package || "") ? "Care Plus" : "", at = new Date((o.status_transitions?.paid_at || ev.created || Date.now() / 1000) * 1000);
   const { out } = await C.mutate(getStore({ name: "crm", consistency: "strong" }), (leads) => {
     const l = (sub && leads.find((x) => (x.subs || []).some((y) => y.id === sub))) || find(leads, { phone, email });
     if (!l) return { __skip: true };
@@ -40,7 +40,7 @@ export async function afterSale(ev) {
   const what = { "invoice.paid": `${who}: ${label} payment of $${amount} collected`, "invoice.payment_failed": `${who}: ${label} payment of $${amount} failed`, "customer.subscription.deleted": `${who}: ${label} ended`, "charge.refunded": `${who}: $${amount} refunded` }[ev.type];
   const type = { "invoice.paid": "monthly", "invoice.payment_failed": "failed", "customer.subscription.deleted": "ended", "charge.refunded": "refund" }[ev.type];
   await moneyEvent({ id: key, type, leadId: out.id || "", business: who, plan: label, amount, what: `${what}${out.id ? "" : ". Not matched to a lead"}${out.error ? `. Not recorded: ${out.error}` : ""}`, link: type === "failed" ? o.hosted_invoice_url || "" : "" });
-  const act = { monthly: out.id && !out.error ? "" : "Record this payment on the right lead in the home base.", failed: "Stripe retries the card by itself. If it still fails, the customer needs a new card.", ended: "Ask them why, and whether anything was wrong.", refund: "Take the payment mark off the lead if this was the whole sale. Commission may change." }[type];
+  const act = { monthly: out.id && !out.error ? "" : "Record this payment on the right lead in the home base.", failed: "Stripe retries the card by itself. If it still fails, the customer needs a new card.", ended: label === C.CRM_PLAN.name ? "1. Check they've downloaded their customers and jobs. If not, let them do that first.\n2. Then switch their CRM off.\n3. Leave the website up until the end of its first year. After that, hosting is $39 a month if they want it.\n4. Ask them why, and whether anything was wrong." : "Ask them why, and whether anything was wrong.", refund: "Take the payment mark off the lead if this was the whole sale. Commission may change." }[type];
   if (act) await S.tellOffice(`ACTION: ${what}`, `${what}.\n\n${act}\n\nCustomer: ${[name, email, phone].filter(Boolean).join(", ") || "see Stripe"}`, email || undefined).catch((e) => console.error("office email failed", e.message));
   await seen.set(key, new Date().toISOString());
   return "ok";

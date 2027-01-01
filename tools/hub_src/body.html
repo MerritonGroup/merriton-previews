@@ -15,8 +15,8 @@
 <div class="card"><h2>Website + CRM</h2><p class="sub">A CRM is where an owner keeps every customer and job in one place. Ours is made to match their website, and quote requests from the website show up in it by themselves.</p>
 <div class="btnrow"><a class="btn call" href="/crm-sample/" target="_blank" rel="noopener">Open the sample</a><button class="btn ghost" type="button" data-copy="https://merriton-previews.netlify.app/crm-sample/">Copy sample link</button></div>
 <p class="note">The businesses and people in the sample are made up. Say so when you show it.</p></div>
-<div class="card"><h2>Packages</h2><p class="sub">One payment. The first year of hosting, domain and CRM is included.</p><div id="crmPay"></div>
-<p class="note">After year one: $59 a month keeps the website and CRM together, or $39 a month for the website alone. Both are optional. Prices are plus GST where applicable.</p></div>
+<div class="card"><h2>Packages</h2><p class="sub">One payment for the website, then $99 a month for the CRM from launch. The first $99 is charged with the website.</p><div id="crmPay"></div>
+<p class="note">The $99 covers the CRM, hosting, domain renewal, nightly backups and up to 4 small edits a month. They can cancel any time. A website on its own has no required monthly fee in the first year, then $39 a month if they want it. Prices are plus GST where applicable.</p></div>
 <div class="card"><h2>Show it in a minute</h2><ol class="crm-steps">
 <li>Pick the business type closest to theirs, then tap <b>Their website</b>. Send a quote request as if you were a customer.</li>
 <li>Tap <b>See it</b>. The request is already in the CRM. Say nothing for a second.</li>
@@ -26,7 +26,7 @@
 <p>“When someone asks for a quote today, where does that end up?”</p>
 <p>“This puts every request in one list, with who it is, what they want and what happens next. Your website fills it in for you.”</p>
 <p>“You see everything. Your staff get their own sign-in and see their own jobs.”</p>
-<p>“The website on its own is $900. With the CRM it's $1,800, one time, and the first year is included. Which one fits how you work?”</p></div>
+<p>“The website is $900, once. With the CRM it's $900, then $99 a month, and that covers hosting, backups and up to four small edits a month. Cancel any time. Which one fits how you work?”</p></div>
 <h2 style="margin-top:22px">If they ask</h2><dl class="crm-qa">
 <dt>“I already use Jobber.”</dt><dd>Good, keep it. This doesn't replace it, because it doesn't do invoices or payments. Offer the website alone.</dd>
 <dt>“I use a notebook.”</dt><dd>“Does it ever get left in the truck? This is the same list, on your phone and your staff's phones.”</dd>
@@ -47,7 +47,7 @@
 <label>Lead name <small>pick from your leads or type a new one</small><input name="business" list="leadNames" required autocomplete="off" placeholder="e.g. Max Auto Service"><datalist id="leadNames"></datalist></label>
 <div class="more two" id="mNew"><label>Their phone <small>new lead</small><input name="new_phone" type="tel" placeholder="403-555-0123"></label><label>Town<input name="new_town" placeholder="e.g. Brooks"></label></div>
 <div><label style="margin-bottom:8px">What happened?</label><div class="outs">__OUTS__</div></div>
-<div class="more" id="mSold"><div class="two"><label>Package<select name="package"><option>Standard $900</option><option>Website + CRM $1,800</option><option>Everything $2,100</option><option>Premium $1,200</option><option>Google Setup $450</option><option>Local SEO $299/month</option></select></label><label>Paid yet?<select name="paid"><option>Yes, they paid with my link</option><option>Not yet, link sent</option></select></label></div>
+<div class="more" id="mSold"><div class="two"><label>Package<select name="package"><option>Standard $900</option><option>Website + CRM $900, then $99/month</option><option>Everything $1,200, then $99/month</option><option>Premium $1,200</option><option>Google Setup $450</option><option>Local SEO $299/month</option></select></label><label>Paid yet?<select name="paid"><option>Yes, they paid with my link</option><option>Not yet, link sent</option></select></label></div>
 <p class="note">Send your payment link from <b>Me</b>. Never take card numbers over the phone.</p></div>
 <div class="more" id="mAppt"><div class="two"><label>Appointment date<input type="date" name="appt_date"></label><label>Time<input type="time" name="appt_time"></label></div></div>
 <div class="more" id="mBack"><label>Call back on<input type="date" name="callback_date"></label></div>
@@ -89,7 +89,7 @@
 <div class="card"><h2>Log this call</h2><form id="dLog" style="margin-top:12px"><div class="outs">__OUTS2__</div>
 <div class="more" id="dmAppt"><div class="two"><label>Appointment date<input type="date" name="apptDate"></label><label>Time<input type="time" name="apptTime"></label></div></div>
 <div class="more" id="dmBack"><label>Call back on<input type="date" name="callbackDate"></label></div>
-<div class="more" id="dmSold"><div class="two"><label>Package<select name="package"><option>Standard $900</option><option>Website + CRM $1,800</option><option>Everything $2,100</option><option>Premium $1,200</option><option>Google Setup $450</option><option>Local SEO $299/month</option></select></label><label>Paid yet?<select name="paid"><option>Yes, they paid with my link</option><option>Not yet, link sent</option></select></label></div></div>
+<div class="more" id="dmSold"><div class="two"><label>Package<select name="package"><option>Standard $900</option><option>Website + CRM $900, then $99/month</option><option>Everything $1,200, then $99/month</option><option>Premium $1,200</option><option>Google Setup $450</option><option>Local SEO $299/month</option></select></label><label>Paid yet?<select name="paid"><option>Yes, they paid with my link</option><option>Not yet, link sent</option></select></label></div></div>
 <label>Notes<textarea name="notes" rows="2" placeholder="What happened"></textarea></label><button class="btn big" type="submit">Log call</button><p class="err" id="dLogErr"></p></form></div>
 <div class="card"><h2>Lead details</h2><form id="dEdit" style="margin-top:12px">
 <div class="two"><label>Stage<select name="stage">__STAGES__</select></label><label>Next follow-up<input type="date" name="nextDate"></label></div>

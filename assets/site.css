@@ -132,6 +132,7 @@ h2{font-size:clamp(32px,4.2vw,52px)}
 .price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:26px 0 4px}
 .price b{font:600 62px/1 var(--disp);letter-spacing:-.045em}
 .price span{color:var(--mut)}
+.price strong{display:block;font:600 26px/1.3 var(--disp);letter-spacing:-.02em;color:inherit}.plan .price strong{color:#0a0a0a}.plan.hot .price strong{color:#fff}
 .plan ul{list-style:none;margin:24px 0 32px;display:grid;gap:12px}
 .plan li{display:flex;gap:11px;align-items:flex-start}
 .plan li svg{width:20px;height:20px;flex:none;margin-top:4px;color:var(--ink)}
