@@ -1,10 +1,10 @@
 // The words both companies sign. Change VERSION whenever the text changes. Signed records keep their own copy of it.
 export const VERSION = "MDG-NUGEN-1.0";
 export const TERMS = `
-<p>This agreement is between <b>Merriton Digital Group</b>, a business operated by Austin Thornhill, 52 Vista Rd SE, Medicine Hat, Alberta T1B 4S9 ("<b>Merriton</b>"), and the business named in the Nu Gen signature below ("<b>Nu Gen</b>"). It starts when both have signed.</p>
+<p>This agreement is between <b>Merriton Digital Group</b>, a business operated by Austin Thornhill, 52 Vista Rd SE, Medicine Hat, Alberta T1B 4S9 ("<b>Merriton</b>"), and the business named in the Nu/Gen signature below ("<b>Nu/Gen</b>"). It starts when both have signed.</p>
 
 <h2>1. What this is</h2>
-<p>Merriton builds websites and does local SEO. Nu Gen runs ads that bring businesses more enquiries. We introduce clients to each other, and whoever makes the introduction earns a fee. Neither of us has to send any number of introductions.</p>
+<p>Merriton builds websites and does local SEO. Nu/Gen runs ads that bring businesses more enquiries. We introduce clients to each other, and whoever makes the introduction earns a fee. Neither of us has to send any number of introductions.</p>
 
 <h2>2. Making an introduction</h2>
 <ol>
