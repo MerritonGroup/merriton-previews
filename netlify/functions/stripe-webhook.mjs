@@ -77,9 +77,10 @@ export default async (req) => {
 
   let order = null;
   if (isSite) order = await O.openOrder({ id: s.id, slug, pkg, amount, email: (c.email || "").toLowerCase(), business, phone: c.phone || "", at: new Date().toISOString() }); // if this fails, Stripe retries the event
+  const custom = !!(order?.slug && (await S.getSite(order.slug))?.lead?.custom);
   const next = O.formLink(s.id), site = order?.slug ? O.siteLink(order.slug) : "";
   // If this one fails, Stripe retries the whole event.
-  await S.tellOffice(`PAID $${amount}: ${business} (${pkg})`, `${business} paid $${amount} CAD for ${pkg}.\n\nEmail: ${c.email || "-"}\nPhone: ${c.phone || "-"}\nPreview: ${slug ? `${S.SITE}/${slug}/` : "not given"}\n${crm}\n\n${!isSite ? (seo ? "ACTION: email them to get manager access to their Google Business Profile, then start the work." : "") : `${site ? `Their own site is up: ${site}` : "Their site will be made from their details form."}\nThey've been emailed the form. Their answers go onto the site automatically, and you'll get a copy.${order?.clash ? "\n\nACTION: that preview was already paid for by an earlier checkout. Check whether this is a double payment." : ""}\n`}`, c.email);
+  await S.tellOffice(`PAID $${amount}: ${business} (${pkg})`, `${business} paid $${amount} CAD for ${pkg}.\n\nEmail: ${c.email || "-"}\nPhone: ${c.phone || "-"}\nPreview: ${slug ? `${S.SITE}/${slug}/` : "not given"}\n${crm}\n\n${!isSite ? (seo ? "ACTION: email them to get manager access to their Google Business Profile, then start the work." : "") : `${site ? `Their own site is up: ${site}` : "Their site will be made from their details form."}\nThey've been emailed the form. ${custom ? "This site was built by hand, so put their answers on the page by hand. You'll get a copy." : "Their answers go onto the site automatically, and you'll get a copy."}${order?.clash ? "\n\nACTION: that preview was already paid for by an earlier checkout. Check whether this is a double payment." : ""}\n`}`, c.email);
   await done.set(s.id, new Date().toISOString());
   if (seo && c.email) await S.sendMail({ to: c.email, subject: `Payment received: ${pkg} for ${business}`, text: `Hi,
 
@@ -96,7 +97,7 @@ ${S.FOOT}` }).catch((e) => console.error("buyer email failed", e.message));
 
 Thanks, we've received your $${amount} payment for ${business} (${pkg}).
 
-${site ? `Your site is up, without the preview banner:\n${site}\n\n` : ""}Next step: add your details, logo and photos. It takes about 5 minutes, you can skip anything you're unsure of, and your site updates as soon as you send it:
+${site ? `Your site is up, without the preview banner:\n${site}\n\n` : ""}Next step: add your details, logo and photos. It takes about 5 minutes, you can skip anything you're unsure of, and ${custom ? "we'll add it to your site by hand" : "your site updates as soon as you send it"}:
 ${next}
 
 Keep this email. You can use that link again to make more changes. Once your details are in, we connect your own domain, within about a week.

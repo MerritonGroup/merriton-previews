@@ -85,28 +85,33 @@ async function apply(order, d) {
     if (photos.length) lead.photos = [...photos, ...(lead.photos || [])].slice(0, 8);
     return { ...cur, lead, leadsEmail: EMAIL.test(leadsEmail) ? leadsEmail : cur.leadsEmail || order.email, paid: cur.paid || { session: order.id, pkg: order.pkg, at: order.at }, updatedAt: at };
   });
+  const custom = !!site.lead.custom;
+  if (custom) todo.push(`This site was built by hand, so nothing on the page changed yet. Put what they sent below into ${slug}/index.html, publish it, then email them.`);
   if (text(d.other_changes, 3000)) todo.push(`Make this change by hand: ${text(d.other_changes, 3000)}`);
   if (!order.domainAsked) todo.push(`Connect their domain. They said: ${[text(d.domain_status, 60), text(d.domain, 100)].filter(Boolean).join(", ") || "nothing, so ask them"}.`);
   if (order.pkg === "Premium" && !order.domainAsked) todo.push("Premium: set up their Google Business Profile.");
   await orders().setJSON(order.id, { ...order, slug, domainAsked: true, detailsAt: at });
 
   const url = siteLink(slug), to = EMAIL.test(text(d.contact_email, 120)) ? text(d.contact_email, 120) : order.email;
-  if (to) await S.sendMail({ to, subject: `Your website is updated: ${site.lead.name}`, text: `Hi,
+  if (to) await S.sendMail({ to, subject: custom ? `We have your details: ${site.lead.name}` : `Your website is updated: ${site.lead.name}`, text: `Hi,
 
-Your details are on your website. Take a look:
+${custom ? `Thanks, we have your details. Your site was designed by hand, so we add changes by hand too, and we'll email you when they're on.
+
+Your site as it is now:
+${url}` : `Your details are on your website. Take a look:
 ${url}
 
-Check your phone number, hours and services first. Requests from the form on your site go to ${site.leadsEmail}.
+Check your phone number, hours and services first. Requests from the form on your site go to ${site.leadsEmail}.`}
 
 Want to change something? Use the same form again:
 ${formLink(order.id)}
-${text(d.other_changes, 3000) ? "\nWe'll do the extra changes you asked for by hand and email you when they're done.\n" : ""}
+${text(d.other_changes, 3000) && !custom ? "\nWe'll do the extra changes you asked for by hand and email you when they're done.\n" : ""}
 Next, we connect your own domain, within about a week. We'll email you if we need anything for it.
 
 Questions? Reply to this email or call or text ${S.PHONE}.
 
 ${S.FOOT}` }).catch((e) => { console.error("site updated email failed", e.message); todo.push(`Email them their site link: ${url}. The automatic email failed.`); });
-  return { url, todo };
+  return { url, todo, custom };
 }
 
 /** Details form received. Returns { url, todo } for head office. */
@@ -125,6 +130,6 @@ export async function applyWaiting(id) {
   const d = await orders().get(`waiting/${id}`, { type: "json" }), order = d && await getOrder(id);
   if (!order) return;
   await orders().delete(`waiting/${id}`);
-  const { url, todo } = await apply(order, d);
-  await S.tellOffice(`ACTION: Client details applied: ${order.business}`, `Their payment came through, so the details they sent are on their site: ${url}\n\nStill to do:\n${todo.map((t) => `- ${t}`).join("\n")}`, order.email);
+  const { url, todo, custom } = await apply(order, d);
+  await S.tellOffice(`ACTION: Client details applied: ${order.business}`, `Their payment came through, ${custom ? `and they sent their details. Their site: ${url}\n\nWhat they sent:\n${Object.entries(d).filter(([k, v]) => v && typeof v === "string" && k !== "checkout_session").map(([k, v]) => `${k.replace(/_/g, " ")}: ${v.slice(0, 3000)}`).join("\n")}` : `so the details they sent are on their site: ${url}`}\n\nStill to do:\n${todo.map((t) => `- ${t}`).join("\n")}`, order.email);
 }

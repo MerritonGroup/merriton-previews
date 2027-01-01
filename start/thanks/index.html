@@ -6,6 +6,7 @@
 const s=new URLSearchParams(location.search).get("session_id"),t0=Date.now();
 if(s)(async function poll(){
   const o=await fetch("/api/order?session_id="+encodeURIComponent(s)).then(r=>r.json()).catch(()=>({}));
+  if(o.custom){document.getElementById("w").textContent="We add your changes to your site by hand, and we'll email you when they're on. Then we connect your own domain.";return}
   if(o.url&&o.detailsAt&&t0-Date.parse(o.detailsAt)<12e4){const w=document.getElementById("w");w.textContent="Your site is updated. ";const a=document.createElement("a");a.href=o.url;a.textContent="See your site";w.append(a," We'll connect your own domain in about a week.");return}
   if(Date.now()-t0<9e4)setTimeout(poll,3000)})()
 </script></body></html>

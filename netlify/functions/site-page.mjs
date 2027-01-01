@@ -1,5 +1,6 @@
 // Shows customer sites straight from storage: free previews at /<slug>/ and paid sites at /site/<slug>/.
 // Pages that exist as files (our own pages and the reps' demos) always win over /<slug>/.
+import { customPage } from "../lib/custom.mjs";
 import * as O from "../lib/orders.mjs";
 import * as R from "../lib/render.mjs";
 import * as S from "../lib/site.mjs";
@@ -25,6 +26,11 @@ export default async (req) => {
   if (!u.pathname.endsWith("/")) return move(`${u.pathname}/${u.search}`);
   if (!own) return site.paid ? move(`/site/${slug}/`) : html(R.homePage(site.lead, { fresh: u.searchParams.has("new") }));
 
+  if (site.lead.custom) { // built by hand: never fall back to a template page
+    if (rest) return missing();
+    const page = await customPage(slug, u.origin);
+    return page ? html(page) : html("<!DOCTYPE html><meta charset=\"utf-8\"><title>Back in a moment</title><p>This page is loading slowly. Please refresh.</p>", 503);
+  }
   const o = { paid: true, premium: site.paid.pkg === "Premium" }, page = rest.match(/^services\/([a-z0-9-]+)$/);
   const body = !rest ? R.homePage(site.lead, o) : rest === "thanks" ? R.thanksPage(site.lead) : page ? R.servicePage(site.lead, page[1], o) : null;
   return body ? html(body) : missing();

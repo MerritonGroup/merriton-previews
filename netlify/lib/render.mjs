@@ -1,5 +1,6 @@
 // Draws a customer site on request, so a preview exists the moment it is asked for (no build, no deploy).
 // Same output as tools/build_site.py, which built the first 68 demos. tools/check_render.py compares the two.
+import { customLead } from "./custom.mjs";
 import crypto from "node:crypto";
 import D from "./site-data.mjs";
 import { claimBar } from "./claim.mjs";
@@ -58,7 +59,7 @@ export function newLead({ slug, business, phone, town, trade: label, services, c
     layout: n(key + "layout") % 3, headline: heads[n(key + trade) % heads.length], hero: photos[n(key + "photo") % photos.length] };
 }
 /** The lead behind one of the reps' static demos, if there is one. */
-export const staticLead = (slug) => (Object.hasOwn(D.LEADS, slug) ? structuredClone(D.LEADS[slug]) : null);
+export const staticLead = (slug) => (Object.hasOwn(D.LEADS, slug) ? structuredClone(D.LEADS[slug]) : customLead(slug));
 
 // ---- pages ----
 // o.paid    the customer's own copy at /site/<slug>/: no preview banner, working form

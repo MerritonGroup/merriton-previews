@@ -27,7 +27,7 @@ button{background:#fbbf24;color:#0b1220;border:0;padding:16px;border-radius:12px
 hr{border:0;border-top:1px solid #e7e5e4}
 @media(max-width:600px){.two{grid-template-columns:1fr}form{padding:20px;border-radius:0;margin-top:0}}
 </style><link rel="icon" href="/brand/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/brand/merriton-mark.svg"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"></head><body>
-<div class="top"><img src="/brand/merriton-logo-white.svg" alt="Merriton Digital Group" style="display:block;height:40px;width:auto;margin:0 auto 20px"><h1>Let's get your website live</h1><p>About 5 minutes. Your site updates as soon as you send this. Skip anything you're unsure of.</p><p id="st" role="status" style="font-weight:700"></p>
+<div class="top"><img src="/brand/merriton-logo-white.svg" alt="Merriton Digital Group" style="display:block;height:40px;width:auto;margin:0 auto 20px"><h1>Let's get your website live</h1><p>About 5 minutes. <span id="how">Your site updates as soon as you send this.</span> Skip anything you're unsure of.</p><p id="st" role="status" style="font-weight:700"></p>
 <div class="steps"><span>1. Preview</span><span>2. Payment</span><span class="on">3. Your details</span><span>4. On your domain in about a week</span></div></div>
 
 <form name="client-intake" method="POST" data-netlify="true" netlify-honeypot="company_website" enctype="multipart/form-data" action="/start/thanks/">
@@ -87,6 +87,7 @@ if(sid){
     const o=await fetch('/api/order?session_id='+encodeURIComponent(sid)).then(r=>r.json()).catch(()=>({}));
     if(o.paid){
       st.textContent='Payment received, thank you. ';
+      if(o.custom)document.getElementById('how').textContent='We add your changes by hand and email you when they are on.';
       if(o.url){const a=document.createElement('a');a.href=o.url;a.target='_blank';a.textContent='See your site';a.style.color='#fbbf24';st.append(a);fresh.remove()}
       if(!touched){for(const[k,v]of Object.entries(o.now))if(f.elements[k])f.elements[k].value=v;if(o.url)document.getElementById('pf').value='1'}
       return}

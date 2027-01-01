@@ -109,7 +109,7 @@ async function onIntake(d) {
   try { result = await takeDetails(d); } catch (e) { console.error("client-intake: not applied", e?.stack || e); result = { todo: ["Put these details on their site by hand. The automatic update failed."] }; }
   const todo = result.todo || [];
   await tellOffice(`${todo.length ? "ACTION: " : ""}Client details in: ${clean(d.business_name, 100) || "new client"}`,
-    `${result.url ? `Their site is updated: ${result.url}\n\n` : ""}${todo.length ? `Still to do:\n${todo.map((t) => `- ${t}`).join("\n")}\n\n` : ""}What they sent:\n\n${copy}`, clean(d.contact_email, 120) || undefined);
+    `${result.url ? `${result.custom ? "Their site" : "Their site is updated"}: ${result.url}\n\n` : ""}${todo.length ? `Still to do:\n${todo.map((t) => `- ${t}`).join("\n")}\n\n` : ""}What they sent:\n\n${copy}`, clean(d.contact_email, 120) || undefined);
   console.log("client-intake: handled", result.url ? "and applied" : "not applied");
 }
 
