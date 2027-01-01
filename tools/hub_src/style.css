@@ -41,7 +41,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .stat.y b{color:var(--amb)}.stat.y:before{background:var(--amb)}
 .stat.bl b{color:var(--cy)}.stat.bl:before{background:var(--cy)}
 /* tab bar */
-.tabs{position:sticky;top:0;z-index:20;background:rgba(6,10,19,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:12px 14px;margin-top:8px}
+.tabs{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:12px 14px;margin-top:8px}
 .tabs div{max-width:920px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px}
 .tabs button{border:0;background:none;padding:10px 6px;border-radius:10px;font-weight:700;font-size:13.5px;color:var(--mut);cursor:pointer;white-space:nowrap}
 #crm-p .note,#crm-p .payrow+.payrow{margin-top:10px}#crm-p h2{margin-bottom:8px}.crm-steps{padding-left:20px;display:grid;gap:10px;color:var(--ink2)}.crm-say{display:grid;gap:10px}.crm-say p{border-left:3px solid var(--amb);padding-left:14px}.crm-qa dt{font-weight:700;margin-top:14px}.crm-qa dd{color:var(--ink2);margin-top:2px}
@@ -260,7 +260,7 @@ body:has(#script-p.on) main{max-width:1180px}
  .sc-gym{grid-template-columns:1fr}.sc-list{padding-left:0}
  .stats,.kpis{grid-template-columns:repeat(2,1fr)}
  .two{grid-template-columns:1fr}
- .tabs{position:fixed;top:auto;bottom:0;left:0;right:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(6,10,19,.96);border-top:1px solid var(--line);margin:0}
+ .tabs{position:fixed;top:auto;bottom:0;left:0;right:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(0,0,0,.96);border-top:1px solid var(--line);margin:0}
  .tabs div{display:flex;overflow-x:auto;background:none;border:0;padding:0;gap:2px;scrollbar-width:none}
  .tabs div::-webkit-scrollbar{display:none}
  .tabs button{flex:1 0 auto;font-size:12px;padding:9px 7px}
