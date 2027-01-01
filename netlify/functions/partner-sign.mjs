@@ -16,11 +16,11 @@ const one = (v, n) => String(v ?? "").replace(/[\u0000-\u001f<>]+/g, " ").replac
 const plain = (h) => h.replace(/<li>/g, "- ").replace(/<\/(p|h2|li)>/g, "\n").replace(/<[^>]+>/g, "").replace(/\n{3,}/g, "\n\n").trim();
 const when = (iso) => `${new Date(iso).toLocaleString("en-CA", { timeZone: "America/Edmonton", dateStyle: "long", timeStyle: "short" })} Alberta time (${iso.slice(0, 16).replace("T", " ")} UTC)`;
 
-const CSS = `*{box-sizing:border-box;margin:0;padding:0}body{font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f5f5f5;color:#0a0a0a;-webkit-text-size-adjust:100%}
+const CSS = `@font-face{font-family:Geist;src:url(/assets/fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}*{box-sizing:border-box;margin:0;padding:0}body{font:16px/1.6 Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f5f5f5;color:#0a0a0a;-webkit-text-size-adjust:100%}
 main{max-width:760px;margin:0 auto;padding:28px 16px 72px}.brand{display:flex;align-items:center;gap:10px;font-weight:600}.brand img{width:32px;height:32px}
 h1{font-size:32px;line-height:1.15;letter-spacing:-.03em;font-weight:600;margin:28px 0 8px}.sub,.meta{color:#5c5c5c}.meta{font-size:13px}
 .card{background:#fff;border:1px solid #e4e4e4;border-radius:16px;padding:24px;margin-top:18px}.card h2{font-size:17px;margin:22px 0 6px}.card>h2:first-child{margin-top:0;font-size:20px}
-.terms p,.terms li{font-size:15px;color:#333}ol{padding-left:22px}li{margin:5px 0}
+.terms .meta{margin-bottom:10px;font-size:13px}.terms p,.terms li{font-size:15px;color:#333}ol{padding-left:22px}li{margin:5px 0}
 label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}input[type=text],input[type=email]{width:100%;font:inherit;padding:12px 14px;border:1px solid #8a8a8a;border-radius:10px;background:#fff}
 input:focus,button:focus-visible,canvas:focus{outline:2px solid #0a0a0a;outline-offset:2px}.check{display:flex;gap:10px;font-weight:400;font-size:15px}.check input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:#0a0a0a}
 .pad{position:relative;border:1px dashed #8a8a8a;border-radius:10px;touch-action:none}canvas{display:block;width:100%;height:160px;cursor:crosshair}.row{display:flex;justify-content:space-between;margin-top:6px}
