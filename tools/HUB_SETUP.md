@@ -42,7 +42,12 @@ Count and edits owed: Team tab, or GET /hub/api/crm/launch with `x-admin-key` ->
 ## Sending email
 Never send links through the Gmail connector: it rewrites them to google.com/url addresses. Instead POST /hub/api/crm/email with `x-admin-key`, body `{to, subject, text}`: one address, plain text, at most 40 a day, copy in the Gmail Sent folder. It refuses leads marked Do not contact.
 
-## Owner deck (Austin and Cam only)
+## Removing someone for good
+POST /hub/api/crm/rep-active `{"name","active":false}` locks a login at once, open sessions included. POST /hub/api/crm/rep-delete `{"name"}`
+erases that locked login and remembers a hash of the email, so signing the agreement again doesn't create a new one. Leads and notes stay.
+If the reply says `inHubAdmins: true`, take the name out of `HUB_ADMINS` too.
+
+## Owner deck (head office only)
 
 Head office logins (anyone in `HUB_ADMINS`, or a hub-reps entry with `admin: true`) see two extra tabs. Reps never get them:
 the edge gate returns 404 for `/hub/owner.js` to non-admins, and the `owner`, `lead/<id>/paid` and `spiffs` API routes return 403.
@@ -58,7 +63,7 @@ payments count toward revenue and bonuses. Website checkouts are marked automati
 
 ### In-person visits (Visits tab)
 
-Only Austin and Cam. The page is tools/hub_src/visits.js, served as /hub/owner-visits.js, which the edge gate 404s for reps. The API is netlify/lib/visits.mjs.
+Head office only. The page is tools/hub_src/visits.js, served as /hub/owner-visits.js, which the edge gate 404s for reps. The API is netlify/lib/visits.mjs.
 A stop is a CRM lead with a `visit` record (`{date, order, by, hours, done, n, last, outcome}`). Those leads are never shared out to reps, reps
 can't open or claim them, and rep responses strip the record and visit history. Giving the lead to a rep, or taking it off visits, ends that.
 Head office tools can use the same calls with `x-admin-key`: POST /hub/api/crm/visits/add `{"id"}` (or `{name, phone, city, address, trade}`) plus

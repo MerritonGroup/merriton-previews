@@ -1,4 +1,4 @@
-// In-person visits: head office only (Austin and Cam). A stop is a CRM lead with a "visit" record on it.
+// In-person visits: head office only. A stop is a CRM lead with a "visit" record on it.
 // Leads with one are never shared out to reps (crm.mjs assign), and reps never see the record (crm.mjs forRep).
 import * as C from "./crm.mjs";
 

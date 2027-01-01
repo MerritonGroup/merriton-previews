@@ -97,7 +97,7 @@ export default async (req) => {
       return json({ me: await get(key), team: who.admin ? team : undefined });
     }
     if (!who.admin) return json({ error: "Head office only." }, 403);
-    // In-person visits (Austin and Cam only)
+    // In-person visits (head office only)
     if (route === "visits" || route.startsWith("visits/")) { const d = await visits(st, route.slice(7), who, body, req.method); return json(d, d.error ? 400 : 200); }
     // Marketing department: the Marketing and Social tabs, and the agents that fill them
     if (route === "marketing" || route.startsWith("marketing/")) { const d = await marketing(st, route.slice(10), who, body, req.method, !C.currentUser(req)); return json(d, d.error ? 400 : 200); }
@@ -166,6 +166,16 @@ export default async (req) => {
         await C.mutate(st, (leads) => { for (const l of leads) if (l.rep === name && l.stage === "New") { l.rep = ""; l.assignedAt = ""; l.assignedWeek = ""; freed++; } });
       }
       return json({ name, active: rec.active, freed });
+    }
+    // Erase a login that is already off. Leads, notes and history stay. A hash of the email stops a new signature from making another login.
+    if (route === "rep-delete") {
+      const name = C.clean(body.name, 80), rs = getStore({ name: "hub-reps", consistency: "strong" });
+      const rec = name && (await rs.get(name, { type: "json" }));
+      if (!rec) return json({ error: "No signed-up rep by that name." }, 404);
+      if (rec.active !== false) return json({ error: "Turn this login off first." }, 400);
+      if (rec.email) await getStore({ name: "hub-removed", consistency: "strong" }).set(C.emailHash(rec.email), new Date().toISOString());
+      await rs.delete(name);
+      return json({ deleted: name, gone: (await rs.get(name)) === null, inHubAdmins: C.isAdmin(name, { email: rec.email }) });
     }
     if (route === "import") {
       const list = Array.isArray(body.leads) ? body.leads.slice(0, 2000) : [];

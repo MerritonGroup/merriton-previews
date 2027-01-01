@@ -80,7 +80,7 @@ export default async (request, context) => {
   await loadReps();
   const rep = await currentRep(request);
   if (!rep) return redirect("/hub/login/");
-  // The owner deck's code is served to head office only (Austin, Cam). Reps get a 404.
+  // The owner deck's code is served to head office only. Reps get a 404.
   if (path.startsWith("/hub/owner")) {
     const rec = REPS[rep] || {};
     const admins = String(Netlify.env.get("HUB_ADMINS") || "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);

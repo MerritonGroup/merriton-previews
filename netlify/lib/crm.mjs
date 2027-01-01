@@ -54,6 +54,7 @@ export function isAdmin(name, r = reps()[name] || {}) {
   const list = String(process.env.HUB_ADMINS || "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
   return !!r.admin || list.includes(name.toLowerCase()) || (!!r.email && list.includes(String(r.email).toLowerCase()));
 }
+export const emailHash = (e) => crypto.createHash("sha256").update(String(e || "").trim().toLowerCase()).digest("hex");
 export function hasAdminKey(req) {
   const k = process.env.CRM_ADMIN_KEY, got = req.headers.get("x-admin-key") || "";
   return !!k && got.length === k.length && crypto.timingSafeEqual(Buffer.from(got), Buffer.from(k));

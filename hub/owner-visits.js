@@ -22,7 +22,7 @@
  @media(max-width:700px){body:has(#visits-p.on) :is(.hero,.stats,#callGate){display:none!important}#vKpis{grid-template-columns:repeat(4,1fr);gap:6px}#vKpis .kpi{padding:10px 8px}#vKpis .kpi span{font-size:9px;letter-spacing:.3px}#vKpis .kpi b{font-size:20px}
  .vs .outs{grid-template-columns:repeat(2,1fr)}.vs .outs span{padding:11px 6px}}
  </style>
- <span class="own-badge">Austin and Cam only</span>
+ <span class="own-badge">Head office only</span>
  <div class="kpis" id="vKpis"></div>
  <div class="btnrow" style="margin-bottom:14px"><div class="chips" id="vWho" style="margin:0;padding:0;flex:1"></div><button class="btn ghost" id="vAdd" type="button">Add a stop</button></div>
  <div id="vAddBox"></div><div id="vList"></div>
