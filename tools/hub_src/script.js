@@ -4,8 +4,8 @@
   let H, lead = null, part = "open", hold = false, find = "", openQ = "";
   const root = document.getElementById("scriptRoot"), q = (s) => root.querySelector(s), qa = (s) => [...root.querySelectorAll(s)];
   const label = (l) => `${l.name}, ${l.city}`;
-  const TRADES = [[/auto|mechan/i, "auto shops"], [/plumb/i, "plumbers"], [/roof/i, "roofers"], [/hvac|heat/i, "heating and cooling"], [/electr/i, "electricians"], [/landsc/i, "landscapers"], [/tree/i, "tree services"]];
-  const trade = (t) => t && t !== "Other" ? (TRADES.find(([r]) => r.test(t)) || [0, t.toLowerCase()])[1] : "";
+  const industry = (t) => t && D.industries.find((x) => new RegExp(x.re, "i").test(t));
+  const trade = (t) => t && t !== "Other" ? /\btree/i.test(t) ? "tree services" : industry(t)?.many || t.toLowerCase() : "";
 
   // Blanks fill in from the picked lead. Anything we don't know stays in brackets, so nobody reads out a guess.
   function fill(s) {
@@ -17,6 +17,12 @@
   const SPECIAL = {
     hook: () => (!lead || lead.reviews ? say("I was looking up [trade] in [town] and saw you've got [number] Google reviews but no website.") : "") +
       (!lead ? note("No review count on the lead? Say \"you've got a solid Google listing but no website.\" Never guess the number.") : lead.reviews ? "" : say("I was looking up [trade] in [town] and saw you've got a solid Google listing but no website.")),
+    industry: () => {
+      const one = (x) => say(x.say) + note(x.do) + (x.rules ? note("Licensed profession: never say \"best\", \"number one\" or promise results, on the call or on the site. They check the wording against their own rules before it goes live.") : "");
+      const x = industry(lead?.trade);
+      return x ? cond(`If they ask why they'd need one (${x.t.toLowerCase()})`) + one(x)
+        : D.industries.map((i) => `<details class="cs-ob"><summary>${H.esc(i.t)}</summary><div class="cs-ans">${one(i)}</div></details>`).join("").replace(/^/, cond("Why they'd need one, by industry"));
+    },
     demo: () => lead?.demo ? `<div class="btnrow"><button class="btn call" type="button" data-copy="demo">Copy their demo link</button><a class="btn ghost" target="_blank" rel="noopener" href="${H.esc(demoUrl())}">Open demo</a></div>`
       : cond("No demo on the lead yet") + say("I'm making yours right now. While that loads, what kind of work do you want more of?") +
         (lead ? '<div class="btnrow"><button class="btn call" type="button" data-build>Build their demo</button></div>' : note("Build it in **New demo**. It's usually ready in seconds.")) +
@@ -47,7 +53,7 @@
     const hits = words.length ? [...here, ...rest].filter((o) => words.every((w) => `${o.q} ${o.say}`.toLowerCase().includes(w))) : null;
     q("#csList").innerHTML = hits ? hits.map(item).join("") || '<p class="empty">Nothing matches. Try one word, like "price" or "wife".</p>'
       : here.map(item).join("") + '<div class="sec">Everything else</div>' + rest.map(item).join("");
-    qa(".cs-ob summary").forEach((s) => s.onclick = (e) => { // one answer open at a time
+    qa("#csList .cs-ob summary").forEach((s) => s.onclick = (e) => { // one answer open at a time
       e.preventDefault(); const d = s.parentElement, was = d.open; qa(".cs-ob[open]").forEach((x) => x.open = false); d.open = !was; openQ = was ? "" : d.dataset.q;
       if (!was) d.scrollIntoView({ block: "nearest" });
     });

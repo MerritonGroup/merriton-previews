@@ -13,7 +13,8 @@ parts: [
 { id: "hook", s: "Hook", t: "The hook", tip: "15 seconds", b: `
 @hook
 > We make free sample sites, so you can see your own name, number and services on one before you decide anything. No cost, no catch. Can I text you a link to yours so you can have a look?
-- Then say nothing. The next voice has to be theirs.` },
+- Then say nothing. The next voice has to be theirs.
+@industry` },
 { id: "send", s: "Send it", t: "Get the yes and send it", tip: "while they're on the line", b: `
 > Is this the best number to text, or would you rather I email it?
 - That yes is their consent. Log who said it, when, and text or email. Send only to the number or email they give you.
@@ -70,14 +71,38 @@ parts: [
 - Nobody can get into the site? Tell head office before they pay.
 - Local SEO at $299 a month comes after Google Setup, never first.` }
 ],
+// Words for the picked lead's industry: re finds it, many = how to say it out loud, say = a true picture for that owner, do = what to know first.
+// First match wins. rules = true: a licensed profession, so the wording limits matter.
+industries: [
+{ re: "dental|dentist|denturist|orthodont", t: "Dental offices", many: "dentists", rules: true, say: "Someone new in town is looking for a dentist. They want to see where you are, whether you're taking new patients and a number to call.", do: "The front desk answers, so ask who looks after the website. Most have one: if so, use the Has a website script. The form on their site never asks about health. Don't offer patient records, online charts or a CRM." },
+{ re: "real estate|realtor|realty", t: "Realtors", many: "realtors", rules: true, say: "When someone hears your name, they look you up before they call. Right now they find a page you share with everyone else at the brokerage, or nothing.", do: "Say the second sentence only if you checked. Their brokerage name has to be on every page, exactly as licensed, and we build that in. We don't do live MLS listings, so say so if they ask." },
+{ re: "health|wellness|massage|physio|chiro|clinic|counsel", t: "Health and wellness", many: "clinics", rules: true, say: "People want to know what you treat, where you are and how to book before they call.", do: "The form never asks about health. Don't offer a CRM or patient records." },
+{ re: "account|bookkeep|law\\b|lawyer|legal|insurance|mortgage|professional|consult", t: "Professional services", many: "local professionals", rules: true, say: "People check you out before they trust you with something this important. A proper site is the first thing they look for.", do: "Use the exact job for [trade], such as accountants or lawyers. Most have a site: if so, use the Has a website script." },
+{ re: "detail", t: "Detailers", many: "detailers", say: "Your before-and-after photos are your best salesperson. On a site, they sit next to your prices and a button to book.", do: "Ask what they charge for a full detail. A few bookings covers the site, and they'll do that math faster than you." },
+{ re: "chimney", t: "Chimney services", many: "chimney services", say: "Someone wants the chimney done before winter. They search, and they call whoever looks like they'll show up.", do: "Ask which months are quiet." },
+{ re: "clean|janitor|maid", t: "Cleaners", many: "cleaners", say: "People are letting you into their home, so they look you up first. A site with your name, your services and your reviews settles that.", do: "One regular client is worth a lot over a year. Ask what a regular client pays a month." },
+{ re: "landsc|lawn|snow|tree|yard", t: "Landscaping, trees and snow", many: "landscapers", say: "Homeowners plan their yards while it's still cold. A form takes those requests now, before spring fills up.", do: "Ask whether they'd rather fill summer or winter work." },
+{ re: "paint", t: "Painters", many: "painters", say: "Somebody's getting three quotes this week. The painter with photos and a clean site gets called first.", do: "Never promise that they'll win the quote. Ask for two or three photos of finished rooms." },
+{ re: "moving|mover|junk", t: "Movers and junk removal", many: "movers", say: "Someone has to be out by the end of the month. They search, and they call whoever's easy to reach.", do: "Ask which days they have trouble filling." },
+{ re: "tow", t: "Towing", many: "towing companies", say: "Someone's stuck on the side of the road with a phone in their hand. They need a number they can tap.", do: "Keep it very short. They may be driving." },
+{ re: "pet|groom|dog", t: "Pet groomers", many: "pet groomers", say: "Someone just got a puppy and is looking for a groomer. They want to see prices, photos and how to book.", do: "They can't talk with a dog on the table. Ask when they finish for the day." },
+{ re: "hair|beauty|salon|barber|nail|lash|esthetic|\\bspa\\b", t: "Salons and barbers", many: "salons", say: "Instagram shows your work. A site shows your services, your prices and how to book, to people who don't follow you yet.", do: "Use the exact word for [trade]: barbers, nail salons. Already on a booking app? Good, we link to it." },
+{ re: "fitness|gym|train|yoga", t: "Trainers and gyms", many: "trainers", say: "Walking into a gym for the first time is scary. A site that says what to expect makes the first call easier.", do: "Never promise results for their clients." },
+{ re: "photo|video", t: "Photographers", many: "photographers", say: "Someone has a date and wants to know if you're free and what it costs. A site answers that before they move on.", do: "They care how it looks. Send the sample and let them talk about the photos." },
+{ re: "auto|mechan|tire|transmission|collision|diesel", t: "Auto shops", many: "auto shops", say: "Someone's check engine light just came on. They want to know if you work on their vehicle and when they can bring it in.", do: "Ask what kind of work they want more of." },
+{ re: "plumb|gas", t: "Plumbers", many: "plumbers", say: "Someone with a burst pipe taps once and it rings you.", do: "They may be under a sink. Ask for a better time early." },
+{ re: "roof|exterior|eaves", t: "Roofers", many: "roofers", say: "After a hailstorm people look up three or four roofers in one evening. You want to be one they can check out.", do: "Several services or towns? That's Premium." },
+{ re: "hvac|heat|furnace", t: "Heating and cooling", many: "heating and cooling", say: "The furnace quits at ten at night. They search on their phone and call the first number that works.", do: "Ask if they take emergency calls." },
+{ re: "electr", t: "Electricians", many: "electricians", say: "Somebody wants a charger or a hot tub wired in. They look for someone qualified who'll call back.", do: "Ask about their certification. It goes near the top of the site." }
+],
 // q = what they say, say = your answer, ask = then ask, do = what to do, at = parts it belongs to.
 // google = the answer to use on the Google check call, where there's no sample site.
 // The first part in `at` is where it comes up most, so it sits at the top of that part's list.
 // early = the answer to use before they've seen their site (Opener, Hook, Send it), so nobody says "you've already seen it" too soon.
 objections: [
-{ q: "I'm too busy right now.", at: ["open", "hook", "send", "walk"], say: "Totally get it, you're on a job. When's better: later this afternoon or tomorrow morning?", do: "Log the exact time and call then." },
-{ q: "What's this about?", at: ["open"], say: "We make free sample websites for local trades, and I wanted to show you one for the shop.", do: "Not the owner? Ask when's the best time to catch them." },
-{ q: "How did you get my number?", at: ["open", "hook"], say: "It's the number on your Google listing. We look for local trades with great reviews and no website." },
+{ q: "I'm too busy right now.", at: ["open", "hook", "send", "walk"], say: "Totally get it, you're working. When's better: later this afternoon or tomorrow morning?", do: "Log the exact time and call then." },
+{ q: "What's this about?", at: ["open"], say: "We make free sample websites for local businesses, and I wanted to show you one for [Business].", do: "Not the owner? Ask when's the best time to catch them." },
+{ q: "How did you get my number?", at: ["open", "hook"], say: "It's the number on your Google listing. We look for local businesses with great reviews and no website." },
 { q: "Not interested.", at: ["open", "hook", "close"], say: "No problem. Can I ask, is it because you've already got something in the works, or just not a priority right now?", do: "Firm no? \"Thanks for your time, have a good one.\" Log it and move on." },
 { q: "Take me off your list.", at: ["open", "hook", "after"], say: "Of course, sorry to bother you. I'll do that right now. Have a good day.", do: "Log Do not call straight away. We never call them again." },
 { q: "Is this a scam?", at: ["open", "hook", "send", "close"], say: "Fair question. You've already seen the site before paying anything. You pay by card through Stripe, so you're protected, and you can call our office at 587-366-0999 any time.", early: { say: "Fair question. You see the site before paying anything. You pay by card through Stripe, and you can call our office at 587-366-0999 any time." } },
@@ -90,14 +115,14 @@ objections: [
 { q: "How much is it?", at: ["hook", "send", "walk"], say: "It's $900 one time if you want to keep it.", ask: "Want me to get it started?", early: { say: "It's $900 one time if you want to keep it. Looking at it is free, so let's see if you even like it first.", ask: "Is this the best number to text?" } },
 { q: "Just send me some info.", at: ["hook", "send"], say: "Even better, I'll send you a free sample of your own site. Text or email?", do: "That's consent. Send the link, then book a callback." },
 { q: "Is it already built?", at: ["send"], say: "Not yet. I can make yours while we talk.", do: "Only say it's built when there's a demo link on the lead." },
-{ q: "I'll look at it later.", at: ["send", "walk"], say: "Sounds good. I'll send it now and call you when you're off the tools, so we can go through it together. Does 4 o'clock work?", do: "Get their yes to the text or email, book a real time today, and log both." },
+{ q: "I'll look at it later.", at: ["send", "walk"], say: "Sounds good. I'll send it now and call you when you're free, so we can go through it together. Does 4 o'clock work?", do: "Get their yes to the text or email, book a real time today, and log both." },
 { q: "Where are my photos and reviews?", at: ["walk"], say: "Those go in with your real ones. We never make any up." },
 { q: "We don't do that anymore. / You missed a service.", at: ["walk"], say: "Good to know, I'll note that. What would you change?", do: "Write it down and say it back. They're designing their own site." },
 { q: "Can you add [feature]?", at: ["walk", "price"], say: "Usually, yes. Let me note that and the office will confirm. Let's get the main site live first.", do: "Big asks like booking systems or lots of pages: offer Premium or pass it to head office." },
 { q: "What if I want changes?", at: ["walk", "price", "close"], say: "That's built in. After payment you fill out a short form with your photos, hours and services, and we update it. You get two rounds of changes before launch, and anything we got wrong we fix free.", do: "Premium also includes six months of small edits, up to two a month. More than that is $75 an hour, quoted first by head office." },
 { q: "Will this get me to the top of Google?", at: ["walk", "price", "google"], say: "Nobody honest can promise rankings. What it does is give people who search your name a proper site with your number, services and a quote form.", google: { say: "Nobody can promise that, and Google says the same. We promise the work, and a plain report of what changed." } },
 { q: "Who else have you done?", at: ["send", "walk", "close", "google"], say: "We're a new Alberta company, so I'm not going to throw names at you. That's why we do it this way round: you see your own site first, and you only pay if you want to keep it.", do: "Never invent a client or a result.", google: { say: "We're new to this, so I won't make up a client. That's why the check is free: you see what we found before you pay for anything." } },
-{ q: "It's too expensive.", at: ["price", "close"], say: "I hear you. It's $900 once, with your domain and hosting included for the year. For most trades one or two extra jobs covers it.", ask: "What's an average job worth for you?", do: "Let them do the math. Don't discount." },
+{ q: "It's too expensive.", at: ["price", "close"], say: "I hear you. It's $900 once, with your domain and hosting included for the year. For a lot of owners, one or two extra jobs covers it.", ask: "What's an average job worth for you?", do: "Let them do the math. Don't discount." },
 { q: "Can you knock a couple hundred off?", at: ["price", "close"], say: "I can't, the price is the same for everyone. What I can do is make sure it's exactly how you want it before it goes live.", ask: "What would you change on it?" },
 { q: "Are there monthly fees?", at: ["price", "close", "care"], say: "None you have to pay in the first year; it's one payment. After that it's $39 a month for hosting and one small edit a month, and only if you want it.", do: "Want regular updates handled? There's an optional plan at $79." },
 { q: "I can get one for $200. / I'll do it on Wix.", at: ["price"], say: "You can, and some people do fine with it. With us you skip the evenings it takes, and somebody fixes it if it breaks.", ask: "Is it the money, or would you rather do it yourself?" },
@@ -120,8 +145,8 @@ objections: [
   let H, lead = null, part = "open", hold = false, find = "", openQ = "";
   const root = document.getElementById("scriptRoot"), q = (s) => root.querySelector(s), qa = (s) => [...root.querySelectorAll(s)];
   const label = (l) => `${l.name}, ${l.city}`;
-  const TRADES = [[/auto|mechan/i, "auto shops"], [/plumb/i, "plumbers"], [/roof/i, "roofers"], [/hvac|heat/i, "heating and cooling"], [/electr/i, "electricians"], [/landsc/i, "landscapers"], [/tree/i, "tree services"]];
-  const trade = (t) => t && t !== "Other" ? (TRADES.find(([r]) => r.test(t)) || [0, t.toLowerCase()])[1] : "";
+  const industry = (t) => t && D.industries.find((x) => new RegExp(x.re, "i").test(t));
+  const trade = (t) => t && t !== "Other" ? /\btree/i.test(t) ? "tree services" : industry(t)?.many || t.toLowerCase() : "";
 
   // Blanks fill in from the picked lead. Anything we don't know stays in brackets, so nobody reads out a guess.
   function fill(s) {
@@ -133,6 +158,12 @@ objections: [
   const SPECIAL = {
     hook: () => (!lead || lead.reviews ? say("I was looking up [trade] in [town] and saw you've got [number] Google reviews but no website.") : "") +
       (!lead ? note("No review count on the lead? Say \"you've got a solid Google listing but no website.\" Never guess the number.") : lead.reviews ? "" : say("I was looking up [trade] in [town] and saw you've got a solid Google listing but no website.")),
+    industry: () => {
+      const one = (x) => say(x.say) + note(x.do) + (x.rules ? note("Licensed profession: never say \"best\", \"number one\" or promise results, on the call or on the site. They check the wording against their own rules before it goes live.") : "");
+      const x = industry(lead?.trade);
+      return x ? cond(`If they ask why they'd need one (${x.t.toLowerCase()})`) + one(x)
+        : D.industries.map((i) => `<details class="cs-ob"><summary>${H.esc(i.t)}</summary><div class="cs-ans">${one(i)}</div></details>`).join("").replace(/^/, cond("Why they'd need one, by industry"));
+    },
     demo: () => lead?.demo ? `<div class="btnrow"><button class="btn call" type="button" data-copy="demo">Copy their demo link</button><a class="btn ghost" target="_blank" rel="noopener" href="${H.esc(demoUrl())}">Open demo</a></div>`
       : cond("No demo on the lead yet") + say("I'm making yours right now. While that loads, what kind of work do you want more of?") +
         (lead ? '<div class="btnrow"><button class="btn call" type="button" data-build>Build their demo</button></div>' : note("Build it in **New demo**. It's usually ready in seconds.")) +
@@ -163,7 +194,7 @@ objections: [
     const hits = words.length ? [...here, ...rest].filter((o) => words.every((w) => `${o.q} ${o.say}`.toLowerCase().includes(w))) : null;
     q("#csList").innerHTML = hits ? hits.map(item).join("") || '<p class="empty">Nothing matches. Try one word, like "price" or "wife".</p>'
       : here.map(item).join("") + '<div class="sec">Everything else</div>' + rest.map(item).join("");
-    qa(".cs-ob summary").forEach((s) => s.onclick = (e) => { // one answer open at a time
+    qa("#csList .cs-ob summary").forEach((s) => s.onclick = (e) => { // one answer open at a time
       e.preventDefault(); const d = s.parentElement, was = d.open; qa(".cs-ob[open]").forEach((x) => x.open = false); d.open = !was; openQ = was ? "" : d.dataset.q;
       if (!was) d.scrollIntoView({ block: "nearest" });
     });

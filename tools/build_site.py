@@ -34,12 +34,76 @@ LEAD_FILES = ["leads_all.json", "leads_batch2.json", "leads_batch3.json", "leads
 TRADE = {
     "plumbing": dict(label="plumbing & heating", cta="Request service", schema="Plumber", opts=["Repair or emergency", "Renovation or install quote", "Something else"]),
     "hvac": dict(label="heating & air", cta="Request service", schema="HVACBusiness", opts=["Repair", "New system quote", "Maintenance"]),
-    "auto": dict(label="auto repair", cta="Book an appointment", schema="AutoRepair", opts=["Repair or diagnosis", "Maintenance", "Something else"]),
+    "auto": dict(label="auto repair", cta="Book an appointment", schema="AutoRepair", book=True, s2="You get a straight answer on what the job needs.", opts=["Repair or diagnosis", "Maintenance", "Something else"]),
     "roofing": dict(label="roofing & exteriors", cta="Request an estimate", schema="RoofingContractor", opts=["Roof repair", "Replacement estimate", "Storm damage"]),
     "electrical": dict(label="electrical", cta="Request service", schema="Electrician", opts=["Repair or troubleshooting", "New install quote", "Something else"]),
     "landscaping": dict(label="landscaping", cta="Request a quote", schema="HomeAndConstructionBusiness", opts=["Yard project quote", "Maintenance", "Something else"]),
     "general": dict(label="services", cta="Request service", schema="LocalBusiness", opts=["Repair or service call", "Quote for a project", "Something else"]),
+    # Industries beyond the trades (added Jan 1, 2027). Any COPY line can be set per industry.
+    "detailing": dict(label="detailing", h3="You pick it up clean", cta="Book a detail", schema="AutoWash", book=True, opts=["Interior", "Exterior", "Full detail", "Something else"],
+        ph="What do you drive, and what shape is it in?", s1="Call {ph} or use the form below. Tell us the vehicle and what you'd like done.",
+        s2="You get a price and a time that works for you.", s3="You get your vehicle back clean, inside and out.",
+        why="You want it done properly by someone who takes care with your vehicle.",
+        detail="Tell us the vehicle and the shape it's in, and we'll tell you what it takes and what it costs."),
+    "cleaning": dict(label="cleaning", h3="You come home to clean", cta="Get a quote", schema="LocalBusiness", opts=["Regular cleaning", "One-time or deep clean", "Move-in or move-out", "Business cleaning"],
+        ph="Roughly how big is the place, and how often?", s1="Call {ph} or use the form below. Tell us about the place.",
+        s2="You get a price and a day that works for you.", s3="You come back to a clean place, from a local team.",
+        why="You want someone you're comfortable having in your home or business, who shows up when they said they would.",
+        detail="Tell us the size of the place and how often you'd like it done, and we'll give you a clear price."),
+    "painting": dict(label="painting", cta="Request an estimate", schema="HousePainter", opts=["Interior", "Exterior", "Commercial", "Something else"],
+        ph="Which rooms or areas, and roughly how big?", why="You want clean lines, a tidy job site and a clear price before anyone opens a can.",
+        s1="Call {ph} or use the form below. Tell us what needs painting.", s2="We have a look and give you a clear price.", s3="We prep, paint and clean up after ourselves.",
+        detail="Tell us about the space and we'll give you a clear estimate before any work starts."),
+    "moving": dict(label="moving & junk removal", cta="Get a quote", schema="MovingCompany", opts=["Moving", "Junk removal", "Delivery or hauling", "Something else"],
+        ph="What needs to go, from where, and when?", s1="Call {ph} or use the form below. Tell us what needs to go and when.",
+        s2="You get a clear price and a day.", s3="We load it, haul it and leave the place tidy.", why="You want a local crew that shows up on the day and handles your things with care.",
+        detail="Tell us what needs to go, from where and when, and we'll give you a clear price."),
+    "beauty": dict(label="hair & beauty", h3="You come in", cta="Request an appointment", schema="BeautySalon", place=True, book=True, opts=["New client", "Returning client", "Question about a service"],
+        ph="What would you like done, and which days work?", how="Booking is easy", s1="Call {ph} or use the form below. Tell us what you'd like done.",
+        s2="We find a time and tell you the price.", s3="Sit back. We take care of the rest.", why="You want to know what's offered, where to go and how to book, without digging for it.",
+        detail="Not sure what to book? Tell us what you have in mind and we'll point you to the right appointment."),
+    "pets": dict(label="pet grooming", h3="We take it from there", cta="Request an appointment", schema="LocalBusiness", place=True, book=True, opts=["Full groom", "Bath and brush", "Nails", "Something else"],
+        ph="Your pet's breed, size and anything we should know", how="Booking is easy", s1="Call {ph} or use the form below. Tell us about your pet.",
+        s2="You get a time and a price.", s3="We let you know when your pet is ready to go home.", why="You want your pet with someone patient who tells you exactly what's included.", detail="Tell us your pet's breed, size and coat, and we'll tell you what it takes and what it costs."),
+    "fitness": dict(label="fitness & training", h3="You start", cta="Get started", schema="LocalBusiness", place=True, opts=["Personal training", "Classes", "Just a question"],
+        ph="What would you like to work on?", how="Starting is easy", s1="Call {ph} or use the form below. Tell us what you'd like to work on.",
+        s2="We talk about where you're at and what would suit you.", s3="You come in for your first session.",
+        why="You want to know what to expect before you walk in the door.", detail="New to this? That's fine. Tell us where you're starting from and we'll talk about what suits you."),
+    "photo": dict(label="photography", h3="You get your photos", cta="Ask about a date", schema="LocalBusiness", opts=["Family or portrait", "Wedding or event", "Business", "Something else"],
+        ph="What's the occasion, and do you have a date?", how="Booking is easy", s1="Call {ph} or use the form below. Tell us the occasion and the date.",
+        s2="We check the date, go over what you'd like and give you a price.", s3="We take the photos and send you the finished set.",
+        work="Recent work", why="You want to see the work, know the price and get an answer about your date.", detail="Tell us the date, the place and what you have in mind, and we'll tell you what's included and what it costs."),
+    "realestate": dict(label="real estate", h3="You make your move", cta="Get in touch", schema="RealEstateAgent", brokerage=True, opts=["Buying", "Selling", "Both", "Just a question"],
+        ph="What are you looking for, and where?", tag="Real estate in {city}. Call with any question about buying or selling.", how="Getting started is easy",
+        s1="Call {ph} or use the form below. Tell us what you're planning.", s2="We talk about your timing, your budget and what happens first.",
+        s3="You get a plan, and someone to call at every step.", why="Buying or selling is a big decision. You want clear answers from someone who knows the area.",
+        talk="Have a question about buying or selling? Ask, with no pressure.", detail="Tell us what you're planning and we'll walk you through what happens next."),
+    "dental": dict(label="dental care", h3="You come in", cta="Request an appointment", schema="Dentist", place=True, book=True, private=True, opts=["New patient", "Current patient", "General question"],
+        tag="Dental care in {city}. Call to book or ask a question.", how="Booking is easy", s1="Call {ph} or use the form below. We only need your name and number.",
+        s2="We call you back to find a time and answer your questions.", s3="Come in for your visit. We explain your options before anything starts.",
+        why="You want a clinic that's easy to reach and explains things plainly.", detail="Call us with any questions. We'll explain your options and the cost before anything starts."),
+    "health": dict(label="health & wellness", h3="You come in", cta="Request an appointment", schema="LocalBusiness", place=True, book=True, private=True, opts=["New client", "Current client", "General question"],
+        tag="Health and wellness in {city}. Call to book or ask a question.", how="Booking is easy", s1="Call {ph} or use the form below. We only need your name and number.",
+        s2="We call you back to find a time and answer your questions.", s3="Come in for your visit. We explain what to expect before we start.",
+        why="You want a practice that's easy to reach and explains things plainly.", detail="Call us with any questions, and we'll explain what to expect."),
+    "professional": dict(label="professional services", cta="Get in touch", schema="ProfessionalService", opts=["New client", "Current client", "Just a question"],
+        ph="What can we help with? Leave out anything private.", tag="Professional services in {city}. Call with your question.", how="Getting started is easy", s1="Call {ph} or use the form below. Tell us what you need help with.",
+        s2="We talk about your situation, what's involved and what it costs.", s3="We get to work and keep you posted.",
+        why="You want clear answers, a clear price and someone who calls you back.", detail="Tell us what you need help with and we'll explain what's involved and what it costs."),
 }
+# Page wording every industry uses unless its TRADE entry says otherwise. {ph} {city} {label} are filled in.
+COPY = {
+    "tag": "Local {label} in {city}. Call for a straight answer.",
+    "why": "When something needs fixing, you want a straight answer from people who live here too.",
+    "how": "Getting help is easy", "s1": "Call {ph} or use the form below. Tell us what's going on.",
+    "s2": "You get a straight answer on what the job needs and when we can get there.",
+    "s3": "Good work, cleaned up after, from a local {label} team.",
+    "h3": "We get it done", "ph": "Tell us a bit about the job", "work": "Recent jobs", "talk": "Call for the fastest answer.",
+}
+# place=True: customers come to them, so no "areas we serve" wording. private=True: the form never asks for health details.
+# brokerage=True: Alberta's real estate rules want the brokerage name, exactly as licensed, on every page.
+PRIVATE_NOTE = "Please don't send health details here. We'll ask when we call."
+BROKERAGE_TODO = "Your brokerage name goes here, exactly as it's licensed"
 
 # Headlines: *word* is highlighted in the accent colour. No claims we can't back up.
 HEADLINES = {
@@ -49,6 +113,18 @@ HEADLINES = {
     "roofing": ["Roofs built for *Alberta weather*.", "Hail, wind and leaks, *fixed right*.", "A roof you can *stop worrying about*."],
     "electrical": ["Safe, tidy electrical work in *{city}*.", "Power where you *need it*.", "Electrical done *right the first time*."],
     "landscaping": ["Yards {city} is *proud of*.", "Lawns, beds and patios, *done right*.", "More time to *enjoy your yard*."],
+    "detailing": ["Your vehicle, *properly clean*.", "Detailing in *{city}*, inside and out.", "Get that *new car feeling* back."],
+    "cleaning": ["Come home to *clean*.", "Cleaning in *{city}* you can count on.", "Your weekend, *back*."],
+    "painting": ["Fresh paint, *clean lines*.", "Painting in *{city}*, done with care.", "A new look for *your place*."],
+    "moving": ["Moving day, *made easier*.", "We do the *heavy lifting*.", "Get it *gone* in {city}."],
+    "beauty": ["Look good, *feel like you*.", "Your next appointment in *{city}*.", "Time for *something new*."],
+    "pets": ["Happy pets, *fresh coats*.", "Pet grooming in *{city}*.", "A good groom, *gently done*."],
+    "fitness": ["Get stronger in *{city}*.", "Start where *you are*.", "Training that fits *your week*."],
+    "photo": ["Photos you'll *keep*.", "Photography in *{city}*.", "The day, *the way it felt*."],
+    "realestate": ["Your next move in *{city}*.", "Buying or selling? *Start here*.", "Real estate, *explained plainly*."],
+    "dental": ["Dental care in *{city}*.", "A clinic that's *easy to reach*.", "Your next visit, *made simple*."],
+    "health": ["Care in *{city}*, close to home.", "Feel looked after, *from the first call*.", "Your next visit, *made simple*."],
+    "professional": ["Clear answers in *{city}*.", "Good advice, *close to home*.", "One call, and *you'll know where you stand*."],
     "general": ["Local help in *{city}*, when you need it.", "Done right, *right here*.", "One call gets it *handled*."],
 }
 GENERIC_HEADLINES = ["{city}'s *trusted* {label} team.", "Your local {label} crew in *{city}*.", "Straight answers. Solid work. *Right here*."]
@@ -60,6 +136,18 @@ INTRO = {
     "roofing": "Repairs, replacements and storm damage, for roofs that take Alberta wind, hail and snow.",
     "electrical": "Electrical work for homes and businesses, done safely and cleaned up after.",
     "landscaping": "Yard care, new landscaping and hardscaping.",
+    "detailing": "From a quick clean-up to a full detail, here's what we do.",
+    "cleaning": "Homes, rentals and businesses, on a schedule or just once.",
+    "painting": "Inside, outside, and the prep that makes it last.",
+    "moving": "Big moves, small moves, and the stuff you just want gone.",
+    "beauty": "Have a look at what we offer, then call or send a request to book.",
+    "pets": "Here's what we do for your pet, and how to book.",
+    "fitness": "One-on-one or in a group, here's how you can train with us.",
+    "photo": "Families, events and businesses. Tell us what you have in mind.",
+    "realestate": "Whether you're buying, selling or just thinking about it, here's how we can help.",
+    "dental": "Here's what we offer. Call if you don't see what you need.",
+    "health": "Here's what we offer. Call if you don't see what you need.",
+    "professional": "Here's what we help with. Not sure if it's us you need? Call and ask.",
     "general": "Straightforward work from a local team your neighbours already trust.",
 }
 
@@ -95,6 +183,39 @@ TRADE_FAQ = {
         ("When should I aerate my lawn?", "In spring or early fall, when the grass is growing and the soil is moist."),
         ("How early should I book a spring project?", "Spring fills up fast. Getting a quote over the winter gives you the best pick of dates."),
     ],
+    "detailing": [
+        ("How should I get my vehicle ready?", "Take out your valuables, car seats and anything you don't want moved. Leave the rest to us."),
+        ("How long does a full detail take?", "It depends on the size of the vehicle and the shape it's in. Tell us what you drive and we'll give you a time."),
+    ],
+    "cleaning": [
+        ("Do I need to be home?", "That's up to you. We'll sort out how to get in when you book."),
+        ("What should I do before you come?", "Put away anything private or fragile, and tell us about pets. The more we know, the better we can plan."),
+    ],
+    "painting": [
+        ("How do I get ready for painters?", "Move small and breakable things out of the room and take down pictures. We'll talk through the bigger furniture with you."),
+        ("When can you paint outside in Alberta?", "Usually late spring to early fall. Most exterior paint needs dry weather and mild temperatures, overnight too."),
+    ],
+    "moving": [
+        ("How early should I book?", "As early as you can, especially for the end of the month and the summer. Call about short notice too."),
+        ("What can't you take?", "Things like propane tanks, paint and chemicals often need special disposal. Tell us what you have and we'll let you know."),
+    ],
+    "beauty": [("What if I need to change my appointment?", "Call us at {phone} as early as you can and we'll find another time.")],
+    "pets": [
+        ("What should I tell you about my pet?", "Breed, age, any health problems, and how they've done at the groomer before. It helps us keep the visit calm."),
+        ("What if my pet is nervous?", "Tell us when you book, and we'll talk about how to make it easier."),
+    ],
+    "fitness": [("I'm a beginner. Is that okay?", "Yes. Tell us where you're starting from and if you have any injuries, and we'll talk about what suits you.")],
+    "photo": [("How do I book a date?", "Call {phone} or send the form with your date and the occasion. We'll tell you if it's open.")],
+    "realestate": [
+        ("What should I do first if I want to buy?", "Talk to a lender or mortgage broker about what you can borrow. It tells you which homes to look at."),
+        ("What should I do first if I want to sell?", "Call us. We'll talk about your timing and what similar homes near you have sold for."),
+    ],
+    "dental": [
+        ("Can I send my health information through this site?", "Please don't. Use the form for your name and number only, and we'll go over the rest by phone or at the clinic."),
+        ("What if it's an emergency?", "Call us at {phone}. If you have trouble breathing or swallowing, heavy bleeding or a serious injury, call 911 or go to the nearest emergency department."),
+    ],
+    "health": [("Can I send my health information through this site?", "Please don't. Use the form for your name and number only, and we'll go over the rest by phone or in person.")],
+    "professional": [("What should I have ready when I call?", "A short summary of what you need and any dates that matter. Please don't send private documents through the website.")],
     "general": [],
 }
 
@@ -226,7 +347,13 @@ def pick(L):
     photo = L.get("hero") or photos[(_h(city + "photo") + r) % len(photos)]
     return int(layout) % 3, head, photo
 
+def copy_for(trade, **v):
+    """The industry's page wording as safe HTML. v = already escaped values to fill in."""
+    return {k: TRADE[trade].get(k, d).format(**v) for k, d in COPY.items()}
+
 def service_detail(name, trade=None):
+    own = TRADE.get(trade, {}).get("detail")  # the patterns below are about trades work, so other industries use their own line
+    if own: return own
     for pat, txt, *only in SERVICE_DETAIL:
         if only and trade not in only: continue
         if re.search(pat, name, re.I): return txt
@@ -236,8 +363,9 @@ def faq_for(L):
     t = L["trade"]
     areas = L["areas"]
     base = [
+        ("Where are you located?", f"We're in {L['city']}. Call {L['phone']} if you need directions.") if TRADE[t].get("place") else
         ("What areas do you serve?", (f"We're based in {L['city']} and work across " + ", ".join(areas[1:4]) + " and nearby.") if len(areas) > 1 else f"We're based in {L['city']} and serve the surrounding area."),
-        (f"How do I {'book' if t == 'auto' else 'get started'}?", f"Call us at {L['phone']}, or send a request with the form on this page and we'll get back to you."),
+        (f"How do I {'book' if TRADE[t].get('book') else 'get started'}?", f"Call us at {L['phone']}, or send a request with the form on this page and we'll get back to you."),
     ]
     extra = [(q, a.format(phone=L["phone"], city=L["city"])) for q, a in TRADE_FAQ.get(t, [])]
     if not extra:
@@ -379,7 +507,8 @@ def ctx(L, live, premium, depth):
     base_url = f"https://{domain}/" if (live and domain) else (None if live else f'{PREVIEW_BASE}/{L["slug"]}/')
     return dict(t=t, pal=pal, layout=layout, head=head, photo=photo, up=up, assets=assets, base_url=base_url,
                 n=e(L["name"]), ph=e(L["phone"]), city=e(L["city"]), reg=e(L.get("region", "AB")),
-                telh=tel(L["phone"]), premium=premium, live=live)
+                telh=tel(L["phone"]), premium=premium, live=live,
+                w=copy_for(L["trade"], ph=e(L["phone"]), city=e(L["city"]), label=e(t["label"])))
 
 def head_html(L, c, title, desc, path=""):
     pal = c["pal"]
@@ -427,8 +556,12 @@ def top(L, c, home):
     return f"""<body class="L{c['layout']}"><a class="skip" href="#main">Skip to content</a>
 {banner}
 <header><div class="nav"><a class="brand" href="{h or '#'}"><span class="mark" aria-hidden="true">{letter}</span>{c['n']}</a>
-<nav class="links" aria-label="Main"><a href="{h}#services">Services</a><a href="{h}#areas">Areas</a><a href="{h}#faq">FAQ</a><a href="{h}#contact">Contact</a></nav>
-<a class="btn p" href="tel:{c['telh']}">{svg('phone')}<span>{c['ph']}</span></a></div></header>"""
+<nav class="links" aria-label="Main"><a href="{h}#services">Services</a><a href="{h}#areas">{'Find us' if c['t'].get('place') else 'Areas'}</a><a href="{h}#faq">FAQ</a><a href="{h}#contact">Contact</a></nav>
+<a class="btn p" href="tel:{c['telh']}">{svg('phone')}<span>{c['ph']}</span></a></div></header>{brokerage(L, c)}"""
+
+def brokerage(L, c):
+    """Real estate: the brokerage's licensed name, on every page."""
+    return f'<p class="brokerage" style="margin:0;padding:8px 20px;text-align:center;font-weight:700;background:#fff;color:#1f2937;border-bottom:1px solid var(--line)">{e(L.get("brokerage") or BROKERAGE_TODO)}</p>' if c["t"].get("brokerage") else ""
 
 def bottom(L, c):
     addr = L.get("address")
@@ -448,11 +581,18 @@ def form(L, c):
         attrs = 'onsubmit="event.preventDefault();this.innerHTML=\'<p class=ok><b>Thanks!</b> On your live site, requests like this go straight to your email.</p>\'"'
         extra = ""
     opts = "".join(f"<option>{e(o)}</option>" for o in c["t"]["opts"])
+    if c["t"].get("private"):  # health: never ask what's wrong
+        return f"""<form {attrs} aria-label="{e(c['t']['cta'])}">{extra}
+<label>Name<input required name="name" autocomplete="name"></label>
+<label>Phone<input required type="tel" name="phone" autocomplete="tel"></label>
+<label>What is this about?<select name="type">{opts}</select></label>
+<p style="font-size:14px;color:var(--mut)">{PRIVATE_NOTE}</p>
+<button type="submit">Send request</button></form>"""
     return f"""<form {attrs} aria-label="{e(c['t']['cta'])}">{extra}
 <label>Name<input required name="name" autocomplete="name"></label>
 <label>Phone<input required type="tel" name="phone" autocomplete="tel"></label>
 <label>What do you need?<select name="type">{opts}</select></label>
-<label>Details<textarea rows="4" name="message" placeholder="Tell us a bit about the job"></textarea></label>
+<label>Details<textarea rows="4" name="message" placeholder="{c['w']['ph']}"></textarea></label>
 <button type="submit">Send request</button></form>"""
 
 def reviews_url(L):
@@ -494,7 +634,7 @@ def build_pages(L, live=False, premium=None):
     intro = f'{rating_pill}<h1>{headline}</h1><p class="lede">{tagline}</p>{ctas}'
 
     if c["layout"] == 0:
-        panel = (f'<aside class="panel" aria-label="Contact"><h2>Talk to us today</h2><p class="sub">Call for the fastest answer.</p>'
+        panel = (f'<aside class="panel" aria-label="Contact"><h2>Talk to us today</h2><p class="sub">{c["w"]["talk"]}</p>'
                  f'<div class="row">{svg("phone")}<div><a href="tel:{c["telh"]}">{ph}</a><br><span style="color:var(--mut);font-size:13px">Tap to call</span></div></div>'
                  f'<div class="row">{svg("pin")}<div>{e(addr) if addr else f"Serving {city} and area"}</div></div>'
                  + (f'<div class="row">{svg("clock")}<div>{e(L["hours"])}</div></div>' if L.get("hours") else "")
@@ -531,13 +671,13 @@ def build_pages(L, live=False, premium=None):
     gallery = ""
     if L.get("photos"):
         pics = "".join(f'<img src="{e(p[0])}" alt="{e(p[1] if len(p) > 1 else "Recent work by " + L["name"])}" loading="lazy" decoding="async">' for p in L["photos"][:8])
-        gallery = f'<section id="work" style="padding-top:0"><div class="wrap"><span class="eyebrow">Our work</span><h2 class="t">Recent jobs</h2><div class="gallery">{pics}</div></div></section>'
+        gallery = f'<section id="work" style="padding-top:0"><div class="wrap"><span class="eyebrow">Our work</span><h2 class="t">{c["w"]["work"]}</h2><div class="gallery">{pics}</div></div></section>'
 
     step1 = "Call or send a request"
-    steps = (f'<section id="how"><div class="wrap"><span class="eyebrow">How it works</span><h2 class="t">Getting help is easy</h2>'
-             f'<ol class="steps"><li><b>{step1}</b><p>Call {ph} or use the form below. Tell us what\'s going on.</p></li>'
-             f'<li><b>We talk it through</b><p>You get a straight answer on what the job needs{"" if L["trade"] == "auto" else " and when we can get there"}.</p></li>'
-             f'<li><b>We get it done</b><p>Good work, cleaned up after, from a local {e(t["label"])} team.</p></li></ol></div></section>')
+    steps = (f'<section id="how"><div class="wrap"><span class="eyebrow">How it works</span><h2 class="t">{c["w"]["how"]}</h2>'
+             f'<ol class="steps"><li><b>{step1}</b><p>{c["w"]["s1"]}</p></li>'
+             f'<li><b>We talk it through</b><p>{c["w"]["s2"]}</p></li>'
+             f'<li><b>{c["w"]["h3"]}</b><p>{c["w"]["s3"]}</p></li></ol></div></section>')
     hours = f'<p class="hours">{svg("clock")}{e(L["hours"])}</p>' if L.get("hours") else ""
 
     body = f"""{top(L, c, True)}
@@ -550,13 +690,13 @@ def build_pages(L, live=False, premium=None):
 
 <section style="padding-top:0"><div class="wrap split">
 <div><span class="eyebrow">Why {n}</span><h2 class="t">Local, reliable and easy to reach.</h2>
-<p class="sub2">When something needs fixing, you want a straight answer from people who live here too.</p></div>
+<p class="sub2">{c['w']['why']}</p></div>
 <div><ul class="why">{why}</ul>{f'<div class="badges">{badges}</div>' if badges else ''}</div></div></section>
 
 {proof}
 {gallery}
-<section id="areas" class="areas"><div class="wrap"><span class="eyebrow">Service area</span><h2 class="t">Areas we serve</h2>
-<p class="sub2">Based in {city}, working across the surrounding communities.</p><ul class="chips">{areas}</ul></div></section>
+<section id="areas" class="areas"><div class="wrap"><span class="eyebrow">{'Location' if t.get('place') else 'Service area'}</span><h2 class="t">{f'Find us in {city}' if t.get('place') else 'Areas we serve'}</h2>
+<p class="sub2">{f'We are in {city}, and people come to us from nearby too.' if t.get('place') else f'Based in {city}, working across the surrounding communities.'}</p><ul class="chips">{areas}</ul></div></section>
 
 {steps}
 
@@ -601,13 +741,13 @@ def service_page(L, s, sl, services, svc_slugs, live):
 <p class="crumb"><a href="../../">{n}</a> / Services</p>
 <span class="eyebrow">{e(t['label'])}</span><h1 style="color:var(--d);text-shadow:none">{e(name)} in {city}</h1>
 <div class="prose" style="margin-top:18px"><p>{e(s[1])} {e(service_detail(name, L['trade']))}</p>
-<p>{n} is based in {city} and works across {e(', '.join(L['areas'][1:4]) or 'the surrounding area')}. Call {ph} for the fastest answer, or send a request and we'll get back to you.</p></div>
+<p>{f'{n} is in {city}.' if t.get('place') else f"{n} is based in {city} and works across {e(', '.join(L['areas'][1:4]) or 'the surrounding area')}."} Call {ph} for the fastest answer, or send a request and we'll get back to you.</p></div>
 <div class="cta" style="margin-top:8px"><a class="btn p" href="tel:{c['telh']}">{svg('phone')}Call {ph}</a><a class="btn p" style="background:var(--d);color:#fff" href="../../#contact">{e(t['cta'])}</a></div>
 </div></section>
 <section style="padding-top:0"><div class="wrap split" style="align-items:start">
 <div><span class="eyebrow">Why {n}</span><h2 class="t">Local and easy to reach.</h2><ul class="why" style="margin-top:16px">{why}</ul></div>
 <div><span class="eyebrow">Other services</span><ul class="why" style="margin-top:16px;font-weight:600">{others}</ul></div></div></section>
-<section class="areas"><div class="wrap"><span class="eyebrow">Service area</span><h2 class="t">{e(name)} near you</h2><ul class="chips">{areas}</ul></div></section>
+<section class="areas"><div class="wrap"><span class="eyebrow">{'Location' if t.get('place') else 'Service area'}</span><h2 class="t">{e(name)} near you</h2><ul class="chips">{areas}</ul></div></section>
 <section id="faq"><div class="wrap" style="max-width:760px"><span class="eyebrow">FAQ</span><h2 class="t">Common questions</h2>{faq_html}</div></section>
 <section class="band"><div class="wrap"><h2>Need {e(name.lower())} in {city}?</h2><a class="btn" href="tel:{c['telh']}">{svg('phone')}Call {ph}</a></div></section>
 </main>
