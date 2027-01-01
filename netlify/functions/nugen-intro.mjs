@@ -1,5 +1,5 @@
-// Public form on /more-leads/: with the owner's OK, sends four details to our partner Nu Gen, and a dated copy to head office.
-// Only what is typed into this form goes to Nu Gen. Nothing from our CRM or leads does.
+// Public form on /more-leads/: with the owner's OK, sends four details to our partner Nu/Gen, and a dated copy to head office.
+// Only what is typed into this form goes to Nu/Gen. Nothing from our CRM or leads does.
 import crypto from "node:crypto";
 import { getStore } from "@netlify/blobs";
 import * as S from "../lib/site.mjs";
@@ -30,13 +30,13 @@ export default async (req, context) => {
     let sent = false;
     if (live) {
       try {
-        await S.sendMail({ to: PARTNER, subject: `Introduction from Merriton: ${r.business}, ${r.city}`, text: `Hi Shay,\n\nThis owner asked us to introduce them to Nu Gen and agreed to us sharing these details with you.\n\n${facts}\n\nSent ${r.at} from the form on our website.\n\n${S.FOOT}` });
+        await S.sendMail({ to: PARTNER, subject: `Introduction from Merriton: ${r.business}, ${r.city}`, text: `Hi Shay,\n\nThis owner asked us to introduce them to Nu/Gen and agreed to us sharing these details with you.\n\n${facts}\n\nSent ${r.at} from the form on our website.\n\n${S.FOOT}` });
         sent = true;
       } catch (e) { console.error("nugen email failed", e); }
       await st.setJSON(key, { ...r, sentAt: sent ? new Date().toISOString() : null }).catch((e) => console.error("nugen record failed", e));
     }
-    const note = sent ? `Sent to Nu Gen (${PARTNER}). Keep this as the record of the introduction.` : live ? `NOT SENT: the email to ${PARTNER} failed. Please forward this to them.` : "TEST from a preview of the site. Nothing was sent to Nu Gen.";
-    try { await S.tellOffice(`${sent ? "Nu Gen introduction" : live ? "Nu Gen introduction NOT SENT" : "TEST Nu Gen introduction"}: ${r.business}, ${r.city}`, `${note}\n\n${facts}\nAgreed to share: yes\nAsked: ${r.at}\nCame from: ${r.from || "-"}`); }
+    const note = sent ? `Sent to Nu/Gen (${PARTNER}). Keep this as the record of the introduction.` : live ? `NOT SENT: the email to ${PARTNER} failed. Please forward this to them.` : "TEST from a preview of the site. Nothing was sent to Nu/Gen.";
+    try { await S.tellOffice(`${sent ? "Nu/Gen introduction" : live ? "Nu/Gen introduction NOT SENT" : "TEST Nu/Gen introduction"}: ${r.business}, ${r.city}`, `${note}\n\n${facts}\nAgreed to share: yes\nAsked: ${r.at}\nCame from: ${r.from || "-"}`); }
     catch (e) { console.error("nugen office copy failed", e); if (live && !sent) return go(NO); }
   } catch (e) {
     console.error("nugen intro failed", e);

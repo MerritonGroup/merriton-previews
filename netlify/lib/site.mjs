@@ -9,7 +9,7 @@ export const SITE = "https://merriton-previews.netlify.app";
 export const PHONE = "587-366-0999";
 /** Top-level folders a demo can never use as its address. */
 export const RESERVED = new Set(["hub", "rep", "site", "start", "starter", "agreement", "tools", "clients", "netlify", "live-test", "brand", "assets", "api", "crm",
-  "buy", "preview", "open", "sample", "no-website", "local-seo", "terms", "plumber-websites", "hvac-websites", "electrician-websites", "roofing-websites", "auto-repair-websites", "landscaping-websites"]);
+  "buy", "preview", "open", "sample", "no-website", "local-seo", "more-leads", "crm-sample", "nu-gen-agreement", "terms", "plumber-websites", "hvac-websites", "electrician-websites", "roofing-websites", "auto-repair-websites", "landscaping-websites"]);
 export const SLUG = /^[a-z0-9][a-z0-9-]{1,60}$/;
 export const FOOT = `Merriton Digital Group\n52 Vista Rd SE, Medicine Hat, AB T1B 4S9 · ${PHONE}`;
 
