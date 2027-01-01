@@ -14,7 +14,7 @@ import build_site, export_data, stage  # noqa: E402
 export_data.main()
 
 SITE = "https://merriton-previews.netlify.app"
-PAY = {"Website": "https://buy.stripe.com/00w3cu51e25pbNAfdY9MY02", "Website + CRM": "", "Everything": "",  # no link yet: the button opens an email
+PAY = {"Website": "https://buy.stripe.com/00w3cu51e25pbNAfdY9MY02", "Website + CRM": "https://buy.stripe.com/aFa8wOdxKfWf18W1n89MY0b", "Everything": "https://buy.stripe.com/eVq3cu9hu25p18W8PA9MY0c",
        "Premium": "https://buy.stripe.com/eVqdR89hudO77xk4zk9MY03"}  # house links
 OPTIONS = ["Plumbing & heating", "HVAC", "Electrical", "Roofing & exteriors", "Landscaping & snow", "Auto repair", "Mobile detailing", "Cleaning", "Painting", "Moving & junk removal", "Hair & beauty", "Pet grooming", "Fitness & training", "Photography", "Real estate", "Dental office", "Health & wellness", "Professional services", "Other"]
 e = lambda s: html.escape(str(s), quote=True)
@@ -361,6 +361,7 @@ page("buy", "Choose your website package | Merriton Digital Group", "Website $90
     <div class="step"><span class="n">2</span><h3>Check it over</h3><p>Change your details any time with the same form. For anything the form can't do, two rounds of changes by us are included, and we fix our own mistakes free.</p></div>
     <div class="step"><span class="n">3</span><h3>Go live on your own domain</h3><p>We connect your domain about a week from when we have your details.</p></div>
   </div>
+  <p class="fine"><b>Bought the CRM too?</b> It comes with your website. We email you a link, and you sign in with a code sent to your email, so there's no password to remember. Requests from your website then show up in it by themselves, and you add your own team.</p>
   <p class="fine">Questions first? Call or text <a href="tel:+15873660999">587-366-0999</a> or email <a href="mailto:merritongroup@gmail.com">merritongroup@gmail.com</a>.</p>
 </div></section>""", index=False, script="""<script>
 const site=new URLSearchParams(location.search).get("site")||"";
