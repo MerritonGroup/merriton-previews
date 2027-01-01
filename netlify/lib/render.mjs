@@ -42,7 +42,7 @@ export const phoneText = nice;
 /** Service cards for typed names, keeping the text of any that were there before. */
 export function servicesFor(names, trade, before = []) {
   const known = new Map([...D.DEFAULT_SERVICES[trade], ...before].map((s) => [s[0].toLowerCase(), s]));
-  return names.map((n) => known.get(n.toLowerCase()) || [cap(n), "Call for details and a quote.", "check"]);
+  return names.map((n) => known.get(n.toLowerCase()) || [cap(n), D.TRADE[trade].book || D.TRADE[trade].private || D.TRADE[trade].brokerage ? "Call for details." : "Call for details and a quote.", "check"]);
 }
 /** near = how many other demos are in the same town, so neighbours don't get the same look. */
 export function newLead({ slug, business, phone, town, trade: label, services, claim }, near = 0) {
@@ -52,8 +52,8 @@ export function newLead({ slug, business, phone, town, trade: label, services, c
   const n = (s) => parseInt(crypto.createHash("md5").update(s).digest("hex").slice(0, 8), 16) + near, photos = D.TRADE_PHOTOS[trade] || D.PHOTOS, heads = D.HEADLINES[trade];
   const [accent, dark] = D.PALETTE[trade];
   return { slug, name: business, trade, phone: nice(phone), city, region: "AB", ...(claim ? { claim: true } : {}),
-    tagline: `Local ${D.TRADE[trade].label} in ${city}. Call for a straight answer.`,
-    highlights: [`Based in ${city}`, claim ? `Serving ${city} and area` : "Locally owned", "Easy to reach: call or send a request"],
+    tagline: fill(D.TRADE[trade].tag || D.COPY.tag, { label: D.TRADE[trade].label, city }),
+    highlights: [D.TRADE[trade].place ? `Located in ${city}` : `Based in ${city}`, claim ? `Serving ${city} and area` : "Locally owned", "Easy to reach: call or send a request"],
     services: cards, areas: [city, ...(D.NEARBY[key] || [])], accent, dark,
     layout: n(key + "layout") % 3, headline: heads[n(key + trade) % heads.length], hero: photos[n(key + "photo") % photos.length] };
 }
@@ -65,7 +65,8 @@ export const staticLead = (slug) => (Object.hasOwn(D.LEADS, slug) ? structuredCl
 // o.premium a page per service; o.maxPages limits how many
 // o.fresh   the owner just asked for this preview, so the banner greets them
 function ctx(L, o, depth) {
-  return { t: D.TRADE[L.trade], pal: palette(L.accent, L.dark), up: "../".repeat(depth), assets: o.paid ? "/assets/hero/" : "../".repeat(depth) + "../assets/hero/", paid: !!o.paid, fresh: !!o.fresh,
+  const t = D.TRADE[L.trade], v = { ph: e(L.phone), city: e(L.city), label: e(t.label) };
+  return { t, w: Object.fromEntries(Object.entries(D.COPY).map(([k, d]) => [k, fill(t[k] ?? d, v)])), pal: palette(L.accent, L.dark), up: "../".repeat(depth), assets: o.paid ? "/assets/hero/" : "../".repeat(depth) + "../assets/hero/", paid: !!o.paid, fresh: !!o.fresh,
     n: e(L.name), ph: e(L.phone), city: e(L.city), reg: e(L.region || "AB"), telh: tel(L.phone), url: `${BASE}/${L.slug}/` };
 }
 export const letterOf = (L) => (L.name.replace(/[^A-Za-z0-9]/g, "")[0] || "M").toUpperCase();
@@ -100,9 +101,11 @@ function top(L, c, home) {
   return `<body class="L${L.layout}"><a class="skip" href="#main">Skip to content</a>
 ${banner}
 <header><div class="nav"><a class="brand" href="${h || "#"}">${mark}</a>
-<nav class="links" aria-label="Main"><a href="${h}#services">Services</a><a href="${h}#areas">Areas</a><a href="${h}#faq">FAQ</a><a href="${h}#contact">Contact</a></nav>
-<a class="btn p" href="tel:${c.telh}">${svg("phone")}<span>${c.ph}</span></a></div></header>`;
+<nav class="links" aria-label="Main"><a href="${h}#services">Services</a><a href="${h}#areas">${c.t.place ? "Find us" : "Areas"}</a><a href="${h}#faq">FAQ</a><a href="${h}#contact">Contact</a></nav>
+<a class="btn p" href="tel:${c.telh}">${svg("phone")}<span>${c.ph}</span></a></div></header>${brokerage(L, c)}`;
 }
+/** Real estate: the brokerage's licensed name, on every page. */
+const brokerage = (L, c) => c.t.brokerage ? `<p class="brokerage" style="margin:0;padding:8px 20px;text-align:center;font-weight:700;background:#fff;color:#1f2937;border-bottom:1px solid var(--line)">${e(L.brokerage || D.BROKERAGE_TODO)}</p>` : "";
 function bottom(L, c) {
   const note = c.paid ? `Website by <a href="tel:${tel(AGENCY_PHONE)}">${AGENCY}</a>` : `Preview by ${AGENCY} · ${AGENCY_PHONE}. Not affiliated with or endorsed by ${c.n}. Photo: Unsplash.`;
   return `<footer><div class="wrap"><div><b>${c.n}</b><br>${L.address ? e(L.address) : `${c.city}, ${c.reg}`}<br><a href="tel:${c.telh}">${c.ph}</a></div>
@@ -114,16 +117,18 @@ function form(L, c) {
   const attrs = c.paid ? `method="POST" action="/api/site-form?s=${L.slug}"`
     : `onsubmit="event.preventDefault();this.innerHTML='<p class=ok><b>Thanks!</b> On your live site, requests like this go straight to your email.</p>'"`;
   const extra = c.paid ? `<p hidden><label>Leave empty<input name="company" tabindex="-1" autocomplete="off"></label></p>` : "";
+  const opts = c.t.opts.map((o) => `<option>${e(o)}</option>`).join("");
   return `<form ${attrs} aria-label="${e(c.t.cta)}">${extra}
 <label>Name<input required name="name" autocomplete="name"></label>
 <label>Phone<input required type="tel" name="phone" autocomplete="tel"></label>
-<label>What do you need?<select name="type">${c.t.opts.map((o) => `<option>${e(o)}</option>`).join("")}</select></label>
-<label>Details<textarea rows="4" name="message" placeholder="Tell us a bit about the job"></textarea></label>
+${c.t.private /* health: never ask what's wrong */ ? `<label>What is this about?<select name="type">${opts}</select></label>
+<p style="font-size:14px;color:var(--mut)">${D.PRIVATE_NOTE}</p>` : `<label>What do you need?<select name="type">${opts}</select></label>
+<label>Details<textarea rows="4" name="message" placeholder="${c.w.ph}"></textarea></label>`}
 <button type="submit">Send request</button></form>`;
 }
 function faq(L) {
-  const base = [["What areas do you serve?", L.areas.length > 1 ? `We're based in ${L.city} and work across ${L.areas.slice(1, 4).join(", ")} and nearby.` : `We're based in ${L.city} and serve the surrounding area.`],
-    [`How do I ${L.trade === "auto" ? "book" : "get started"}?`, `Call us at ${L.phone}, or send a request with the form on this page and we'll get back to you.`]];
+  const base = [D.TRADE[L.trade].place ? ["Where are you located?", `We're in ${L.city}. Call ${L.phone} if you need directions.`] : ["What areas do you serve?", L.areas.length > 1 ? `We're based in ${L.city} and work across ${L.areas.slice(1, 4).join(", ")} and nearby.` : `We're based in ${L.city} and serve the surrounding area.`],
+    [`How do I ${D.TRADE[L.trade].book ? "book" : "get started"}?`, `Call us at ${L.phone}, or send a request with the form on this page and we'll get back to you.`]];
   let extra = (D.TRADE_FAQ[L.trade] || []).map(([q, a]) => [q, fill(a, L)]);
   if (!extra.length) extra = [["Do you work with businesses too?", "Give us a call and tell us what you need. We'll let you know right away if it's something we handle."]];
   return [...base, ...extra].map(([q, a]) => `<details><summary>${e(q)}</summary><p>${e(a)}</p></details>`).join("");
@@ -148,7 +153,7 @@ export function homePage(L, o = {}) {
   const intro = `${pill}<h1>${headline}</h1><p class="lede">${e(L.tagline)}</p><div class="cta"><a class="btn p" href="tel:${c.telh}">${svg("phone")}Call ${ph}</a><a class="btn g" href="#contact">${e(t.cta)}</a></div>`;
   let hero;
   if (L.layout === 0) {
-    hero = `<div class="hero">${img}<div class="hwrap"><div>${intro}</div><aside class="panel" aria-label="Contact"><h2>Talk to us today</h2><p class="sub">Call for the fastest answer.</p>`
+    hero = `<div class="hero">${img}<div class="hwrap"><div>${intro}</div><aside class="panel" aria-label="Contact"><h2>Talk to us today</h2><p class="sub">${c.w.talk}</p>`
       + `<div class="row">${svg("phone")}<div><a href="tel:${c.telh}">${ph}</a><br><span style="color:var(--mut);font-size:13px">Tap to call</span></div></div>`
       + `<div class="row">${svg("pin")}<div>${addr ? e(addr) : `Serving ${city} and area`}</div></div>`
       + (L.hours ? `<div class="row">${svg("clock")}<div>${e(L.hours)}</div></div>` : "")
@@ -165,10 +170,10 @@ export function homePage(L, o = {}) {
   const proof = rating && reviews ? `<section class="reviews" aria-label="Reviews"><div class="wrap"><span class="eyebrow">Reviews</span><h2 class="t">What ${city} says about us</h2>`
     + `<div class="big"><span class="n">${e(rating)}</span><div><div class="stars" role="img" aria-label="${e(rating)} out of 5 stars">${svg("star", "st").repeat(even(Number(rating)))}</div>`
     + `<span>from ${e(reviews)} Google reviews</span></div></div><a class="btn g" href="${rurl}" target="_blank" rel="noopener">Read our Google reviews ${svg("arrow")}</a></div></section>` : "";
-  const gallery = L.photos?.length ? `<section id="work" style="padding-top:0"><div class="wrap"><span class="eyebrow">Our work</span><h2 class="t">Recent jobs</h2><div class="gallery">`
+  const gallery = L.photos?.length ? `<section id="work" style="padding-top:0"><div class="wrap"><span class="eyebrow">Our work</span><h2 class="t">${c.w.work}</h2><div class="gallery">`
     + L.photos.slice(0, 8).map((p) => `<img src="${e(p[0])}" alt="${e(p[1] || `Recent work by ${L.name}`)}" loading="lazy" decoding="async">`).join("") + `</div></div></section>` : "";
-  const steps = `<section id="how"><div class="wrap"><span class="eyebrow">How it works</span><h2 class="t">Getting help is easy</h2><ol class="steps"><li><b>Call or send a request</b><p>Call ${ph} or use the form below. Tell us what's going on.</p></li>`
-    + `<li><b>We talk it through</b><p>You get a straight answer on what the job needs${L.trade === "auto" ? "" : " and when we can get there"}.</p></li><li><b>We get it done</b><p>Good work, cleaned up after, from a local ${e(t.label)} team.</p></li></ol></div></section>`;
+  const steps = `<section id="how"><div class="wrap"><span class="eyebrow">How it works</span><h2 class="t">${c.w.how}</h2><ol class="steps"><li><b>Call or send a request</b><p>${c.w.s1}</p></li>`
+    + `<li><b>We talk it through</b><p>${c.w.s2}</p></li><li><b>${c.w.h3}</b><p>${c.w.s3}</p></li></ol></div></section>`;
   const hours = L.hours ? `<p class="hours">${svg("clock")}${e(L.hours)}</p>` : "";
   return head(L, c, `${L.name} | ${title(t.label)} in ${L.city}, ${reg}`, L.tagline) + `
 ${top(L, c, true)}
@@ -181,13 +186,13 @@ ${hero}
 
 <section style="padding-top:0"><div class="wrap split">
 <div><span class="eyebrow">Why ${n}</span><h2 class="t">Local, reliable and easy to reach.</h2>
-<p class="sub2">When something needs fixing, you want a straight answer from people who live here too.</p></div>
+<p class="sub2">${c.w.why}</p></div>
 <div><ul class="why">${whyList(L.highlights?.length ? L.highlights : ["Locally owned", `Serving ${L.city} and area`])}</ul>${badges ? `<div class="badges">${badges}</div>` : ""}</div></div></section>
 
 ${proof}
 ${gallery}
-<section id="areas" class="areas"><div class="wrap"><span class="eyebrow">Service area</span><h2 class="t">Areas we serve</h2>
-<p class="sub2">Based in ${city}, working across the surrounding communities.</p><ul class="chips">${chips(L)}</ul></div></section>
+<section id="areas" class="areas"><div class="wrap"><span class="eyebrow">${t.place ? "Location" : "Service area"}</span><h2 class="t">${t.place ? `Find us in ${city}` : "Areas we serve"}</h2>
+<p class="sub2">${t.place ? `We are in ${city}, and people come to us from nearby too.` : `Based in ${city}, working across the surrounding communities.`}</p><ul class="chips">${chips(L)}</ul></div></section>
 
 ${steps}
 
@@ -207,7 +212,7 @@ export function servicePage(L, slug, o = {}) {
   const links = pagesFor(L, o), i = links.indexOf(slug);
   if (i < 0) return null;
   const s = L.services[i], c = ctx(L, o, 2), { t, n, ph, city } = c, name = s[0], reg = L.region || "AB";
-  const detail = D.SERVICE_DETAIL.find(([re, , only]) => (!only.length || only.includes(L.trade)) && new RegExp(re, "i").test(name))?.[1] || D.GENERIC_DETAIL;
+  const detail = t.detail || D.SERVICE_DETAIL.find(([re, , only]) => (!only.length || only.includes(L.trade)) && new RegExp(re, "i").test(name))?.[1] || D.GENERIC_DETAIL;
   const others = links.map((o2, k) => (o2 === slug ? "" : `<li><a href="../${o2}/">${e(L.services[k][0])}</a></li>`)).join("");
   return head(L, c, `${name} in ${L.city}, ${reg} | ${L.name}`, `${name} in ${L.city}, ${reg}. ${s[1]} Call ${L.phone}.`, true) + `
 ${top(L, c, false)}
@@ -216,13 +221,13 @@ ${top(L, c, false)}
 <p class="crumb"><a href="../../">${n}</a> / Services</p>
 <span class="eyebrow">${e(t.label)}</span><h1 style="color:var(--d);text-shadow:none">${e(name)} in ${city}</h1>
 <div class="prose" style="margin-top:18px"><p>${e(s[1])} ${e(detail)}</p>
-<p>${n} is based in ${city} and works across ${e(L.areas.slice(1, 4).join(", ") || "the surrounding area")}. Call ${ph} for the fastest answer, or send a request and we'll get back to you.</p></div>
+<p>${t.place ? `${n} is in ${city}.` : `${n} is based in ${city} and works across ${e(L.areas.slice(1, 4).join(", ") || "the surrounding area")}.`} Call ${ph} for the fastest answer, or send a request and we'll get back to you.</p></div>
 <div class="cta" style="margin-top:8px"><a class="btn p" href="tel:${c.telh}">${svg("phone")}Call ${ph}</a><a class="btn p" style="background:var(--d);color:#fff" href="../../#contact">${e(t.cta)}</a></div>
 </div></section>
 <section style="padding-top:0"><div class="wrap split" style="align-items:start">
 <div><span class="eyebrow">Why ${n}</span><h2 class="t">Local and easy to reach.</h2><ul class="why" style="margin-top:16px">${whyList(L.highlights?.length ? L.highlights : [`Based in ${L.city}`])}</ul></div>
 <div><span class="eyebrow">Other services</span><ul class="why" style="margin-top:16px;font-weight:600">${others}</ul></div></div></section>
-<section class="areas"><div class="wrap"><span class="eyebrow">Service area</span><h2 class="t">${e(name)} near you</h2><ul class="chips">${chips(L)}</ul></div></section>
+<section class="areas"><div class="wrap"><span class="eyebrow">${t.place ? "Location" : "Service area"}</span><h2 class="t">${e(name)} near you</h2><ul class="chips">${chips(L)}</ul></div></section>
 <section id="faq"><div class="wrap" style="max-width:760px"><span class="eyebrow">FAQ</span><h2 class="t">Common questions</h2>${faq(L)}</div></section>
 <section class="band"><div class="wrap"><h2>Need ${e(name.toLowerCase())} in ${city}?</h2><a class="btn" href="tel:${c.telh}">${svg("phone")}Call ${ph}</a></div></section>
 </main>

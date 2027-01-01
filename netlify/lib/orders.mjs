@@ -60,6 +60,7 @@ export function mergeDetails(lead, d) {
   const address = text(d.site_address, 160), hours = text(d.hours, 160);
   if (address) L.address = address; else if (seen) delete L.address;
   if (hours) L.hours = hours; else if (seen) delete L.hours;
+  const brokerage = text(d.brokerage, 120); if (brokerage) L.brokerage = brokerage; // real estate: the licensed name, shown on every page
   const services = R.listOf(d.services, 12, 60), areas = R.listOf(d.areas, 20, 40);
   if (services.length) L.services = R.servicesFor(services, L.trade, L.services);
   if (areas.length) L.areas = [L.city, ...areas.filter((a) => a.toLowerCase() !== L.city.toLowerCase())];
@@ -87,6 +88,8 @@ async function apply(order, d) {
     return { ...cur, lead, leadsEmail: EMAIL.test(leadsEmail) ? leadsEmail : cur.leadsEmail || order.email, paid: cur.paid || { session: order.id, pkg: order.pkg, at: order.at }, updatedAt: at };
   });
   if (text(d.other_changes, 3000)) todo.push(`Make this change by hand: ${text(d.other_changes, 3000)}`);
+  if (["realestate", "dental", "health", "professional"].includes(site.lead.trade)) todo.push("Licensed profession: have them check the wording against their own regulator's rules before the domain goes on. No \"best\", \"#1\" or guarantees.");
+  if (site.lead.trade === "realestate" && !site.lead.brokerage) todo.push("Real estate: don't connect the domain yet. Get the brokerage name exactly as it's licensed and add it to the site. Alberta requires it on every page.");
   if (!order.domainAsked) todo.push(`Connect their domain. They said: ${[text(d.domain_status, 60), text(d.domain, 100)].filter(Boolean).join(", ") || "nothing, so ask them"}.`);
   if (order.pkg === "Premium" && !order.domainAsked) todo.push("Premium: set up their Google Business Profile.");
   await orders().setJSON(order.id, { ...order, slug, domainAsked: true, detailsAt: at });
