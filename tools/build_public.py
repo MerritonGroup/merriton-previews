@@ -18,8 +18,9 @@ PAY = {"Website": "https://buy.stripe.com/00w3cu51e25pbNAfdY9MY02", "Website + C
        "Premium": "https://buy.stripe.com/eVqdR89hudO77xk4zk9MY03"}  # house links
 OPTIONS = ["Plumbing & heating", "HVAC", "Electrical", "Roofing & exteriors", "Landscaping & snow", "Auto repair", "Mobile detailing", "Cleaning", "Painting", "Moving & junk removal", "Hair & beauty", "Pet grooming", "Fitness & training", "Photography", "Real estate", "Dental office", "Health & wellness", "Professional services", "Other"]
 e = lambda s: html.escape(str(s), quote=True)
-# The Nu Gen section, menu link and /more-leads/ page. Austin confirmed on Dec 31, 2026 that Owen agreed to be named. No Nu Gen price: none is settled.
+# The Nu/Gen section, menu link and /more-leads/ page. Austin confirmed on Dec 31, 2026 that Owen agreed to be named. No Nu/Gen price: none is settled.
 NUGEN = True
+NUGEN_LOGO = '<img src="/assets/nugen-logo.svg" alt="Nu/Gen" width="99" height="32">'  # their artwork, shared by Shay
 # Explainer videos for the home page, in order: (title, "/assets/video/x.mp4", "/assets/video/x.jpg"). Empty means no video section.
 VIDEOS = []
 
@@ -67,11 +68,11 @@ fill("STAGE", "\n" + stage.stage() + "\n")
 fill("SAMPLE", '<a class="btn btn-ghost" href="/crm-sample/">Try the sample</a>' if (ROOT / "crm-sample/index.html").exists() else "")
 fill("VIDEOS", "" if not VIDEOS else '\n<section class="sec vids"><div class="wrap"><div class="sec-head"><h2>See how it works</h2></div><div class="row">' + "".join(f'<figure><video controls preload="none" playsinline poster="{j}" src="{v}"></video><figcaption>{e(t)}</figcaption></figure>' for t, v, j in VIDEOS) + "</div></div></section>\n")
 fill("NUGEN-NAV", '<a href="/more-leads/">More leads</a>' if NUGEN else "")
-fill("NUGEN-ROW", '<div><dt>More people contacting you</dt><dd>Lead generation from our partner company, Nu Gen, once your site is ready for the traffic.</dd><dd class="p"><b>Quoted</b> by Nu Gen</dd><dd><a href="/more-leads/">How that works</a></dd></div>' if NUGEN else "")
+fill("NUGEN-ROW", '<div><dt>More people contacting you</dt><dd>Facebook and Instagram ads, run by our partner Nu/Gen. Month to month, no lock-in.</dd><dd class="p"><b>Free growth plan</b> to start</dd><dd><a href="/more-leads/">How that works</a></dd></div>' if NUGEN else "")
 fill("NUGEN", """
 <section class="sec partner"><div class="wrap">
-  <div><p class="with">Merriton <i></i> Nu Gen</p><h2>Site sorted? Now fill the calendar.</h2></div>
-  <div><p class="lead">A good website is wasted if nobody visits it. Our partner Nu Gen does lead generation: getting more people to contact you. We build the place they land.</p>
+  <div><p class="with">Merriton <i></i> """ + NUGEN_LOGO + """</p><h2>Site sorted? Now fill the calendar.</h2></div>
+  <div><p class="lead">Our partner Nu/Gen runs Facebook and Instagram ads that bring local businesses more inquiries and booked jobs. You get a dashboard showing each lead, what it cost and which ones booked. Free growth plan, month to month, no lock-in.</p>
   <div class="cta"><a class="btn btn-navy" href="/more-leads/">See how we work together</a></div></div>
 </div></section>
 """ if NUGEN else "")
@@ -93,12 +94,12 @@ def page(path, title, desc, main, index=True, local_form=False, script=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-{robots}<meta name="theme-color" content="#2238e6">
+{robots}<meta name="theme-color" content="#ffffff">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/brand/og-home.png?v=3"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/brand/og-home.png?v=4"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/brand/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/brand/merriton-mark.svg"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
@@ -319,28 +320,47 @@ if(new URLSearchParams(location.search).get("e")){document.getElementById("ok").
 </script>
 """)
 
-# ---------- Nu Gen (partner, lead generation) ----------
+# ---------- Nu/Gen (partner). Their wording comes from Shay, their co-founder, Dec 31, 2026. They asked us not to show a price. ----------
 if NUGEN:
-    page("more-leads", "More leads for your business | Merriton and Nu Gen", "Merriton builds your website. Our partner Nu Gen brings more people to it.", """<section class="phero"><div class="wrap">
-  <p class="with">Merriton <i></i> Nu Gen</p>
-  <h1>We build the website. Nu Gen brings people to it.</h1>
-  <p class="lead">Nu Gen is a separate company that does lead generation. If you have room for more work, we'll introduce you.</p>
-  <div class="cta"><a class="btn btn-amber" href="mailto:merritongroup@gmail.com?subject=Introduce%20me%20to%20Nu%20Gen&body=Business%20name%3A%0AWhat%20we%20do%3A%0ATown%3A%0APhone%3A%0AIt%27s%20OK%20to%20share%20these%20details%20with%20Nu%20Gen.">Ask for an introduction</a><a class="btn btn-ghost" href="/#preview">I need a website first</a></div>
+    page("more-leads", "More leads for your business | Merriton and Nu/Gen", "Our partner Nu/Gen runs Facebook and Instagram ads that bring local businesses more inquiries and booked jobs. Ask for an introduction.", """<section class="phero"><div class="wrap">
+  <p class="with">Merriton <i></i> __LOGO__</p>
+  <h1>More inquiries. More booked jobs.</h1>
+  <p class="lead">Our partner Nu/Gen runs Facebook and Instagram ads for local businesses. We build the website those ads send people to.</p>
+  <div class="cta"><a class="btn btn-amber" href="#intro">Ask for an introduction</a><a class="btn btn-ghost" href="/#preview">I need a website first</a></div>
 </div></section>
-<section class="sec"><div class="wrap"><div class="sec-head"><h2>Website first, then leads</h2><p class="lead">Paying for attention before your site is ready wastes money, so we do it in this order.</p></div>
-  <div class="steps">
-    <div class="step"><span class="n">1</span><h3>Your site goes live</h3><p>We build it, connect your domain and test that quote requests reach you.</p></div>
-    <div class="step"><span class="n">2</span><h3>We introduce you</h3><p>With your okay, we pass Nu Gen your name, business, town and what you need.</p></div>
-    <div class="step"><span class="n">3</span><h3>Nu Gen takes it from there</h3><p>They explain what they'd do and quote their own price. You deal with them directly.</p></div>
-  </div></div></section>
-<section class="sec alt"><div class="wrap"><div class="sec-head"><h2>What to know before you ask</h2></div>
-  <div class="faq"><details open><summary>Is Nu Gen part of Merriton?</summary><p>No. They're a separate company and our partner. Each company does its own work and sends its own bill. We may be paid a fee when we introduce a client.</p></details>
-  <details><summary>How many leads will I get?</summary><p>Neither of us promises a number of leads or an income. Ask Nu Gen what they'd expect for your business, and what it depends on.</p></details>
+<section class="sec"><div class="wrap"><div class="sec-head"><h2>What Nu/Gen does</h2></div>
+  <div class="feat three"><div class="f"><h3>Runs your ads</h3><p>Facebook and Instagram ads aimed at getting you more inquiries and booked jobs.</p></div>
+  <div class="f"><h3>Shows you the numbers</h3><p>A dashboard with each lead, what it cost and which ones booked.</p></div>
+  <div class="f"><h3>Starts with a free growth plan</h3><p>Month to month, with no lock-in. They'll go through pricing with you on the call.</p></div></div></div></section>
+<section class="sec alt" id="intro"><div class="wrap introform">
+  <div><h2>Want us to introduce you?</h2><p class="lead" style="margin-top:16px">Four quick details. We email them to Nu/Gen, and they call you.</p>
+  <p class="small2">Nu/Gen is a separate company. They do their own work, set their own prices and send their own bill. We may be paid a fee when we introduce a client.</p></div>
+  <form class="formcard" method="POST" action="/api/nugen-intro">
+    <input type="hidden" name="from" value="more-leads"><input type="hidden" name="started">
+    <p hidden><label>Leave this empty<input name="website_url" tabindex="-1" autocomplete="off"></label></p>
+    <label>Business name<input required name="business" minlength="2" maxlength="80" autocomplete="organization"></label>
+    <label>What you do<input required name="does" minlength="2" maxlength="120" placeholder="Mobile detailing"></label>
+    <div class="two"><label>City<input required name="city" minlength="2" maxlength="40" autocomplete="address-level2"></label>
+    <label>Best contact number<input required type="tel" name="phone" maxlength="30" autocomplete="tel" pattern="(\\D*\\d){10,11}\\D*" title="10-digit phone number"></label></div>
+    <label class="agree"><input required type="checkbox" name="consent" value="yes"><span>Yes, send these four details to Nu/Gen so they can contact me about their service.</span></label>
+    <button class="btn btn-amber" type="submit">Send my details to Nu/Gen</button>
+    <p class="note">We keep a copy as a record of the introduction. <a href="/terms/#privacy">Privacy</a></p>
+  </form>
+</div></section>
+<section class="sec"><div class="wrap"><div class="sec-head center"><h2>What to know first</h2></div>
+  <div class="faq"><details open><summary>How many leads will I get?</summary><p>Merriton doesn't promise a number of leads or an income. Ask Nu/Gen what they'd expect for your business, and what it depends on.</p></details>
   <details><summary>Is it right for me?</summary><p>It suits owners who can take on more work, and whose extra jobs would cover the monthly cost. If you're already full, skip it.</p></details>
-  <details><summary>Do I need a Merriton website?</summary><p>You need a good website. If yours already does the job, keep it.</p></details></div>
-</div></section>""")
-elif (ROOT / "more-leads/index.html").exists():
-    (ROOT / "more-leads/index.html").unlink()
+  <details><summary>Do I need a Merriton website?</summary><p>You need a good website, because that's where the ads send people. If yours already does the job, keep it.</p></details></div>
+</div></section>""".replace("__LOGO__", NUGEN_LOGO), script="""<script>
+{const f=document.querySelector("form.formcard");f.addEventListener("focusin",()=>{f.started.value=f.started.value||Date.now()});let t=new URLSearchParams(location.search).get("src")||"";try{t=t||sessionStorage.src||""}catch{}if(/^[a-z0-9-]{1,16}$/.test(t))f.from.value+=" / "+t}
+</script>
+""")
+    (ROOT / "more-leads/thanks").mkdir(exist_ok=True)
+    page("more-leads/thanks", "Introduction request | Merriton Digital Group", "Your Nu/Gen introduction.", """<section class="sec"><div class="wrap wait"><div id="ok"><h1>Done. Your details are on their way.</h1><p class="lead">Nu/Gen will call the number you gave us.</p><div class="cta"><a class="btn btn-amber" href="/">Back to home</a></div></div>
+<div id="no" hidden><h1>We couldn't take that request</h1><p class="lead">Check that every box was filled in, with a 10-digit phone number and the box ticked. You can also text your business name and city to <a href="tel:+15873660999">587-366-0999</a> and ask for Nu/Gen.</p><div class="cta"><a class="btn btn-amber" href="/more-leads/#intro">Back to the form</a></div></div></div></section>""", index=False, script="""<script>
+if(new URLSearchParams(location.search).get("e")){document.getElementById("ok").hidden=true;document.getElementById("no").hidden=false}
+</script>
+""")
 
 # ---------- buy ----------
 buy_plans = PLANS
@@ -422,6 +442,7 @@ page("terms", "Terms and privacy | Merriton Digital Group", "What you get, what 
 <h2 id="privacy">Privacy</h2>
 <p><b>What we collect:</b> what you type into our forms (business name, your name, email, phone, town, trade and services), and after you buy, the details, photos and logo you send us. Stripe takes your payment. We never see your full card number.</p>
 <p><b>What we use it for:</b> building your preview and website, answering you, and following up about your request. We note when you open the preview link we email you, and we use a scrambled form of your internet address to limit spam. We don't sell it.</p>
+<p><b>If you ask for a Nu/Gen introduction:</b> we send Nu/Gen, a separate company, the business name, type of work, city and phone number you typed in that form, only after you tick the box. What they do with it after that is up to their own privacy practices. We keep a dated copy.</p>
 <p><b>What's public:</b> your preview is a web page anyone with the link can open. It shows your business name, phone, town and services. Your own name and email are not on it.</p>
 <p><b>Who stores it:</b> Netlify (this website, its forms, your preview and your site), GitHub (some older previews), Google (our email) and Stripe (payments). Some of them store information outside Canada.</p>
 <p><b>If you use our CRM:</b> Netlify stores your CRM data and Google delivers the sign-in emails. Both may store or process information in the United States. Alberta's privacy law asks you to tell your own customers if their information is stored outside Canada. You can send them to this page, or contact us with questions.</p>
@@ -438,7 +459,7 @@ s = build_site.build(sample)
 s, n = re.subn(r'<div class="demo">.*?</a></div>', '<div class="demo"><span><b>Sample site</b> by Merriton Digital Group. Not a real business.</span><a href="/#preview">Get yours free</a></div>', s, count=1, flags=re.S)
 assert n == 1
 s = re.sub(r"Preview by Merriton Digital Group · 587-366-0999\. Not affiliated with or endorsed by [^.]*\.", "Sample by Merriton Digital Group · 587-366-0999. Not a real business.", s)
-s = s.replace("Your Business Plumbing | website preview", "Sample website by Merriton Digital Group").replace("A free website preview built for Your Business Plumbing by Merriton Digital Group.", "See what a Merriton website looks like.").replace(f"{SITE}/sample/og.png", f"{SITE}/brand/og-home.png?v=3")
+s = s.replace("Your Business Plumbing | website preview", "Sample website by Merriton Digital Group").replace("A free website preview built for Your Business Plumbing by Merriton Digital Group.", "See what a Merriton website looks like.").replace(f"{SITE}/sample/og.png", f"{SITE}/brand/og-home.png?v=4")
 (ROOT / "sample").mkdir(exist_ok=True)
 (ROOT / "sample/index.html").write_text(s)
 
