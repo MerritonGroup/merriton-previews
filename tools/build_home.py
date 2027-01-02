@@ -78,6 +78,7 @@ button{{border:0;border-radius:999px;padding:15px;font:inherit;font-weight:600;f
 (ROOT / "hub/owner.js").write_text((SRC / "owner.js").read_text())  # owners only: the edge gate 404s /hub/owner* for reps
 (ROOT / "hub/owner-visits.js").write_text((SRC / "visits.js").read_text())  # in-person visits tab, also owners only
 (ROOT / "hub/owner-marketing.js").write_text((SRC / "marketing.js").read_text())  # Marketing and Social tabs, also owners only
+(ROOT / "hub/owner-charts.js").write_text((SRC / "charts.js").read_text())  # charts on the Marketing and Revenue tabs, also owners only
 (ROOT / "hub/owner-sales.js").write_text((SRC / "sales.js").read_text())  # Sales and Growth tabs, also owners only
 (ROOT / "hub/owner-founder.js").write_text((SRC / "founder.js").read_text())  # Hot Work, Austin's own tab: the edge gate serves it to Austin only
 # Sales school: course words (school_data.js) + the page that runs it (school.js), loaded when the School tab is opened.

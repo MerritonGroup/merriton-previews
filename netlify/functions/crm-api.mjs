@@ -12,6 +12,7 @@ import { sendOne } from "../lib/outbox.mjs";
 import { visits } from "../lib/visits.mjs";
 import { marketing } from "../lib/marketing.mjs";
 import { sales } from "../lib/sales.mjs";
+import { charts } from "../lib/charts.mjs";
 import { nugen } from "../lib/nugen.mjs";
 
 const json = (d, s = 200) => Response.json(d, { status: s, headers: { "cache-control": "no-store" } });
@@ -25,6 +26,8 @@ export default async (req, context) => {
   const keyOK = C.hasAdminKey(req);
   const who = C.currentUser(req) || (keyOK ? { name: "Head office", admin: true, rep: false } : null);
   if (!who) return json({ error: "Please log in again." }, 401);
+  const deck = who.admin || !!who.founder, full = who.admin || who.founder === "all"; // deck: sees the head office tabs. full: may press every button there
+  const office = deck ? { ...who, admin: true } : who; // for reading only, and for founders allowed every button
   const body = req.method === "POST" ? await req.json().catch(() => ({})) : {};
   const st = store();
   await C.loadPaused(st);
@@ -36,7 +39,7 @@ export default async (req, context) => {
         const g = C.assign(leads, C.activeReps());
         return Object.values(g).some((n) => n > 0) ? g : { ...g, __skip: true };
       });
-      const requests = who.admin ? (await st.get("requests", { type: "json", consistency: "strong" })) || [] : undefined;
+      const requests = deck ? (await st.get("requests", { type: "json", consistency: "strong" })) || [] : undefined;
       const spiffs = (await st.get("spiffs", { type: "json", consistency: "strong" })) || C.DEFAULT_SPIFFS;
       let mySpiff;
       if (!who.admin && spiffs.enabled) {
@@ -44,8 +47,8 @@ export default async (req, context) => {
         mySpiff = { month: C.monthKey(), paidCloses: n, tiers: spiffs.tiers, ...C.spiffFor(n, spiffs.tiers) };
       }
       const allReps = Object.entries(C.reps()).filter(([n, r]) => !C.isAdmin(n, r) && r.active !== false).map(([n]) => ({ name: n, quota: C.WEEKLY_QUOTA }));
-      return json({ me: who, callsOpen: CALLS_OPEN, launchLeft: C.launchStatus(leads).left, payRef: who.admin ? "" : repRef(who.name), leads: C.view(leads, who), team: who.admin ? C.teamStats(leads, allReps).map((t) => ({ ...t, paused: C.isPaused(t.rep) })) : undefined, requests, spiff: mySpiff,
-        reps: who.admin ? C.activeReps().map((r) => r.name) : undefined, assignedNow: out, week: C.weekKey() });
+      return json({ me: who, callsOpen: CALLS_OPEN, launchLeft: C.launchStatus(leads).left, payRef: who.admin ? "" : repRef(who.name), leads: C.view(leads, office), team: deck ? C.teamStats(leads, allReps).map((t) => ({ ...t, paused: C.isPaused(t.rep) })) : undefined, requests, spiff: mySpiff,
+        reps: deck ? C.activeReps().map((r) => r.name) : undefined, assignedNow: out, week: C.weekKey() });
     }
     // Log a call or edit a lead.
     let m;
@@ -53,11 +56,11 @@ export default async (req, context) => {
       const { out } = await C.mutate(st, (leads) => {
         const l = leads.find((x) => x.id === m[1]);
         if (!l) return { error: "Lead not found." };
-        if (!who.admin && l.visit && l.rep !== who.name) return { error: "Lead not found." };
-        if (!who.admin && l.rep && l.rep !== who.name) return { error: "This lead belongs to another rep." };
-        m[2] === "log" ? C.logCall(l, who, body) : C.editLead(l, who, body);
+        if (!full && l.visit && l.rep !== who.name) return { error: "Lead not found." };
+        if (!full && l.rep && l.rep !== who.name) return { error: "This lead belongs to another rep." };
+        m[2] === "log" ? C.logCall(l, full && l.visit ? office : who, body) : C.editLead(l, full ? office : who, body);
         const v = { ...l, history: l.history.slice(0, 30) };
-        return { lead: who.admin ? v : C.forRep(v) };
+        return { lead: deck ? v : C.forRep(v) };
       });
       return json(out, out.error ? 400 : 200);
     }
@@ -66,8 +69,8 @@ export default async (req, context) => {
       const { out } = await C.mutate(st, (leads) => {
         const r = C.upsert(leads, [{ ...body, rep: who.admin ? body.rep : who.name, source: "rep" }]);
         const l = leads.find((x) => C.digits(x.phone) === C.digits(body.phone)) || leads.find((x) => x.id === C.slugify(`${body.name} ${body.city}`));
-        if (l?.visit && !who.admin && l.rep !== who.name) return { error: "Head office is already talking to this business.", __skip: true };
-        return { ...r, lead: l && (who.admin ? l : C.forRep(l)) };
+        if (l?.visit && !full && l.rep !== who.name) return { error: "Head office is already talking to this business.", __skip: true };
+        return { ...r, lead: l && (deck ? l : C.forRep(l)) };
       });
       return json(out);
     }
@@ -93,19 +96,22 @@ export default async (req, context) => {
       const ss = getStore({ name: "school", consistency: "strong" }), key = encodeURIComponent(who.name);
       const get = async (k) => (await ss.get(k, { type: "json" })) || { done: {}, exam: 0 };
       if (req.method === "POST") return json({ me: await saveSchool(ss, key, body) });
-      const names = who.admin ? Object.entries(C.reps()).filter(([, r]) => r.active !== false).map(([n]) => n) : [];
+      const names = deck ? Object.entries(C.reps()).filter(([, r]) => r.active !== false).map(([n]) => n) : [];
       const team = await Promise.all(names.map(async (n) => ({ name: n, ...(await get(encodeURIComponent(n))) })));
-      return json({ me: await get(key), team: who.admin ? team : undefined });
+      return json({ me: await get(key), team: deck ? team : undefined });
     }
     // Nu/Gen tab: reps send owners who want ads, and see their own. Head office also sees leads coming from Nu/Gen.
-    if (route === "nugen" || route.startsWith("nugen/")) { const d = await nugen(st, route.slice(6), who, body, req.method, context?.deploy?.context === "production"); return json(d, d.error ? 400 : 200); }
-    if (!who.admin) return json({ error: "Head office only." }, 403);
+    if (route === "nugen" || route.startsWith("nugen/")) { const d = await nugen(st, route.slice(6), req.method === "GET" || (full && route !== "nugen/send") ? office : who, body, req.method, context?.deploy?.context === "production"); return json(d, d.error ? 400 : 200); }
+    if (!deck) return json({ error: "Head office only." }, 403);
+    if (!who.admin && !C.founderMay(who.founder, route, req.method)) return json({ error: "Only Austin can do this." }, 403);
     // In-person visits (head office only)
     if (route === "visits" || route.startsWith("visits/")) { const d = await visits(st, route.slice(7), who, body, req.method); return json(d, d.error ? 400 : 200); }
     // Marketing department: the Marketing and Social tabs, and the agents that fill them
     if (route === "marketing" || route.startsWith("marketing/")) { const d = await marketing(st, route.slice(10), who, body, req.method, !C.currentUser(req)); return json(d, d.error ? 400 : 200); }
     // Sales & Revenue department: the Sales and Growth tabs, and the agents that fill them
     if (route === "sales" || route.startsWith("sales/")) { const d = await sales(st, route.slice(6), who, body, req.method, !C.currentUser(req), url.searchParams); return json(d, d.error ? 400 : 200); }
+    // The charts on the Marketing and Revenue tabs
+    if (route === "charts") return json(charts((await C.load(st)).leads));
     // ----- owner deck -----
     if (route === "owner") {
       const { leads } = await C.load(st);
@@ -200,7 +206,7 @@ export default async (req, context) => {
       return json(out);
     }
     // Head office: make a demo for an owner who asked for one, e.g. by replying to an email. Nothing is sent to anyone.
-    if (route === "demo") { const d = await makeDemo(body); return json(d, d.error ? 400 : 200); }
+    if (route === "demo") { const d = await makeDemo(who.admin ? body : { ...body, claim: false }); return json(d, d.error ? 400 : 200); }
     // Send one plain-text email from our own mailer. The Gmail connector rewrites links into google.com/url addresses; this doesn't.
     if (route === "email") {
       if (!keyOK) return json({ error: "Head office tools only." }, 403);

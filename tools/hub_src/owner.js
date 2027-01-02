@@ -3,7 +3,6 @@
   let H, R = null, busy = false, showAll = false;
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
   const NET_PER_SALE = 900 * 0.75 - (900 * 0.029 + 0.3); // Standard sale after 25% commission and Stripe fees
-  const mon = (m) => new Date(m + "-15").toLocaleDateString([], { month: "short" });
   const monLong = (m) => new Date(m + "-15").toLocaleDateString([], { month: "long", year: "numeric" });
 
   function shell() {
@@ -27,8 +26,9 @@
 <section class="panel" id="revenue-p">
  <span class="own-badge">Owners only</span>
  <div class="kpis" id="rKpis"></div>
- <div class="card"><h2>Collected by month</h2><p class="sub">Payments marked as received, monthly plans included. Net is after rep commission, Stripe fees and bonuses.</p><div class="bars" id="rBars"></div>
-  <div class="wrap" style="margin-top:16px"><table class="tbl" id="rMonths"></table></div></div>
+ <div id="rCharts"><p class="load">Loading charts</p></div>
+ <div class="card"><h2>Collected by month</h2><p class="sub">Payments marked as received, monthly plans included. Net is after rep commission, Stripe fees and bonuses.</p>
+  <div class="wrap"><table class="tbl" id="rMonths"></table></div></div>
  <div class="card"><h2>Waiting on payment</h2><p class="sub">Closed, but no payment marked yet. Open one to mark it paid once it shows in Stripe.</p><div id="rWait"></div></div>
  <div class="card"><h2>Payments received</h2><div class="wrap"><table class="tbl" id="rPaid"></table></div></div>
 </section>`;
@@ -81,8 +81,7 @@
     // revenue
     $("#rKpis").innerHTML = kpi("Collected all time", money(R.all.gross), `${R.all.sales} paid sales`, 1) + kpi("This month", money(cur.gross), `${cur.sales} sales`) +
       kpi("Net to Merriton", money(cur.net), "this month, after costs") + kpi("Owed to reps", money(cur.commission + cur.spiffs), "commission + bonuses this month");
-    const max = Math.max(1, ...R.monthly.map((m) => m.gross));
-    $("#rBars").innerHTML = R.monthly.map((m) => `<div class="barrow"><span>${mon(m.month)}</span><div class="track"><div class="fill" style="width:${(m.gross / max) * 100}%"></div></div><span class="v">${money(m.gross)}</span></div>`).join("");
+    window.CHARTS?.revenue(R);
     $("#rMonths").innerHTML = "<tr><th>Month</th><th class='num'>Sales</th><th class='num'>Collected</th><th class='num'>Monthly plans</th><th class='num'>Commission</th><th class='num'>Stripe fees</th><th class='num'>Bonuses</th><th class='num'>Net</th></tr>" +
       [...R.monthly].reverse().map((m) => `<tr><td>${monLong(m.month)}</td><td class="num">${m.sales}</td><td class="num">${money(m.gross)}</td><td class="num">${money(m.care)}</td><td class="num">${money(m.commission)}</td><td class="num">${money(m.fees)}</td><td class="num">${money(m.spiffs)}</td><td class="num"><b>${money(m.net)}</b></td></tr>`).join("");
     $("#rWait").innerHTML = R.awaiting.length ? R.awaiting.map((a) => `<div class="row" data-id="${esc(a.id)}"><div class="grow"><h3>${esc(a.name)}</h3><div class="meta">${esc(a.rep || "No rep")}</div></div><span class="stg" data-s="Won">Won</span><button class="btn ghost sm" type="button">Mark paid</button></div>`).join("") : '<p class="empty">Nothing waiting.</p>';
@@ -170,7 +169,7 @@
   }
 
   window.OWNER = {
-    init(h) { H = h; shell(); render(); load(); const s = document.createElement("script"); s.src = "/hub/owner-visits.js"; s.onload = () => window.VISITS.init(H); document.body.appendChild(s); const m = document.createElement("script"); m.src = "/hub/owner-marketing.js"; m.onload = () => window.MARKETING.init(H); document.body.appendChild(m); const x = document.createElement("script"); x.src = "/hub/owner-sales.js"; x.onload = () => window.SALES.init(H); document.body.appendChild(x);
+    init(h) { H = h; shell(); render(); load(); const c = document.createElement("script"); c.src = "/hub/owner-charts.js"; c.onload = () => window.CHARTS.init(H); document.body.appendChild(c); const s = document.createElement("script"); s.src = "/hub/owner-visits.js"; s.onload = () => window.VISITS.init(H); document.body.appendChild(s); const m = document.createElement("script"); m.src = "/hub/owner-marketing.js"; m.onload = () => window.MARKETING.init(H); document.body.appendChild(m); const x = document.createElement("script"); x.src = "/hub/owner-sales.js"; x.onload = () => window.SALES.init(H); document.body.appendChild(x);
       if (/^austin\b/i.test(H.state().ME.name)) { const f = document.createElement("script"); f.src = "/hub/owner-founder.js"; f.onload = () => window.FOUNDER.init(H); document.body.appendChild(f); } }, // Hot Work, Austin's own tab
     render() { if (H) render(); window.VISITS?.render(); window.FOUNDER?.render(); },
     lead(l) { if (H) { lead(l); window.SALES?.lead(l); } },

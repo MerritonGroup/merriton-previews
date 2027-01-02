@@ -102,15 +102,15 @@ export async function hit(path, src, isNew, now = new Date()) {
   }, {});
 }
 async function hits(st) {
-  const a = day().slice(0, 7), b = day(new Date(Date.now() - 32 * 864e5)).slice(0, 7);
-  const all = Object.assign({}, ...(await Promise.all([...new Set([b, a])].map((k) => st.get("hits-" + k, { type: "json" })))).filter(Boolean));
+  const months = [29, 15, 0].map((k) => day(new Date(Date.now() - k * 864e5)).slice(0, 7)); // 30 days can touch three months, around February
+  const all = Object.assign({}, ...(await Promise.all([...new Set(months)].map((k) => st.get("hits-" + k, { type: "json" })))).filter(Boolean));
   const from = day(new Date(Date.now() - 29 * 864e5));
   return Object.entries(all).filter(([d]) => d >= from).sort().map(([date, x]) => ({ date, ...x }));
 }
 
 export async function marketing(crm, sub, who, b, method, byKey) {
-  const st = store(), austin = !byKey && /^austin\b/i.test(who.name);
-  // Private plan cards in the Marketing tab (DRAFTS), for Austin's login only. The words live in storage because this repo is public.
+  const st = store(), austin = !byKey && (/^austin\b/i.test(who.name) || !!who.founder);
+  // Private plan cards in the Marketing tab (DRAFTS), for Austin's login and founder access (HUB_FOUNDERS) only. The words live in storage because this repo is public.
   // The department's agents don't get it with the other lists, so it can't end up in a post by accident.
   if (DRAFTS.includes(sub)) {
     if (!byKey && !austin) return { error: "Not found." };

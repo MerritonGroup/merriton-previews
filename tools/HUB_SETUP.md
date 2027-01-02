@@ -47,6 +47,13 @@ POST /hub/api/crm/rep-active `{"name","active":false}` locks a login at once, op
 erases that locked login and remembers a hash of the email, so signing the agreement again doesn't create a new one. Leads and notes stay.
 If the reply says `inHubAdmins: true`, take the name out of `HUB_ADMINS` too.
 
+## Founder access (Jan 2, 2027)
+`HUB_FOUNDERS` env var: comma-separated names or emails of reps who also see the head office tabs, the private plans included. Never Hot Work.
+They stay a rep: same leads, commission, bonuses, links and Me tab. Do not also put them in `HUB_ADMINS`, which would stop their leads and commission.
+- `Name`: sees everything. Can plan visits, share out unassigned leads and log launch edits. Payments, bonuses, approvals, email limits, rep controls, Nu/Gen money and other reps' leads are refused.
+- `Name:approve`: can also approve posts and emails and set the email limits. `Name:all`: every button head office has.
+The rules are `founderLevel` and `founderMay` in netlify/lib/crm.mjs, and the edge gate reads the same setting. New head office routes are refused until they are added to `founderMay`. The page only hides the buttons.
+
 ## Owner deck (head office only)
 
 Head office logins (anyone in `HUB_ADMINS`, or a hub-reps entry with `admin: true`) see two extra tabs. Reps never get them:
@@ -116,6 +123,9 @@ Owners only. Page code is `tools/hub_src/marketing.js` (built to `hub/owner-mark
 - Preview requests and Google checks save the page and link tag on the lead as `mkt`, and land in the Marketing inbox.
 - `google53af8e93feb48725.html` proves to Google Search Console that the site is ours. Keep it.
 
+## Charts on Marketing and Revenue (Jan 2, 2027)
+Owners only. Drawing is `tools/hub_src/charts.js` (built to `hub/owner-charts.js`), counting is `netlify/lib/charts.mjs`, served at `GET /hub/api/crm/charts`. Real records only: no samples or estimates, and an empty chart shows its real zero. The step counts use `stepOf` in sales.mjs, so they match the Sales tab. The goal stops are the same as Hot Work's in founder.js: change both together.
+
 ## Sales and Growth tabs (Jan 1, 2027)
 Owners only. Page code is `tools/hub_src/sales.js` (built to `hub/owner-sales.js`). Rules and numbers are in `netlify/lib/sales.mjs`. Lists are in the Blobs store `sales`; what the department knows about one business sits on its CRM lead as `sales`, so there is one record per business. Reps see only the sales brief on their own leads.
 - `GET /hub/api/crm/sales` returns everything. `GET .../sales/customer/<id>` (or `customer?phone=&email=`) returns one business's whole history and whether we may email or call it now.
@@ -135,4 +145,4 @@ Owners only. Page code is `tools/hub_src/sales.js` (built to `hub/owner-sales.js
 Austin's own tab: his founder call script with a revenue meter toward $1 million pinned on screen. Words and meter: `tools/hub_src/founder.js`. The edge gate serves it to the login named Austin only, not to other head office logins or reps. The meter shows the same all-time collected figure as the Revenue tab and checks again every 30 seconds while the tab is open. Font and helmet icon: `tools/build_hotwork_font.py`.
 
 ## Private plans in the Marketing tab (Jan 1, 2027)
-Small cards at the bottom of Marketing > Overview that only the login named Austin gets. This repo is public, so the words are in Blobs (`marketing`, keys `draft` and `draft-company`), not here. Read or replace them with `GET` / `POST /hub/api/crm/marketing/draft` (or `/draft-company`) and `x-admin-key` (body `{"draft":{...}}`). With nothing stored, no card shows. Other head office logins and the department's normal `GET /marketing` never receive it.
+Small cards at the bottom of Marketing > Overview that only the login named Austin and founder access get. This repo is public, so the words are in Blobs (`marketing`, keys `draft` and `draft-company`), not here. Read or replace them with `GET` / `POST /hub/api/crm/marketing/draft` (or `/draft-company`) and `x-admin-key` (body `{"draft":{...}}`). With nothing stored, no card shows. Other head office logins and the department's normal `GET /marketing` never receive it.

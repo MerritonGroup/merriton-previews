@@ -1,6 +1,6 @@
 // Nu/Gen tab: reps send owners who want ads to our partner. Head office also opens it, follows the money and sees leads coming back.
 window.NUGEN = (() => {
-  let H, D = null, lead = null, admin = false;
+  let H, D = null, lead = null, admin = false, boss = false; // admin: sees everyone's. boss: head office itself
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
   const cash = (n) => "$" + Number(n || 0).toLocaleString("en-CA", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
   const STATUS = ["Sent", "Couldn't reach them", "Talking", "Call booked", "Client", "Not now", "You already knew them", "Said they didn't agree"];
@@ -36,7 +36,7 @@ window.NUGEN = (() => {
     catch (e) { $("#ngErr").textContent = e.message; } finally { b.textContent = "Send to Nu/Gen"; gate(); }
   }
   function gate() {
-    $("#ngForm [type=submit]").disabled = !D.open && !admin;
+    $("#ngForm [type=submit]").disabled = !D.open && !boss;
     $("#ngGate").innerHTML = D.open ? "" : `<div class="card" style="border-color:var(--amb)"><h2>Not open yet</h2><p class="sub" style="margin:0">We start sending owners once both companies have signed the agreement. Read through the steps below so you're ready.</p></div>`;
   }
   async function load() { D = await H.api("/nugen"); render(); }
@@ -64,5 +64,5 @@ ${admin ? `<div class="btnrow"><select data-st="${esc(x.key)}" aria-label="Statu
     const l = id && H.state().LEADS.find((x) => x.id === id); if (l) fill(l);
     try { await load(); } catch (e) { $("#ngErr").textContent = e.message; }
   }
-  return { init(h, id) { H = h; admin = H.state().ME.admin; shell(); open(id); }, open };
+  return { init(h, id) { H = h; const me = H.state().ME; boss = me.admin; admin = me.admin || !!me.founder; shell(); open(id); }, open };
 })();

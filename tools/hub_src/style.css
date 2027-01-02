@@ -298,3 +298,9 @@ body:has(#script-p.on) main{max-width:1180px}
  .hw-meter{top:6px;padding:11px 14px 9px;margin-bottom:18px}.hw-nums{font-size:12.5px;gap:8px}.hw-nums b{font-size:32px}.hw-nums em{font-size:20px}.hw-pipe{height:10px;margin:8px 0 6px}
  .hw-grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.hw-pipe i{transition:none}.hw-meter.hit{animation:none}}
+
+/* founder access: what stays with head office is hidden here and refused by the API */
+.no-money :is([data-pause],#spAdd,#spSave,#spTiers [data-del],#rWait .btn,#unpay,#unsetup,#careUndo,.card:has(#payF),#careF,#ngOpen,#nugen-p .ng-i .btnrow>:not([data-lead])),.no-ok :is([data-ok],.mk-i textarea,#saLimit button){display:none!important}
+.no-money :is(#spTiers,.switch:has(#spOn)),.no-ok #saLimit{pointer-events:none;opacity:.6}
+.no-ok .btnrow:has([data-ok])::after{content:"Waiting for Austin";color:var(--mut);font-size:13.5px}
+.look :is(#dPay,.card:has(#dLog),.card:has(#dEdit),#dBuild,#dNugen){display:none!important}
