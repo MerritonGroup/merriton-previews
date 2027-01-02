@@ -102,8 +102,8 @@ export async function hit(path, src, isNew, now = new Date()) {
   }, {});
 }
 async function hits(st) {
-  const a = day().slice(0, 7), b = day(new Date(Date.now() - 32 * 864e5)).slice(0, 7);
-  const all = Object.assign({}, ...(await Promise.all([...new Set([b, a])].map((k) => st.get("hits-" + k, { type: "json" })))).filter(Boolean));
+  const months = [29, 15, 0].map((k) => day(new Date(Date.now() - k * 864e5)).slice(0, 7)); // 30 days can touch three months, around February
+  const all = Object.assign({}, ...(await Promise.all([...new Set(months)].map((k) => st.get("hits-" + k, { type: "json" })))).filter(Boolean));
   const from = day(new Date(Date.now() - 29 * 864e5));
   return Object.entries(all).filter(([d]) => d >= from).sort().map(([date, x]) => ({ date, ...x }));
 }

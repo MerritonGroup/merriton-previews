@@ -96,6 +96,7 @@
       const rows = [...new Set([...f.map((x) => x.src), ...Object.keys(src)])].map((k) => ({ k, v: src[k] || 0, ...(f.find((x) => x.src === k) || { leads: 0, won: 0, revenue: 0 }) })).sort((a, b) => b.revenue - a.revenue || b.leads - a.leads || b.v - a.v);
       return `<div class="kpis">${kpi("Social views", n(sum("views")), "last 30 days")}${kpi("Website visits", n(visits), D.hits.length ? `counted since ${dm(D.hits[0].date)}` : "counting starts now")}${kpi("Leads who came to us", n(leads), leads && visits >= 20 ? `${pct(leads / visits)} of visits` : "forms and messages")}${kpi("Sales from marketing", H.money(rev), `${won} won`, "hl")}</div>
  ${w.length ? card("Needs your OK", "Nothing below goes out until you approve it.", w.map(ask).join("")) : ""}
+ <div id="mkCharts"><p class="load">Loading charts</p></div>
  ${rep ? card(esc(rep.title), `From the CMO, ${dm(rep.date)}`, text(rep.text)) : ""}
  ${card("Coming up", "", next.length ? more("next", next, 5, post) : empty("Nothing scheduled."))}
  ${card("From post to payment", "Where visitors and leads came from, and what they paid. A lead keeps the source that first brought them in.", rows.length ? `<div class="wrap"><table class="tbl"><tr><th>Source</th><th class="num">Visits</th><th class="num">Leads</th><th class="num">Won</th><th class="num">Collected</th></tr>${rows.map((r) => `<tr><td>${esc(r.k)}</td><td class="num">${n(r.v)}</td><td class="num">${n(r.leads)}</td><td class="num">${n(r.won)}</td><td class="num">${H.money(r.revenue)}</td></tr>`).join("")}</table></div>` : empty("No visits counted yet."))}${(D.drafts || []).map(plan).join("")}`;
@@ -145,7 +146,8 @@
     $("#mkViews").innerHTML = VIEWS.map(([k, t]) => `<button type="button" data-v="${k}" class="${k === view ? "on" : ""}">${t}${c[k] ? `<b>${c[k]}</b>` : ""}</button>`).join("");
     $("#mkBody").innerHTML = PAGES[view]();
     $("#soBody").innerHTML = social();
+    if (view === "overview") window.CHARTS?.marketing(D); // charts.js
   }
 
-  window.MARKETING = { init(h) { H = h; shell(); if ($("#marketing-p.on,#social-p.on")) load(); } };
+  window.MARKETING = { data: () => D, init(h) { H = h; shell(); if ($("#marketing-p.on,#social-p.on")) load(); } };
 })();

@@ -23,7 +23,7 @@ const TALKED = new Set(["Call back later", "Not interested", "Already has a webs
 export const isPaid = (l) => !!(l.paid || l.setup);
 const isTest = (l) => /^test\b/i.test(l.name || "");
 const cameToUs = (l) => !!l.mkt || l.source === "website" || (l.demoClaims || 0) > 0;
-const emailed = (l) => (l.history || []).filter((h) => h.type === "email" || /^Emailed\b|follow-?up (email )?sent|emailed follow/i.test(h.note || ""));
+export const emailed = (l) => (l.history || []).filter((h) => h.type === "email" || /^Emailed\b|follow-?up (email )?sent|emailed follow/i.test(h.note || ""));
 /** Which of the 15 steps a lead has reached, from what is on record. 0 means it is out of the pipeline. */
 export function stepOf(l) {
   const m = l.sales?.marks || {}, h = l.history || [], b = l.sales?.brief;
