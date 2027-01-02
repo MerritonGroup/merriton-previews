@@ -12,6 +12,7 @@ import { sendOne } from "../lib/outbox.mjs";
 import { visits } from "../lib/visits.mjs";
 import { marketing } from "../lib/marketing.mjs";
 import { sales } from "../lib/sales.mjs";
+import { charts } from "../lib/charts.mjs";
 import { nugen } from "../lib/nugen.mjs";
 
 const json = (d, s = 200) => Response.json(d, { status: s, headers: { "cache-control": "no-store" } });
@@ -106,6 +107,8 @@ export default async (req, context) => {
     if (route === "marketing" || route.startsWith("marketing/")) { const d = await marketing(st, route.slice(10), who, body, req.method, !C.currentUser(req)); return json(d, d.error ? 400 : 200); }
     // Sales & Revenue department: the Sales and Growth tabs, and the agents that fill them
     if (route === "sales" || route.startsWith("sales/")) { const d = await sales(st, route.slice(6), who, body, req.method, !C.currentUser(req), url.searchParams); return json(d, d.error ? 400 : 200); }
+    // The charts on the Marketing and Revenue tabs
+    if (route === "charts") return json(charts((await C.load(st)).leads));
     // ----- owner deck -----
     if (route === "owner") {
       const { leads } = await C.load(st);

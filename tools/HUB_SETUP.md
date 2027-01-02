@@ -116,6 +116,9 @@ Owners only. Page code is `tools/hub_src/marketing.js` (built to `hub/owner-mark
 - Preview requests and Google checks save the page and link tag on the lead as `mkt`, and land in the Marketing inbox.
 - `google53af8e93feb48725.html` proves to Google Search Console that the site is ours. Keep it.
 
+## Charts on Marketing and Revenue (Jan 2, 2027)
+Owners only. Drawing is `tools/hub_src/charts.js` (built to `hub/owner-charts.js`), counting is `netlify/lib/charts.mjs`, served at `GET /hub/api/crm/charts`. Real records only: no samples or estimates, and an empty chart shows its real zero. The step counts use `stepOf` in sales.mjs, so they match the Sales tab. The goal stops are the same as Hot Work's in founder.js: change both together.
+
 ## Sales and Growth tabs (Jan 1, 2027)
 Owners only. Page code is `tools/hub_src/sales.js` (built to `hub/owner-sales.js`). Rules and numbers are in `netlify/lib/sales.mjs`. Lists are in the Blobs store `sales`; what the department knows about one business sits on its CRM lead as `sales`, so there is one record per business. Reps see only the sales brief on their own leads.
 - `GET /hub/api/crm/sales` returns everything. `GET .../sales/customer/<id>` (or `customer?phone=&email=`) returns one business's whole history and whether we may email or call it now.
