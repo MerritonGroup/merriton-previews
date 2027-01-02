@@ -108,12 +108,21 @@ async function hits(st) {
 }
 
 export async function marketing(crm, sub, who, b, method, byKey) {
-  const st = store();
+  const st = store(), austin = !byKey && /^austin\b/i.test(who.name);
+  // A private draft in the Marketing tab, for Austin's login only. The words live in storage because this repo is public.
+  // The department's agents don't get it with the other lists, so it can't end up in a post by accident.
+  if (sub === "draft") {
+    if (!byKey && !austin) return { error: "Not found." };
+    if (method !== "POST") return { draft: (await st.get("draft", { type: "json", consistency: "strong" })) || null };
+    if (!b.draft || typeof b.draft !== "object" || Array.isArray(b.draft)) return { error: "Send a draft." };
+    await st.setJSON("draft", { ...tidy(b.draft), updated: new Date().toISOString() });
+    return { ok: true };
+  }
   if (method !== "POST") {
     const d = Object.fromEntries(await Promise.all(LISTS.map(async (k) => [k, (await st.get(k, { type: "json" })) || []])));
     d.activity = d.activity.slice(-250).reverse();
     const { leads } = await C.load(crm);
-    return { ...d, hits: await hits(st), funnel: funnel(leads), today: day() };
+    return { ...d, ...(austin ? { draft: (await st.get("draft", { type: "json" })) || null } : {}), hits: await hits(st), funnel: funnel(leads), today: day() };
   }
   const by = byKey ? C.clean(b.agent, 40) || "Claude" : who.name, rows = (Array.isArray(b.items) ? b.items : []).slice(0, 300);
   if (sub === "log") return rows.length ? log(st, rows, by) : { error: "Nothing to log." };

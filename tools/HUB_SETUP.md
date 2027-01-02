@@ -133,3 +133,6 @@ Owners only. Page code is `tools/hub_src/sales.js` (built to `hub/owner-sales.js
 
 ## Hot Work (Austin, Jan 1, 2027)
 Austin's own tab: his founder call script with a revenue meter toward $1 million pinned on screen. Words and meter: `tools/hub_src/founder.js`. The edge gate serves it to the login named Austin only, not to other head office logins or reps. The meter shows the same all-time collected figure as the Revenue tab and checks again every 30 seconds while the tab is open. Font and helmet icon: `tools/build_hotwork_font.py`.
+
+## Private draft in the Marketing tab (Jan 1, 2027)
+A small card at the bottom of Marketing > Overview that only the login named Austin gets. This repo is public, so the words are in Blobs (`marketing`, key `draft`), not here. Read or replace them with `GET` / `POST /hub/api/crm/marketing/draft` and `x-admin-key` (body `{"draft":{...}}`). With nothing stored, no card shows. Other head office logins and the department's normal `GET /marketing` never receive it.
