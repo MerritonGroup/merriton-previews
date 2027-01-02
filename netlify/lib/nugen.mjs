@@ -92,11 +92,17 @@ async function send(st, who, b, live) {
   return { sent: true };
 }
 
-/** What we owe Nu/Gen on a lead they sent: 25% of one-time payments and of the first 12 monthly ones per plan. */
+/** What we owe Nu/Gen on a lead they sent: 25% of one-time payments and of the first 12 monthly ones per plan.
+    Only services signed up for within 12 months of the introduction count (agreement section 3, MDG-NUGEN-1.1).
+    A plan's sign-up is its first payment, and its later payments count even past the 12 months. */
 export function owed(l) {
   if (!l.intro || l.intro.known) return 0;
-  const n = {}, monthly = (l.care?.payments || []).filter((p) => (n[C.planOf(p)] = (n[C.planOf(p)] || 0) + 1) <= 12);
-  return cents(((l.paid?.amount || 0) + (l.setup?.amount || 0) + monthly.reduce((s, p) => s + p.amount, 0)) * FEE);
+  const end = new Date(l.intro.at); end.setUTCFullYear(end.getUTCFullYear() + 1);
+  const inTime = (x) => !x?.at || new Date(x.at) <= end, once = (x) => x && inTime(x) ? x.amount || 0 : 0;
+  const plans = {};
+  for (const p of l.care?.payments || []) (plans[C.planOf(p)] ||= []).push(p);
+  const monthly = Object.values(plans).map((ps) => ps.sort((a, b) => String(a.at || "").localeCompare(String(b.at || "")))).filter((ps) => inTime(ps[0])).flatMap((ps) => ps.slice(0, 12));
+  return cents((once(l.paid) + once(l.setup) + monthly.reduce((s, p) => s + p.amount, 0)) * FEE);
 }
 const edit = async (key, fn) => {
   for (let i = 0; i < 4; i++) {
