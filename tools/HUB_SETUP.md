@@ -141,6 +141,15 @@ Owners only. Page code is `tools/hub_src/sales.js` (built to `hub/owner-sales.js
 - /nu-gen/ (functions/nugen-partner.mjs) is Nu/Gen's page: they send us owners (?i=code, copied from the tab) and update how an introduction is going (link in each email).
 - Pay: Nu/Gen pays Merriton 25% of one-time payments and the first 12 monthly ones. The rep gets 25% of that fee (Austin, Jan 1, 2027).
 
+## Calendar (Jan 2, 2027)
+Everyone has it. Page: tools/hub_src/calendar.js. Rules: netlify/lib/appts.mjs. Stored in Blobs `crm`, key `appts`.
+- Head office and founders see everyone's, a rep sees only their own. Founders on "view" can change only their own.
+- Booking, moving, cancelling or marking one also sets the lead's stage, follow-up and history. A paid client or Do not contact lead never changes stage.
+- "Appointment set" in a logged call, with a day and time, goes on the calendar. Logging a new time moves the one they have.
+- Times are saved in UTC and shown at UTC-6 (Alberta, all year) whatever the device's clock says. If Alberta's time changes, change `OFFSET` in appts.mjs and `OFF` in calendar.js.
+- Nothing is sent to owners. Reps' bookings send head office the usual call log email.
+- Agents: POST /hub/api/crm/appts with `x-admin-key`, body `{leadId or name+phone, date, time, mins, how, who, notes}`. `who` is required. A reply with `clash` means nothing was saved; send `force: true` to book over it.
+
 ## Hot Work (Austin, Jan 1, 2027)
 Austin's own tab: his founder call script with a revenue meter toward $1 million pinned on screen. Words and meter: `tools/hub_src/founder.js`. The edge gate serves it to the login named Austin only, not to other head office logins or reps. The meter shows the same all-time collected figure as the Revenue tab and checks again every 30 seconds while the tab is open. Font and helmet icon: `tools/build_hotwork_font.py`.
 

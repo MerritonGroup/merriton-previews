@@ -306,6 +306,33 @@ body:has(#script-p.on) main{max-width:1180px}
 .no-money :is(#spTiers,.switch:has(#spOn)),.no-ok #saLimit{pointer-events:none;opacity:.6}
 .no-ok .btnrow:has([data-ok])::after{content:"Waiting for Austin";color:var(--mut);font-size:13.5px}
 .look :is(#dPay,.card:has(#dLog),.card:has(#dEdit),#dBuild,#dNugen){display:none!important}
+
+/* calendar (calendar.js) */
+.ap-top,.ap-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.ap-top .btn{padding:11px 22px}.ap-bar{flex-wrap:wrap}
+.ap-seg{display:flex;background:var(--bg2);border:1px solid var(--line2);border-radius:11px;padding:3px}.ap-seg button{border:0;background:none;color:var(--mut);font-weight:700;font-size:14px;padding:9px 14px;border-radius:8px;cursor:pointer}.ap-seg button.on{background:var(--amb-soft);color:var(--amb)}
+.ap-nav{display:flex;gap:6px}.ap-label{font-size:16px;margin-bottom:12px}.ap-tz{font-size:12.5px;color:var(--mut);margin-top:14px}
+.ap-item{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:10px 4px;cursor:pointer}.ap-item:hover{background:var(--card2)}
+.ap-item .grow{flex:1;min-width:0}.ap-item b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis}.ap-item small{display:block;font-size:13px;color:var(--mut)}.ap-item time{width:78px;flex:none;font-weight:700;font-size:14px;color:var(--cy);font-variant-numeric:tabular-nums}.ap-item.done time{color:var(--mut)}
+.ap-d{margin-top:22px}.ap-d:first-child{margin-top:0}.ap-d h3{font-size:15px;color:var(--ink2);margin-bottom:6px}.ap-d.now h3{color:var(--bg);background:var(--amb);display:inline-block;padding:3px 10px;border-radius:8px}.ap-none{color:var(--mut);font-size:14px;padding:6px 4px}
+.ap-fol{border-top:1px solid var(--line);margin-top:2px}.ap-fol summary{cursor:pointer;color:var(--ink2);font-weight:700;font-size:14px;padding:12px 4px}
+.ap-wait{border-color:rgba(103,232,249,.45)}.ap-wait h2{margin-bottom:8px}
+.ap-heads,.ap-grid{display:grid;grid-template-columns:48px repeat(var(--n,7),minmax(0,1fr))}.ap-heads button{border:0;background:none;color:var(--mut);font-size:12.5px;padding:4px 2px 8px;cursor:pointer;min-height:66px}.ap-heads b{display:block;font-size:19px;color:var(--ink)}.ap-heads small{font-size:11px}.ap-heads .now b{background:var(--amb);color:var(--bg);border-radius:8px;width:34px;margin:0 auto}
+.ap-grid{position:relative;border-top:1px solid var(--line2);margin-bottom:14px}.ap-hrs{position:relative}.ap-hrs span{position:absolute;right:8px;font-size:11.5px;color:var(--mut);white-space:nowrap}
+.ap-col{position:relative;border-left:1px solid var(--line);cursor:pointer;background:repeating-linear-gradient(to bottom,transparent 0 59px,var(--line) 59px 60px)}.ap-col.now{background-color:rgba(255,255,255,.035)}
+.ap-ev{position:absolute;overflow:hidden;text-align:left;border:0;border-left:3px solid var(--cy);border-radius:6px;background:#12333a;color:#d8f7fc;font-size:12px;line-height:1.3;padding:4px 6px;cursor:pointer;white-space:nowrap;text-overflow:ellipsis}.ap-ev.done{background:var(--card2);border-color:var(--dim);color:var(--ink2)}
+.ap-line{position:absolute;left:0;right:0;height:2px;background:var(--red);pointer-events:none}
+#apF{grid-template-columns:minmax(0,1fr)}.ap-l{display:block;font-weight:700;font-size:13.5px;color:var(--ink2);margin-bottom:6px}
+.ap-days{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}.ap-times{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.ap-days button,.ap-times button{flex:1 0 auto;min-height:46px;border:1px solid var(--line2);border-radius:11px;background:var(--bg2);color:var(--ink2);font-weight:700;font-size:13.5px;padding:6px 8px;cursor:pointer;white-space:nowrap}.ap-days b{display:block;font-size:12.5px;font-weight:600}
+.ap-days button.on,.ap-times button.on{background:var(--amb);color:var(--amb-ink);border-color:var(--amb)}.ap-times button.busy:not(.on){text-decoration:line-through;color:#fca5a5;border-color:rgba(248,113,113,.4)}.ap-times button:disabled{opacity:.35;cursor:default}
+.ap-two{grid-template-columns:1fr 1fr!important}.ap-two input{min-width:0}
+.ap-clash{font-size:14px;color:#fecaca;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.4);border-radius:11px;padding:10px 12px}#apBiz .ap-clash{margin-top:8px}.ap-clash button{border:0;background:none;color:#fff;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
+.ap-pick{display:flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:13px;background:var(--card);padding:13px 14px}.ap-pick .grow{flex:1;min-width:0}.ap-pick b,.ap-pick small{display:block}.ap-pick small{color:var(--mut)}
+#apHits{margin-bottom:6px}.ap-go{position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}.ap-go .err:not(:empty){margin-bottom:8px}
+.ap-ok{color:var(--grn);font-weight:700;margin-bottom:12px}
+.ap-outs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.ap-outs button{border:1px solid var(--line2);border-radius:13px;background:var(--bg2);color:var(--ink2);font-weight:700;font-size:13px;padding:12px 6px;cursor:pointer}.ap-outs i{display:block;font-style:normal;font-size:22px}.ap-outs button.on{border-color:var(--amb);background:var(--amb-soft);color:var(--amb)}
+.ap-fab{display:none;position:fixed;z-index:30;right:max(18px,calc(50vw - 460px));bottom:24px;border:0;border-radius:999px;padding:15px 22px;font-weight:800;font-size:15px;background:var(--amb);color:var(--amb-ink);cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.55)}body:has(#hotwork-p.on) .ap-fab{display:block}#hotwork-p{padding-bottom:64px}
+@media(max-width:700px){body:has(#cal-p.on) :is(.hero,.stats,#callGate){display:none!important}.ap-times{grid-template-columns:repeat(4,1fr)}.ap-outs{grid-template-columns:1fr 1fr}.ap-fab{right:14px;bottom:calc(66px + env(safe-area-inset-bottom))}.ap-bar{gap:8px}.ap-seg button{padding:9px 11px}}
 </style></head><body>
 <header class="hero"><div class="bar"><div class="brand"><img class="logo" src="/brand/merriton-mark.svg" alt="Merriton"><div>Merriton<small id="deckName">Flight deck</small></div></div><a class="out" href="/hub/logout">Log out</a></div>
 <div class="hi"><div class="kicker"><i></i><span id="status">All systems go</span></div><h1 id="hello">Let's book some calls.</h1><p id="today"></p></div></header>
@@ -315,10 +342,12 @@ body:has(#script-p.on) main{max-width:1180px}
 <div class="stat g"><b id="sClosed">0</b><span>Closed</span></div>
 <div class="stat y"><b id="sOpen">0</b><span>Leads to call</span></div></section>
 <nav class="tabs"><div role="tablist" id="tabbar">
-<button class="on" data-tab="today">Today</button><button data-tab="script">Script</button><button data-tab="leads">My leads</button><button data-tab="log">Log call</button><button data-tab="demo">New demo</button><button data-tab="crm">CRM</button><button data-tab="nugen">Nu/Gen</button><button data-tab="school">School</button><button data-tab="me">Me</button></div></nav>
+<button class="on" data-tab="today">Today</button><button data-tab="cal">Calendar</button><button data-tab="script">Script</button><button data-tab="leads">My leads</button><button data-tab="log">Log call</button><button data-tab="demo">New demo</button><button data-tab="crm">CRM</button><button data-tab="nugen">Nu/Gen</button><button data-tab="school">School</button><button data-tab="me">Me</button></div></nav>
 <main>
 <div class="card" id="callGate" hidden style="border-color:var(--amb)"><h2>Don't call yet</h2><p class="sub" style="margin:0">Sales calls open once Merriton's telemarketer registration is confirmed. We'll email you that day. Until then, work through <b>School</b>, practise the script out loud and get to know your leads.</p></div>
-<section class="panel on" id="today-p"><div id="spiffBanner"></div><div class="card"><h2>Your call list</h2><p class="sub">Follow-ups that are due come first, then your best new leads. Tap a lead for details.</p><div id="todayList"><p class="load">Loading your leads…</p></div></div></section>
+<section class="panel on" id="today-p"><div id="spiffBanner"></div><div id="todayAppts"></div><div class="card"><h2>Your call list</h2><p class="sub">Follow-ups that are due come first, then your best new leads. Tap a lead for details.</p><div id="todayList"><p class="load">Loading your leads…</p></div></div></section>
+
+<section class="panel" id="cal-p"><p class="load">Opening the calendar…</p></section>
 
 <section class="panel" id="crm-p">
 <div class="card"><h2>Website + CRM</h2><p class="sub">A CRM is where an owner keeps every customer and job in one place. Ours is made to match their website, and quote requests from the website show up in it by themselves.</p>
@@ -365,6 +394,8 @@ body:has(#script-p.on) main{max-width:1180px}
 <button class="btn big" type="submit">Log call</button><p class="err" id="callErr"></p></form></div></section>
 
 <section class="panel" id="demo-p"><div class="card"><h2>Build a demo before you call</h2><p class="sub">Enter the business and its demo site is ready in a few seconds. It's added to your leads, and the link shows up here.</p>
+<div class="btnrow"><a class="btn call" href="/sample/" target="_blank" rel="noopener">Open the sample</a><button class="btn ghost" type="button" data-copy="https://merriton-previews.netlify.app/sample/">Copy sample link</button></div>
+<p class="note" style="margin:12px 0 16px">See what a demo looks like first. The business in the sample is made up. Say so when you show it.</p>
 <form name="rep-demo-request" id="demoForm" data-netlify="true" netlify-honeypot="hp"><input type="hidden" name="form-name" value="rep-demo-request"><p hidden><input name="hp"></p>
 <input type="hidden" name="rep" class="repf">
 <label>Business name<input name="business" required autocomplete="off" placeholder="As it shows on Google"></label>
@@ -417,7 +448,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const tel=p=>"+1"+String(p).replace(/\D/g,"").slice(-10);
 const STAGES=["New","Contacted","Call back","Appointment","Demo sent","Won","Lost","Do not contact"], OPEN=new Set(STAGES.slice(0,5));
 const ICON={phone:'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',eye:'<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'};
-let CALLS=false, LAUNCH=0, REF="", ME={name:""}, LEADS=[], TEAM=null, REPS=[], REQS=[], SPIFF=null, stageF="Open", cur=null;
+let CALLS=false, LAUNCH=0, REF="", ME={name:""}, LEADS=[], TEAM=null, REPS=[], REQS=[], SPIFF=null, APPTS=[], BOOKFOR=[], stageF="Open", cur=null;
 const todayISO=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/Edmonton"});
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2600)}
 function show(tab){$$(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));$$(".panel").forEach(p=>p.classList.toggle("on",p.id===tab+"-p"));scrollTo({top:0,behavior:"smooth"})}
@@ -465,8 +496,8 @@ function renderLeads(){
 }
 function renderStats(){
   const t=todayISO(), L=mine(), me=ME.name;
-  const calls=L.flatMap(l=>(l.history||[]).filter(h=>h.type==="call"&&h.by===me&&new Date(h.at).toLocaleDateString("en-CA",{timeZone:"America/Edmonton"})===t));
-  $("#sCalls").textContent=calls.length;$("#sAppts").textContent=calls.filter(h=>h.outcome==="Appointment set").length;
+  const calls=L.flatMap(l=>(l.history||[]).filter(h=>(h.type==="call"||h.type==="appt")&&h.by===me&&new Date(h.at).toLocaleDateString("en-CA",{timeZone:"America/Edmonton"})===t));
+  $("#sCalls").textContent=calls.filter(h=>h.type==="call").length;$("#sAppts").textContent=calls.filter(h=>h.outcome==="Appointment set").length;
   $("#sClosed").textContent=L.filter(l=>l.stage==="Won").length;$("#sOpen").textContent=L.filter(l=>l.stage==="New").length;
 }
 function renderMe(){
@@ -475,7 +506,7 @@ function renderMe(){
   $("#seoCheck").href="/local-seo/?src="+encodeURIComponent("rep-"+ME.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,12))+"#check";
   $$("[data-copy]").forEach(b=>b.onclick=()=>copy(b.dataset.copy));
 }
-function renderAll(){renderStats();renderToday();renderLeads();renderMe();renderSpiff();window.CALLSCRIPT?.sync();window.OWNER?.render?.()}
+function renderAll(){renderStats();renderToday();renderLeads();renderMe();renderSpiff();window.CALLSCRIPT?.sync();window.CAL?.render();window.OWNER?.render?.()}
 function money(n){return "$"+Number(n||0).toLocaleString("en-CA",{maximumFractionDigits:0})}
 function renderSpiff(){
   const S=SPIFF;if(!S||ME.admin){$("#spiffCard").innerHTML="";$("#spiffBanner").innerHTML="";return}
@@ -504,9 +535,14 @@ function loadScript(id){if(id)scriptLead=id;if(scriptState==="ready")return wind
 let nugenState="",nugenLead="";
 function loadNugen(id){nugenLead=id||"";if(nugenState==="ready")return window.NUGEN.open(id);if(nugenState)return;nugenState="loading";const s=document.createElement("script");s.src="/hub/nugen.js";
   s.onload=()=>{nugenState="ready";window.NUGEN.init(HUB,nugenLead)};s.onerror=()=>{nugenState="";s.remove();$("#nugenRoot").innerHTML='<p class="err">This didn\'t load. Check your connection and tap Nu/Gen again.</p>'};document.body.appendChild(s)}
-const HUB={mine,copy,payLink,site:SITE,launch:()=>LAUNCH,api,toast,esc,fmtT,fmtD,money,show,refresh:()=>refresh(),openLead:(id)=>openLead(id),state:()=>({ME,LEADS,TEAM,REPS,REQS})};
+// The calendar loads right after login: Hot Work, the lead sheet and Today book from it too.
+let calState="";
+function loadCal(){if(calState)return;calState="loading";const s=document.createElement("script");s.src="/hub/calendar.js";s.onload=()=>{window.CAL.init(HUB);if(cur)openLead(cur,true)};
+  s.onerror=()=>{calState="";s.remove();$("#cal-p").innerHTML='<p class="err">The calendar didn\'t load. Check your connection and refresh the page.</p>'};document.body.appendChild(s)}
+function setAppts(a,who){APPTS=a||[];if(who)BOOKFOR=who;window.CAL?.render()}
+const HUB={setAppts,setAppt:a=>setAppts([...APPTS.filter(x=>x.id!==a.id),a]),canCall,tellOffice:(name,fd)=>mirror(name,fd),mine,copy,payLink,site:SITE,launch:()=>LAUNCH,api,toast,esc,fmtT,fmtD,money,show,refresh:()=>refresh(),openLead:(id)=>openLead(id),state:()=>({ME,LEADS,TEAM,REPS,REQS,APPTS,BOOKFOR})};
 function copy(u){navigator.clipboard?.writeText(u).then(()=>toast("Link copied"),()=>prompt("Copy this link",u))}
-async function refresh(){const d=await api("/me");ME=d.me;CALLS=d.callsOpen===true;REF=d.payRef||"";LAUNCH=d.launchLeft||0;$("#callGate").hidden=CALLS;LEADS=d.leads;TEAM=d.team||null;REPS=d.reps||[];REQS=d.requests||[];
+async function refresh(){const d=await api("/me");ME=d.me;CALLS=d.callsOpen===true;REF=d.payRef||"";LAUNCH=d.launchLeft||0;$("#callGate").hidden=CALLS;LEADS=d.leads;TEAM=d.team||null;REPS=d.reps||[];REQS=d.requests||[];APPTS=d.appts||[];BOOKFOR=d.bookFor||[];loadCal();
   $$(".repf").forEach(i=>i.value=ME.name);
   SPIFF=d.spiff||null;
   if(deck()&&!$("[data-tab=team]")){$("#tabbar").insertAdjacentHTML("beforeend",'<button data-tab="team" class="own">Team</button><button data-tab="revenue" class="own">Revenue</button>');
@@ -520,18 +556,21 @@ $("#q").oninput=renderLeads;$("#sort").onchange=renderLeads;$("#repF").onchange=
 // lead detail
 function openLead(id,keep){const l=LEADS.find(x=>x.id===id);if(!l)return;cur=id;
   $("#dName").textContent=l.name;$("#dSub").textContent=`${l.city}${l.trade?" · "+l.trade:""} · ${l.stage} · value ${l.value}/100 (${l.tier})`;
-  $("#dBtns").innerHTML=`${canCall()?`<a class="btn call" href="tel:${tel(l.phone)}">${ICON.phone}Call</a>`:'<span class="btn ghost off">Calls not open yet</span>'}`+(l.demo?`<a class="btn ghost" href="${SITE}/${encodeURIComponent(l.demo)}/" target="_blank">${ICON.eye}Demo</a><button class="btn ghost" type="button" id="dCopy">Copy demo</button>`:`<button class="btn ghost" type="button" id="dBuild">Build demo</button>`)+'<button class="btn ghost" type="button" id="dScript">Script</button>'+(l.stage==="Do not contact"?"":'<button class="btn ghost" type="button" id="dNugen">Send to Nu/Gen</button>');
+  $("#dBtns").innerHTML=`${canCall()?`<a class="btn call" href="tel:${tel(l.phone)}">${ICON.phone}Call</a>`:'<span class="btn ghost off">Calls not open yet</span>'}`+(l.demo?`<a class="btn ghost" href="${SITE}/${encodeURIComponent(l.demo)}/" target="_blank">${ICON.eye}Demo</a><button class="btn ghost" type="button" id="dCopy">Copy demo</button>`:`<button class="btn ghost" type="button" id="dBuild">Build demo</button>`)+(l.stage==="Do not contact"||(!full()&&(l.rep?l.rep!==ME.name:!!l.visit))?"":'<button class="btn ghost" type="button" id="dBook">Book</button>')+'<button class="btn ghost" type="button" id="dScript">Script</button>'+(l.stage==="Do not contact"?"":'<button class="btn ghost" type="button" id="dNugen">Send to Nu/Gen</button>');
   if($("#dNugen"))$("#dNugen").onclick=()=>{close_();show("nugen");loadNugen(id)};
+  if($("#dBook"))$("#dBook").onclick=()=>window.CAL?.book({lead:id});
   $("#dScript").onclick=()=>{close_();show("script");loadScript(id)};
   if(l.demo)$("#dCopy").onclick=()=>copy(`${SITE}/${l.demo}/`);else $("#dBuild").onclick=()=>{const f=$("#demoForm");f.business.value=l.name;f.business_phone.value=l.phone;f.town.value=l.city;close_();show("demo")};
   $("#dPay").innerHTML=l.paid||l.paidAt?"":`<div class="card"><h2>Ready to buy?</h2><p class="sub">${l.demo?"When they pay, their demo becomes their real site.":"When they pay, a short form collects their details and makes their site."}${ME.admin?"":" The sale is credited to you."}${LAUNCH>0?` <b>Launch offer, ${LAUNCH} of 3 left:</b> with Standard, they also get six months of free small edits, up to two a month, and we may show their site as our example.`:""}</p>${[["standard","Standard $900"],...(/dent|health|medical|clinic|physio|chiro/i.test(l.trade||"")?[]:[["crm","Website + CRM $900, then $99/month"],["crmpro","Everything $1,200, then $99/month"]]),["premium","Premium $1,200"]].map(([k,n])=>`<div class="payrow"><b>${n}</b><div class="btnrow"><a class="btn ghost" href="sms:?&body=${encodeURIComponent(`Here's the secure checkout for ${l.name}: ${payLink(k,l.demo)}`)}">Text</a><button class="btn ghost" type="button" data-pay="${k}">Copy</button><a class="btn ghost" href="${esc(payLink(k,l.demo))}" target="_blank" rel="noopener">Open</a></div></div>`).join("")}</div>`;
   $$("#dPay [data-pay]").forEach(b=>b.onclick=()=>copy(payLink(b.dataset.pay,l.demo)));
   const g=(k,v,full)=>v||v===0?`<div class="${full?"full":""}"><span>${k}</span>${v}</div>`:"";
-  $("#dGrid").innerHTML=g("Phone",canCall()?`<a href="tel:${tel(l.phone)}"><b>${esc(l.phone)}</b></a>`:`<b>${esc(l.phone)}</b>`)+g("Next follow-up",l.nextDate?`${fmtD(l.nextDate)}${l.nextAction?" · "+esc(l.nextAction):""}`:"")+g("Google rating",l.rating?`${l.rating} ★ (${l.reviews||0} reviews)`:"")+g("Calls",`${l.calls||0}${l.lastCall?" · last "+fmtT(l.lastCall):""}`)+g("Owner",esc(l.ownerName))+g("Owner email",esc(l.ownerEmail))+g("Website now",esc(l.web))+g("Address",esc(l.address))+(deck()?g("Rep",esc(l.rep||"Unassigned")):"")+g("Notes",esc(l.info),1);
+  const ap=window.CAL?.next(id);
+  $("#dGrid").innerHTML=g("Phone",canCall()?`<a href="tel:${tel(l.phone)}"><b>${esc(l.phone)}</b></a>`:`<b>${esc(l.phone)}</b>`)+g("Next follow-up",l.nextDate?`${fmtD(l.nextDate)}${l.nextAction?" · "+esc(l.nextAction):""}`:"")+(ap?g("Appointment",`<button class="btn ghost sm" type="button" id="dAppt">${esc(ap.text)}</button>`):"")+g("Google rating",l.rating?`${l.rating} ★ (${l.reviews||0} reviews)`:"")+g("Calls",`${l.calls||0}${l.lastCall?" · last "+fmtT(l.lastCall):""}`)+g("Owner",esc(l.ownerName))+g("Owner email",esc(l.ownerEmail))+g("Website now",esc(l.web))+g("Address",esc(l.address))+(deck()?g("Rep",esc(l.rep||"Unassigned")):"")+g("Notes",esc(l.info),1);
+  if(ap)$("#dAppt").onclick=()=>window.CAL.detail(ap.id);
   const sb=l.sales&&l.sales.brief;$("#dBrief").innerHTML=sb?`<div class="card"><h2>Before you talk to them</h2><p class="sub">${esc(sb.why)}</p><div class="grid">${g("Lead with",esc(sb.service),1)}${g("Say first",esc(sb.opener),1)}${g("What we saw",(sb.problems||[]).map(esc).join("<br>"),1)}${g("Ask",(sb.ask||[]).map(esc).join("<br>"),1)}${g("Careful",esc(sb.careful),1)}${g("Who decides",esc(sb.maker),1)}</div></div>`:"";
   const e=$("#dEdit");e.stage.value=l.stage;e.nextDate.value=l.nextDate||"";e.nextAction.value=l.nextAction||"";e.ownerName.value=l.ownerName||"";e.ownerEmail.value=l.ownerEmail||"";e.note.value="";if(full())e.rep.value=l.rep||"";
   if(!keep){$("#dLog").reset();$$("#dLog .more").forEach(m=>m.classList.remove("on"))}
-  $("#dHist").innerHTML=(l.history||[]).length?l.history.map(h=>`<div class="hi2"><b>${esc(h.type==="call"?h.outcome||"Call":h.type==="assigned"?"Assigned":h.type==="note"?"Note":"Updated")}</b>${h.note?" · "+esc(h.note):""}<small>${esc(h.by)} · ${fmtT(h.at)}</small></div>`).join(""):'<p class="empty">No history yet.</p>';
+  $("#dHist").innerHTML=(l.history||[]).length?l.history.map(h=>`<div class="hi2"><b>${esc(h.type==="call"||h.type==="appt"?h.outcome||"Call":h.type==="assigned"?"Assigned":h.type==="note"?"Note":"Updated")}</b>${h.note?" · "+esc(h.note):""}<small>${esc(h.by)} · ${fmtT(h.at)}</small></div>`).join(""):'<p class="empty">No history yet.</p>';
   $("#sheet").classList.toggle("look",!full()&&l.rep!==ME.name);
   $("#dOwner").innerHTML="";window.OWNER?.lead?.(l);
   $("#sheet").classList.add("on");document.body.style.overflow="hidden"}
@@ -543,11 +582,14 @@ const dLog=$("#dLog");
 dLog.addEventListener("change",()=>{const o=(dLog.outcome||{}).value;$("#dmSold").classList.toggle("on",o==="Sold");$("#dmAppt").classList.toggle("on",o==="Appointment set");$("#dmBack").classList.toggle("on",o==="Call back later")});
 dLog.onsubmit=async ev=>{ev.preventDefault();$("#dLogErr").textContent="";const b=dLog.querySelector("[type=submit]");b.disabled=true;
   try{const fd=Object.fromEntries(new FormData(dLog));const l=LEADS.find(x=>x.id===cur);
-    const d=await api(`/lead/${cur}/log`,fd);upd(d.lead);mirror(l.name,fd);dLog.reset();$$("#dLog .more").forEach(m=>m.classList.remove("on"));toast(cheer(fd.outcome))}
+    const d=await api(`/lead/${cur}/log`,fd);upd(d.lead);mirror(l.name,fd);dLog.reset();$$("#dLog .more").forEach(m=>m.classList.remove("on"));logged(d,fd)}
   catch(e){$("#dLogErr").textContent=e.message}finally{b.disabled=false}};
 $("#dEdit").onsubmit=async ev=>{ev.preventDefault();$("#dEditErr").textContent="";const f=ev.target,b=f.querySelector("[type=submit]");b.disabled=true;
   try{const fd=Object.fromEntries(new FormData(f));if(!full())delete fd.rep;const d=await api(`/lead/${cur}/edit`,fd);upd(d.lead);f.note.value="";toast("Saved")}
   catch(e){$("#dEditErr").textContent=e.message}finally{b.disabled=false}};
+// After a logged call. An appointment with a day and time is on the calendar now.
+function logged(d,fd){const a=d.appt;if(fd.outcome==="Appointment set"&&!a?.booked)return toast("Saved. Add a day and time to put it on the calendar");if(!a?.booked)return toast(cheer(fd.outcome));
+  window.CAL?.reload();toast(a.also?`Booked ${a.booked}, but it overlaps ${a.also}`:a.moved?`Moved from ${a.moved} to ${a.booked}`:`Booked ${a.booked} 📅`)}
 function cheer(o){return o==="Sold"?"Closed! Nice work. 🎉":o==="Appointment set"?"Appointment booked 📅":"Call logged"}
 // Mirror every logged call to the Netlify form, so head office gets the email alert.
 function mirror(name,fd){const f=$("#callForm");post(f,{business:name,outcome:fd.outcome,notes:fd.notes||"",appt_date:fd.apptDate||"",appt_time:fd.apptTime||"",callback_date:fd.callbackDate||"",owner_name:fd.ownerName||"",owner_email:fd.ownerEmail||"",package:fd.package||"",paid:fd.paid||"",new_phone:"",new_town:""});
@@ -564,7 +606,7 @@ callForm.onsubmit=async ev=>{ev.preventDefault();$("#callErr").textContent="";co
     const fd={outcome:callForm.outcome.value,notes:v("notes"),apptDate:v("appt_date"),apptTime:v("appt_time"),callbackDate:v("callback_date"),ownerName:v("owner_name"),ownerEmail:v("owner_email"),package:v("package"),paid:v("paid")};
     const d=await api(`/lead/${l.id}/log`,fd);upd(d.lead);
     await post(callForm);if(fd.outcome==="Sold"){const s=document.forms["rep-sale"];["rep","business","package","paid","owner_name","owner_email","notes"].forEach(k=>s[k].value=callForm[k].value);await post(s)}
-    toast(cheer(fd.outcome));callForm.reset();$$("#log-p .more").forEach(m=>m.classList.remove("on"))}
+    logged(d,fd);callForm.reset();$$("#log-p .more").forEach(m=>m.classList.remove("on"))}
   catch(err){$("#callErr").textContent=err.message}finally{btn.disabled=false}};
 // More leads, team
 $("#moreBtn").onclick=async()=>{$("#moreMsg").textContent="";try{const d=await api("/more",{});if(d.given){toast(`${d.given} new leads added`);await refresh();show("today")}else $("#moreMsg").textContent=d.message||"No spare leads right now."}catch(e){$("#moreMsg").textContent=e.message}};

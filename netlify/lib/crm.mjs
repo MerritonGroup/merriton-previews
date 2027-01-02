@@ -243,6 +243,7 @@ const OUTCOME_STAGE = {
   "No answer": "Contacted", "Left voicemail": "Contacted", "Not interested": "Lost", "Already has a website": "Lost", "Has a site, wants Google check": "Contacted",
   "Do not contact": "Do not contact", "Other": null,
 };
+const clock = (t) => { const m = t.match(/^(\d{1,2}):(\d{2})/); return m ? `${m[1] % 12 || 12}:${m[2]} ${m[1] < 12 ? "AM" : "PM"}` : t; };
 export function logCall(l, who, b, now = new Date()) {
   const iso = now.toISOString(), outcome = clean(b.outcome, 40);
   l.calls = (l.calls || 0) + 1; l.lastCall = iso;
@@ -250,7 +251,7 @@ export function logCall(l, who, b, now = new Date()) {
   if (st) l.stage = st; else if (l.stage === "New") l.stage = "Contacted";
   if (b.ownerName) l.ownerName = clean(b.ownerName, 80);
   if (b.ownerEmail) l.ownerEmail = clean(b.ownerEmail, 120);
-  if (outcome === "Appointment set" && b.apptDate) { l.nextDate = clean(b.apptDate, 10); l.nextAction = `Appointment${b.apptTime ? " at " + clean(b.apptTime, 8) : ""}`; }
+  if (outcome === "Appointment set" && b.apptDate) { l.nextDate = clean(b.apptDate, 10); l.nextAction = `Appointment${b.apptTime ? " at " + clock(clean(b.apptTime, 8)) : ""}`; }
   else if (outcome === "Call back later" && b.callbackDate) { l.nextDate = clean(b.callbackDate, 10); l.nextAction = "Call back"; }
   else if (outcome === "Has a site, wants Google check") { l.nextDate = addDays(now, 3); l.nextAction = "Follow up on the free Google check"; }
   else if (outcome === "Interested, sent demo") { l.nextDate = addDays(now, 2); l.nextAction = "Follow up on the demo"; }
