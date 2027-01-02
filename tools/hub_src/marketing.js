@@ -79,15 +79,12 @@
   const SOCIAL = () => [...new Set(D.metrics.map((m) => m.platform))];
   const sum = (k) => SOCIAL().reduce((t, p) => t + (last(p)[k] || 0), 0);
 
-  // A private draft, kept small at the bottom of Overview. The server sends it to Austin's login only, and the words live in storage (this repo is public).
-  function draft() {
-    const x = D.draft; if (!x) return "";
-    const fold = (t, body) => `<details><summary>${t}</summary>${body}</details>`;
-    const step = (s, i) => `<div class="mk-i"><div class="mk-h"><div class="grow"><h3>${i + 1}. ${esc(s.name)}</h3></div><b class="mk-price">${esc(s.price)}</b></div><p class="meta">${esc(s.when)}</p>${text(s.gets || "")}${s.done ? `<p class="meta">Done when: ${esc(s.done)}</p>` : ""}</div>`;
-    return `<div class="card" id="mkDraft"><div class="mk-h"><h2 class="grow">${esc(x.title)}</h2>${pill("Not launched")}</div><p class="sub">${esc(x.intro || "")}</p><div class="mk-i">
- ${fold("The steps and prices", (x.steps || []).map(step).join(""))}${fold("What they get each month", (x.monthly || []).map((s) => `<div class="mk-i"><div class="mk-h"><div class="grow"><h3>${esc(s.name)}</h3></div><b class="mk-price">${esc(s.price)}</b></div>${text(s.gets || "")}</div>`).join(""))}
- ${fold("Before it launches", text(x.before || ""))}${x.blank ? `${fold("Blank plan to fill in", `<div class="mk-text" data-draft>${esc(x.blank)}</div><div class="btnrow"><button class="btn ghost sm" data-copy="1" type="button">Copy blank plan</button></div>`)}` : ""}</div></div>`;
-  }
+  // Private plans, kept small at the bottom of Overview. The server sends them to Austin's login only, and the words live in storage (this repo is public).
+  const plan = (x) => {
+    const item = (s) => `<div class="mk-i"><div class="mk-h"><div class="grow"><h3>${esc(s.name)}</h3></div>${s.price ? `<b class="mk-price">${esc(s.price)}</b>` : ""}</div>${s.when ? `<p class="meta">${esc(s.when)}</p>` : ""}${s.gets ? text(s.gets) : ""}${s.done ? `<p class="meta">Done when: ${esc(s.done)}</p>` : ""}</div>`;
+    const fold = (s) => `<details><summary>${esc(s.name)}</summary>${s.items ? s.items.map(item).join("") : ""}${s.text ? `<div class="mk-text"${s.copy ? " data-draft" : ""}>${esc(s.text)}</div>` : ""}${s.copy ? `<div class="btnrow"><button class="btn ghost sm" data-copy="1" type="button">Copy</button></div>` : ""}</details>`;
+    return `<div class="card mk-plan"><div class="mk-h"><h2 class="grow">${esc(x.title)}</h2>${x.label ? pill(x.label) : ""}</div><p class="sub">${esc(x.intro || "")}</p><div class="mk-i">${(x.sections || []).map(fold).join("")}</div></div>`;
+  };
 
   // ---------- Marketing ----------
   const PAGES = {
@@ -101,7 +98,7 @@
  ${w.length ? card("Needs your OK", "Nothing below goes out until you approve it.", w.map(ask).join("")) : ""}
  ${rep ? card(esc(rep.title), `From the CMO, ${dm(rep.date)}`, text(rep.text)) : ""}
  ${card("Coming up", "", next.length ? more("next", next, 5, post) : empty("Nothing scheduled."))}
- ${card("From post to payment", "Where visitors and leads came from, and what they paid. A lead keeps the source that first brought them in.", rows.length ? `<div class="wrap"><table class="tbl"><tr><th>Source</th><th class="num">Visits</th><th class="num">Leads</th><th class="num">Won</th><th class="num">Collected</th></tr>${rows.map((r) => `<tr><td>${esc(r.k)}</td><td class="num">${n(r.v)}</td><td class="num">${n(r.leads)}</td><td class="num">${n(r.won)}</td><td class="num">${H.money(r.revenue)}</td></tr>`).join("")}</table></div>` : empty("No visits counted yet."))}${draft()}`;
+ ${card("From post to payment", "Where visitors and leads came from, and what they paid. A lead keeps the source that first brought them in.", rows.length ? `<div class="wrap"><table class="tbl"><tr><th>Source</th><th class="num">Visits</th><th class="num">Leads</th><th class="num">Won</th><th class="num">Collected</th></tr>${rows.map((r) => `<tr><td>${esc(r.k)}</td><td class="num">${n(r.v)}</td><td class="num">${n(r.leads)}</td><td class="num">${n(r.won)}</td><td class="num">${H.money(r.revenue)}</td></tr>`).join("")}</table></div>` : empty("No visits counted yet."))}${(D.drafts || []).map(plan).join("")}`;
     },
     calendar() {
       const s = [...D.calendar].sort((a, b) => ((a.date || "9") + (a.time || "")).localeCompare((b.date || "9") + (b.time || ""))), up = s.filter((x) => !x.date || x.date >= D.today), old = s.filter((x) => x.date && x.date < D.today).reverse();

@@ -11,6 +11,7 @@ const MORE = { tasks: 3000, approvals: 500, calls: 3000, coaching: 300, intel: 5
 const KEEP = new Set(["inbox", "activity", "approvals", "calls", "payments", "costs", "handoffs"]); // never drop old rows to make room
 export const INBOX = ["lead", "client", "partner", "sales rep", "vendor", "recruitment", "general", "spam", "urgent"];
 export const store = () => getStore({ name: "marketing", consistency: "strong" });
+const DRAFTS = ["draft", "draft-company"];
 const day = (d = new Date()) => new Date(d).toLocaleDateString("en-CA", { timeZone: "America/Edmonton" });
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const tidy = (v, depth = 0) => {
@@ -109,20 +110,20 @@ async function hits(st) {
 
 export async function marketing(crm, sub, who, b, method, byKey) {
   const st = store(), austin = !byKey && /^austin\b/i.test(who.name);
-  // A private draft in the Marketing tab, for Austin's login only. The words live in storage because this repo is public.
+  // Private plan cards in the Marketing tab (DRAFTS), for Austin's login only. The words live in storage because this repo is public.
   // The department's agents don't get it with the other lists, so it can't end up in a post by accident.
-  if (sub === "draft") {
+  if (DRAFTS.includes(sub)) {
     if (!byKey && !austin) return { error: "Not found." };
-    if (method !== "POST") return { draft: (await st.get("draft", { type: "json", consistency: "strong" })) || null };
+    if (method !== "POST") return { draft: (await st.get(sub, { type: "json", consistency: "strong" })) || null };
     if (!b.draft || typeof b.draft !== "object" || Array.isArray(b.draft)) return { error: "Send a draft." };
-    await st.setJSON("draft", { ...tidy(b.draft), updated: new Date().toISOString() });
+    await st.setJSON(sub, { ...tidy({ ...b.draft, sections: null }), sections: (Array.isArray(b.draft.sections) ? b.draft.sections : []).slice(0, 20).map((s) => tidy(s)), updated: new Date().toISOString() });
     return { ok: true };
   }
   if (method !== "POST") {
     const d = Object.fromEntries(await Promise.all(LISTS.map(async (k) => [k, (await st.get(k, { type: "json" })) || []])));
     d.activity = d.activity.slice(-250).reverse();
     const { leads } = await C.load(crm);
-    return { ...d, ...(austin ? { draft: (await st.get("draft", { type: "json" })) || null } : {}), hits: await hits(st), funnel: funnel(leads), today: day() };
+    return { ...d, ...(austin ? { drafts: (await Promise.all(DRAFTS.map((k) => st.get(k, { type: "json" })))).filter(Boolean) } : {}), hits: await hits(st), funnel: funnel(leads), today: day() };
   }
   const by = byKey ? C.clean(b.agent, 40) || "Claude" : who.name, rows = (Array.isArray(b.items) ? b.items : []).slice(0, 300);
   if (sub === "log") return rows.length ? log(st, rows, by) : { error: "Nothing to log." };
