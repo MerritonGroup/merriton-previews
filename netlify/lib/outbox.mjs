@@ -16,6 +16,6 @@ export async function sendOne(b, leads) {
   if (log.length >= MAX_DAY) return { error: `Daily limit of ${MAX_DAY} reached.` };
   if (log.some((x) => x.to === to && x.subject === subject)) return { error: "Already sent today." };
   await st.setJSON(day, [...log, { to, subject, at: new Date().toISOString() }]); // logged first, so an error can never send twice
-  await S.sendMail({ to, subject, text });
+  await S.sendMail({ to, subject, text, ...(b.asAustin === true ? { fromName: "Austin Thornhill" } : {}) }); // Austin's own notes to owners carry Austin's name; the address stays ours
   return { sent: true, to, subject };
 }

@@ -18,11 +18,11 @@ export const isLive = async (slug) => {
   return !!r && r.ok;
 };
 
-export async function sendMail({ to, subject, text, replyTo }) {
+export async function sendMail({ to, subject, text, replyTo, fromName }) {
   const user = process.env.GMAIL_USER, pass = process.env.GMAIL_APP_PASSWORD;
   if (!user || !pass) throw new Error("no Gmail credentials");
   const t = nodemailer.createTransport({ service: "gmail", auth: { user, pass }, connectionTimeout: 7000, socketTimeout: 8000 });
-  await t.sendMail({ from: `Merriton Digital Group <${user}>`, to: to || user, subject, text, ...(replyTo ? { replyTo } : {}) });
+  await t.sendMail({ from: `${fromName || "Merriton Digital Group"} <${user}>`, to: to || user, subject, text, ...(replyTo ? { replyTo } : {}) });
 }
 /** Email to head office's own inbox. */
 export const tellOffice = (subject, text, replyTo) => sendMail({ subject, text, replyTo });
