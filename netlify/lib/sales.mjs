@@ -65,7 +65,8 @@ export function priority(l) {
 // ---------- who may contact whom ----------
 export const COLD = { max: 3, gapDays: 3, ceiling: 15 }; // cold touches per business, days between them, and the most an owner can allow a day
 const CHANNELS = ["email", "call", "ai-call", "message", "visit"];
-export const defaults = { coldEmail: 0, aiCallbacks: false };
+// 10 new owners a weekday: Austin, Jan 1, 2027. Changing it in Sales > Approvals wins over this.
+export const defaults = { coldEmail: 10, aiCallbacks: false };
 const touches = (l) => [...emailed(l), ...(l.history || []).filter((h) => ["call", "visit"].includes(h.type) && h.outcome)].sort((a, b) => b.at.localeCompare(a.at));
 /** CRTC calling hours, in Alberta time: weekdays 9 to 9:30 PM, weekends 10 to 6. */
 export function callHours(now = new Date()) {
