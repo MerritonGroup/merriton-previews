@@ -28,7 +28,8 @@
  <header class="hw-head"><h2>Hot Work</h2><p>Founder cold call framework. It’s a conversation, not a word-for-word script.</p></header>
  <div class="hw-grid"><ol class="hw-steps">${STEPS.map(([t, b]) => `<li class="card"><h3>${t}</h3>${b}</li>`).join("")}</ol>
  <aside class="hw-side"><div class="card"><h3>Call objective</h3><p>The objective of the cold call isn’t to sell a website, CRM or SEO package. It’s to establish rapport, uncover a genuine business problem, and <b>earn a second conversation.</b></p></div>
- <div class="card"><h3>Founder principles</h3><ul>${RULES.map((r) => `<li>${r}</li>`).join("")}</ul></div></aside></div></section>`);
+ <div class="card"><h3>Founder principles</h3><ul>${RULES.map((r) => `<li>${r}</li>`).join("")}</ul></div></aside></div><button class="ap-fab" type="button" id="hwBook">Book the meeting</button></section>`);
+    $("#hwBook").onclick = () => window.CAL?.book();
     $("#tabbar").addEventListener("click", (e) => { if (e.target.closest("button")?.dataset.tab === "hotwork") load(); });
     document.addEventListener("visibilitychange", () => on() && load());
     timer = setInterval(() => on() && load(), 30000);

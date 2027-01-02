@@ -14,6 +14,7 @@ import { marketing } from "../lib/marketing.mjs";
 import { sales } from "../lib/sales.mjs";
 import { charts } from "../lib/charts.mjs";
 import { nugen } from "../lib/nugen.mjs";
+import * as A from "../lib/appts.mjs";
 
 const json = (d, s = 200) => Response.json(d, { status: s, headers: { "cache-control": "no-store" } });
 const store = () => getStore({ name: "crm", consistency: "strong" });
@@ -48,7 +49,7 @@ export default async (req, context) => {
       }
       const allReps = Object.entries(C.reps()).filter(([n, r]) => !C.isAdmin(n, r) && r.active !== false).map(([n]) => ({ name: n, quota: C.WEEKLY_QUOTA }));
       return json({ me: who, callsOpen: CALLS_OPEN, launchLeft: C.launchStatus(leads).left, payRef: who.admin ? "" : repRef(who.name), leads: C.view(leads, office), team: deck ? C.teamStats(leads, allReps).map((t) => ({ ...t, paused: C.isPaused(t.rep) })) : undefined, requests, spiff: mySpiff,
-        reps: deck ? C.activeReps().map((r) => r.name) : undefined, assignedNow: out, week: C.weekKey() });
+        reps: deck ? C.activeReps().map((r) => r.name) : undefined, assignedNow: out, week: C.weekKey(), ...(await A.view(st, who, deck, full)) });
     }
     // Log a call or edit a lead.
     let m;
@@ -62,6 +63,8 @@ export default async (req, context) => {
         const v = { ...l, history: l.history.slice(0, 30) };
         return { lead: deck ? v : C.forRep(v) };
       });
+      if (!out.error && m[2] === "log" && !keyOK) out.appt = await A.fromLog(st, out.lead, who, body);
+      if (!out.error && ["Lost", "Do not contact"].includes(out.lead.stage)) await A.dropFor(st, m[1]);
       return json(out, out.error ? 400 : 200);
     }
     // A rep (not head office) adds a lead they found themselves, for the call log's "new lead" case.
@@ -102,6 +105,8 @@ export default async (req, context) => {
     }
     // Nu/Gen tab: reps send owners who want ads, and see their own. Head office also sees leads coming from Nu/Gen.
     if (route === "nugen" || route.startsWith("nugen/")) { const d = await nugen(st, route.slice(6), req.method === "GET" || (full && route !== "nugen/send") ? office : who, body, req.method, context?.deploy?.context === "production"); return json(d, d.error ? 400 : 200); }
+    // Calendar. Everyone has one: reps see their own appointments, head office and founders see everyone's.
+    if (route === "appts" || route.startsWith("appts/")) { const d = await A.appts(st, route.slice(6), who, { deck, full }, body, req.method); return d instanceof Response ? d : json(d, d.error ? 400 : 200); }
     if (!deck) return json({ error: "Head office only." }, 403);
     if (!who.admin && !C.founderMay(who.founder, route, req.method)) return json({ error: "Only Austin can do this." }, 403);
     // In-person visits (head office only)

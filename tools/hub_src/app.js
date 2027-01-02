@@ -4,7 +4,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const tel=p=>"+1"+String(p).replace(/\D/g,"").slice(-10);
 const STAGES=["New","Contacted","Call back","Appointment","Demo sent","Won","Lost","Do not contact"], OPEN=new Set(STAGES.slice(0,5));
 const ICON={phone:'__PHONE__',eye:'__EYE__'};
-let CALLS=false, LAUNCH=0, REF="", ME={name:""}, LEADS=[], TEAM=null, REPS=[], REQS=[], SPIFF=null, stageF="Open", cur=null;
+let CALLS=false, LAUNCH=0, REF="", ME={name:""}, LEADS=[], TEAM=null, REPS=[], REQS=[], SPIFF=null, APPTS=[], BOOKFOR=[], stageF="Open", cur=null;
 const todayISO=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/Edmonton"});
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2600)}
 function show(tab){$$(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));$$(".panel").forEach(p=>p.classList.toggle("on",p.id===tab+"-p"));scrollTo({top:0,behavior:"smooth"})}
@@ -52,8 +52,8 @@ function renderLeads(){
 }
 function renderStats(){
   const t=todayISO(), L=mine(), me=ME.name;
-  const calls=L.flatMap(l=>(l.history||[]).filter(h=>h.type==="call"&&h.by===me&&new Date(h.at).toLocaleDateString("en-CA",{timeZone:"America/Edmonton"})===t));
-  $("#sCalls").textContent=calls.length;$("#sAppts").textContent=calls.filter(h=>h.outcome==="Appointment set").length;
+  const calls=L.flatMap(l=>(l.history||[]).filter(h=>(h.type==="call"||h.type==="appt")&&h.by===me&&new Date(h.at).toLocaleDateString("en-CA",{timeZone:"America/Edmonton"})===t));
+  $("#sCalls").textContent=calls.filter(h=>h.type==="call").length;$("#sAppts").textContent=calls.filter(h=>h.outcome==="Appointment set").length;
   $("#sClosed").textContent=L.filter(l=>l.stage==="Won").length;$("#sOpen").textContent=L.filter(l=>l.stage==="New").length;
 }
 function renderMe(){
@@ -62,7 +62,7 @@ function renderMe(){
   $("#seoCheck").href="/local-seo/?src="+encodeURIComponent("rep-"+ME.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,12))+"#check";
   $$("[data-copy]").forEach(b=>b.onclick=()=>copy(b.dataset.copy));
 }
-function renderAll(){renderStats();renderToday();renderLeads();renderMe();renderSpiff();window.CALLSCRIPT?.sync();window.OWNER?.render?.()}
+function renderAll(){renderStats();renderToday();renderLeads();renderMe();renderSpiff();window.CALLSCRIPT?.sync();window.CAL?.render();window.OWNER?.render?.()}
 function money(n){return "$"+Number(n||0).toLocaleString("en-CA",{maximumFractionDigits:0})}
 function renderSpiff(){
   const S=SPIFF;if(!S||ME.admin){$("#spiffCard").innerHTML="";$("#spiffBanner").innerHTML="";return}
@@ -91,9 +91,14 @@ function loadScript(id){if(id)scriptLead=id;if(scriptState==="ready")return wind
 let nugenState="",nugenLead="";
 function loadNugen(id){nugenLead=id||"";if(nugenState==="ready")return window.NUGEN.open(id);if(nugenState)return;nugenState="loading";const s=document.createElement("script");s.src="/hub/nugen.js";
   s.onload=()=>{nugenState="ready";window.NUGEN.init(HUB,nugenLead)};s.onerror=()=>{nugenState="";s.remove();$("#nugenRoot").innerHTML='<p class="err">This didn\'t load. Check your connection and tap Nu/Gen again.</p>'};document.body.appendChild(s)}
-const HUB={mine,copy,payLink,site:SITE,launch:()=>LAUNCH,api,toast,esc,fmtT,fmtD,money,show,refresh:()=>refresh(),openLead:(id)=>openLead(id),state:()=>({ME,LEADS,TEAM,REPS,REQS})};
+// The calendar loads right after login: Hot Work, the lead sheet and Today book from it too.
+let calState="";
+function loadCal(){if(calState)return;calState="loading";const s=document.createElement("script");s.src="/hub/calendar.js";s.onload=()=>{window.CAL.init(HUB);if(cur)openLead(cur,true)};
+  s.onerror=()=>{calState="";s.remove();$("#cal-p").innerHTML='<p class="err">The calendar didn\'t load. Check your connection and refresh the page.</p>'};document.body.appendChild(s)}
+function setAppts(a,who){APPTS=a||[];if(who)BOOKFOR=who;window.CAL?.render()}
+const HUB={setAppts,setAppt:a=>setAppts([...APPTS.filter(x=>x.id!==a.id),a]),canCall,tellOffice:(name,fd)=>mirror(name,fd),mine,copy,payLink,site:SITE,launch:()=>LAUNCH,api,toast,esc,fmtT,fmtD,money,show,refresh:()=>refresh(),openLead:(id)=>openLead(id),state:()=>({ME,LEADS,TEAM,REPS,REQS,APPTS,BOOKFOR})};
 function copy(u){navigator.clipboard?.writeText(u).then(()=>toast("Link copied"),()=>prompt("Copy this link",u))}
-async function refresh(){const d=await api("/me");ME=d.me;CALLS=d.callsOpen===true;REF=d.payRef||"";LAUNCH=d.launchLeft||0;$("#callGate").hidden=CALLS;LEADS=d.leads;TEAM=d.team||null;REPS=d.reps||[];REQS=d.requests||[];
+async function refresh(){const d=await api("/me");ME=d.me;CALLS=d.callsOpen===true;REF=d.payRef||"";LAUNCH=d.launchLeft||0;$("#callGate").hidden=CALLS;LEADS=d.leads;TEAM=d.team||null;REPS=d.reps||[];REQS=d.requests||[];APPTS=d.appts||[];BOOKFOR=d.bookFor||[];loadCal();
   $$(".repf").forEach(i=>i.value=ME.name);
   SPIFF=d.spiff||null;
   if(deck()&&!$("[data-tab=team]")){$("#tabbar").insertAdjacentHTML("beforeend",'<button data-tab="team" class="own">Team</button><button data-tab="revenue" class="own">Revenue</button>');
@@ -107,18 +112,21 @@ $("#q").oninput=renderLeads;$("#sort").onchange=renderLeads;$("#repF").onchange=
 // lead detail
 function openLead(id,keep){const l=LEADS.find(x=>x.id===id);if(!l)return;cur=id;
   $("#dName").textContent=l.name;$("#dSub").textContent=`${l.city}${l.trade?" · "+l.trade:""} · ${l.stage} · value ${l.value}/100 (${l.tier})`;
-  $("#dBtns").innerHTML=`${canCall()?`<a class="btn call" href="tel:${tel(l.phone)}">${ICON.phone}Call</a>`:'<span class="btn ghost off">Calls not open yet</span>'}`+(l.demo?`<a class="btn ghost" href="${SITE}/${encodeURIComponent(l.demo)}/" target="_blank">${ICON.eye}Demo</a><button class="btn ghost" type="button" id="dCopy">Copy demo</button>`:`<button class="btn ghost" type="button" id="dBuild">Build demo</button>`)+'<button class="btn ghost" type="button" id="dScript">Script</button>'+(l.stage==="Do not contact"?"":'<button class="btn ghost" type="button" id="dNugen">Send to Nu/Gen</button>');
+  $("#dBtns").innerHTML=`${canCall()?`<a class="btn call" href="tel:${tel(l.phone)}">${ICON.phone}Call</a>`:'<span class="btn ghost off">Calls not open yet</span>'}`+(l.demo?`<a class="btn ghost" href="${SITE}/${encodeURIComponent(l.demo)}/" target="_blank">${ICON.eye}Demo</a><button class="btn ghost" type="button" id="dCopy">Copy demo</button>`:`<button class="btn ghost" type="button" id="dBuild">Build demo</button>`)+(l.stage==="Do not contact"||(!full()&&(l.rep?l.rep!==ME.name:!!l.visit))?"":'<button class="btn ghost" type="button" id="dBook">Book</button>')+'<button class="btn ghost" type="button" id="dScript">Script</button>'+(l.stage==="Do not contact"?"":'<button class="btn ghost" type="button" id="dNugen">Send to Nu/Gen</button>');
   if($("#dNugen"))$("#dNugen").onclick=()=>{close_();show("nugen");loadNugen(id)};
+  if($("#dBook"))$("#dBook").onclick=()=>window.CAL?.book({lead:id});
   $("#dScript").onclick=()=>{close_();show("script");loadScript(id)};
   if(l.demo)$("#dCopy").onclick=()=>copy(`${SITE}/${l.demo}/`);else $("#dBuild").onclick=()=>{const f=$("#demoForm");f.business.value=l.name;f.business_phone.value=l.phone;f.town.value=l.city;close_();show("demo")};
   $("#dPay").innerHTML=l.paid||l.paidAt?"":`<div class="card"><h2>Ready to buy?</h2><p class="sub">${l.demo?"When they pay, their demo becomes their real site.":"When they pay, a short form collects their details and makes their site."}${ME.admin?"":" The sale is credited to you."}${LAUNCH>0?` <b>Launch offer, ${LAUNCH} of 3 left:</b> with Standard, they also get six months of free small edits, up to two a month, and we may show their site as our example.`:""}</p>${[["standard","Standard $900"],...(/dent|health|medical|clinic|physio|chiro/i.test(l.trade||"")?[]:[["crm","Website + CRM $900, then $99/month"],["crmpro","Everything $1,200, then $99/month"]]),["premium","Premium $1,200"]].map(([k,n])=>`<div class="payrow"><b>${n}</b><div class="btnrow"><a class="btn ghost" href="sms:?&body=${encodeURIComponent(`Here's the secure checkout for ${l.name}: ${payLink(k,l.demo)}`)}">Text</a><button class="btn ghost" type="button" data-pay="${k}">Copy</button><a class="btn ghost" href="${esc(payLink(k,l.demo))}" target="_blank" rel="noopener">Open</a></div></div>`).join("")}</div>`;
   $$("#dPay [data-pay]").forEach(b=>b.onclick=()=>copy(payLink(b.dataset.pay,l.demo)));
   const g=(k,v,full)=>v||v===0?`<div class="${full?"full":""}"><span>${k}</span>${v}</div>`:"";
-  $("#dGrid").innerHTML=g("Phone",canCall()?`<a href="tel:${tel(l.phone)}"><b>${esc(l.phone)}</b></a>`:`<b>${esc(l.phone)}</b>`)+g("Next follow-up",l.nextDate?`${fmtD(l.nextDate)}${l.nextAction?" · "+esc(l.nextAction):""}`:"")+g("Google rating",l.rating?`${l.rating} ★ (${l.reviews||0} reviews)`:"")+g("Calls",`${l.calls||0}${l.lastCall?" · last "+fmtT(l.lastCall):""}`)+g("Owner",esc(l.ownerName))+g("Owner email",esc(l.ownerEmail))+g("Website now",esc(l.web))+g("Address",esc(l.address))+(deck()?g("Rep",esc(l.rep||"Unassigned")):"")+g("Notes",esc(l.info),1);
+  const ap=window.CAL?.next(id);
+  $("#dGrid").innerHTML=g("Phone",canCall()?`<a href="tel:${tel(l.phone)}"><b>${esc(l.phone)}</b></a>`:`<b>${esc(l.phone)}</b>`)+g("Next follow-up",l.nextDate?`${fmtD(l.nextDate)}${l.nextAction?" · "+esc(l.nextAction):""}`:"")+(ap?g("Appointment",`<button class="btn ghost sm" type="button" id="dAppt">${esc(ap.text)}</button>`):"")+g("Google rating",l.rating?`${l.rating} ★ (${l.reviews||0} reviews)`:"")+g("Calls",`${l.calls||0}${l.lastCall?" · last "+fmtT(l.lastCall):""}`)+g("Owner",esc(l.ownerName))+g("Owner email",esc(l.ownerEmail))+g("Website now",esc(l.web))+g("Address",esc(l.address))+(deck()?g("Rep",esc(l.rep||"Unassigned")):"")+g("Notes",esc(l.info),1);
+  if(ap)$("#dAppt").onclick=()=>window.CAL.detail(ap.id);
   const sb=l.sales&&l.sales.brief;$("#dBrief").innerHTML=sb?`<div class="card"><h2>Before you talk to them</h2><p class="sub">${esc(sb.why)}</p><div class="grid">${g("Lead with",esc(sb.service),1)}${g("Say first",esc(sb.opener),1)}${g("What we saw",(sb.problems||[]).map(esc).join("<br>"),1)}${g("Ask",(sb.ask||[]).map(esc).join("<br>"),1)}${g("Careful",esc(sb.careful),1)}${g("Who decides",esc(sb.maker),1)}</div></div>`:"";
   const e=$("#dEdit");e.stage.value=l.stage;e.nextDate.value=l.nextDate||"";e.nextAction.value=l.nextAction||"";e.ownerName.value=l.ownerName||"";e.ownerEmail.value=l.ownerEmail||"";e.note.value="";if(full())e.rep.value=l.rep||"";
   if(!keep){$("#dLog").reset();$$("#dLog .more").forEach(m=>m.classList.remove("on"))}
-  $("#dHist").innerHTML=(l.history||[]).length?l.history.map(h=>`<div class="hi2"><b>${esc(h.type==="call"?h.outcome||"Call":h.type==="assigned"?"Assigned":h.type==="note"?"Note":"Updated")}</b>${h.note?" · "+esc(h.note):""}<small>${esc(h.by)} · ${fmtT(h.at)}</small></div>`).join(""):'<p class="empty">No history yet.</p>';
+  $("#dHist").innerHTML=(l.history||[]).length?l.history.map(h=>`<div class="hi2"><b>${esc(h.type==="call"||h.type==="appt"?h.outcome||"Call":h.type==="assigned"?"Assigned":h.type==="note"?"Note":"Updated")}</b>${h.note?" · "+esc(h.note):""}<small>${esc(h.by)} · ${fmtT(h.at)}</small></div>`).join(""):'<p class="empty">No history yet.</p>';
   $("#sheet").classList.toggle("look",!full()&&l.rep!==ME.name);
   $("#dOwner").innerHTML="";window.OWNER?.lead?.(l);
   $("#sheet").classList.add("on");document.body.style.overflow="hidden"}
@@ -130,11 +138,14 @@ const dLog=$("#dLog");
 dLog.addEventListener("change",()=>{const o=(dLog.outcome||{}).value;$("#dmSold").classList.toggle("on",o==="Sold");$("#dmAppt").classList.toggle("on",o==="Appointment set");$("#dmBack").classList.toggle("on",o==="Call back later")});
 dLog.onsubmit=async ev=>{ev.preventDefault();$("#dLogErr").textContent="";const b=dLog.querySelector("[type=submit]");b.disabled=true;
   try{const fd=Object.fromEntries(new FormData(dLog));const l=LEADS.find(x=>x.id===cur);
-    const d=await api(`/lead/${cur}/log`,fd);upd(d.lead);mirror(l.name,fd);dLog.reset();$$("#dLog .more").forEach(m=>m.classList.remove("on"));toast(cheer(fd.outcome))}
+    const d=await api(`/lead/${cur}/log`,fd);upd(d.lead);mirror(l.name,fd);dLog.reset();$$("#dLog .more").forEach(m=>m.classList.remove("on"));logged(d,fd)}
   catch(e){$("#dLogErr").textContent=e.message}finally{b.disabled=false}};
 $("#dEdit").onsubmit=async ev=>{ev.preventDefault();$("#dEditErr").textContent="";const f=ev.target,b=f.querySelector("[type=submit]");b.disabled=true;
   try{const fd=Object.fromEntries(new FormData(f));if(!full())delete fd.rep;const d=await api(`/lead/${cur}/edit`,fd);upd(d.lead);f.note.value="";toast("Saved")}
   catch(e){$("#dEditErr").textContent=e.message}finally{b.disabled=false}};
+// After a logged call. An appointment with a day and time is on the calendar now.
+function logged(d,fd){const a=d.appt;if(fd.outcome==="Appointment set"&&!a?.booked)return toast("Saved. Add a day and time to put it on the calendar");if(!a?.booked)return toast(cheer(fd.outcome));
+  window.CAL?.reload();toast(a.also?`Booked ${a.booked}, but it overlaps ${a.also}`:a.moved?`Moved from ${a.moved} to ${a.booked}`:`Booked ${a.booked} 📅`)}
 function cheer(o){return o==="Sold"?"Closed! Nice work. 🎉":o==="Appointment set"?"Appointment booked 📅":"Call logged"}
 // Mirror every logged call to the Netlify form, so head office gets the email alert.
 function mirror(name,fd){const f=$("#callForm");post(f,{business:name,outcome:fd.outcome,notes:fd.notes||"",appt_date:fd.apptDate||"",appt_time:fd.apptTime||"",callback_date:fd.callbackDate||"",owner_name:fd.ownerName||"",owner_email:fd.ownerEmail||"",package:fd.package||"",paid:fd.paid||"",new_phone:"",new_town:""});
@@ -151,7 +162,7 @@ callForm.onsubmit=async ev=>{ev.preventDefault();$("#callErr").textContent="";co
     const fd={outcome:callForm.outcome.value,notes:v("notes"),apptDate:v("appt_date"),apptTime:v("appt_time"),callbackDate:v("callback_date"),ownerName:v("owner_name"),ownerEmail:v("owner_email"),package:v("package"),paid:v("paid")};
     const d=await api(`/lead/${l.id}/log`,fd);upd(d.lead);
     await post(callForm);if(fd.outcome==="Sold"){const s=document.forms["rep-sale"];["rep","business","package","paid","owner_name","owner_email","notes"].forEach(k=>s[k].value=callForm[k].value);await post(s)}
-    toast(cheer(fd.outcome));callForm.reset();$$("#log-p .more").forEach(m=>m.classList.remove("on"))}
+    logged(d,fd);callForm.reset();$$("#log-p .more").forEach(m=>m.classList.remove("on"))}
   catch(err){$("#callErr").textContent=err.message}finally{btn.disabled=false}};
 // More leads, team
 $("#moreBtn").onclick=async()=>{$("#moreMsg").textContent="";try{const d=await api("/more",{});if(d.given){toast(`${d.given} new leads added`);await refresh();show("today")}else $("#moreMsg").textContent=d.message||"No spare leads right now."}catch(e){$("#moreMsg").textContent=e.message}};

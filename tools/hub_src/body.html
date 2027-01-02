@@ -6,10 +6,12 @@
 <div class="stat g"><b id="sClosed">0</b><span>Closed</span></div>
 <div class="stat y"><b id="sOpen">0</b><span>Leads to call</span></div></section>
 <nav class="tabs"><div role="tablist" id="tabbar">
-<button class="on" data-tab="today">Today</button><button data-tab="script">Script</button><button data-tab="leads">My leads</button><button data-tab="log">Log call</button><button data-tab="demo">New demo</button><button data-tab="crm">CRM</button><button data-tab="nugen">Nu/Gen</button><button data-tab="school">School</button><button data-tab="me">Me</button></div></nav>
+<button class="on" data-tab="today">Today</button><button data-tab="cal">Calendar</button><button data-tab="script">Script</button><button data-tab="leads">My leads</button><button data-tab="log">Log call</button><button data-tab="demo">New demo</button><button data-tab="crm">CRM</button><button data-tab="nugen">Nu/Gen</button><button data-tab="school">School</button><button data-tab="me">Me</button></div></nav>
 <main>
 <div class="card" id="callGate" hidden style="border-color:var(--amb)"><h2>Don't call yet</h2><p class="sub" style="margin:0">Sales calls open once Merriton's telemarketer registration is confirmed. We'll email you that day. Until then, work through <b>School</b>, practise the script out loud and get to know your leads.</p></div>
-<section class="panel on" id="today-p"><div id="spiffBanner"></div><div class="card"><h2>Your call list</h2><p class="sub">Follow-ups that are due come first, then your best new leads. Tap a lead for details.</p><div id="todayList"><p class="load">Loading your leads…</p></div></div></section>
+<section class="panel on" id="today-p"><div id="spiffBanner"></div><div id="todayAppts"></div><div class="card"><h2>Your call list</h2><p class="sub">Follow-ups that are due come first, then your best new leads. Tap a lead for details.</p><div id="todayList"><p class="load">Loading your leads…</p></div></div></section>
+
+<section class="panel" id="cal-p"><p class="load">Opening the calendar…</p></section>
 
 <section class="panel" id="crm-p">
 <div class="card"><h2>Website + CRM</h2><p class="sub">A CRM is where an owner keeps every customer and job in one place. Ours is made to match their website, and quote requests from the website show up in it by themselves.</p>
