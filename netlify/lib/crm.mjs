@@ -47,12 +47,32 @@ export function currentUser(req) {
   const r = reps()[name];
   if (!r) return null;
   const admin = isAdmin(name, r);
-  return { name, email: r.email || "", admin, rep: !admin || r.rep === true };
+  return { name, email: r.email || "", admin, rep: !admin || r.rep === true, founder: admin ? "" : founderLevel(name, r) };
 }
 /** Head office: "admin": true in REP_PINS, or listed in HUB_ADMINS (comma separated names and/or emails). */
 export function isAdmin(name, r = reps()[name] || {}) {
   const list = String(process.env.HUB_ADMINS || "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
   return !!r.admin || list.includes(name.toLowerCase()) || (!!r.email && list.includes(String(r.email).toLowerCase()));
+}
+/**
+ * Founder access: a working rep who also sees every head office tab except Hot Work. They stay a rep everywhere else (leads, commission, bonuses, links).
+ * HUB_FOUNDERS is a comma separated list of names or emails. Plain = "view": sees everything, but money, approvals, rep controls and other reps' leads
+ * stay with head office. "Name:approve" can also approve posts and emails and set the email limits. "Name:all" can press everything head office can.
+ * The edge gate (hub-gate.js) reads the same setting.
+ */
+export function founderLevel(name, r = reps()[name] || {}) {
+  for (const x of String(process.env.HUB_FOUNDERS || "").split(",")) {
+    const [who, level] = x.trim().toLowerCase().split(":");
+    if (who && (who === name.toLowerCase() || who === String(r.email || "").toLowerCase())) return ["approve", "all"].includes(level) ? level : "view";
+  }
+  return "";
+}
+/** Head office routes a founder may use. Anything not listed here is refused, so a new route stays with head office until someone adds it. */
+export function founderMay(level, route, method) {
+  if (level === "all") return true;
+  if (method === "GET") return /^(owner|launch|charts|export|visits|marketing(\/draft(-company)?)?|sales(\/customer(\/.+)?)?)$/.test(route);
+  if (/^(assign|demo|visits\/.+|lead\/[a-z0-9-]+\/launch)$/.test(route)) return true;
+  return level === "approve" && /^(marketing\/decide|sales\/(decide|authority))$/.test(route);
 }
 export const emailHash = (e) => crypto.createHash("sha256").update(String(e || "").trim().toLowerCase()).digest("hex");
 export function hasAdminKey(req) {

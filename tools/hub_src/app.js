@@ -16,12 +16,15 @@ async function post(form,extra){const fd=new FormData(form);if(extra)for(const[k
 function due(l){if(!l.nextDate||!OPEN.has(l.stage))return"";const t=todayISO();if(l.nextDate<t)return`<span class="over">Overdue ${fmtD(l.nextDate)}</span>`;if(l.nextDate===t)return`<span class="due">Due today</span>`;return`Next ${fmtD(l.nextDate)}`}
 function fmtD(d){if(!d)return"";const x=new Date(d+"T12:00:00");return x.toLocaleDateString([], {month:"short",day:"numeric"})}
 function fmtT(iso){return new Date(iso).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}
-function row(l){return `<div class="row" data-id="${esc(l.id)}"><span class="tier ${l.tier}" title="Lead value ${l.value}/100">${l.tier}</span><div class="grow"><h3>${esc(l.name)}</h3><div class="meta">${esc(l.city)}${l.trade?" · "+esc(l.trade):""}${ME.admin&&l.rep?" · "+esc(l.rep):""} ${due(l)}</div></div>${l.paid||l.paidAt?'<span class="stg paid">Paid</span>':`<span class="stg" data-s="${esc(l.stage)}">${esc(l.stage)}</span>`}${canCall()?`<a class="btn call" href="tel:${tel(l.phone)}" onclick="event.stopPropagation()">${ICON.phone}</a>`:""}</div>`}
+function row(l){return `<div class="row" data-id="${esc(l.id)}"><span class="tier ${l.tier}" title="Lead value ${l.value}/100">${l.tier}</span><div class="grow"><h3>${esc(l.name)}</h3><div class="meta">${esc(l.city)}${l.trade?" · "+esc(l.trade):""}${deck()&&l.rep?" · "+esc(l.rep):""} ${due(l)}</div></div>${l.paid||l.paidAt?'<span class="stg paid">Paid</span>':`<span class="stg" data-s="${esc(l.stage)}">${esc(l.stage)}</span>`}${canCall()?`<a class="btn call" href="tel:${tel(l.phone)}" onclick="event.stopPropagation()">${ICON.phone}</a>`:""}</div>`}
 // Reps can't call until head office opens calls (netlify/lib/calls.mjs). Head office keeps the buttons, to answer owners who asked for a call.
 function canCall(){return CALLS||ME.admin}
 // Checkout links: the rep's own Stripe link or the house one, tagged so the sale is credited to them. With a demo, the preview becomes the owner's site.
 function payLink(kind,demo){const u=(LINKS[ME.name]||{})[kind]||HOUSE[kind], ref=REF?REF+(demo?"_"+demo:""):demo||"";return ref?u+"?client_reference_id="+ref:u}
 function bindRows(root){root.querySelectorAll(".row").forEach(r=>r.onclick=()=>openLead(r.dataset.id))}
+// Founder access: a rep who also sees the head office tabs. Their own work stays a rep's. full() may press every head office button.
+function deck(){return ME.admin||!!ME.founder}
+function full(){return ME.admin||ME.founder==="all"}
 function mine(){return ME.admin?LEADS:LEADS.filter(l=>l.rep===ME.name)}
 function renderToday(){
   const t=todayISO(), L=mine();
@@ -36,7 +39,7 @@ function renderToday(){
   $("#todayList").innerHTML=h;bindRows($("#todayList"));
 }
 function renderLeads(){
-  const L=mine(), q=$("#q").value.trim().toLowerCase(), rf=$("#repF").value;
+  const L=deck()?LEADS:mine(), q=$("#q").value.trim().toLowerCase(), rf=$("#repF").value;
   const base=L.filter(l=>(!rf||(rf==="-"?!l.rep:l.rep===rf)));
   const cnt=s=>s==="Open"?base.filter(l=>OPEN.has(l.stage)).length:s==="All"?base.length:base.filter(l=>l.stage===s).length;
   $("#stageChips").innerHTML=["Open","All",...STAGES].map(s=>`<button class="${s===stageF?"on":""}" data-s="${s}">${s}<b>${cnt(s)}</b></button>`).join("");
@@ -45,7 +48,7 @@ function renderLeads(){
   const s=$("#sort").value;
   rows.sort(s==="name"?(a,b)=>a.name.localeCompare(b.name):s==="next"?(a,b)=>(a.nextDate||"9").localeCompare(b.nextDate||"9"):s==="recent"?(a,b)=>(b.updated||"").localeCompare(a.updated||""):(a,b)=>b.value-a.value);
   $("#leadList").innerHTML=rows.length?rows.map(row).join(""):'<p class="empty">No leads here.</p>';bindRows($("#leadList"));
-  $("#leadNames").innerHTML=L.map(l=>`<option value="${esc(l.name)}">`).join("");
+  $("#leadNames").innerHTML=mine().map(l=>`<option value="${esc(l.name)}">`).join("");
 }
 function renderStats(){
   const t=todayISO(), L=mine(), me=ME.name;
@@ -93,10 +96,10 @@ function copy(u){navigator.clipboard?.writeText(u).then(()=>toast("Link copied")
 async function refresh(){const d=await api("/me");ME=d.me;CALLS=d.callsOpen===true;REF=d.payRef||"";LAUNCH=d.launchLeft||0;$("#callGate").hidden=CALLS;LEADS=d.leads;TEAM=d.team||null;REPS=d.reps||[];REQS=d.requests||[];
   $$(".repf").forEach(i=>i.value=ME.name);
   SPIFF=d.spiff||null;
-  if(ME.admin&&!$("[data-tab=team]")){$("#tabbar").insertAdjacentHTML("beforeend",'<button data-tab="team" class="own">Team</button><button data-tab="revenue" class="own">Revenue</button>');
-    $("#deckName").textContent="Command deck";loadOwner();
+  if(deck()&&!$("[data-tab=team]")){$("#tabbar").insertAdjacentHTML("beforeend",'<button data-tab="team" class="own">Team</button><button data-tab="revenue" class="own">Revenue</button>');
+    $("#deckName").textContent="Command deck";document.body.classList.toggle("no-money",!full());document.body.classList.toggle("no-ok",!full()&&ME.founder!=="approve");loadOwner();
     $("#leadsTitle").textContent="All leads";$("#repF").style.display="";$("#repF").innerHTML='<option value="">All reps</option><option value="-">Unassigned</option>'+REPS.map(r=>`<option>${esc(r)}</option>`).join("");
-    $("#dRep").innerHTML='<option value="">Unassigned</option>'+REPS.map(r=>`<option>${esc(r)}</option>`).join("");$("#dRepL").style.display=""}
+    $("#dRep").innerHTML='<option value="">Unassigned</option>'+REPS.map(r=>`<option>${esc(r)}</option>`).join("");$("#dRepL").style.display=full()?"":"none";if(ME.founder)$("#repF").value=ME.name}
   const assigned=Object.entries(d.assignedNow||{}).find(([n,c])=>n===ME.name&&c>0);
   if(assigned)toast(`${assigned[1]} new leads added to your list`);
   renderAll();if(cur)openLead(cur,true)}
@@ -111,11 +114,12 @@ function openLead(id,keep){const l=LEADS.find(x=>x.id===id);if(!l)return;cur=id;
   $("#dPay").innerHTML=l.paid||l.paidAt?"":`<div class="card"><h2>Ready to buy?</h2><p class="sub">${l.demo?"When they pay, their demo becomes their real site.":"When they pay, a short form collects their details and makes their site."}${ME.admin?"":" The sale is credited to you."}${LAUNCH>0?` <b>Launch offer, ${LAUNCH} of 3 left:</b> with Standard, they also get six months of free small edits, up to two a month, and we may show their site as our example.`:""}</p>${[["standard","Standard $900"],...(/dent|health|medical|clinic|physio|chiro/i.test(l.trade||"")?[]:[["crm","Website + CRM $900, then $99/month"],["crmpro","Everything $1,200, then $99/month"]]),["premium","Premium $1,200"]].map(([k,n])=>`<div class="payrow"><b>${n}</b><div class="btnrow"><a class="btn ghost" href="sms:?&body=${encodeURIComponent(`Here's the secure checkout for ${l.name}: ${payLink(k,l.demo)}`)}">Text</a><button class="btn ghost" type="button" data-pay="${k}">Copy</button><a class="btn ghost" href="${esc(payLink(k,l.demo))}" target="_blank" rel="noopener">Open</a></div></div>`).join("")}</div>`;
   $$("#dPay [data-pay]").forEach(b=>b.onclick=()=>copy(payLink(b.dataset.pay,l.demo)));
   const g=(k,v,full)=>v||v===0?`<div class="${full?"full":""}"><span>${k}</span>${v}</div>`:"";
-  $("#dGrid").innerHTML=g("Phone",canCall()?`<a href="tel:${tel(l.phone)}"><b>${esc(l.phone)}</b></a>`:`<b>${esc(l.phone)}</b>`)+g("Next follow-up",l.nextDate?`${fmtD(l.nextDate)}${l.nextAction?" · "+esc(l.nextAction):""}`:"")+g("Google rating",l.rating?`${l.rating} ★ (${l.reviews||0} reviews)`:"")+g("Calls",`${l.calls||0}${l.lastCall?" · last "+fmtT(l.lastCall):""}`)+g("Owner",esc(l.ownerName))+g("Owner email",esc(l.ownerEmail))+g("Website now",esc(l.web))+g("Address",esc(l.address))+(ME.admin?g("Rep",esc(l.rep||"Unassigned")):"")+g("Notes",esc(l.info),1);
+  $("#dGrid").innerHTML=g("Phone",canCall()?`<a href="tel:${tel(l.phone)}"><b>${esc(l.phone)}</b></a>`:`<b>${esc(l.phone)}</b>`)+g("Next follow-up",l.nextDate?`${fmtD(l.nextDate)}${l.nextAction?" · "+esc(l.nextAction):""}`:"")+g("Google rating",l.rating?`${l.rating} ★ (${l.reviews||0} reviews)`:"")+g("Calls",`${l.calls||0}${l.lastCall?" · last "+fmtT(l.lastCall):""}`)+g("Owner",esc(l.ownerName))+g("Owner email",esc(l.ownerEmail))+g("Website now",esc(l.web))+g("Address",esc(l.address))+(deck()?g("Rep",esc(l.rep||"Unassigned")):"")+g("Notes",esc(l.info),1);
   const sb=l.sales&&l.sales.brief;$("#dBrief").innerHTML=sb?`<div class="card"><h2>Before you talk to them</h2><p class="sub">${esc(sb.why)}</p><div class="grid">${g("Lead with",esc(sb.service),1)}${g("Say first",esc(sb.opener),1)}${g("What we saw",(sb.problems||[]).map(esc).join("<br>"),1)}${g("Ask",(sb.ask||[]).map(esc).join("<br>"),1)}${g("Careful",esc(sb.careful),1)}${g("Who decides",esc(sb.maker),1)}</div></div>`:"";
-  const e=$("#dEdit");e.stage.value=l.stage;e.nextDate.value=l.nextDate||"";e.nextAction.value=l.nextAction||"";e.ownerName.value=l.ownerName||"";e.ownerEmail.value=l.ownerEmail||"";e.note.value="";if(ME.admin)e.rep.value=l.rep||"";
+  const e=$("#dEdit");e.stage.value=l.stage;e.nextDate.value=l.nextDate||"";e.nextAction.value=l.nextAction||"";e.ownerName.value=l.ownerName||"";e.ownerEmail.value=l.ownerEmail||"";e.note.value="";if(full())e.rep.value=l.rep||"";
   if(!keep){$("#dLog").reset();$$("#dLog .more").forEach(m=>m.classList.remove("on"))}
   $("#dHist").innerHTML=(l.history||[]).length?l.history.map(h=>`<div class="hi2"><b>${esc(h.type==="call"?h.outcome||"Call":h.type==="assigned"?"Assigned":h.type==="note"?"Note":"Updated")}</b>${h.note?" · "+esc(h.note):""}<small>${esc(h.by)} · ${fmtT(h.at)}</small></div>`).join(""):'<p class="empty">No history yet.</p>';
+  $("#sheet").classList.toggle("look",!full()&&l.rep!==ME.name);
   $("#dOwner").innerHTML="";window.OWNER?.lead?.(l);
   $("#sheet").classList.add("on");document.body.style.overflow="hidden"}
 function close_(){$("#sheet").classList.remove("on");document.body.style.overflow="";cur=null}
@@ -129,7 +133,7 @@ dLog.onsubmit=async ev=>{ev.preventDefault();$("#dLogErr").textContent="";const 
     const d=await api(`/lead/${cur}/log`,fd);upd(d.lead);mirror(l.name,fd);dLog.reset();$$("#dLog .more").forEach(m=>m.classList.remove("on"));toast(cheer(fd.outcome))}
   catch(e){$("#dLogErr").textContent=e.message}finally{b.disabled=false}};
 $("#dEdit").onsubmit=async ev=>{ev.preventDefault();$("#dEditErr").textContent="";const f=ev.target,b=f.querySelector("[type=submit]");b.disabled=true;
-  try{const fd=Object.fromEntries(new FormData(f));if(!ME.admin)delete fd.rep;const d=await api(`/lead/${cur}/edit`,fd);upd(d.lead);f.note.value="";toast("Saved")}
+  try{const fd=Object.fromEntries(new FormData(f));if(!full())delete fd.rep;const d=await api(`/lead/${cur}/edit`,fd);upd(d.lead);f.note.value="";toast("Saved")}
   catch(e){$("#dEditErr").textContent=e.message}finally{b.disabled=false}};
 function cheer(o){return o==="Sold"?"Closed! Nice work. 🎉":o==="Appointment set"?"Appointment booked 📅":"Call logged"}
 // Mirror every logged call to the Netlify form, so head office gets the email alert.
@@ -168,5 +172,5 @@ demoForm.onsubmit=async ev=>{ev.preventDefault();$("#demoErr").textContent="";co
 // start
 (async()=>{const h=new Date().getHours();$("#today").textContent=new Date().toLocaleDateString([], {weekday:"long",month:"long",day:"numeric"});
   try{await refresh();$("#hello").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+", "+ME.name.split(" ")[0]+".";
-    $("#status").textContent=ME.admin?"Command deck · all systems go":CALLS?"Flight deck · cleared for calls":"Calls not open yet";}
+    $("#status").textContent=deck()?"Command deck · all systems go":CALLS?"Flight deck · cleared for calls":"Calls not open yet";}
   catch(e){$("#todayList").innerHTML=`<p class="err">${esc(e.message)}</p>`}})();

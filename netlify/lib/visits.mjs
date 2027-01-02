@@ -8,7 +8,7 @@ const STAGE = {
   "Not interested": "Lost", "Already has a website": "Lost", "Asked us not to come back": "Do not contact",
 };
 const DONE = new Set(["Won", "Lost", "Do not contact"]);
-export const office = () => Object.entries(C.reps()).filter(([n, r]) => r.active !== false && C.isAdmin(n, r)).map(([n]) => n);
+export const office = () => Object.entries(C.reps()).filter(([n, r]) => r.active !== false && (C.isAdmin(n, r) || C.founderLevel(n, r))).map(([n]) => n);
 const lastOrder = (leads, date) => Math.max(0, ...leads.filter((l) => l.visit && l.visit.date === date).map((l) => l.visit.order || 0));
 
 function plan(leads, l, b) {

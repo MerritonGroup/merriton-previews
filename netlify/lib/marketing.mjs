@@ -109,8 +109,8 @@ async function hits(st) {
 }
 
 export async function marketing(crm, sub, who, b, method, byKey) {
-  const st = store(), austin = !byKey && /^austin\b/i.test(who.name);
-  // Private plan cards in the Marketing tab (DRAFTS), for Austin's login only. The words live in storage because this repo is public.
+  const st = store(), austin = !byKey && (/^austin\b/i.test(who.name) || !!who.founder);
+  // Private plan cards in the Marketing tab (DRAFTS), for Austin's login and founder access (HUB_FOUNDERS) only. The words live in storage because this repo is public.
   // The department's agents don't get it with the other lists, so it can't end up in a post by accident.
   if (DRAFTS.includes(sub)) {
     if (!byKey && !austin) return { error: "Not found." };

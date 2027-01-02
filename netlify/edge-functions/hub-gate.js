@@ -85,8 +85,11 @@ export default async (request, context) => {
     const rec = REPS[rep] || {};
     const admins = String(Netlify.env.get("HUB_ADMINS") || "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
     const isAdmin = !!rec.admin || admins.includes(rep.toLowerCase()) || (!!rec.email && admins.includes(String(rec.email).toLowerCase()));
-    if (!isAdmin) return new Response("Not found", { status: 404 });
-    // Hot Work is Austin's own tab: other head office logins don't get it either.
+    // Founder access: a rep who also sees the head office tabs (see founderLevel in netlify/lib/crm.mjs).
+    const founders = String(Netlify.env.get("HUB_FOUNDERS") || "").split(",").map((x) => x.trim().toLowerCase().split(":")[0]).filter(Boolean);
+    const isFounder = founders.includes(rep.toLowerCase()) || (!!rec.email && founders.includes(String(rec.email).toLowerCase()));
+    if (!isAdmin && !isFounder) return new Response("Not found", { status: 404 });
+    // Hot Work is Austin's own tab: other head office logins and founders don't get it either.
     if (path.startsWith("/hub/owner-founder") && !/^austin\b/i.test(rep)) return new Response("Not found", { status: 404 });
   }
   if (path === "/hub/me" || path === "/hub/me/") {
