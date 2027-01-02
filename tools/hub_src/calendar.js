@@ -32,7 +32,7 @@
       <div class="ap-nav"><button class="btn ghost" type="button" data-go="-1" aria-label="Back">‹</button><button class="btn ghost" type="button" data-go="0">Today</button><button class="btn ghost" type="button" data-go="1" aria-label="Forward">›</button></div></div>
       <div class="chips" id="apWho"></div><h3 class="ap-label" id="apLabel"></h3><div id="apBody"></div><p class="ap-tz">All times are Alberta time.</p></div>`;
     document.body.insertAdjacentHTML("beforeend", '<div class="sheet" id="apSheet"><div class="bg" data-x></div><div class="pnl" role="dialog" aria-modal="true" aria-labelledby="apTitle"><div class="hd"><div><h2 id="apTitle"></h2><p id="apSub"></p></div><button class="x" type="button" data-x>Close</button></div><div class="body" id="apIn"></div></div></div>');
-    $("#apNew").onclick = () => book(view === "list" ? {} : { date: at < today() ? "" : at });
+    $("#apNew").onclick = () => book(view === "list" ? {} : { date: at > today() ? at : "" });
     $$("[data-v]", $("#cal-p")).forEach((b) => b.onclick = () => { view = b.dataset.v; try { localStorage.setItem("mhub_cal", view); } catch {} render(); });
     $$("[data-go]", $("#cal-p")).forEach((b) => b.onclick = () => { const n = +b.dataset.go; at = n ? add(at, n * (view === "week" ? 7 : 1)) : today(); render(); });
     $$("[data-x]", $("#apSheet")).forEach((b) => b.onclick = close);
@@ -62,7 +62,7 @@
     else if (view === "day") { $("#apLabel").textContent = long(at); $("#apBody").innerHTML = grid([at]) + followBox(at, true); }
     else { const m = add(at, -((new Date(at + "T12:00:00Z").getUTCDay() + 6) % 7)), days = Array.from({ length: 7 }, (_, i) => add(m, i));
       $("#apLabel").textContent = `${dl(days[0], { month: "short", day: "numeric" })} to ${dl(days[6], { month: "short", day: "numeric" })}`;
-      $("#apBody").innerHTML = phone.matches ? days.map((d) => dayBlock(d, true)).join("") : `<div class="ap-wk">${grid(days)}</div>`; }
+      $("#apBody").innerHTML = phone.matches ? days.map((d) => dayBlock(d, d >= t)).join("") : `<div class="ap-wk">${grid(days)}</div>`; }
     bind($("#cal-p")); bind($("#todayAppts"));
   }
   function bind(root) {
