@@ -79,6 +79,7 @@ button{{border:0;border-radius:999px;padding:15px;font:inherit;font-weight:600;f
 (ROOT / "hub/owner-visits.js").write_text((SRC / "visits.js").read_text())  # in-person visits tab, also owners only
 (ROOT / "hub/owner-marketing.js").write_text((SRC / "marketing.js").read_text())  # Marketing and Social tabs, also owners only
 (ROOT / "hub/owner-sales.js").write_text((SRC / "sales.js").read_text())  # Sales and Growth tabs, also owners only
+(ROOT / "hub/owner-founder.js").write_text((SRC / "founder.js").read_text())  # Hot Work, Austin's own tab: the edge gate serves it to Austin only
 # Sales school: course words (school_data.js) + the page that runs it (school.js), loaded when the School tab is opened.
 (ROOT / "hub/school.js").write_text((SRC / "school_data.js").read_text() + (SRC / "school.js").read_text())
 # Call script with the pushback side bar: words (script_data.js) + page (script.js), loaded when the Script tab is opened.

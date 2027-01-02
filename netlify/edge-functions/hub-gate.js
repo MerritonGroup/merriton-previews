@@ -86,6 +86,8 @@ export default async (request, context) => {
     const admins = String(Netlify.env.get("HUB_ADMINS") || "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
     const isAdmin = !!rec.admin || admins.includes(rep.toLowerCase()) || (!!rec.email && admins.includes(String(rec.email).toLowerCase()));
     if (!isAdmin) return new Response("Not found", { status: 404 });
+    // Hot Work is Austin's own tab: other head office logins don't get it either.
+    if (path.startsWith("/hub/owner-founder") && !/^austin\b/i.test(rep)) return new Response("Not found", { status: 404 });
   }
   if (path === "/hub/me" || path === "/hub/me/") {
     return Response.json({ rep }, { headers: { "cache-control": "no-store" } });

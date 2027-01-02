@@ -130,3 +130,6 @@ Owners only. Page code is `tools/hub_src/sales.js` (built to `hub/owner-sales.js
 - It stays closed until head office presses "We've both signed. Open it". A business name starting with TEST only emails us, and works while closed.
 - /nu-gen/ (functions/nugen-partner.mjs) is Nu/Gen's page: they send us owners (?i=code, copied from the tab) and update how an introduction is going (link in each email).
 - Pay: Nu/Gen pays Merriton 25% of one-time payments and the first 12 monthly ones. The rep gets 25% of that fee (Austin, Jan 1, 2027).
+
+## Hot Work (Austin, Jan 1, 2027)
+Austin's own tab: his founder call script with a revenue meter toward $1 million pinned on screen. Words and meter: `tools/hub_src/founder.js`. The edge gate serves it to the login named Austin only, not to other head office logins or reps. The meter shows the same all-time collected figure as the Revenue tab and checks again every 30 seconds while the tab is open. Font and helmet icon: `tools/build_hotwork_font.py`.
