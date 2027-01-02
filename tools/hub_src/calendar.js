@@ -112,6 +112,12 @@
   const gcal = (a) => "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(`${a.name} (Merriton)`) + "&dates=" + [st(a), en(a)].map((x) => new Date(x).toISOString().replace(/[-:]|\.\d{3}/g, "")).join("/") +
     "&details=" + encodeURIComponent([`${clock(minOf(st(a)))} Alberta time, ${a.mins} minutes, ${a.how.toLowerCase()}`, a.owner && `Owner: ${a.owner}`, a.phone && `Phone: ${a.phone}`, a.notes].filter(Boolean).join("\n"));
 
+  // The text a person sends the owner themselves, from their own phone. Nothing here sends anything.
+  function confirmText(a) {
+    const me = first(S().ME.name), own = a.who === S().ME.name, them = own ? "I'll" : `${first(a.who)} will`, day = dl(dayOf(st(a)), { weekday: "long", month: "long", day: "numeric" });
+    const then = { Phone: `${them} give you a call then`, Video: `${them} send you the video link before then`, "In person": `${them} come by then` }[a.how] || `${them} talk to you then`;
+    return `Hey${a.owner ? ` ${first(a.owner)}` : ""}, it's ${me} with Merriton. Just confirming we're set for ${day} at ${clock(minOf(st(a)))} Alberta time. ${then}, and it should only take about ${a.mins} minutes. If something comes up, text me back.`;
+  }
   function detail(id, fresh) {
     const a = S().APPTS.find((x) => x.id === id); if (!a) return; openId = id; B = null;
     const l = a.leadId && S().LEADS.find((x) => x.id === a.leadId), mine = may(a), on = a.status === "booked", begun = st(a) <= Date.now() + 9e5, g = (k, v) => v ? `<div class="${v.length > 40 ? "full" : ""}"><span>${k}</span>${esc(v)}</div>` : "";
@@ -119,8 +125,10 @@
       <div class="bar3">${a.phone && H.canCall() && on ? `<a class="btn call" href="tel:${tel(a.phone)}">Call</a>` : ""}${l ? '<button class="btn ghost" type="button" id="apLead">Open lead</button>' : ""}${mine && on ? '<button class="btn ghost" type="button" id="apMove">Move or edit</button><button class="btn ghost" type="button" id="apCancel">Cancel it</button>' : ""}${mine && !on ? '<button class="btn ghost" type="button" id="apAgain">Book again</button>' : ""}</div>
       ${mine && a.status !== "cancelled" && begun ? `<div class="card"><h2>How did it go?</h2><div class="ap-outs">${OUT.map(([n, i]) => `<button type="button" class="${a.outcome === n ? "on" : ""}" data-o="${n}"><i>${i}</i>${n}</button>`).join("")}</div><label style="margin-top:12px">Note <small>optional, add it before you tap</small><textarea id="apNote" rows="2">${esc(a.doneNote)}</textarea></label></div>` : ""}
       <div class="card"><div class="grid">${g("When", `${when(a)}`)}${g("Length", `${a.mins} minutes`)}${g("How", a.how)}${g("With", a.who)}${g("Owner", a.owner)}${g("Phone", a.phone)}${g("Town", a.city)}${g("Status", a.status === "cancelled" ? "Cancelled" : a.outcome)}${g("Notes", a.notes)}</div></div>
+      ${mine && on && !begun && digits(a.phone).length === 10 && l?.stage !== "Do not contact" ? `<div class="card"><h2>Text them to confirm</h2><p class="sub" id="apMsg">${esc(confirmText(a))}</p><div class="btnrow"><a class="btn call" href="sms:${tel(a.phone)}?&body=${encodeURIComponent(confirmText(a))}">Open the text</a><button class="btn ghost" type="button" id="apCopy">Copy it</button></div><p class="ap-tz">It opens in your phone's messages. You press send.</p></div>` : ""}
       ${on && !begun ? `<div class="card"><h2>Add to your phone's calendar</h2><p class="sub">It comes with a reminder on iPhone and Outlook. If you move it here, add it again.</p><div class="btnrow"><a class="btn ghost" href="/hub/api/crm/appts/${a.id}/ics">iPhone or Outlook</a><a class="btn ghost" href="${esc(gcal(a))}" target="_blank" rel="noopener">Google Calendar</a></div></div>` : ""}<p class="err" id="apErr" role="alert"></p>`);
     const on_ = (s, f) => { const b = $(s); if (b) b.onclick = () => f(b); };
+    on_("#apCopy", () => navigator.clipboard?.writeText(confirmText(a)).then(() => H.toast("Text copied"), () => prompt("Copy this text", confirmText(a))));
     on_("#apLead", () => { close(); H.openLead(a.leadId); });
     on_("#apMove", () => book({ edit: a })); on_("#apAgain", () => book({ lead: a.leadId, again: a }));
     let sure = false; on_("#apCancel", (b) => { if (!sure) { sure = true; b.textContent = "Tap again to cancel"; return; } end(a, { status: "cancelled" }, "Appointment cancelled"); });
