@@ -302,7 +302,7 @@ export async function sales(crm, sub, who, b, method, byKey, query = new URLSear
     const back = () => kind === "cold" && M.change(st, "cold-" + ymd(now), (list) => { const i = list.findIndex((x) => x.id === b.id && x.at === iso); if (i >= 0) list.splice(i, 1); return {}; });
     const took = await onLead(b.id, (l) => { const g = gate(l, { channel: "email", kind, agent: by, auth, coldToday: 0 }, now); if (!g.ok) return { error: g.why.join(" ") }; to = l.ownerEmail; (l.sales ||= {}).hold = { agent: by, channel: "email", until: new Date(+now + DAY).toISOString() }; });
     if (took.error) { await back(); return took; }
-    const sent = await sendOne({ to, subject: b.subject, text: b.text }, (await C.load(crm)).leads);
+    const sent = await sendOne({ to, subject: b.subject, text: b.text, asAustin: kind === "cold" && b.asAustin === true }, (await C.load(crm)).leads);
     if (sent.error) { await back(); return sent; }
     await onLead(b.id, (l) => { l.history.unshift({ at: iso, by, type: "email", note: `Emailed "${C.clean(b.subject, 200)}"` }); if (l.stage === "New") l.stage = "Contacted"; if (/^\d{4}-\d{2}-\d{2}$/.test(b.next || "")) { l.nextDate = b.next; l.nextAction = "Follow up by email"; } });
     await M.log(st, [{ agent: by, what: `Emailed ${took.id}: ${C.clean(b.subject, 200)}`, where: "Email" }], by);
