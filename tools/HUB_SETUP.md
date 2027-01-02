@@ -147,7 +147,7 @@ Everyone has it. Page: tools/hub_src/calendar.js. Rules: netlify/lib/appts.mjs. 
 - Booking, moving, cancelling or marking one also sets the lead's stage, follow-up and history. A paid client or Do not contact lead never changes stage.
 - "Appointment set" in a logged call, with a day and time, goes on the calendar. Logging a new time moves the one they have.
 - Times are saved in UTC and shown at UTC-6 (Alberta, all year) whatever the device's clock says. If Alberta's time changes, change `OFFSET` in appts.mjs and `OFF` in calendar.js.
-- Nothing is sent to owners. Reps' bookings send head office the usual call log email.
+- Nothing is sent to owners. "Text them to confirm" opens a written text on the person's own phone, and they press send. Words: `confirmText` in calendar.js. Reps' bookings send head office the usual call log email.
 - Agents: POST /hub/api/crm/appts with `x-admin-key`, body `{leadId or name+phone, date, time, mins, how, who, notes}`. `who` is required. A reply with `clash` means nothing was saved; send `force: true` to book over it.
 
 ## Hot Work (Austin, Jan 1, 2027)
