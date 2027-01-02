@@ -19,8 +19,8 @@ PLAYBOOK = "/starter/#playbook"  # reps can't open head office's claude.ai pages
 # House checkout links, used for any rep without their own. The home base tags each with the rep's name (netlify/lib/links.mjs).
 HOUSE = {"standard": "https://buy.stripe.com/00w3cu51e25pbNAfdY9MY02", "premium": "https://buy.stripe.com/eVqdR89hudO77xk4zk9MY03",
          "care": "https://buy.stripe.com/5kQ4gy3Xa5hBdVI9TE9MY06", "setup": "https://buy.stripe.com/bJe9AS79mh0j9Fse9U9MY07", "seo": "https://buy.stripe.com/28E28q79m5hBbNA2rc9MY09",
-         # "crm" is Website + CRM ($1,800), "crmpro" is Everything ($2,100). One house link for everyone, tagged with the rep.
-         "crm": "https://buy.stripe.com/aFa8wOdxKfWf18W1n89MY0b", "crmpro": "https://buy.stripe.com/eVq3cu9hu25p18W8PA9MY0c"}
+         # "crm" is Website + CRM ($900, then $99 a month), "crmpro" is Everything ($1,200, then $99 a month). One house link for everyone, tagged with the rep.
+         "crm": "https://buy.stripe.com/8x2eVc3XaeSbbNA1n89MY0d", "crmpro": "https://buy.stripe.com/fZu5kCbpCaBVg3Q9TE9MY0e"}
 
 SRC = ROOT / "tools/hub_src"
 FAV = '<link rel="icon" href="/brand/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/brand/merriton-mark.svg"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">'
@@ -78,8 +78,12 @@ button{{border:0;border-radius:999px;padding:15px;font:inherit;font-weight:600;f
 (ROOT / "hub/owner.js").write_text((SRC / "owner.js").read_text())  # owners only: the edge gate 404s /hub/owner* for reps
 (ROOT / "hub/owner-visits.js").write_text((SRC / "visits.js").read_text())  # in-person visits tab, also owners only
 (ROOT / "hub/owner-marketing.js").write_text((SRC / "marketing.js").read_text())  # Marketing and Social tabs, also owners only
+(ROOT / "hub/owner-sales.js").write_text((SRC / "sales.js").read_text())  # Sales and Growth tabs, also owners only
+(ROOT / "hub/owner-founder.js").write_text((SRC / "founder.js").read_text())  # Hot Work, Austin's own tab: the edge gate serves it to Austin only
 # Sales school: course words (school_data.js) + the page that runs it (school.js), loaded when the School tab is opened.
 (ROOT / "hub/school.js").write_text((SRC / "school_data.js").read_text() + (SRC / "school.js").read_text())
 # Call script with the pushback side bar: words (script_data.js) + page (script.js), loaded when the Script tab is opened.
 (ROOT / "hub/script.js").write_text((SRC / "script_data.js").read_text() + (SRC / "script.js").read_text())
+# Nu/Gen tab: loaded when it is opened.
+(ROOT / "hub/nugen.js").write_text((SRC / "nugen.js").read_text())
 print("built hub/ for", len(reps), "reps")

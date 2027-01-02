@@ -9,7 +9,7 @@ export const SITE = "https://merriton-previews.netlify.app";
 export const PHONE = "587-366-0999";
 /** Top-level folders a demo can never use as its address. */
 export const RESERVED = new Set(["hub", "rep", "site", "start", "starter", "agreement", "tools", "clients", "netlify", "live-test", "brand", "assets", "api", "crm",
-  "buy", "preview", "open", "sample", "no-website", "local-seo", "more-leads", "crm-sample", "nu-gen-agreement", "terms", "plumber-websites", "hvac-websites", "electrician-websites", "roofing-websites", "auto-repair-websites", "landscaping-websites"]);
+  "buy", "preview", "open", "sample", "no-website", "local-seo", "more-leads", "crm-sample", "nu-gen-agreement", "nu-gen", "terms", "plumber-websites", "hvac-websites", "electrician-websites", "roofing-websites", "auto-repair-websites", "landscaping-websites"]);
 export const SLUG = /^[a-z0-9][a-z0-9-]{1,60}$/;
 export const FOOT = `Merriton Digital Group\n52 Vista Rd SE, Medicine Hat, AB T1B 4S9 · ${PHONE}`;
 
@@ -18,11 +18,11 @@ export const isLive = async (slug) => {
   return !!r && r.ok;
 };
 
-export async function sendMail({ to, subject, text, replyTo }) {
+export async function sendMail({ to, subject, text, replyTo, fromName }) {
   const user = process.env.GMAIL_USER, pass = process.env.GMAIL_APP_PASSWORD;
   if (!user || !pass) throw new Error("no Gmail credentials");
   const t = nodemailer.createTransport({ service: "gmail", auth: { user, pass }, connectionTimeout: 7000, socketTimeout: 8000 });
-  await t.sendMail({ from: `Merriton Digital Group <${user}>`, to: to || user, subject, text, ...(replyTo ? { replyTo } : {}) });
+  await t.sendMail({ from: `${fromName || "Merriton Digital Group"} <${user}>`, to: to || user, subject, text, ...(replyTo ? { replyTo } : {}) });
 }
 /** Email to head office's own inbox. */
 export const tellOffice = (subject, text, replyTo) => sendMail({ subject, text, replyTo });

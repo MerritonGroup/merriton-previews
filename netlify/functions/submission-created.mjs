@@ -10,14 +10,12 @@ import { getStore } from "@netlify/blobs";
 import nodemailer from "nodemailer";
 import { takeDetails } from "../lib/orders.mjs";
 import { tellOffice } from "../lib/site.mjs";
+import { emailHash } from "../lib/crm.mjs";
 import { CALLS_OPEN } from "../lib/calls.mjs";
 
 const HUB = "https://merriton-previews.netlify.app/hub/";
 const clean = (v, n) => String(v ?? "").replace(/[\u0000-\u001f<>]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 export const pinHash = (name, pin) => crypto.createHash("sha256").update(`${name.toLowerCase()}:${pin}`).digest("hex");
-
-// Head office signers: fixed hub name, admin (sees everything, gets no leads).
-const HEAD_OFFICE = { "camerongreaves2004@hotmail.com": "Cam" };
 
 function envReps() {
   try { return JSON.parse(process.env.REP_PINS || "{}"); } catch { return {}; }
@@ -32,6 +30,9 @@ async function onSignature(d, submissionId, createdAt) {
   }
   if (/^test\b/i.test(legal)) { console.log("rep-agreement: TEST signature, no rep created", submissionId); return; }
 
+  // Someone head office removed (crm-api "rep-delete") doesn't get a new login by signing again.
+  if (await getStore({ name: "hub-removed", consistency: "strong" }).get(emailHash(email))) { console.log("rep-agreement: removed earlier by head office, no login created", submissionId); return; }
+
   const store = getStore({ name: "hub-reps", consistency: "strong" });
   const env = envReps();
   const { blobs } = await store.list();
@@ -40,12 +41,11 @@ async function onSignature(d, submissionId, createdAt) {
 
   // Same email signed before? Reuse that rep name and issue a fresh PIN.
   const sameEmail = [...Object.entries(env), ...Object.entries(existing)].find(([, r]) => (r?.email || "").toLowerCase() === email);
-  const headOffice = HEAD_OFFICE[email];
-  let name = headOffice || (sameEmail ? sameEmail[0] : legal.split(" ")[0]);
+  let name = sameEmail ? sameEmail[0] : legal.split(" ")[0];
   const taken = (n) => n.toLowerCase() !== (sameEmail?.[0] || "").toLowerCase() &&
     [...Object.keys(env), ...Object.keys(existing)].some((k) => k.toLowerCase() === n.toLowerCase());
-  if (!headOffice && taken(name)) name = legal;
-  for (let i = 2; !headOffice && taken(name); i++) name = `${legal} ${i}`;
+  if (taken(name)) name = legal;
+  for (let i = 2; taken(name); i++) name = `${legal} ${i}`;
   if (env[name]) {
     console.log(`rep-agreement: ${name} already has a PIN in REP_PINS; signature logged, no new PIN`);
     return;
@@ -53,7 +53,7 @@ async function onSignature(d, submissionId, createdAt) {
 
   const pin = String(crypto.randomInt(100000, 1000000));
   await store.setJSON(name, {
-    email, legal_name: legal, phone: clean(d.phone, 30), pin_hash: pinHash(name, pin), active: true, ...(headOffice ? { admin: true } : {}),
+    email, legal_name: legal, phone: clean(d.phone, 30), pin_hash: pinHash(name, pin), active: true,
     signed_at: clean(d.signed_at_utc, 40) || createdAt, agreement_version: clean(d.agreement_version, 20),
     submission_id: submissionId, created_at: new Date().toISOString(),
   });

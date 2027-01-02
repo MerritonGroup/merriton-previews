@@ -42,7 +42,12 @@ Count and edits owed: Team tab, or GET /hub/api/crm/launch with `x-admin-key` ->
 ## Sending email
 Never send links through the Gmail connector: it rewrites them to google.com/url addresses. Instead POST /hub/api/crm/email with `x-admin-key`, body `{to, subject, text}`: one address, plain text, at most 40 a day, copy in the Gmail Sent folder. It refuses leads marked Do not contact.
 
-## Owner deck (Austin and Cam only)
+## Removing someone for good
+POST /hub/api/crm/rep-active `{"name","active":false}` locks a login at once, open sessions included. POST /hub/api/crm/rep-delete `{"name"}`
+erases that locked login and remembers a hash of the email, so signing the agreement again doesn't create a new one. Leads and notes stay.
+If the reply says `inHubAdmins: true`, take the name out of `HUB_ADMINS` too.
+
+## Owner deck (head office only)
 
 Head office logins (anyone in `HUB_ADMINS`, or a hub-reps entry with `admin: true`) see two extra tabs. Reps never get them:
 the edge gate returns 404 for `/hub/owner.js` to non-admins, and the `owner`, `lead/<id>/paid` and `spiffs` API routes return 403.
@@ -58,7 +63,7 @@ payments count toward revenue and bonuses. Website checkouts are marked automati
 
 ### In-person visits (Visits tab)
 
-Only Austin and Cam. The page is tools/hub_src/visits.js, served as /hub/owner-visits.js, which the edge gate 404s for reps. The API is netlify/lib/visits.mjs.
+Head office only. The page is tools/hub_src/visits.js, served as /hub/owner-visits.js, which the edge gate 404s for reps. The API is netlify/lib/visits.mjs.
 A stop is a CRM lead with a `visit` record (`{date, order, by, hours, done, n, last, outcome}`). Those leads are never shared out to reps, reps
 can't open or claim them, and rep responses strip the record and visit history. Giving the lead to a rep, or taking it off visits, ends that.
 Head office tools can use the same calls with `x-admin-key`: POST /hub/api/crm/visits/add `{"id"}` (or `{name, phone, city, address, trade}`) plus
@@ -110,3 +115,21 @@ Owners only. Page code is `tools/hub_src/marketing.js` (built to `hub/owner-mark
 - `assets/hit.js` and `netlify/functions/hit.mjs` count visits to our public pages as daily totals by page and source (no cookies or addresses). Owners and reps who are logged in aren't counted.
 - Preview requests and Google checks save the page and link tag on the lead as `mkt`, and land in the Marketing inbox.
 - `google53af8e93feb48725.html` proves to Google Search Console that the site is ours. Keep it.
+
+## Sales and Growth tabs (Jan 1, 2027)
+Owners only. Page code is `tools/hub_src/sales.js` (built to `hub/owner-sales.js`). Rules and numbers are in `netlify/lib/sales.mjs`. Lists are in the Blobs store `sales`; what the department knows about one business sits on its CRM lead as `sales`, so there is one record per business. Reps see only the sales brief on their own leads.
+- `GET /hub/api/crm/sales` returns everything. `GET .../sales/customer/<id>` (or `customer?phone=&email=`) returns one business's whole history and whether we may email or call it now.
+- `POST .../sales/claim` before contacting anyone. It refuses if another agent holds the lead, a rep owns it, they said stop, it is too soon, or the day's limit is used. `email` does the same checks, refuses prices we don't list, and sends.
+- `mark` records a step (contact, interested, discovery, booked, proposal, negotiation, verbal, signed, invoiced, pending, onboarding, live). There is no mark for paid: only Stripe or an owner's Mark paid does that.
+- New cold emails are off (0 a day) until an owner sets a number on the Approvals page. The admin key can't change it.
+- Stripe: besides checkouts, the webhook endpoint needs `invoice.paid`, `invoice.payment_failed`, `customer.subscription.deleted` and `charge.refunded` (`netlify/lib/after-sale.mjs`).
+- AI calls: `netlify/functions/voice.mjs`. Set `ELEVENLABS_WEBHOOK_SECRET` (from the post-call webhook pointing at `/api/voice/ended`) and calls file themselves. `VOICE_KEY` is only needed once the agent has a phone number. Transcripts are deleted after 90 days.
+
+## Nu/Gen tab (added Jan 1, 2027)
+- Reps send owners who want ads to Nu/Gen: tools/hub_src/nugen.js, netlify/lib/nugen.mjs. Records are in Blobs "nugen-intros", the open switch and Shay's code in "nugen".
+- It stays closed until head office presses "We've both signed. Open it". A business name starting with TEST only emails us, and works while closed.
+- /nu-gen/ (functions/nugen-partner.mjs) is Nu/Gen's page: they send us owners (?i=code, copied from the tab) and update how an introduction is going (link in each email).
+- Pay: Nu/Gen pays Merriton 25% of one-time payments and the first 12 monthly ones. The rep gets 25% of that fee (Austin, Jan 1, 2027).
+
+## Hot Work (Austin, Jan 1, 2027)
+Austin's own tab: his founder call script with a revenue meter toward $1 million pinned on screen. Words and meter: `tools/hub_src/founder.js`. The edge gate serves it to the login named Austin only, not to other head office logins or reps. The meter shows the same all-time collected figure as the Revenue tab and checks again every 30 seconds while the tab is open. Font and helmet icon: `tools/build_hotwork_font.py`.

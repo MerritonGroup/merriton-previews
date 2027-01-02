@@ -22,7 +22,7 @@
  @media(max-width:700px){body:has(#visits-p.on) :is(.hero,.stats,#callGate){display:none!important}#vKpis{grid-template-columns:repeat(4,1fr);gap:6px}#vKpis .kpi{padding:10px 8px}#vKpis .kpi span{font-size:9px;letter-spacing:.3px}#vKpis .kpi b{font-size:20px}
  .vs .outs{grid-template-columns:repeat(2,1fr)}.vs .outs span{padding:11px 6px}}
  </style>
- <span class="own-badge">Austin and Cam only</span>
+ <span class="own-badge">Head office only</span>
  <div class="kpis" id="vKpis"></div>
  <div class="btnrow" style="margin-bottom:14px"><div class="chips" id="vWho" style="margin:0;padding:0;flex:1"></div><button class="btn ghost" id="vAdd" type="button">Add a stop</button></div>
  <div id="vAddBox"></div><div id="vList"></div>
@@ -31,7 +31,7 @@
   <li>“Can I show you what yours could look like? It takes a minute.” Tap <b>Make their site</b>, then hand them the phone.</li>
   <li>“What would you change?” Let them talk, and write it in the notes.</li>
   <li>“It's $900 one time, plus GST where it applies. Domain and the first year of hosting are included.<span id="vLaunch"></span> Want me to get it live?”</li>
-  <li>Do they quote or book jobs and keep them on paper? Open the <a href="/crm-sample/" target="_blank" rel="noopener">CRM sample</a>. “With a matching CRM it's $1,800, and your website requests land in it by themselves.”</li>
+  <li>Do they quote or book jobs and keep them on paper? Open the <a href="/crm-sample/" target="_blank" rel="noopener">CRM sample</a>. “With a matching CRM it's $900, then $99 a month. Your website requests land in it by themselves, and you can cancel any time.”</li>
   <li>If yes, tap <b>Take payment</b> and they pay by card. If not yet, ask when to drop back in.</li></ol>
   <p class="sub" style="margin:14px 0 0">Never promise more calls or a Google ranking. If a sign says no soliciting, skip that one.</p></details>
  <div class="card"><h2>Already visited</h2><div id="vDone" style="margin-top:8px"></div></div></section>`);
@@ -77,7 +77,7 @@
   function form(l) {
     return `<form data-f="log"><div class="outs">${OUT.map(([v, n, i]) => `<label><input type="radio" name="outcome" value="${esc(v)}" required><span><i>${i}</i>${esc(n)}</span></label>`).join("")}</div>
       <div class="more" data-m="back"><label>Go back on <small>optional</small><input type="date" name="backDate" min="${day()}"></label></div>
-      <div class="more" data-m="sold"><label>Package<select name="package"><option>Standard $900</option><option>Website + CRM $1,800</option><option>Everything $2,100</option><option>Premium $1,200</option></select></label></div>
+      <div class="more" data-m="sold"><label>Package<select name="package"><option>Standard $900</option><option>Website + CRM $900, then $99/month</option><option>Everything $1,200, then $99/month</option><option>Premium $1,200</option></select></label></div>
       <div class="two"><label>Owner's name<input name="ownerName" autocomplete="off" value="${esc(l.ownerName)}"></label><label>Owner's email <small>only if they said yes</small><input name="ownerEmail" type="email" autocomplete="off" value="${esc(l.ownerEmail)}"></label></div>
       <label>Notes<textarea name="notes" rows="2" placeholder="Changes they want, best time to come back"></textarea></label><button class="btn big" type="submit">Save visit</button></form>
       <form data-f="plan"><div class="two"><label>Move to another day<input type="date" name="date" value="${esc(l.visit.date)}"></label><label>Who's going<select name="by"><option value="">Either of us</option>${OFFICE.map((n) => `<option${n === l.visit.by ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label></div>

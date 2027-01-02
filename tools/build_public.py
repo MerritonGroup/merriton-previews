@@ -14,7 +14,7 @@ import build_site, export_data, stage  # noqa: E402
 export_data.main()
 
 SITE = "https://merriton-previews.netlify.app"
-PAY = {"Website": "https://buy.stripe.com/00w3cu51e25pbNAfdY9MY02", "Website + CRM": "https://buy.stripe.com/aFa8wOdxKfWf18W1n89MY0b", "Everything": "https://buy.stripe.com/eVq3cu9hu25p18W8PA9MY0c",
+PAY = {"Website": "https://buy.stripe.com/00w3cu51e25pbNAfdY9MY02", "Website + CRM": "https://buy.stripe.com/8x2eVc3XaeSbbNA1n89MY0d", "Everything": "https://buy.stripe.com/fZu5kCbpCaBVg3Q9TE9MY0e",
        "Premium": "https://buy.stripe.com/eVqdR89hudO77xk4zk9MY03"}  # house links
 OPTIONS = ["Plumbing & heating", "HVAC", "Electrical", "Roofing & exteriors", "Landscaping & snow", "Auto repair", "Mobile detailing", "Cleaning", "Painting", "Moving & junk removal", "Hair & beauty", "Pet grooming", "Fitness & training", "Photography", "Real estate", "Dental office", "Health & wellness", "Professional services", "Other"]
 e = lambda s: html.escape(str(s), quote=True)
@@ -26,10 +26,20 @@ VIDEOS = [("what-we-do", "What Merriton does"), ("why-us", "Why one company beat
 has = lambda n: (ROOT / f"assets/video/{n}.mp4").exists() and (ROOT / f"assets/video/{n}.jpg").exists()
 vid = lambda n, t: f'<div class="vid"><video controls preload="none" playsinline width="720" height="1280" aria-label="{e(t)}" poster="/assets/video/{n}.jpg" src="/assets/video/{n}.mp4"></video></div>'
 PLAY = '<script src="/assets/play.js" defer></script>'
+# The spoken words of each video, for people who can't hear it. Change these when a video changes.
+WORDS = {
+    "what-we-do": "So, what does Merriton actually do? We build your website. You see a free preview before you pay. Like it? It's one flat price, from $900. Then we can build the CRM that goes with it. It matches your website, and it's simple to use. So when someone asks for a quote on your site, they show up in your CRM as a new lead. Automatically. You see the whole business. Your team sees the jobs they're working on. Want more locals to find you? We do local SEO, too. Detailers. Cleaners. Salons. Plumbers. Realtors. If you run a service business, we'd love to build for you. Merriton Digital Group. Get your free preview.",
+    "why-us": "Your website's with one company. Your Google's with another. And your leads are somewhere in your text messages. Sound familiar? With us, it's all in one place. Your website. Your CRM. Your local SEO. One team. One number to call. And because we build the website and the CRM, they work together. A quote request comes in, and it's already a lead. No copying. No retyping. You can see who's been called back, and who hasn't. Need something changed? Message us. Not three different companies. And your domain? It's registered in your name. Merriton Digital Group. Start with a free preview.",
+    "four-questions": "Before you pay anyone for a website, ask them these four questions. One. Can I see it before I pay? With us, yes. Your preview is free. Two. What will the website cost? Ours is $900 or $1,200. One time. With no required monthly fees in the first year. Three. Who owns my domain? You do. We register it in your name. Four. What happens when someone asks for a quote? It goes straight to your email. Add our CRM, and it becomes a lead your team can follow up. Ask us. Ask everyone else. Then pick. Merriton Digital Group. See your free preview.",
+    "website-in-depth": "It's nine at night, and somebody's basement is leaking. They find your website. What happens next? It opens fast on their phone, and your number's right there. One tap, and they're calling you. Not ready to call? They scroll. They see your real Google reviews. The towns you cover. The work you do. Then they send a request. It goes straight to your email, day or night. That's what every site we build comes with. Your photos. Your logo. Your own domain, registered in your name. And hosting for the first year. You see a free preview first. Then you get two rounds of changes before launch. Once we have your details, it's ready in about a week. $900. One time. Merriton Digital Group. See yours free.",
+    "crm-in-depth": "You've got a quote request in your email. One in your texts. And one on a sticky note in the truck. Which one did you forget? Here's the same day, with a Merriton CRM. Dana fills in the form on your website. And there it is, top of your list. Open it up. Name, number, and what they need. Tap to call. Add your price, and it moves to quoted. They say yes? Pick a day, and it's booked. Too busy? Give it to someone on your team. They see their own jobs, on their phone. Not everyone else's. Job finished? Mark it paid. And every morning, you know who to call first. It matches your website, and it uses your words. Jobs. Bookings. Deals. Website and CRM together: $900, then $99 a month. Cancel any time. Merriton Digital Group. Try the sample on our website.",
+    "local-seo-in-depth": "Try this. Search for what you do, plus your town. Did you find yourself? If you didn't, your customers might not either. Here's what we work on. First, your Google profile. The right category. Your services. Your hours. Your area. Your photos. Next, your website. Clear titles. And pages for the services and towns you want to be found for. Then we make it easy to ask for reviews, with a link and a QR code. And we take a before snapshot of five searches you care about. So you can see what changed. Want us to keep going? Every month, you get one new or rewritten page, a profile check, and a one-page report. Calls. Directions. Clicks. Will we promise you number one? No. Nobody honestly can. Setup is $450, one time. Monthly is $299, and you can cancel any time. Merriton Digital Group. Start with a free Google check.",
+}
+words = lambda n: f'<details class="words"><summary>Read the words</summary><p>{e(WORDS[n])}</p></details>'
 HIT = '<script src="/assets/hit.js" defer></script>'  # counts visits and remembers which link or site brought them
 def watch(n, title, text):
     """An in-depth video beside the service it explains."""
-    return f'<div class="watch">{vid(n, title)}<div><h3>{e(title)}</h3><p>{e(text)}</p></div></div>' if has(n) else ""
+    return f'<div class="watch">{vid(n, title)}<div><h3>{e(title)}</h3><p>{e(text)}</p>{words(n)}</div></div>' if has(n) else ""
 
 def form(src, trade=""):
     opts = "".join(f"<option{' selected' if o == trade else ''}>{e(o)}</option>" for o in OPTIONS)
@@ -74,7 +84,7 @@ fill("STAGE", "\n" + stage.stage() + "\n")
 # The clickable CRM sample comes from tools/build_crm_sample.mjs. The button shows up once that page is in the repo.
 fill("SAMPLE", '<a class="btn btn-ghost" href="/crm-sample/">Try the sample</a>' if (ROOT / "crm-sample/index.html").exists() else "")
 shown = [(n, t) for n, t in VIDEOS if has(n)]
-fill("VIDEOS", '\n<section class="sec vids"><div class="wrap"><div class="sec-head"><h2>See how it works</h2><p class="lead">Three short videos, under a minute each.</p></div><div class="row">' + "".join(f"<figure>{vid(n, t)}<figcaption>{e(t)}</figcaption></figure>" for n, t in shown) + "</div></div>" + PLAY + "</section>\n" if shown else "")
+fill("VIDEOS", '\n<section class="sec vids"><div class="wrap"><div class="sec-head"><h2>See how it works</h2><p class="lead">Three short videos, under a minute each.</p></div><div class="row">' + "".join(f"<figure>{vid(n, t)}<figcaption>{e(t)}</figcaption>{words(n)}</figure>" for n, t in shown) + "</div></div>" + PLAY + "</section>\n" if shown else "")
 fill("WATCH-CRM", watch("crm-in-depth", "See the CRM up close", "Follow one request from your website, to the person doing the job, to paid."))
 fill("WATCH-SITE", watch("website-in-depth", "A closer look at your website", "Follow a customer from a late-night search to a request in your inbox."))
 fill("NUGEN-NAV", '<a href="/more-leads/">More leads</a>' if NUGEN else "")
@@ -200,7 +210,7 @@ for path, t in TRADES.items():
 </div></section>
 {form(path, t["opt"])}
 <section class="sec"><div class="wrap">
-  <div class="sec-head center"><span class="eyebrow">Pricing</span><h2>One flat price</h2><p class="lead">Domain and first year of hosting included. Canadian dollars, plus GST where applicable.</p></div>
+  <div class="sec-head center"><span class="eyebrow">Pricing</span><h2>Simple prices, in the open</h2><p class="lead">Domain and first year of hosting included with every website. Canadian dollars, plus GST where applicable.</p></div>
   {PLANS}
   <p class="fine">Want the extra pages without the CRM? <b>Premium is $1,200</b>.</p>
 </div></section>
@@ -378,15 +388,15 @@ buy_plans = PLANS
 for name in ("Website", "Website + CRM", "Everything"):
     url = PAY[name] or f"mailto:merritongroup@gmail.com?subject={name.replace(' ', '%20').replace('+', '%2B')}%20package"
     buy_plans = re.sub(r'<a class="btn btn-(line|amber)" href="#preview">Get my free preview</a>', lambda m: f'<a class="btn btn-{m.group(1)}{" pay" if PAY[name] else ""}" href="{url}">{"Choose " + name if PAY[name] else "Email us to order"}<svg><use href="#i-arrow"/></svg></a>', buy_plans, count=1)
-page("buy", "Choose your website package | Merriton Digital Group", "Website $900, Website + CRM $1,800 or Everything $2,100, one time. Your preview becomes your own site.", f"""<section class="sec" style="padding-top:64px"><div class="wrap">
+page("buy", "Choose your website package | Merriton Digital Group", "Website $900 once. Website + CRM $900, then $99 a month. Your preview becomes your own site.", f"""<section class="sec" style="padding-top:64px"><div class="wrap">
   <div class="sec-head center"><h1 style="font-size:clamp(32px,4.4vw,48px)">Take your site live</h1>
   <p class="lead" id="for">Pick a package and pay online. Your preview becomes your own site as soon as the payment goes through.</p>
   <p id="nopv" style="margin-top:12px">Haven't seen a preview yet? <a href="/#preview">Get yours free first</a>.</p></div>
   {buy_plans}
   <p class="fine">Extra pages without the CRM? <a class="pay" href="{PAY["Premium"]}"><b>Choose Premium, $1,200</b></a>. Dental and health offices: please pick Website or Premium. The CRM isn't offered to you yet.</p>
-  <p class="fine">Secure card checkout by Stripe. One payment, in Canadian dollars. By paying you agree to our <a href="/terms/">terms</a>.</p>
-  <p class="fine"><b>After year one,</b> we can keep your website going for $39 a month, or your website and CRM for $59 a month. It's optional, and the domain is yours either way.</p>
-  <p class="fine"><b>Want us to handle regular updates?</b> Care Plus is $79 a month, also optional. Premium and Everything already include edits for the first 6 months, so there's no need for Care Plus before month 7.</p>
+  <p class="fine">Secure card checkout by Stripe, in Canadian dollars. Website and Premium are one payment. With a CRM, today's total is the one-time price plus the first $99, and the $99 repeats each month until you cancel. By paying you agree to our <a href="/terms/">terms</a>.</p>
+  <p class="fine"><b>After year one,</b> we can keep a website going for $39 a month. It's optional, and the domain is yours either way. With a CRM, your $99 already covers it.</p>
+  <p class="fine"><b>Want us to handle regular updates?</b> On a website without a CRM, Care Plus is $79 a month, also optional. Premium includes edits for the first 6 months, so there's no need for it before month 7. The CRM plan already covers everything in Care Plus.</p>
 </div></section>
 <section class="sec alt"><div class="wrap"><div class="sec-head"><h2>What happens after you pay</h2></div>
   <div class="steps">
@@ -426,9 +436,9 @@ page("terms", "Terms and privacy | Merriton Digital Group", "What you get, what 
 <h2>What you're buying</h2>
 <ul><li><b>Website (Standard), $900 one time:</b> your preview finished with your photos and logo, click-to-call, a quote form to your email, your Google reviews and service-area map, and your own domain and hosting for the first year.</li>
 <li><b>Premium, $1,200 one time:</b> everything in Standard, plus up to 5 extra service pages, Google Business Profile setup, and 6 months of free edits, up to 2 small edits a month.</li>
-<li><b>Website + CRM, $1,800 one time:</b> everything in Website, plus a CRM made to match your website, where requests from your website show up by themselves. Includes sign-ins for managers and team members, and the first year of the CRM.</li>
-<li><b>Everything, $2,100 one time:</b> everything in Premium, plus the CRM and its first year.</li>
-<li><b>Website + CRM plan, $59 a month, optional:</b> hosting, domain renewal, one small edit a month and your CRM after year one. It takes the place of the $39 Care plan. Cancel any time.</li>
+<li><b>Website + CRM, $900 once, then $99 a month:</b> everything in Website, plus a CRM made to match your website, where requests from your website show up by themselves. Includes sign-ins for managers and team members.</li>
+<li><b>Everything, $1,200 once, then $99 a month:</b> the Premium website and its Google Business Profile setup, plus the CRM. The CRM plan's edits take the place of Premium's 6 months of free edits.</li>
+<li><b>CRM plan, $99 a month:</b> comes with Website + CRM and Everything. It covers your CRM, hosting, domain renewal, nightly backups, up to 4 small edits a month (1 hour in total) and keeping your Google Business Profile current. It takes the place of the Care plan and Care Plus. The first $99 is charged with your website, then the same card is charged on that date each month until you cancel.</li>
 <li><b>Care plan, $39 a month, optional:</b> hosting, domain renewal and one small edit a month after year one.</li>
 <li><b>Care Plus, $79 a month, optional:</b> up to 4 small edits a month (1 hour in total), your Google Business Profile kept current, and hosting and domain renewal after year one. Cancel any time.</li>
 <li><b>Google Setup, $450 one time:</b> your Google Business Profile set up or corrected, website titles and business details fixed, up to 3 service or town pages, Google Search Console, and a review link with a QR code.</li>
@@ -446,6 +456,7 @@ page("terms", "Terms and privacy | Merriton Digital Group", "What you get, what 
 <p>The CRM keeps your customers, jobs and requests in one place. It doesn't send invoices, take payments or send texts by itself, and it isn't available to dental or health offices or for patient records.</p>
 <p><b>Your customers' information is yours.</b> You decide what goes in, and you're responsible for having permission to collect it and for using it properly. We store it for you and only look at it to run the CRM, fix a problem or help you when you ask. We never sell it or contact your customers. Please don't put health details, card numbers or government ID numbers in it.</p>
 <p><b>How we protect it:</b> each business's data is stored separately. Everyone has their own sign-in with a code sent to their email, team members see only the jobs given to them, and removing someone locks them out right away. We make a copy every night and keep copies for 30 days.</p>
+<p><b>Cancelling:</b> call, text or email us any time. Your CRM keeps working to the end of the month you've paid for, then it switches off. We don't refund part of a month. If that happens in the first year, your website stays up for the rest of that year, because your one-time payment covers it. After that, hosting is $39 a month if you want us to keep it going. If a payment fails, we'll contact you before anything is switched off.</p>
 <p><b>If you leave:</b> a manager can download your customers and jobs at any time, so please do that before your plan ends. Ask us to delete your data and we'll delete it, copies included, within 30 days.</p>
 <p><b>If something goes wrong:</b> if we learn that someone got into your data who shouldn't have, we'll tell you without delay, with what we know and what we're doing, so you can tell your customers if you need to.</p>
 <h2>If something goes wrong</h2>
@@ -468,7 +479,7 @@ COST_ROWS = [("A builder you run yourself, prepaid for the year", "about $75 a m
              ("Merriton", "$900 or $1,200 once", "Domain and the first year of hosting included. After that, hosting is $39 a month if you want us to keep doing it. You see your site before you pay.")]
 COST_FAQ = [("What's the cheapest way to get a website?", "Build it yourself with a website builder. It costs a monthly fee and your evenings. If you have the time and like that sort of thing, it's a fair choice."),
             ("Why do prices differ so much?", "Mostly hours. A studio that designs every page from scratch spends weeks on it. A plumber's site with five sections doesn't need that."),
-            ("What does it cost after the first year?", "Ask for this number in writing. Every site needs a domain and hosting, and many companies add upkeep. With us, hosting is $39 a month after the first year, and Care Plus is $79 a month if you want us to make small changes for you. Both are optional."),
+            ("What does it cost after the first year?", "Ask for this number in writing. Every site needs a domain and hosting, and many companies add upkeep. With us, hosting for a website is $39 a month after the first year, and Care Plus is $79 a month if you want us to make small changes for you. Both are optional. A website with a CRM is $99 a month from launch, hosting and small changes included."),
             ("Who owns the web address?", "With us, you do. Your domain is registered in your name, and there's no contract. Ask anyone else the same question before you sign, especially on a monthly plan."),
             ("Do you charge GST?", "Prices here are in Canadian dollars, plus GST where applicable.")]
 rows = "".join(f"<tr><th scope=\"row\">{e(a)}</th><td><b>{e(b)}</b></td><td>{e(c)}</td></tr>" for a, b, c in COST_ROWS)

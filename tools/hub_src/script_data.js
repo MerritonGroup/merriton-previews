@@ -31,7 +31,7 @@ parts: [
 - Then silence. Plus GST where applicable, so say so if they ask for the total.
 @launch
 ? They quote or book jobs, and keep track on paper or in their head (not dental or health offices)
-> Most owners like yours also need somewhere to keep the requests. We can add a CRM that matches your site. Every request from the website lands in it, and you see what to do next. With the CRM it's $1,800, one time, first year included. Want to see it?
+> Most owners like yours also need somewhere to keep the requests. We can add a CRM that matches your site. Every request from the website lands in it, and you see what to do next. With the CRM it's $900, then $99 a month, and that covers hosting, backups and up to four small edits a month. Cancel any time. Want to see it?
 - Open the sample in the **CRM** tab and text them the link. One step up per call, so offer this or Premium, not both.
 ? They do several services, cover several towns, or ask about Google
 > There's also Premium at $1,200 with extra pages for each service, your Google Business Profile set up, and six months of free edits.
@@ -47,7 +47,7 @@ parts: [
 > No problem. You've got the link, so look it over when you have a minute. Can I call you Thursday morning or Friday afternoon?
 - Book a real day and time, and log it.
 - Ask, handle one pushback, ask again. Still no? Book the callback and stop there.` },
-{ id: "care", s: "After they pay", t: "Offer Care Plus", tip: "only after they've paid, 15 seconds", b: `
+{ id: "care", s: "After they pay", t: "Offer Care Plus", tip: "only after they've paid, 15 seconds. Skip it if they bought the CRM", b: `
 > You're all set. There's a short form next for your photos, hours and services. The sooner that's in, the sooner it's live.
 > One optional thing: your hosting's covered for the first year, but if you'd rather not deal with updates yourself, we've got Care Plus at $79 a month. Text or email us when your hours, prices or photos change and we'll handle it, up to four a month. We keep your Google profile current too. No contract, cancel any time. Want me to add it?
 - Yes: send your Care Plus link from Me. No: leave it there, and never ask twice on the same call.
@@ -129,7 +129,7 @@ objections: [
 { q: "Who else have you done?", at: ["send", "walk", "close", "google"], say: "We're a new Alberta company, so I'm not going to throw names at you. That's why we do it this way round: you see your own site first, and you only pay if you want to keep it.", do: "Never invent a client or a result.", google: { say: "We're new to this, so I won't make up a client. That's why the check is free: you see what we found before you pay for anything." } },
 { q: "It's too expensive.", at: ["price", "close"], say: "I hear you. It's $900 once, with your domain and hosting included for the year. For a lot of owners, one or two extra jobs covers it.", ask: "What's an average job worth for you?", do: "Let them do the math. Don't discount." },
 { q: "Can you knock a couple hundred off?", at: ["price", "close"], say: "I can't, the price is the same for everyone. What I can do is make sure it's exactly how you want it before it goes live.", ask: "What would you change on it?" },
-{ q: "Are there monthly fees?", at: ["price", "close", "care"], say: "None you have to pay in the first year; it's one payment. After that it's $39 a month for hosting and one small edit a month, or $59 with the CRM, and only if you want it.", do: "Want regular updates handled? There's an optional plan at $79." },
+{ q: "Are there monthly fees?", at: ["price", "close", "care"], say: "For a website, none you have to pay in the first year. After that it's $39 a month for hosting and one small edit a month, and only if you want it. With the CRM it's $99 a month from launch, and you can cancel any time.", do: "Want regular updates handled? There's an optional plan at $79." },
 { q: "I can get one for $200. / I'll do it on Wix.", at: ["price"], say: "You can, and some people do fine with it. With us you skip the evenings it takes, and somebody fixes it if it breaks.", ask: "Is it the money, or would you rather do it yourself?" },
 { q: "Can I pay half? / Can I pay after it's live?", at: ["price", "close"], say: "Payment's up front through a secure Stripe link, that's how we keep the price at $900. You've already seen your site, so you know exactly what you're getting.", early: { say: "Payment's up front through a secure Stripe link, that's how we keep the price at $900. You see your site before you pay anything." }, do: "If they push, say you'll check with the office. Don't promise terms we don't offer." },
 { q: "I'll think about it.", at: ["close", "price", "walk"], say: "Of course. What part do you want to think over, the price or the site itself?", do: "Answer that part. Still want time? \"Can I call Thursday morning?\"" },

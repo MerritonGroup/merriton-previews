@@ -1,5 +1,5 @@
 // The words both companies sign. Change VERSION whenever the text changes. Signed records keep their own copy of it.
-export const VERSION = "MDG-NUGEN-1.0";
+export const VERSION = "MDG-NUGEN-1.1";
 export const TERMS = `
 <p>This agreement is between <b>Merriton Digital Group</b>, a business operated by Austin Thornhill, 52 Vista Rd SE, Medicine Hat, Alberta T1B 4S9 ("<b>Merriton</b>"), and the business named in the Nu/Gen signature below ("<b>Nu/Gen</b>"). It starts when both have signed.</p>
 
@@ -17,6 +17,7 @@ export const TERMS = `
 <h2>3. The fee: 25%, both ways</h2>
 <ol>
 <li>When an introduced client pays, the company they paid owes the introducer <b>25% of one-time payments</b> and <b>25% of the first 12 monthly payments</b> for each monthly service.</li>
+<li>An introduction counts for <b>12 months</b> from the date it was sent in writing. A fee is owed on each service the client signs up for within those 12 months. The client's first 12 monthly payments on that service count even if some are made after the 12 months end. No fee is owed on a service the client signs up for later.</li>
 <li>Ad spend and sales tax don't count.</li>
 <li>The fee is paid within 14 days of the client's payment clearing, in the currency the client paid, unless we agree otherwise.</li>
 <li>If the client's payment is refunded or charged back within 60 days, the fee on it is returned.</li>

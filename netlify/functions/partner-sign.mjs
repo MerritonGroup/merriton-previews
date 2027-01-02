@@ -78,6 +78,7 @@ export default async (req) => {
     if (post) {
       if (!office) return bad("This link can't sign for Merriton.", 403);
       if (r.merriton) return Response.json({ next: `${PATH}?k=${k}` });
+      if (r.version !== VERSION) return bad("This is an older version of the agreement. Ask Nu/Gen to sign the new one first.", 409);
       const { s, error } = readSigner(b, { name: 100, title: 80 });
       if (error) return bad(error);
       r.merriton = { business: "Merriton Digital Group", address: "52 Vista Rd SE, Medicine Hat, Alberta T1B 4S9", ...s };
@@ -89,6 +90,7 @@ export default async (req) => {
       return Response.json({ next: `${PATH}?k=${k}` });
     }
     const both = !!r.merriton;
+    if (!both && r.version !== VERSION) return html(`<h1>This version has been replaced.</h1><p>The agreement was updated after this was signed, so it can't be finished. Please sign the new version with the link Austin sent, or call ${S.PHONE}.</p>`, 410);
     return html(`<h1>${both ? "Signed by both sides." : office ? "Nu/Gen has signed. Your turn." : "Signed. Thank you."}</h1>
 <p class="sub">${both ? "This is the finished agreement. Both sides were emailed a copy." : office ? "Check their details, then sign at the bottom." : `Austin signs next. You'll get the finished copy at ${e(r.partner.email)}. Look in spam too, or call ${S.PHONE} if it doesn't come.`}</p>
 ${both ? `<button class="btn np" onclick="print()">Print or save as PDF</button>` : ""}${termsCard(r.terms, r.version, r.sha256)}${sigCard("Signed for Nu/Gen", r.partner)}${both ? sigCard("Signed for Merriton", r.merriton) : office ? signForm("Merriton Digital Group", field("name", "Full legal name", "name") + field("title", "Role", "organization-title")) : ""}

@@ -47,6 +47,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tabs div{max-width:920px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px}
 .tabs button{border:0;background:none;padding:10px 6px;border-radius:10px;font-weight:700;font-size:13.5px;color:var(--mut);cursor:pointer;white-space:nowrap}
 #crm-p .note,#crm-p .payrow+.payrow{margin-top:10px}#crm-p h2{margin-bottom:8px}.crm-steps{padding-left:20px;display:grid;gap:10px;color:var(--ink2)}.crm-say{display:grid;gap:10px}.crm-say p{border-left:3px solid var(--amb);padding-left:14px}.crm-qa dt{font-weight:700;margin-top:14px}.crm-qa dd{color:var(--ink2);margin-top:2px}
+.tabs div:has(.own){max-width:1180px;overflow-x:auto;scrollbar-width:none}
 .tabs button:hover{color:var(--ink)}
 .tabs button.on{background:var(--amb-soft);color:var(--amb);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 .tabs button.own{color:#a5b4fc}.tabs button.own.on{background:rgba(165,180,252,.12);color:#c7d2fe;box-shadow:inset 0 0 0 1px rgba(165,180,252,.35)}
@@ -272,6 +273,33 @@ body:has(#script-p.on) main{max-width:1180px}
 }
 
 .btn.off{cursor:default;opacity:.7}
+
+/* Hot Work: Austin's own tab (founder.js). Font and helmet icon: tools/build_hotwork_font.py */
+@font-face{font-family:"Hot Work";src:url(/assets/fonts/hotwork.woff2) format("woff2");font-display:swap}
+.tabs button.own.hw-tab{font-family:"Hot Work","Geist",sans-serif;font-size:16px;line-height:1.3;letter-spacing:.3px;font-weight:400;color:#ffa45c}
+.hw-tab i{font-style:normal;margin-right:6px;font-size:19px;line-height:1;vertical-align:-1px}
+.tabs button.own.hw-tab.on{color:#ffc08a;background:rgba(255,138,51,.14);box-shadow:inset 0 0 0 1px rgba(255,138,51,.45)}
+.hw-meter{position:sticky;top:80px;z-index:12;background:#140c06;border:1px solid #5a3413;border-radius:var(--r);padding:14px 18px 12px;margin-bottom:22px;box-shadow:0 -10px 0 #000,0 8px 14px -4px #000}
+.hw-nums{display:flex;align-items:baseline;gap:10px;color:#d9b79c;font-size:14px}
+.hw-nums b{font:400 40px/1 "Hot Work","Geist",sans-serif;color:#fff;font-variant-numeric:tabular-nums}.hw-nums strong{color:#fff}
+.hw-nums em{margin-left:auto;font:400 24px/1 "Hot Work","Geist",sans-serif;color:#ffa45c}
+.hw-pipe{height:12px;border-radius:99px;background:#2b1a0e;margin:10px 0 8px;overflow:hidden}
+.hw-pipe i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#b3420b,#ff8a33 75%,#ffe1b8);transition:width .9s cubic-bezier(.2,.8,.2,1)}.hw-pipe i.any{min-width:12px}
+.hw-meter p{font-size:13px;color:#d9b79c}.hw-meter p b{color:#fff}
+.hw-meter.hit{animation:hwhit 1.4s ease-out}@keyframes hwhit{0%{border-color:#ffe1b8;box-shadow:0 0 50px #ff8a33}100%{border-color:#5a3413;box-shadow:0 -10px 0 #000,0 8px 14px -4px #000}}
+.hw-head{margin:0 4px 16px}.hw-head h2{font:400 44px/1 "Hot Work","Geist",sans-serif;letter-spacing:0}.hw-head p{color:var(--ink2);margin-top:6px;font-size:15px}
+.hw-grid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px;align-items:start}
+.hw-steps{list-style:none;counter-reset:hw}.hw-steps li.card{counter-increment:hw}
+.hw-steps h3{font:400 24px/1.1 "Hot Work","Geist",sans-serif;color:#ffa45c;margin-bottom:12px}.hw-steps h3:before{content:counter(hw) ". "}
+.hw-say{font-size:19px;line-height:1.5;color:#fff;text-wrap:pretty}.hw-say+.hw-say{margin-top:14px}
+.hw-say mark{background:rgba(255,138,51,.2);color:#ffc08a;border-radius:5px;padding:0 5px}
+.hw-cue{font-size:14px;color:var(--mut);margin-top:12px}
+.hw-ask{list-style:none;margin-top:10px;display:grid;gap:8px}.hw-ask li{font-size:18px;line-height:1.4;color:#fff;background:var(--card2);border-radius:10px;padding:11px 14px}
+.hw-side .card{padding:18px}.hw-side h3{font-size:15px;margin-bottom:8px}.hw-side p,.hw-side li{font-size:14px;color:var(--ink2)}.hw-side p b{color:#fff}.hw-side ul{padding-left:17px;display:grid;gap:7px}
+@media(max-width:700px){.tabs button.own.hw-tab{font-size:14px}.hw-tab i{font-size:17px;margin-right:4px}
+ .hw-meter{top:6px;padding:11px 14px 9px;margin-bottom:18px}.hw-nums{font-size:12.5px;gap:8px}.hw-nums b{font-size:32px}.hw-nums em{font-size:20px}.hw-pipe{height:10px;margin:8px 0 6px}
+ .hw-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.hw-pipe i{transition:none}.hw-meter.hit{animation:none}}
 </style></head><body>
 <header class="hero"><div class="bar"><div class="brand"><img class="logo" src="/brand/merriton-mark.svg" alt="Merriton"><div>Merriton<small id="deckName">Flight deck</small></div></div><a class="out" href="/hub/logout">Log out</a></div>
 <div class="hi"><div class="kicker"><i></i><span id="status">All systems go</span></div><h1 id="hello">Let's book some calls.</h1><p id="today"></p></div></header>
@@ -281,7 +309,7 @@ body:has(#script-p.on) main{max-width:1180px}
 <div class="stat g"><b id="sClosed">0</b><span>Closed</span></div>
 <div class="stat y"><b id="sOpen">0</b><span>Leads to call</span></div></section>
 <nav class="tabs"><div role="tablist" id="tabbar">
-<button class="on" data-tab="today">Today</button><button data-tab="script">Script</button><button data-tab="leads">My leads</button><button data-tab="log">Log call</button><button data-tab="demo">New demo</button><button data-tab="crm">CRM</button><button data-tab="school">School</button><button data-tab="me">Me</button></div></nav>
+<button class="on" data-tab="today">Today</button><button data-tab="script">Script</button><button data-tab="leads">My leads</button><button data-tab="log">Log call</button><button data-tab="demo">New demo</button><button data-tab="crm">CRM</button><button data-tab="nugen">Nu/Gen</button><button data-tab="school">School</button><button data-tab="me">Me</button></div></nav>
 <main>
 <div class="card" id="callGate" hidden style="border-color:var(--amb)"><h2>Don't call yet</h2><p class="sub" style="margin:0">Sales calls open once Merriton's telemarketer registration is confirmed. We'll email you that day. Until then, work through <b>School</b>, practise the script out loud and get to know your leads.</p></div>
 <section class="panel on" id="today-p"><div id="spiffBanner"></div><div class="card"><h2>Your call list</h2><p class="sub">Follow-ups that are due come first, then your best new leads. Tap a lead for details.</p><div id="todayList"><p class="load">Loading your leads…</p></div></div></section>
@@ -290,8 +318,8 @@ body:has(#script-p.on) main{max-width:1180px}
 <div class="card"><h2>Website + CRM</h2><p class="sub">A CRM is where an owner keeps every customer and job in one place. Ours is made to match their website, and quote requests from the website show up in it by themselves.</p>
 <div class="btnrow"><a class="btn call" href="/crm-sample/" target="_blank" rel="noopener">Open the sample</a><button class="btn ghost" type="button" data-copy="https://merriton-previews.netlify.app/crm-sample/">Copy sample link</button></div>
 <p class="note">The businesses and people in the sample are made up. Say so when you show it.</p></div>
-<div class="card"><h2>Packages</h2><p class="sub">One payment. The first year of hosting, domain and CRM is included.</p><div id="crmPay"></div>
-<p class="note">After year one: $59 a month keeps the website and CRM together, or $39 a month for the website alone. Both are optional. Prices are plus GST where applicable.</p></div>
+<div class="card"><h2>Packages</h2><p class="sub">One payment for the website, then $99 a month for the CRM from launch. The first $99 is charged with the website.</p><div id="crmPay"></div>
+<p class="note">The $99 covers the CRM, hosting, domain renewal, nightly backups and up to 4 small edits a month. They can cancel any time. A website on its own has no required monthly fee in the first year, then $39 a month if they want it. Prices are plus GST where applicable.</p></div>
 <div class="card"><h2>Show it in a minute</h2><ol class="crm-steps">
 <li>Pick the business type closest to theirs, then tap <b>Their website</b>. Send a quote request as if you were a customer.</li>
 <li>Tap <b>See it</b>. The request is already in the CRM. Say nothing for a second.</li>
@@ -301,7 +329,7 @@ body:has(#script-p.on) main{max-width:1180px}
 <p>“When someone asks for a quote today, where does that end up?”</p>
 <p>“This puts every request in one list, with who it is, what they want and what happens next. Your website fills it in for you.”</p>
 <p>“You see everything. Your staff get their own sign-in and see their own jobs.”</p>
-<p>“The website on its own is $900. With the CRM it's $1,800, one time, and the first year is included. Which one fits how you work?”</p></div>
+<p>“The website is $900, once. With the CRM it's $900, then $99 a month, and that covers hosting, backups and up to four small edits a month. Cancel any time. Which one fits how you work?”</p></div>
 <h2 style="margin-top:22px">If they ask</h2><dl class="crm-qa">
 <dt>“I already use Jobber.”</dt><dd>Good, keep it. This doesn't replace it, because it doesn't do invoices or payments. Offer the website alone.</dd>
 <dt>“I use a notebook.”</dt><dd>“Does it ever get left in the truck? This is the same list, on your phone and your staff's phones.”</dd>
@@ -309,6 +337,8 @@ body:has(#script-p.on) main{max-width:1180px}
 <dt>“What if I leave?”</dt><dd>“Download your customers and jobs first, and they're yours. There's no contract.”</dd>
 <dt>“Can it look different?”</dt><dd>“It matches your website unless you'd like another look. Just tell us.”</dd></dl></div>
 <div class="card"><h2>Who it's for</h2><p class="sub" style="margin:0">Any business that quotes, books or follows up: trades, detailing, cleaning, salons, groomers, realtors, bookkeepers. <b>Not dental or health offices.</b> Patient records have their own law in Alberta, so sell them the website only. Never promise more jobs, and never say it sends texts or takes payments by itself.</p></div></section>
+
+<section class="panel" id="nugen-p"><div id="nugenRoot"><p class="load">Opening Nu/Gen…</p></div></section>
 
 <section class="panel" id="leads-p"><div class="card"><h2 id="leadsTitle">My leads</h2><p class="sub">Your whole pipeline. Tap a lead to log a call, add notes or set a follow-up.</p>
 <div class="tools"><input id="q" type="search" placeholder="Search name, town or phone"><select id="sort" style="width:auto"><option value="value">Best first</option><option value="next">Follow-up date</option><option value="name">A to Z</option><option value="recent">Recently updated</option></select><select id="repF" style="width:auto;display:none"></select></div>
@@ -320,7 +350,7 @@ body:has(#script-p.on) main{max-width:1180px}
 <label>Lead name <small>pick from your leads or type a new one</small><input name="business" list="leadNames" required autocomplete="off" placeholder="e.g. Max Auto Service"><datalist id="leadNames"></datalist></label>
 <div class="more two" id="mNew"><label>Their phone <small>new lead</small><input name="new_phone" type="tel" placeholder="403-555-0123"></label><label>Town<input name="new_town" placeholder="e.g. Brooks"></label></div>
 <div><label style="margin-bottom:8px">What happened?</label><div class="outs"><label><input type="radio" name="outcome" value="Sold" required><span><i>🎉</i>Closed</span></label><label><input type="radio" name="outcome" value="Appointment set" required><span><i>📅</i>Appointment</span></label><label><input type="radio" name="outcome" value="Interested, sent demo" required><span><i>📨</i>Sent demo</span></label><label><input type="radio" name="outcome" value="Call back later" required><span><i>🔁</i>Call back</span></label><label><input type="radio" name="outcome" value="No answer" required><span><i>📵</i>No answer</span></label><label><input type="radio" name="outcome" value="Not interested" required><span><i>✋</i>Not interested</span></label><label><input type="radio" name="outcome" value="Other" required><span><i>📝</i>Other</span></label><label><input type="radio" name="outcome" value="Already has a website" required><span><i>🌐</i>Has a site</span></label><label><input type="radio" name="outcome" value="Has a site, wants Google check" required><span><i>🔎</i>Wants Google check</span></label><label><input type="radio" name="outcome" value="Do not contact" required><span><i>⛔</i>Do not call</span></label></div></div>
-<div class="more" id="mSold"><div class="two"><label>Package<select name="package"><option>Standard $900</option><option>Website + CRM $1,800</option><option>Everything $2,100</option><option>Premium $1,200</option><option>Google Setup $450</option><option>Local SEO $299/month</option></select></label><label>Paid yet?<select name="paid"><option>Yes, they paid with my link</option><option>Not yet, link sent</option></select></label></div>
+<div class="more" id="mSold"><div class="two"><label>Package<select name="package"><option>Standard $900</option><option>Website + CRM $900, then $99/month</option><option>Everything $1,200, then $99/month</option><option>Premium $1,200</option><option>Google Setup $450</option><option>Local SEO $299/month</option></select></label><label>Paid yet?<select name="paid"><option>Yes, they paid with my link</option><option>Not yet, link sent</option></select></label></div>
 <p class="note">Send your payment link from <b>Me</b>. Never take card numbers over the phone.</p></div>
 <div class="more" id="mAppt"><div class="two"><label>Appointment date<input type="date" name="appt_date"></label><label>Time<input type="time" name="appt_time"></label></div></div>
 <div class="more" id="mBack"><label>Call back on<input type="date" name="callback_date"></label></div>
@@ -357,11 +387,12 @@ body:has(#script-p.on) main{max-width:1180px}
 <div class="sheet" id="sheet"><div class="bg" data-close></div><div class="pnl"><div class="hd"><div><h2 id="dName"></h2><p id="dSub"></p></div><button class="x" data-close>Close</button></div><div class="body">
 <div class="bar3" id="dBtns"></div>
 <div class="card"><div class="grid" id="dGrid"></div></div>
+<div id="dBrief"></div>
 <div id="dPay"></div>
 <div class="card"><h2>Log this call</h2><form id="dLog" style="margin-top:12px"><div class="outs"><label><input type="radio" name="outcome" value="Sold" required><span><i>🎉</i>Closed</span></label><label><input type="radio" name="outcome" value="Appointment set" required><span><i>📅</i>Appointment</span></label><label><input type="radio" name="outcome" value="Interested, sent demo" required><span><i>📨</i>Sent demo</span></label><label><input type="radio" name="outcome" value="Call back later" required><span><i>🔁</i>Call back</span></label><label><input type="radio" name="outcome" value="No answer" required><span><i>📵</i>No answer</span></label><label><input type="radio" name="outcome" value="Not interested" required><span><i>✋</i>Not interested</span></label><label><input type="radio" name="outcome" value="Other" required><span><i>📝</i>Other</span></label><label><input type="radio" name="outcome" value="Already has a website" required><span><i>🌐</i>Has a site</span></label><label><input type="radio" name="outcome" value="Has a site, wants Google check" required><span><i>🔎</i>Wants Google check</span></label><label><input type="radio" name="outcome" value="Do not contact" required><span><i>⛔</i>Do not call</span></label></div>
 <div class="more" id="dmAppt"><div class="two"><label>Appointment date<input type="date" name="apptDate"></label><label>Time<input type="time" name="apptTime"></label></div></div>
 <div class="more" id="dmBack"><label>Call back on<input type="date" name="callbackDate"></label></div>
-<div class="more" id="dmSold"><div class="two"><label>Package<select name="package"><option>Standard $900</option><option>Website + CRM $1,800</option><option>Everything $2,100</option><option>Premium $1,200</option><option>Google Setup $450</option><option>Local SEO $299/month</option></select></label><label>Paid yet?<select name="paid"><option>Yes, they paid with my link</option><option>Not yet, link sent</option></select></label></div></div>
+<div class="more" id="dmSold"><div class="two"><label>Package<select name="package"><option>Standard $900</option><option>Website + CRM $900, then $99/month</option><option>Everything $1,200, then $99/month</option><option>Premium $1,200</option><option>Google Setup $450</option><option>Local SEO $299/month</option></select></label><label>Paid yet?<select name="paid"><option>Yes, they paid with my link</option><option>Not yet, link sent</option></select></label></div></div>
 <label>Notes<textarea name="notes" rows="2" placeholder="What happened"></textarea></label><button class="btn big" type="submit">Log call</button><p class="err" id="dLogErr"></p></form></div>
 <div class="card"><h2>Lead details</h2><form id="dEdit" style="margin-top:12px">
 <div class="two"><label>Stage<select name="stage"><option>New</option><option>Contacted</option><option>Call back</option><option>Appointment</option><option>Demo sent</option><option>Won</option><option>Lost</option><option>Do not contact</option></select></label><label>Next follow-up<input type="date" name="nextDate"></label></div>
@@ -374,7 +405,7 @@ body:has(#script-p.on) main{max-width:1180px}
 <form name="rep-sale" data-netlify="true" netlify-honeypot="hp" hidden><input name="form-name" value="rep-sale"><input name="hp"><input name="rep"><input name="business"><input name="package"><input name="paid"><input name="owner_name"><input name="owner_email"><textarea name="notes"></textarea></form>
 <div class="toast" id="toast"></div>
 <script>
-const LINKS={"Dreydon": {"standard": "https://buy.stripe.com/fZudR8ctGaBV3h44zk9MY04", "premium": "https://buy.stripe.com/14A8wO9hu8tN6tg9TE9MY05", "setup": "https://buy.stripe.com/00w00ibpCaBVcREc1M9MY08", "seo": "https://buy.stripe.com/5kQeVc51e6lF7xkgi29MY0a"}}, HOUSE={"standard": "https://buy.stripe.com/00w3cu51e25pbNAfdY9MY02", "premium": "https://buy.stripe.com/eVqdR89hudO77xk4zk9MY03", "care": "https://buy.stripe.com/5kQ4gy3Xa5hBdVI9TE9MY06", "setup": "https://buy.stripe.com/bJe9AS79mh0j9Fse9U9MY07", "seo": "https://buy.stripe.com/28E28q79m5hBbNA2rc9MY09", "crm": "https://buy.stripe.com/aFa8wOdxKfWf18W1n89MY0b", "crmpro": "https://buy.stripe.com/eVq3cu9hu25p18W8PA9MY0c"}, SITE="https://merriton-previews.netlify.app";
+const LINKS={"Dreydon": {"standard": "https://buy.stripe.com/fZudR8ctGaBV3h44zk9MY04", "premium": "https://buy.stripe.com/14A8wO9hu8tN6tg9TE9MY05", "setup": "https://buy.stripe.com/00w00ibpCaBVcREc1M9MY08", "seo": "https://buy.stripe.com/5kQeVc51e6lF7xkgi29MY0a"}}, HOUSE={"standard": "https://buy.stripe.com/00w3cu51e25pbNAfdY9MY02", "premium": "https://buy.stripe.com/eVqdR89hudO77xk4zk9MY03", "care": "https://buy.stripe.com/5kQ4gy3Xa5hBdVI9TE9MY06", "setup": "https://buy.stripe.com/bJe9AS79mh0j9Fse9U9MY07", "seo": "https://buy.stripe.com/28E28q79m5hBbNA2rc9MY09", "crm": "https://buy.stripe.com/8x2eVc3XaeSbbNA1n89MY0d", "crmpro": "https://buy.stripe.com/fZu5kCbpCaBVg3Q9TE9MY0e"}, SITE="https://merriton-previews.netlify.app";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tel=p=>"+1"+String(p).replace(/\D/g,"").slice(-10);
@@ -384,7 +415,7 @@ let CALLS=false, LAUNCH=0, REF="", ME={name:""}, LEADS=[], TEAM=null, REPS=[], R
 const todayISO=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/Edmonton"});
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2600)}
 function show(tab){$$(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));$$(".panel").forEach(p=>p.classList.toggle("on",p.id===tab+"-p"));scrollTo({top:0,behavior:"smooth"})}
-$("#tabbar").addEventListener("click",e=>{const b=e.target.closest("button");if(b){show(b.dataset.tab);if(b.dataset.tab==="school")loadSchool();if(b.dataset.tab==="script")loadScript()}});
+$("#tabbar").addEventListener("click",e=>{const b=e.target.closest("button");if(b){show(b.dataset.tab);if(b.dataset.tab==="school")loadSchool();if(b.dataset.tab==="script")loadScript();if(b.dataset.tab==="nugen")loadNugen()}});
 async function api(path,body){const r=await fetch("/hub/api/crm"+path,body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{cache:"no-store"});
   if(r.status===401){location.href="/hub/login/";throw new Error("Please log in again.")}const d=await r.json().catch(()=>({}));if(!r.ok||d.error)throw new Error(d.error||"Something went wrong. Try again.");return d}
 async function post(form,extra){const fd=new FormData(form);if(extra)for(const[k,v]of Object.entries(extra))fd.set(k,v);
@@ -430,8 +461,8 @@ function renderStats(){
   $("#sClosed").textContent=L.filter(l=>l.stage==="Won").length;$("#sOpen").textContent=L.filter(l=>l.stage==="New").length;
 }
 function renderMe(){
-  $("#pay").innerHTML=[["Standard","$900","standard"],["Website + CRM","$1,800","crm"],["Everything","$2,100","crmpro"],["Premium","$1,200","premium"],["Care Plus","$79/month","care"],["Google Setup","$450","setup"],["Local SEO","$299/month","seo"]].map(([n,p,k])=>`<div class="payrow"><div><b>${n} ${p}</b><span>${({"Care Plus":"25% of the first 12 payments. Offer it only after they've paid for the site.","Website + CRM":"You earn $450. Standard website and the matching CRM.","Everything":"You earn $525. Premium website and the matching CRM.","Google Setup":"You earn $112.50. For owners who already have a website.","Local SEO":"25% of the first 12 payments, $74.75 each. After Google Setup or Premium."})[n]||"Has a demo? Copy the link from the lead instead, so it turns into their site."}</span></div><button class="btn ghost" data-copy="${esc(payLink(k))}">Copy</button></div>`).join("");
-  $("#crmPay").innerHTML=[["Website + CRM $1,800","crm","You earn $450. Standard website and the CRM."],["Everything $2,100","crmpro","You earn $525. Premium website, Google Business Profile setup and the CRM."],["Standard $900","standard","You earn $225. The website on its own."]].map(([n,k,s])=>`<div class="payrow"><div><b>${n}</b><span>${s}</span></div><button class="btn ghost" data-copy="${esc(payLink(k))}">Copy</button></div>`).join("")+`<p class="note">Do they have a demo? Copy the link from their lead instead, so the demo becomes their real site.</p>`;
+  $("#pay").innerHTML=[["Standard","$900","standard"],["Website + CRM","$900, then $99/month","crm"],["Everything","$1,200, then $99/month","crmpro"],["Premium","$1,200","premium"],["Care Plus","$79/month","care"],["Google Setup","$450","setup"],["Local SEO","$299/month","seo"]].map(([n,p,k])=>`<div class="payrow"><div><b>${n} ${p}</b><span>${({"Care Plus":"25% of the first 12 payments. Offer it only after they've paid for the site.","Website + CRM":"You earn $225, then $24.75 a month for the first 12 payments. Standard website and the matching CRM.","Everything":"You earn $300, then $24.75 a month for the first 12 payments. Premium website and the matching CRM.","Google Setup":"You earn $112.50. For owners who already have a website.","Local SEO":"25% of the first 12 payments, $74.75 each. After Google Setup or Premium."})[n]||"Has a demo? Copy the link from the lead instead, so it turns into their site."}</span></div><button class="btn ghost" data-copy="${esc(payLink(k))}">Copy</button></div>`).join("");
+  $("#crmPay").innerHTML=[["Website + CRM $900, then $99/month","crm","You earn $225, then $24.75 a month for the first 12 payments. Standard website and the CRM."],["Everything $1,200, then $99/month","crmpro","You earn $300, then $24.75 a month for the first 12 payments. Premium website, Google Business Profile setup and the CRM."],["Standard $900","standard","You earn $225. The website on its own."]].map(([n,k,s])=>`<div class="payrow"><div><b>${n}</b><span>${s}</span></div><button class="btn ghost" data-copy="${esc(payLink(k))}">Copy</button></div>`).join("")+`<p class="note">Do they have a demo? Copy the link from their lead instead, so the demo becomes their real site.</p>`;
   $("#seoCheck").href="/local-seo/?src="+encodeURIComponent("rep-"+ME.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,12))+"#check";
   $$("[data-copy]").forEach(b=>b.onclick=()=>copy(b.dataset.copy));
 }
@@ -460,6 +491,10 @@ function loadSchool(){if(schoolState==="ready")return window.SCHOOL.open();if(sc
 let scriptState="",scriptLead="";
 function loadScript(id){if(id)scriptLead=id;if(scriptState==="ready")return window.CALLSCRIPT.open(id);if(scriptState)return;scriptState="loading";const s=document.createElement("script");s.src="/hub/script.js";
   s.onload=()=>{scriptState="ready";window.CALLSCRIPT.init(HUB,scriptLead)};s.onerror=()=>{scriptState="";s.remove();$("#scriptRoot").innerHTML='<p class="err">The script didn\'t load. Check your connection and tap Script again.</p>'};document.body.appendChild(s)}
+// The Nu/Gen tab loads the same way. Opened from a lead, it fills in that lead's details.
+let nugenState="",nugenLead="";
+function loadNugen(id){nugenLead=id||"";if(nugenState==="ready")return window.NUGEN.open(id);if(nugenState)return;nugenState="loading";const s=document.createElement("script");s.src="/hub/nugen.js";
+  s.onload=()=>{nugenState="ready";window.NUGEN.init(HUB,nugenLead)};s.onerror=()=>{nugenState="";s.remove();$("#nugenRoot").innerHTML='<p class="err">This didn\'t load. Check your connection and tap Nu/Gen again.</p>'};document.body.appendChild(s)}
 const HUB={mine,copy,payLink,site:SITE,launch:()=>LAUNCH,api,toast,esc,fmtT,fmtD,money,show,refresh:()=>refresh(),openLead:(id)=>openLead(id),state:()=>({ME,LEADS,TEAM,REPS,REQS})};
 function copy(u){navigator.clipboard?.writeText(u).then(()=>toast("Link copied"),()=>prompt("Copy this link",u))}
 async function refresh(){const d=await api("/me");ME=d.me;CALLS=d.callsOpen===true;REF=d.payRef||"";LAUNCH=d.launchLeft||0;$("#callGate").hidden=CALLS;LEADS=d.leads;TEAM=d.team||null;REPS=d.reps||[];REQS=d.requests||[];
@@ -476,13 +511,15 @@ $("#q").oninput=renderLeads;$("#sort").onchange=renderLeads;$("#repF").onchange=
 // lead detail
 function openLead(id,keep){const l=LEADS.find(x=>x.id===id);if(!l)return;cur=id;
   $("#dName").textContent=l.name;$("#dSub").textContent=`${l.city}${l.trade?" · "+l.trade:""} · ${l.stage} · value ${l.value}/100 (${l.tier})`;
-  $("#dBtns").innerHTML=`${canCall()?`<a class="btn call" href="tel:${tel(l.phone)}">${ICON.phone}Call</a>`:'<span class="btn ghost off">Calls not open yet</span>'}`+(l.demo?`<a class="btn ghost" href="${SITE}/${encodeURIComponent(l.demo)}/" target="_blank">${ICON.eye}Demo</a><button class="btn ghost" type="button" id="dCopy">Copy demo</button>`:`<button class="btn ghost" type="button" id="dBuild">Build demo</button>`)+'<button class="btn ghost" type="button" id="dScript">Script</button>';
+  $("#dBtns").innerHTML=`${canCall()?`<a class="btn call" href="tel:${tel(l.phone)}">${ICON.phone}Call</a>`:'<span class="btn ghost off">Calls not open yet</span>'}`+(l.demo?`<a class="btn ghost" href="${SITE}/${encodeURIComponent(l.demo)}/" target="_blank">${ICON.eye}Demo</a><button class="btn ghost" type="button" id="dCopy">Copy demo</button>`:`<button class="btn ghost" type="button" id="dBuild">Build demo</button>`)+'<button class="btn ghost" type="button" id="dScript">Script</button>'+(l.stage==="Do not contact"?"":'<button class="btn ghost" type="button" id="dNugen">Send to Nu/Gen</button>');
+  if($("#dNugen"))$("#dNugen").onclick=()=>{close_();show("nugen");loadNugen(id)};
   $("#dScript").onclick=()=>{close_();show("script");loadScript(id)};
   if(l.demo)$("#dCopy").onclick=()=>copy(`${SITE}/${l.demo}/`);else $("#dBuild").onclick=()=>{const f=$("#demoForm");f.business.value=l.name;f.business_phone.value=l.phone;f.town.value=l.city;close_();show("demo")};
-  $("#dPay").innerHTML=l.paid||l.paidAt?"":`<div class="card"><h2>Ready to buy?</h2><p class="sub">${l.demo?"When they pay, their demo becomes their real site.":"When they pay, a short form collects their details and makes their site."}${ME.admin?"":" The sale is credited to you."}${LAUNCH>0?` <b>Launch offer, ${LAUNCH} of 3 left:</b> with Standard, they also get six months of free small edits, up to two a month, and we may show their site as our example.`:""}</p>${[["standard","Standard $900"],...(/dent|health|medical|clinic|physio|chiro/i.test(l.trade||"")?[]:[["crm","Website + CRM $1,800"],["crmpro","Everything $2,100"]]),["premium","Premium $1,200"]].map(([k,n])=>`<div class="payrow"><b>${n}</b><div class="btnrow"><a class="btn ghost" href="sms:?&body=${encodeURIComponent(`Here's the secure checkout for ${l.name}: ${payLink(k,l.demo)}`)}">Text</a><button class="btn ghost" type="button" data-pay="${k}">Copy</button><a class="btn ghost" href="${esc(payLink(k,l.demo))}" target="_blank" rel="noopener">Open</a></div></div>`).join("")}</div>`;
+  $("#dPay").innerHTML=l.paid||l.paidAt?"":`<div class="card"><h2>Ready to buy?</h2><p class="sub">${l.demo?"When they pay, their demo becomes their real site.":"When they pay, a short form collects their details and makes their site."}${ME.admin?"":" The sale is credited to you."}${LAUNCH>0?` <b>Launch offer, ${LAUNCH} of 3 left:</b> with Standard, they also get six months of free small edits, up to two a month, and we may show their site as our example.`:""}</p>${[["standard","Standard $900"],...(/dent|health|medical|clinic|physio|chiro/i.test(l.trade||"")?[]:[["crm","Website + CRM $900, then $99/month"],["crmpro","Everything $1,200, then $99/month"]]),["premium","Premium $1,200"]].map(([k,n])=>`<div class="payrow"><b>${n}</b><div class="btnrow"><a class="btn ghost" href="sms:?&body=${encodeURIComponent(`Here's the secure checkout for ${l.name}: ${payLink(k,l.demo)}`)}">Text</a><button class="btn ghost" type="button" data-pay="${k}">Copy</button><a class="btn ghost" href="${esc(payLink(k,l.demo))}" target="_blank" rel="noopener">Open</a></div></div>`).join("")}</div>`;
   $$("#dPay [data-pay]").forEach(b=>b.onclick=()=>copy(payLink(b.dataset.pay,l.demo)));
   const g=(k,v,full)=>v||v===0?`<div class="${full?"full":""}"><span>${k}</span>${v}</div>`:"";
   $("#dGrid").innerHTML=g("Phone",canCall()?`<a href="tel:${tel(l.phone)}"><b>${esc(l.phone)}</b></a>`:`<b>${esc(l.phone)}</b>`)+g("Next follow-up",l.nextDate?`${fmtD(l.nextDate)}${l.nextAction?" · "+esc(l.nextAction):""}`:"")+g("Google rating",l.rating?`${l.rating} ★ (${l.reviews||0} reviews)`:"")+g("Calls",`${l.calls||0}${l.lastCall?" · last "+fmtT(l.lastCall):""}`)+g("Owner",esc(l.ownerName))+g("Owner email",esc(l.ownerEmail))+g("Website now",esc(l.web))+g("Address",esc(l.address))+(ME.admin?g("Rep",esc(l.rep||"Unassigned")):"")+g("Notes",esc(l.info),1);
+  const sb=l.sales&&l.sales.brief;$("#dBrief").innerHTML=sb?`<div class="card"><h2>Before you talk to them</h2><p class="sub">${esc(sb.why)}</p><div class="grid">${g("Lead with",esc(sb.service),1)}${g("Say first",esc(sb.opener),1)}${g("What we saw",(sb.problems||[]).map(esc).join("<br>"),1)}${g("Ask",(sb.ask||[]).map(esc).join("<br>"),1)}${g("Careful",esc(sb.careful),1)}${g("Who decides",esc(sb.maker),1)}</div></div>`:"";
   const e=$("#dEdit");e.stage.value=l.stage;e.nextDate.value=l.nextDate||"";e.nextAction.value=l.nextAction||"";e.ownerName.value=l.ownerName||"";e.ownerEmail.value=l.ownerEmail||"";e.note.value="";if(ME.admin)e.rep.value=l.rep||"";
   if(!keep){$("#dLog").reset();$$("#dLog .more").forEach(m=>m.classList.remove("on"))}
   $("#dHist").innerHTML=(l.history||[]).length?l.history.map(h=>`<div class="hi2"><b>${esc(h.type==="call"?h.outcome||"Call":h.type==="assigned"?"Assigned":h.type==="note"?"Note":"Updated")}</b>${h.note?" · "+esc(h.note):""}<small>${esc(h.by)} · ${fmtT(h.at)}</small></div>`).join(""):'<p class="empty">No history yet.</p>';
